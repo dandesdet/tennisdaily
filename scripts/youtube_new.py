@@ -50,14 +50,20 @@ def main():
             if date and date < since:
                 break
             print(f'{date}\t{vid}\t{kind}\t{title}')
-    broken = 0
+    broken = broken_covers(site)
+    for url in broken:
+        print(f'BROKEN\t{url}')
+    return 1 if broken else 0
+
+
+def broken_covers(site):
+    broken = []
     for url in sorted(set(re.findall(r'https://i\.ytimg\.com/vi/[\w-]+/\w+\.jpg', site))):
         try:
             urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=15)
         except urllib.error.URLError:
-            print(f'BROKEN\t{url}')
-            broken += 1
-    return 1 if broken else 0
+            broken.append(url)
+    return broken
 
 
 if __name__ == '__main__':

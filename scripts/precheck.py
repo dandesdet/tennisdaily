@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Проверка перед пушем. Запуск из корня репозитория: python3 scripts/precheck.py
+
+Ловит то, что нельзя публиковать: битые обложки YouTube, отсутствующие локальные файлы,
+источник (.via) без логотипа, tg/teaser.txt в одном пуше с правками сайта.
+Код выхода 1 — есть ошибки, каждая печатается строкой.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from youtube_new import broken_covers  # noqa: E402
+
+
+def missing_files(site):
+    refs = set(re.findall(r'(?:src|href)="([^"#?:]+\.(?:webp|jpg|jpeg|png|svg|gif|mp4|js|css))"', site))
+    return sorted(r for r in refs if not Path(r.lstrip('/')).exists())
+
+
+def via_without_logo(site):
+    return [m.group(0)[:80] for m in re.finditer(r'<span class="via">(?!\s*<img)[^<]*', site)]
+
+
+def teaser_mixed():
+    out = subprocess.run(['git', 'diff', '--name-only', 'origin/main...HEAD'],
+                         capture_output=True, text=True).stdout.split()
+    return 'tg/teaser.txt' in out and len(out) > 1
+
+
+def main():
+    site = open('index.html', encoding='utf-8').read()
+    errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
+    errors += [f'MISSING file\t{f}' for f in missing_files(site)]
+    errors += [f'VIA without logo\t{v}' for v in via_without_logo(site)]
+    if teaser_mixed():
+        errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
+    for e in errors:
+        print(e)
+    return 1 if errors else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
