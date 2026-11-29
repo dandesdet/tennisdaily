@@ -216,7 +216,8 @@ let CQ = null;
 function parseQ(text) {
   const words = qWords(text);
   if (!words.length) return null;
-  const q = {S: new Set(), K: new Set(), now: false, h24: false, text: []};
+  const q = {S: new Set(), K: new Set(), A: new Set(), now: false, h24: false, text: []};
+  const plov = words.some(w => /^(plov|osh$)/.test(w));   // «центр плова» — ориентир, а не центр города
   const now = CF === 'now' || words.some(w => stemHit(w, Q_NOW));
   words.forEach(w => {
     if (Q_STOP.has(w)) return;
@@ -227,10 +228,13 @@ function parseQ(text) {
     const k = Object.keys(Q_KIND).find(k => stemHit(w, Q_KIND[k]));
     if (k === 'o' && now && /^(otkryt|ochiq)/.test(w)) return;   // «открыто сейчас» — про часы, а не про улицу
     if (k) { [...k].forEach(x => q.K.add(x)); return; }
+    const a = Object.keys(Q_AREA).find(a => stemHit(w, Q_AREA[a]));
+    if (a && !(a === 'c' && plov) && !COURTS.some(c => qWords([c.ru, c.uz, c.en].join(' ')).map(qFold).includes(qFold(w)))) { q.A.add(a); return; }
     q.text.push(qFold(w));
   });
   // Нечёткие совпадения (опечатка, другое окончание) — только если точных нет: «учкун» не должен находить «uchun»
   q.fuzzy = !COURTS.some(c => qBase(c, q) && qText(c, q, false));
+  q.pt = q.text.map(t => Q_LAND.find(l => landHit(l, t, q.fuzzy))).find(Boolean)?.ll;   // от ориентира считаем расстояние
   return q;
 }
 const Q_ALIAS = {'ace-club': 'эйс', hadra: 'Avengers Авенджерс Эвенджерс'};   // как название пишут по-русски, если на сайте его нет
@@ -257,19 +261,29 @@ const qHay = c => c._q || (c._q = qWords([c.id, Q_ALIAS[c.id], Q_DIST[COURT_DIST
 const Q_LAND = [
   ['Цирк Sirk Circus', [41.3242, 69.2434]], ['Чорсу Chorsu', [41.326169, 69.239632]],
   ['Кадышева Kadisheva Kadysheva Авиасозлар Aviasozlar Авиастроителей', [41.2813, 69.3483]],
-  ['Амир Темур Amir Temur', [41.311287, 69.279758]], ['Телебашня Teleminora TV Tower', [41.34567, 69.284719]],
+  ['Амир Темур Amir Temur', [41.311287, 69.279758]], ['Телебашня Телевышка Вышка Teleminora TV Tower', [41.34567, 69.284719]],
+  ['Центр плова Плов Plov Osh Беш Казан Besh Qozon', [41.3476, 69.28521]],
   ['Аэропорт Aeroport Airport', [41.261838, 69.267204]], ['Минор Minor', [41.3353, 69.275]],
   ['Сити City', [41.3165, 69.24837]], ['Мэджик Magic', [41.30353, 69.2443]],
   ['Хазрати Имам Hazrati Imom Imam Хаст Hast', [41.337375, 69.239903]],
   ['Новый Узбекистан Yangi Ozbekiston New Uzbekistan', [41.32713, 69.43824]]
 ].map(([n, ll]) => ({w: qWords(n).map(qFold), ll}));
 const kmTo = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos(a[0] * Math.PI / 180)) * 111;
-const qNear = (c, t, fuzzy) => c.ll && Q_LAND.some(l => l.w.some(w => wordHit(t, w, fuzzy) || (w.length >= 4 && t.startsWith(w))) && kmTo(c.ll, l.ll) < 2);
+// Падеж не мешает: «у вышки», «рядом с цирком», «на Кадышевой»
+const landHit = (l, t, fuzzy) => l.w.some(w => wordHit(t, w, fuzzy) || (w.length >= 4 && t.startsWith(w.length > 4 ? w.slice(0, -1) : w)));
+const qNear = (c, t, fuzzy) => c.ll && Q_LAND.some(l => landHit(l, t, fuzzy) && kmTo(c.ll, l.ll) < 2);
 const qText = (c, q, fuzzy) => q.text.every(t => qHay(c).some(w => wordHit(t, w, fuzzy)) || qNear(c, t, fuzzy));
-const qMatch = c => !CQ || (qBase(c, CQ) && qText(c, CQ, CQ.fuzzy));
+const qMatch = c => !CQ || (qBase(c, CQ) && (CQ.geo ? CQ.geo.ids.has(c.id) : qText(c, CQ, CQ.fuzzy)));
+// Части города от сквера Амира Темура: «в центре» — 3 км, «на юге» — южнее на 2 км и дальше
+const Q_C = [41.311287, 69.279758];
+const Q_AREA = {c: ['tsentr', 'markaz', 'center', 'centre'], s: ['yug', 'yuzh', 'south', 'janub'], n: ['sever', 'north', 'shimol'],
+  w: ['zapad', 'west', 'garb', 'gharb'], e: ['vostok', 'vostoch', 'east', 'sharq']};
+const inArea = (c, a) => c.ll && (a === 'c' ? kmTo(c.ll, Q_C) < 3 : a === 's' ? c.ll[0] < Q_C[0] - .02 : a === 'n' ? c.ll[0] > Q_C[0] + .02
+  : a === 'w' ? c.ll[1] < Q_C[1] - .03 : c.ll[1] > Q_C[1] + .03);
 function qBase(c, q) {
   if (q.now && !openNow(c)) return false;
   if (q.h24 && !(c.h === '00:00–24:00' && c.st !== 'off')) return false;
+  if ([...q.A].some(a => !inArea(c, a))) return false;
   if ((q.S.size || q.K.size) && !(c.t || []).some(([sf, k]) => (!q.S.size || q.S.has(sf)) && (!q.K.size || q.K.has(k)))) return false;
   return true;
 }
