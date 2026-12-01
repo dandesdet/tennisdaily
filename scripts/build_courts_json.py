@@ -9,6 +9,7 @@ Requires Node.js (used to evaluate the COURTS literal) and Pillow (preview image
 import json
 import re
 import subprocess
+from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
 from typo import nb
@@ -108,6 +109,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
+.rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin-top:6px;color:var(--muted);font-size:14px}
 .gal{position:relative}.gal figure{margin:0}.gal figure[hidden]{display:none}.gal figcaption{margin-top:8px;color:var(--muted)}
 .gal .nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:var(--ink);font:400 26px/1 'Golos Text',sans-serif;cursor:pointer;box-shadow:0 1px 6px #0003}
 .gal .nav:hover{background:#fff}.gal .prev{left:12px}.gal .next{right:12px}
@@ -665,6 +667,16 @@ def landing_page(all_courts):
 """, encoding="utf-8")
 
 
+def reviews_html(t):
+    """Reviews block: approved reviews from COACHES[].reviews, plus a Telegram draft to the editors."""
+    name = t["n"][0]
+    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}</p></li>' for r in t.get("reviews", []))
+    body = f'<ul class="rev">{items}</ul>' if items else f'<p>Отзывов пока нет. Занимались у тренера? Расскажите, как прошло.</p>'
+    draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОтзыв:")
+    return (f'<h2>Отзывы</h2>{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
+            '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
+
+
 def trainer_page(t, by_id):
     """Static trainer page /trainers/<id>/ (RU), the trainer's own address."""
     tid = t["id"]
@@ -704,7 +716,8 @@ def trainer_page(t, by_id):
 <p class="lead">{esc(desc)}</p>
 <img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, Ташкент">
 <dl>{dl}</dl>
-<p><a class="btn" href="/trainers/">Все тренеры</a></p>
+{reviews_html(t)}
+<p><a href="/trainers/">Все тренеры</a></p>
 <p class="note">Данные о тренерах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 {FOOT}
 </main>
