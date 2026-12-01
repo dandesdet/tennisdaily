@@ -661,7 +661,7 @@ a.vplay{display:block}
   .cfilt{gap:8px}.cfilt button{height:44px;font-size:16px;padding:0 18px}.cfilt button:has(.ic){padding-left:6px}
 }
 .cempty{margin:16px 0 0;color:var(--muted)}
-.league-grid{margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.league-grid:not(:has(.lgp)){display:none}.league-grid{margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
 .lgp{background:var(--soft);border-radius:var(--r-card);corner-shape:squircle;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .lgp h3{font:500 clamp(30px,2.6vw,40px)/1.1 var(--serif);letter-spacing:-.02em;margin:0}.lgp p{margin:0}
 .lgp .nums{display:flex;flex-wrap:wrap;gap:16px 32px}.lgp .nums div{font:500 40px/1 var(--serif);letter-spacing:-.03em}
@@ -878,9 +878,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   <a href="#clubs"><span>●</span><span data-ru>В разделе «Клубы» — Match Point, Crown, Smash и Tennis for all</span><span data-uz>«Klublar» bo‘limida — Match Point, Crown, Smash va Tennis for all</span><span data-en>New in Clubs: Match Point, Crown, Smash and Tennis for all</span></a>
   <a href="#soon"><span>●</span><span data-ru>Одиночка в Олимпийском городке 29 ноября отменена из-за похолодания</span><span data-uz>29-noyabr Olimpiya shaharchasidagi yakkalik sovuq tufayli bekor qilindi</span><span data-en>The 29 Nov singles at Olympic Village is cancelled due to the cold</span></a>
   <a href="#soon"><span>●</span><span data-ru>Мастерс Хидоятова 27 декабря — осталось 2 места</span><span data-uz>27-dekabr Hidoyatov Masters — 2 ta joy qoldi</span><span data-en>Khidoyatov Masters on 27 Dec — 2 spots left</span></a>
-  <a href="courts/olympic-village/"><span>●</span><span data-ru>Олимпийский городок: оплатите час — играйте два, выходит 75 000 сум в час</span><span data-uz>Olimpiya shaharchasi: bir soat to‘lang — ikki soat o‘ynang, soatiga 75 000 so‘m</span><span data-en>Olympic Village: pay for one hour, play two — 75,000 sum an hour</span></a>
-  <a href="#results"><span>●</span><span data-ru>Олимпийский городок, 22 ноября: победил Миррауф Адилов</span><span data-uz>Olimpiya shaharchasi, 22-noyabr: Mirrauf Adilov g‘olib</span><span data-en>Olympic Village, 22 Nov: Mirrauf Adilov wins</span></a>
-  <a href="#results"><span>●</span><span data-ru>Меридиан, 22 ноября: одиночку Хидоятова выиграл Фирдавс Мухитдинов</span><span data-uz>Meridian, 22-noyabr: Hidoyatov yakkaligida Firdavs Muxitdinov g‘olib</span><span data-en>Meridian, 22 Nov: Firdavs Mukhitdinov wins Khidoyatov’s singles</span></a>
   <a href="#video"><span>●</span><span data-ru>Новое видео: розыгрыш под куполом Ravshan (AJOU) — брешь в защите нашлась</span><span data-uz>Yangi video: Ravshan (AJOU) gumbazi ostidagi o‘yin — himoyadagi teshik topildi</span><span data-en>New video: a rally under the Ravshan (AJOU) dome finds a gap in the defence</span></a>
 </nav>
 
@@ -1164,7 +1161,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   </div>
 
   <div class="league-grid" id="league-seasons">
-    <div class="lgp" id="post-tml-winter-doubles-2026">
+    <article class="lgp" id="post-tml-winter-doubles-2026" data-d="2026-11-14">
       <span class="via"><img src="img/groups/tml.webp" alt=""><span data-ru>Tashkent Masters League</span><span data-uz>Tashkent Masters League</span><span data-en>Tashkent Masters League</span></span>
       <h3><span data-ru>Новый сезон лиги: зимние пары</span><span data-uz>Liganing yangi mavsumi: qishki juftliklar</span><span data-en>New league season: Winter Doubles</span></h3>
       <img class="lg-ph" src="img/tml-winter-doubles-2026.webp" alt="" width="1104" height="622" loading="lazy">
@@ -1172,14 +1169,14 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       <p data-ru>Призы в каждом дивизионе: 1,4 млн, 1,2 млн и 1 млн сум на пару.</p><p data-uz>Har bir divizionda sovrinlar: juftlikka 1,4 mln, 1,2 mln va 1 mln so‘m.</p><p data-en>Prizes per division: 1.4 million, 1.2 million and 1 million sum per pair.</p>
       <div class="spots-row"><span class="spots full"><span data-ru>Сезон идёт, новых пар не записывают · 24 пары</span><span data-uz>Mavsum davom etmoqda, yangi juftliklar yozilmaydi · 24 juft</span><span data-en>Season under way, closed to new pairs · 24 pairs</span></span><span class="chk" data-ru>уточнено 1 декабря</span><span class="chk" data-uz>1-dekabrda aniqlandi</span><span class="chk" data-en>updated on 1 December</span></div>
       <p class="ct"><a href="https://t.me/tashkent_masters_league" target="_blank" rel="noopener"><span data-ru>Группа лиги</span><span data-uz>Liga guruhi</span><span data-en>League group</span></a></p>
-    </div>
-    <div class="lgp" id="post-tml-shuffle-2026">
+    </article>
+    <article class="lgp" id="post-tml-shuffle-2026" data-d="2026-11-14">
       <span class="via"><img src="img/groups/tml.webp" alt=""><span data-ru>Tashkent Masters League</span><span data-uz>Tashkent Masters League</span><span data-en>Tashkent Masters League</span></span>
       <h3><span data-ru>Новый сезон лиги: Doubles Shuffle</span><span data-uz>Liganing yangi mavsumi: Doubles Shuffle</span><span data-en>New league season: Doubles Shuffle</span></h3>
       <img class="lg-ph" src="img/tml-doubles-shuffle-2026.webp" alt="" width="1104" height="622" loading="lazy">
       <p data-ru>Заявка индивидуальная. В каждом матче — новый напарник. Взнос — 250 000 сум с игрока.</p><p data-uz>Ariza yakka tartibda beriladi. Har o‘yinda yangi sherik. Badal — har bir o‘yinchidan 250 000 so‘m.</p><p data-en>Sign up individually and play with a new partner in each match. Entry fee: 250,000 sum per player.</p>
       <div class="spots-row"><span class="spots full"><span data-ru>Сезон идёт, новых игроков не записывают</span><span data-uz>Mavsum davom etmoqda, yangi o‘yinchilar yozilmaydi</span><span data-en>Season under way, closed to new players</span></span></div>
-    </div>
+    </article>
   </div>
 </section>
 
