@@ -72,6 +72,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-uchqun-doubles-nov-15",
   "post-uchqun-doubles-nov-15-results",
   "post-uchqun-doubles-nov-8",
+  "post-unitennis-women-doubles-dec-6",
   "post-uz-open-division-champions-2026",
   "post-wao-basharov-match-video",
   "post-wao-dan-picante",
