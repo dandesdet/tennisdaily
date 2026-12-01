@@ -687,6 +687,7 @@ a.vplay{display:block}
 .club-courts button:hover{color:var(--court)}
 .club-card .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
 .club-src{font-size:13px;color:var(--muted)}
+#coaches .sh h2 a{color:inherit;text-decoration:none}#coaches .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
 .coach-card>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:var(--r-inner);corner-shape:squircle;background:var(--court-soft)}
@@ -697,7 +698,7 @@ a.vplay{display:block}
 .coach-open::after{content:"";position:absolute;inset:0;border-radius:var(--r-inner);corner-shape:squircle}
 .coach-open:focus-visible::after{outline:2px solid var(--court);outline-offset:-3px}
 .coach-card:hover .coach-open{color:var(--court)}
-.coach-real{margin-bottom:28px}.coach-real h3 a{color:inherit;text-decoration:none}.coach-real h3 a:hover{color:var(--court)}.coach-real .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
+.coach-real{margin-bottom:28px}.coach-real .coach-open{text-decoration:none}.coach-where{font-size:14px;font-weight:600}
 .coach-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--muted)}
 .coach-rating{color:var(--ink);font-weight:600}
 .coach-rating{display:inline-flex;align-items:center;gap:6px}
@@ -1568,14 +1569,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </section>
 
 <section id="coaches">
-  <div class="sh"><h2 data-ru>Тренеры</h2><h2 data-uz>Murabbiylar</h2><h2 data-en>Coaches</h2></div>
+  <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
   <div class="coach-grid coach-real" id="coach-real"></div>
-  <p class="coach-note">
-    <span data-ru>Ниже — демонстрационные профили. Стаж, оценки, отзывы и расписание приведены для примера.</span>
-    <span data-uz>Quyida — namuna profillari. Tajriba, baholar, fikrlar va jadval misol uchun berilgan.</span>
-    <span data-en>Below are demo profiles. Experience, ratings, reviews and schedules are illustrative.</span>
-  </p>
-  <div class="coach-grid"></div>
   <div class="coach-grid coach-add-row">
     <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
       <span class="cth" aria-hidden="true">+</span>
@@ -1622,31 +1617,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   <figure><img alt=""><figcaption id="landmark-photo-title"></figcaption></figure>
 </dialog>
 
-<dialog class="court-dialog coach-dialog" id="coach-dialog" aria-labelledby="coach-dialog-title">
-  <div class="court-dialog-head">
-    <h2 id="coach-dialog-title" tabindex="-1"></h2>
-    <form method="dialog">
-      <button type="submit" class="share-close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
-        <span class="post-share-label" data-ru>Закрыть</span><span class="post-share-label" data-uz>Yopish</span><span class="post-share-label" data-en>Close</span>
-      </button>
-    </form>
-  </div>
-  <div class="coach-detail"></div>
-  <form class="coach-form" method="dialog" hidden>
-    <button type="button" class="coach-back"><span data-ru>← К расписанию</span><span data-uz>← Jadvalga qaytish</span><span data-en>← Back to schedule</span></button>
-    <p class="coach-selection"></p>
-    <p class="coach-timezone">
-      <span data-ru>Введите тестовые данные. Они никуда не отправляются.</span>
-      <span data-uz>Sinov ma’lumotlarini kiriting. Ular yuborilmaydi.</span>
-      <span data-en>Enter sample details. They stay on this page.</span>
-    </p>
-    <label><span data-ru>Имя ученика</span><span data-uz>O‘quvchining ismi</span><span data-en>Player’s name</span><input type="text" required maxlength="80" autocomplete="off"></label>
-    <label><span data-ru>Телефон для связи</span><span data-uz>Aloqa telefoni</span><span data-en>Contact phone</span><input type="tel" required maxlength="24" autocomplete="off"></label>
-    <label><span data-ru>Возраст ученика</span><span data-uz>O‘quvchining yoshi</span><span data-en>Player’s age</span><input type="number" required min="1" max="120" inputmode="numeric" autocomplete="off"></label>
-    <button type="submit" class="coach-submit"><span data-ru>Забронировать в демо</span><span data-uz>Demo tarzida band qilish</span><span data-en>Book a demo slot</span></button>
-  </form>
-</dialog>
 
 <dialog class="court-dialog" id="court-dialog" aria-labelledby="court-dialog-title">
   <div class="court-dialog-head">
@@ -2994,38 +2964,46 @@ function renderClubs() {
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }
-// Настоящие тренеры — отдельно от демо-профилей (scripts/coaches.js). Корты открывают карточку корта.
+// Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
   {id:'lyubov-smirnova', photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Тренер для женщин. Организатор турниров Tennis Family.', 'Ayollar uchun murabbiy. Tennis Family turnirlari tashkilotchisi.', 'Coach for women. Organizer of Tennis Family tournaments.'],
+   f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'],
    courts:['uchqun', 'yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']],
    src:'Telegram @Lubovsmi, Instagram @tennisfam.uz'},
   {id:'abbos-sadykov', photo:'img/coaches/abbos-sadykov.webp', n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    d:['Тренер клуба Universal Tennis. Занимается с детьми и взрослыми любого уровня. Победитель и призёр республиканских и международных юниорских турниров, высшее профильное образование.', 'Universal Tennis klubi murabbiyi. Bolalar va har qanday darajadagi kattalar bilan shug‘ullanadi. Respublika va xalqaro o‘smirlar turnirlari g‘olibi va sovrindori, oliy ma’lumotli mutaxassis.', 'Coach at Universal Tennis. Works with children and adults of any level. Winner and medallist of national and international junior tournaments; degree in the field.'],
+   f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'],
    courts:[], tel:['+998907570407', '+998974033883'],
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']],
    src:'Instagram @universaltennisuz'},
   {id:'temur-muratov', photo:'img/coaches/temur-muratov.webp', n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
-   d:['30 лет в теннисе, 10 из них преподавал в США. Сингапурский университет.', 'Tennisda 30 yil, shundan 10 yil AQShda dars bergan. Singapur universiteti.', '30 years in tennis, 10 of them teaching in the US. Singapore University.'],
-   courts:[], tel:['+998903535303'], links:[],
+   d:['Персональный тренер, больше 30 лет в теннисе, 10 из них преподавал в США. Тренирует в Сингапурском институте (MDIS).', 'Shaxsiy murabbiy, tennisda 30 yildan ortiq, shundan 10 yil AQShda dars bergan. Singapur institutida (MDIS) mashg‘ulot o‘tkazadi.', 'Personal coach, 30+ years in tennis, 10 of them teaching in the US. Coaches at the Singapore Institute (MDIS).'],
+   f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], y:'30+',
+   courts:['mdis'], tel:['+998903535303'], links:[],
    src:'данные тренера, 1 декабря 2026'}
 ];
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
+  const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
+  const dots = r => `<span class="coach-dots" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, r - i)) * 100)}%"></i>`).join('')}</span>`;
   grid.innerHTML = COACHES.map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
-    const links = c.links.map(([u, k, t]) => k === 'ig' ? `<a class="ig" href="${u}" target="_blank" rel="noopener">${t}</a>`
-      : `<a href="${u}" target="_blank" rel="noopener">${L_(...CLUB_LINK[k])}${t ? ' · ' + t : ''}</a>`);
-    (c.tel || []).forEach(t => links.push(`<a href="tel:${t}">${L_('Тел.', 'Tel.', 'Tel.')} ${fmtTel(t)}</a>`));
+    const rated = (c.reviews || []).filter(r => r.r);
+    const meta = [];
+    if (rated.length) {
+      const avg = rated.reduce((a, r) => a + r.r, 0) / rated.length, n = rated.length;
+      meta.push(`<span class="coach-rating">${dots(avg)} ${avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',')}</span>`,
+        `<span>${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta fikr`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}</span>`);
+    } else meta.push(`<span>${L_('Отзывов пока нет', 'Hozircha fikrlar yo‘q', 'No reviews yet')}</span>`);
+    if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
     return `<article class="coach-card" id="coach-${c.id}">
-      <img src="${c.photo}" alt="${L_(...c.n)}" width="960" height="720" loading="lazy" decoding="async">
-      <div class="coach-card-copy"><h3><a href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.d)}</p>
-        ${courts.length ? `<p class="club-courts">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}
-        <div class="bk">${links.join('')}</div>
-        <p class="club-src">${L_('Источник', 'Manba', 'Source')}: ${c.src}</p></div></article>`;
+      <img src="${c.photo}" alt="" width="960" height="720" loading="lazy" decoding="async">
+      <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
+        <div class="coach-meta">${meta.join('')}</div>
+        ${courts.length ? `<p class="coach-where">${courts.map(x => x.short ? L_(...x.short) : x[lang] || x.ru).join(', ')}</p>` : ''}</div></article>`;
   }).join('');
-  grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }
 function renderSources() {
   document.getElementById('srcs').innerHTML = SOURCES.map(g => {
@@ -3375,6 +3353,5 @@ document.querySelectorAll('#video .vids').forEach(v => {
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 })();
 </script>
-<script src="scripts/coaches.js"></script>
 </body>
 </html>
