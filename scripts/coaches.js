@@ -53,7 +53,7 @@
     <span>${localized([`${reviews} ${ruPlural(reviews, 'отзыв', 'отзыва', 'отзывов')}`, `${reviews} ta fikr`, `${reviews} ${reviews === 1 ? 'review' : 'reviews'}`])}</span>
     <span>${localized([`${years} ${ruPlural(years, 'год', 'года', 'лет')} стажа`, `${years} yil tajriba`, `${years} years coaching`])}</span>
   </div>`;
-  const grid = section.querySelector('.coach-grid');
+  const grid = section.querySelector('.coach-grid:not(.coach-real)');
   const dialog = document.getElementById('coach-dialog');
   const title = dialog.querySelector('h2');
   const detail = dialog.querySelector('.coach-detail');
