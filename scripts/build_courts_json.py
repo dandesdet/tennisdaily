@@ -255,9 +255,9 @@ def booking_links(c):
 
 
 def fmt_tel(t):
-    """+998 90 013 01 40 — как на главной."""
+    """+998 90 013-01-40 — как на главной."""
     m = re.fullmatch(r"\+998(\d\d)(\d{3})(\d\d)(\d\d)", t)
-    return "\u00a0".join(("+998",) + m.groups()) if m else esc(t)
+    return f"+998\u00a0{m[1]}\u00a0{m[2]}-{m[3]}-{m[4]}" if m else esc(t)
 
 
 def link_html(u, n):
@@ -682,6 +682,9 @@ def trainer_page(t, by_id):
     courts = [by_id[i] for i in t.get("courts", []) if i in by_id]
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+    tels = t.get("tel") or []
+    if tels:
+        rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
     links = [(u, ("Telegram " if k == "tg" else "") + n) for u, k, n in t.get("links", [])]
     if links:
         rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
@@ -689,7 +692,7 @@ def trainer_page(t, by_id):
         rows.append(("Источник", esc(t["src"])))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
-          "description": desc, "url": url, "image": image or None,
+          "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
     (folder / "index.html").write_text(head(title, desc, url, image) +
         '<script type="application/ld+json">' + json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False) + "</script>" + f"""
