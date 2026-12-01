@@ -697,7 +697,7 @@ a.vplay{display:block}
 .coach-open::after{content:"";position:absolute;inset:0;border-radius:var(--r-inner);corner-shape:squircle}
 .coach-open:focus-visible::after{outline:2px solid var(--court);outline-offset:-3px}
 .coach-card:hover .coach-open{color:var(--court)}
-.coach-real{margin-bottom:28px}.coach-real .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
+.coach-real{margin-bottom:28px}.coach-real h3 a{color:inherit;text-decoration:none}.coach-real h3 a:hover{color:var(--court)}.coach-real .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
 .coach-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--muted)}
 .coach-rating{color:var(--ink);font-weight:600}
 .coach-rating{display:inline-flex;align-items:center;gap:6px}
@@ -2977,7 +2977,7 @@ function renderClubs() {
 }
 // Настоящие тренеры — отдельно от демо-профилей (scripts/coaches.js). Корты открывают карточку корта.
 const COACHES = [
-  {id:'smirnova', photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
+  {id:'lyubov-smirnova', photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Тренер для женщин. Организатор турниров Tennis Family.', 'Ayollar uchun murabbiy. Tennis Family turnirlari tashkilotchisi.', 'Coach for women. Organizer of Tennis Family tournaments.'],
    courts:['uchqun', 'yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']],
@@ -2991,7 +2991,7 @@ function renderCoaches() {
       : `<a href="${u}" target="_blank" rel="noopener">${L_(...CLUB_LINK[k])}${t ? ' · ' + t : ''}</a>`);
     return `<article class="coach-card" id="coach-${c.id}">
       <img src="${c.photo}" alt="${L_(...c.n)}" width="960" height="720" loading="lazy" decoding="async">
-      <div class="coach-card-copy"><h3>${L_(...c.n)}</h3><p>${L_(...c.d)}</p>
+      <div class="coach-card-copy"><h3><a href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.d)}</p>
         ${courts.length ? `<p class="club-courts">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}
         <div class="bk">${links.join('')}</div>
         <p class="club-src">${L_('Источник', 'Manba', 'Source')}: ${c.src}</p></div></article>`;

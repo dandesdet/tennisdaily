@@ -307,7 +307,7 @@ def head(title, desc, url, image):
 
 
 # Language switch is hidden: these pages exist in Russian only (a visible control must work).
-NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/#coaches">Тренеры</a></nav>
+NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/trainers/">Тренеры</a></nav>
 """
 TOP = """<div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span id="today"></span></div>
@@ -357,11 +357,14 @@ def court_page(c):
         txt = esc(sc["n"]) + (f' — {esc(sc["d"][0])}' if sc.get("d") else "") + (f"<br>{ls}" if ls else "") + \
             (f'<br><span class="note">{esc(sc["src"][0])}</span>' if sc.get("src") else "")
         rows.append(("Школа", txt))
+    tr = [t for t in TRAINERS if cid in t.get("courts", [])]
+    if tr:
+        rows.append(("Тренеры", " · ".join(f'<a href="/trainers/{t["id"]}/">{esc(t["n"][0])}</a>' for t in tr)))
     ll = c.get("ll") or []
     if len(ll) == 2:
         rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
                                       f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{cid}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
-    dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа') else esc(v)}</dd>" for k, v in rows)
+    dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа', 'Тренеры') else esc(v)}</dd>" for k, v in rows)
     items = gallery_items(c)
     if len(items) > 1:
         figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}" alt="Теннисный корт «{esc(name)}», Ташкент: {esc(lab.lower())}"'
@@ -662,8 +665,91 @@ def landing_page(all_courts):
 """, encoding="utf-8")
 
 
+def trainer_page(t, by_id):
+    """Static trainer page /trainers/<id>/ (RU), the trainer's own address."""
+    tid = t["id"]
+    folder = ROOT / "trainers" / tid
+    folder.mkdir(parents=True, exist_ok=True)
+    name, desc = t["n"][0], t["d"][0]
+    image = ""
+    if (ROOT / t["photo"]).exists():
+        with Image.open(ROOT / t["photo"]) as im:
+            ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0.3)).save(folder / "preview.jpg", quality=82)
+        image = f"{SITE}trainers/{tid}/preview.jpg"
+    url = f"{SITE}trainers/{tid}/"
+    title = f"{name} — тренер по теннису в Ташкенте · Tennis Daily"
+    rows = []
+    courts = [by_id[i] for i in t.get("courts", []) if i in by_id]
+    if courts:
+        rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+    links = [(u, ("Telegram " if k == "tg" else "") + n) for u, k, n in t.get("links", [])]
+    if links:
+        rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
+    if t.get("src"):
+        rows.append(("Источник", esc(t["src"])))
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
+          "description": desc, "url": url, "image": image or None,
+          "sameAs": [u for u, _, _ in t.get("links", [])]}
+    (folder / "index.html").write_text(head(title, desc, url, image) +
+        '<script type="application/ld+json">' + json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False) + "</script>" + f"""
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV_T)}
+<h1>{esc(name)}</h1>
+<p class="lead">{esc(desc)}</p>
+<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, Ташкент">
+<dl>{dl}</dl>
+<p><a class="btn" href="/trainers/">Все тренеры</a></p>
+<p class="note">Данные о тренерах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+def trainers_landing(trainers, by_id):
+    url = f"{SITE}trainers/"
+    title = "Тренеры по теннису в Ташкенте · Tennis Daily"
+    desc = "Тренеры по теннису в Ташкенте: на каких кортах занимаются и как записаться."
+    items = []
+    for t in trainers:
+        courts = ", ".join(esc(by_id[i].get("ru")) for i in t.get("courts", []) if i in by_id)
+        items.append(f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">'
+                     f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(t["d"][0])}</p>' + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
+                              for i, t in enumerate(trainers)]}
+    folder = ROOT / "trainers"
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+</head>
+<body>
+<main>
+{TOP.replace("{NAV}", NAV_T)}
+<h1>Тренеры по теннису в Ташкенте</h1>
+<p class="lead">На каких кортах занимаются и как записаться.</p>
+<ul class="grid">{"".join(items)}</ul>
+<p class="note">Вы тренер? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+NAV_T = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/trainers/">', '<a aria-current="page" href="/trainers/">')
+_cs = html.index("const COACHES = [")
+TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_cs + len("const COACHES = "):html.index("\n];", _cs) + 2] + "))"],
+                                     capture_output=True, text=True, check=True).stdout)
+
+
 def write_sitemap(court_ids):
-    urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids]
+    urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
+        [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -696,6 +782,12 @@ for c in json.loads(raw):
     })
 
 landing_page([c for c in json.loads(raw)])
+by_id = {c["id"]: c for c in json.loads(raw)}
+for t in TRAINERS:
+    if not re.fullmatch(r"[a-z0-9-]{1,40}", t["id"]):
+        raise SystemExit(f"Trainer without a valid id: {t['n'][0]}")
+    trainer_page(t, by_id)
+trainers_landing(TRAINERS, by_id)
 write_sitemap(sorted(seen))
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
