@@ -362,11 +362,14 @@ def court_page(c):
     tr = [t for t in TRAINERS if cid in t.get("courts", [])]
     if tr:
         rows.append(("Тренеры", " · ".join(f'<a href="/trainers/{t["id"]}/">{esc(t["n"][0])}</a>' for t in tr)))
+    cl = [k for k in CLUBS if cid in k.get("courts", [])]
+    if cl:
+        rows.append(("Клубы", " · ".join(f'<a href="/#club-{k["id"]}">{esc(k["n"])}</a>' for k in cl)))
     ll = c.get("ll") or []
     if len(ll) == 2:
         rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
                                       f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{cid}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
-    dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа', 'Тренеры') else esc(v)}</dd>" for k, v in rows)
+    dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа', 'Тренеры', 'Клубы') else esc(v)}</dd>" for k, v in rows)
     items = gallery_items(c)
     if len(items) > 1:
         figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}" alt="Теннисный корт «{esc(name)}», Ташкент: {esc(lab.lower())}"'
@@ -377,7 +380,9 @@ def court_page(c):
         pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото">‹</button>'
                f'<button type="button" class="nav next" aria-label="Следующее фото">›</button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
-        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="Теннисный корт «{esc(name)}», Ташкент"><figcaption>{esc(items[0][1])}</figcaption></figure>'
+        # One photo of the only court type: the caption would repeat the «Корты» row, so it is left out.
+        cap = "" if items[0][1].lower() == types_text(c).lower() else f"<figcaption>{esc(items[0][1])}</figcaption>"
+        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="Теннисный корт «{esc(name)}», Ташкент">{cap}</figure>'
     else:
         pic = ""
     (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + f"""
@@ -694,6 +699,9 @@ def trainer_page(t, by_id):
     courts = [by_id[i] for i in t.get("courts", []) if i in by_id]
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+    club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
+    if club:
+        rows.append(("Клуб", f'<a href="/#club-{club["id"]}">{esc(club["n"])}</a>'))
     tels = t.get("tel") or []
     if tels:
         rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
@@ -758,6 +766,13 @@ def trainers_landing(trainers, by_id):
 
 
 NAV_T = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/trainers/">', '<a aria-current="page" href="/trainers/">')
+def js_array(name):
+    i = html.index(f"const {name} = [")
+    return json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[i + len(f"const {name} = "):html.index("\n];", i) + 2] + "))"],
+                                     capture_output=True, text=True, check=True).stdout)
+
+
+CLUBS = js_array("CLUBS")
 _cs = html.index("const COACHES = [")
 TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_cs + len("const COACHES = "):html.index("\n];", _cs) + 2] + "))"],
                                      capture_output=True, text=True, check=True).stdout)
