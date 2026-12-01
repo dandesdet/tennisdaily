@@ -1,4 +1,5 @@
 window.tennisDailyPostPreviews = new Set([
+  "post-ace-night-dec-1",
   "post-ajou-badge-nov-6",
   "post-ajou-nov-20-match-video",
   "post-autumn-cup-final-video",
