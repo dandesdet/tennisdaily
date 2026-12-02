@@ -683,6 +683,8 @@ a.vplay{display:block}
 .club-card p{margin:0}
 .club-card .club-copy{display:grid;align-content:start;gap:8px}
 .club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
+.club-map.club-map-all{height:440px;margin-bottom:40px}
+@media(max-width:600px){.club-map.club-map-all{height:360px}}
 .club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;cursor:pointer;transition:transform .15s}
 .club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}
 .club-courts{font-size:15px;color:var(--muted)}
@@ -1621,6 +1623,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 
 <section id="clubs">
   <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2></div>
+  <div class="club-map club-map-all" id="club-map-all" role="img" aria-label="Карта клубов"></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
 </section>
 
@@ -3026,29 +3029,30 @@ function renderClubs() {
       <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.n}" loading="lazy" width="320" height="320"></a>
       <div class="club-copy"><h3><a href="clubs/${c.id}/">${c.n}</a></h3><p>${L_(...c.d)}</p>
         ${courts.length ? `<p class="club-courts">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}
-        ${courts.some(hasLL) ? `<div class="club-map" data-club="${c.id}" role="img" aria-label="${L_('Карта кортов клуба', 'Klub kortlari xaritasi', 'Map of the club’s courts')}"></div>` : ''}
         ${coaches.length ? `<p class="club-courts">${L_('Тренеры', 'Murabbiylar', 'Coaches')}: ${coaches.map(t => `<a href="trainers/${t.id}/">${L_(...t.n)}</a>`).join(', ')}</p>` : ''}
         <div class="bk">${links.join('')}</div>
         <p class="club-src">${L_('Источник', 'Manba', 'Source')}: ${c.src}</p></div></article>`;
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
-  grid.querySelectorAll('.club-map').forEach(el => clubMapObserver.observe(el));
+  const all = document.getElementById('club-map-all');
+  if (all) { all.setAttribute('aria-label', L_('Карта клубов', 'Klublar xaritasi', 'Map of clubs')); clubMapObserver.observe(all); }
 }
-// Карта клуба: все его корты, метка — логотип клуба; клик по метке открывает карточку корта. Строится, когда карта видна.
+// Одна карта всех клубов: метка — логотип клуба на каждом его корте, клик ведёт на страницу клуба. Строится, когда карта видна.
 const clubMapObserver = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   clubMapObserver.unobserve(e.target);
-  drawClubMap(e.target, CLUBS.find(c => c.id === e.target.dataset.club));
+  drawClubMap(e.target);
 }), {rootMargin: '200px'});
-function drawClubMap(el, club, tries = 0) {
-  if (!el.isConnected || !club) return;
-  const courts = club.courts.map(id => COURTS.find(x => x.id === id)).filter(c => c && hasLL(c));
-  const pin = c => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'club-pin'; b.style.background = club.bg;
-    b.title = c[lang] || c.ru; b.setAttribute('aria-label', b.title);
-    b.innerHTML = `<img src="${club.logo}" alt="">`;
-    b.onclick = e => { e.stopPropagation(); openCourtDetails(c); };
+function drawClubMap(el, tries = 0) {
+  if (!el.isConnected) return;
+  const spots = CLUBS.flatMap(club => club.courts.map(id => COURTS.find(x => x.id === id)).filter(c => c && hasLL(c)).map(c => ({club, ll: c.ll, name: c[lang] || c.ru})));
+  if (!spots.length) { el.remove(); return; }
+  const courts = spots;
+  const pin = s => {
+    const b = document.createElement('a');
+    b.className = 'club-pin'; b.style.background = s.club.bg; b.href = `clubs/${s.club.id}/`;
+    b.title = `${s.club.n} · ${s.name}`; b.setAttribute('aria-label', b.title);
+    b.innerHTML = `<img src="${s.club.logo}" alt="">`;
     return b;
   };
   if (window.google?.maps?.Map) {
@@ -3068,7 +3072,7 @@ function drawClubMap(el, club, tries = 0) {
     }
     return;
   }
-  if (GMAPS_KEY && tries < 30) { setTimeout(() => drawClubMap(el, club, tries + 1), 200); return; }
+  if (GMAPS_KEY && tries < 30) { setTimeout(() => drawClubMap(el, tries + 1), 200); return; }
   const m = L.map(el, {scrollWheelZoom: false, zoomControl: false}).setView(courts[0].ll, 14);
   m.attributionControl.setPrefix(false);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',

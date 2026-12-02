@@ -835,7 +835,7 @@ def club_page(k, by_id):
 <p class="lead">{esc(desc)}</p>
 {club_logo(k)}
 <dl>{dl}</dl>
-{f'<p><a class="btn" href="/#club-{kid}">Корты клуба на карте</a></p>' if on_map else ""}
+{club_map(k, courts) if on_map else ""}
 <p><a href="/clubs/">Все клубы</a></p>
 <p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 {FOOT}
@@ -843,6 +843,31 @@ def club_page(k, by_id):
 </body>
 </html>
 """, encoding="utf-8")
+
+
+def club_map(k, courts):
+    """Map of the club's courts on its own page: club-logo pins, each opens the court page."""
+    pts = [{"id": c["id"], "n": c.get("ru"), "ll": c["ll"]} for c in courts if len(c.get("ll") or []) == 2]
+    return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"></div>
+<style>.club-map{{height:360px;margin:24px 0}}.club-pin{{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:{k["bg"]};transition:transform .15s}}.club-pin:hover,.club-pin:focus-visible{{transform:scale(1.15)}}.club-pin img{{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}}</style>
+<script>
+window.initMap = () => {{
+  const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
+  const map = new g.Map(document.getElementById('map'), {{center: {{lat: P[0].ll[0], lng: P[0].ll[1]}}, zoom: 14, gestureHandling: 'cooperative',
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
+  P.forEach(p => {{
+    const a = document.createElement('a'); a.className = 'club-pin'; a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    a.innerHTML = '<img src="/{k["logo"]}" alt="">';
+    const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
+    ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
+    ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
+    ov.onRemove = () => a.remove(); ov.setMap(map);
+  }});
+  if (P.length > 1) {{ const b = new g.LatLngBounds(); P.forEach(p => b.extend({{lat: p.ll[0], lng: p.ll[1]}})); map.fitBounds(b, 48); }}
+}};
+const sc = document.createElement('script');
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+</script>"""
 
 
 def clubs_landing(by_id):

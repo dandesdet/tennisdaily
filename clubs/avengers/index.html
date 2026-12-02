@@ -144,7 +144,35 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <p class="lead">Теннисная школа для детей и взрослых: групповые и индивидуальные тренировки, первая групповая — бесплатно. Арендует корты в Хадре.</p>
 <div class="club-logo" style="background:#000"><img src="/img/clubs/avengers.webp" alt="Avengers tennis team" loading="lazy"></div>
 <dl><dt>Корты</dt><dd><a href="/courts/hadra/">Хадра</a></dd><dt>Телефон</dt><dd><a href="tel:+998870664477">+998 87 066-44-77</a></dd><dt>Связь</dt><dd><a href="https://t.me/Avengers_tennis_team" rel="noopener">Telegram @Avengers_tennis_team</a> · <a class="ig" href="https://www.instagram.com/avengerstennisteam/" rel="noopener">@avengerstennisteam</a></dd><dt>Источник</dt><dd>Instagram @avengerstennisteam, 2GIS</dd></dl>
-<p><a class="btn" href="/#club-avengers">Корты клуба на карте</a></p>
+<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"></div>
+<style>.club-map{height:360px;margin:24px 0}.club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:#000;transition:transform .15s}.club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}</style>
+<script>
+window.initMap = () => {
+  const g = google.maps, P = [{"id": "hadra", "n": "Хадра", "ll": [41.323518, 69.241747]}];
+  const map = new g.Map(document.getElementById('map'), {center: {lat: P[0].ll[0], lng: P[0].ll[1]}, zoom: 14, gestureHandling: 'cooperative',
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: [
+  {featureType: 'poi', stylers: [{visibility: 'off'}]},
+  {featureType: 'transit', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels.icon', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.neighborhood', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.land_parcel', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
+]});
+  P.forEach(p => {
+    const a = document.createElement('a'); a.className = 'club-pin'; a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    a.innerHTML = '<img src="/img/clubs/avengers.webp" alt="">';
+    const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
+    ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
+    ov.draw = () => { const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) { a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; } };
+    ov.onRemove = () => a.remove(); ov.setMap(map);
+  });
+  if (P.length > 1) { const b = new g.LatLngBounds(); P.forEach(p => b.extend({lat: p.ll[0], lng: p.ll[1]})); map.fitBounds(b, 48); }
+};
+const sc = document.createElement('script');
+sc.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+</script>
 <p><a href="/clubs/">Все клубы</a></p>
 <p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 <footer>
