@@ -141,16 +141,6 @@
    "lon": 69.241747
   },
   {
-   "id": "toptennis",
-   "name": {
-    "ru": "TopTennis · школа № 110",
-    "uz": "TopTennis · 110-maktab",
-    "en": "TopTennis · School No. 110"
-   },
-   "lat": 41.303978,
-   "lon": 69.27405
-  },
-  {
    "id": "ace-club",
    "name": {
     "ru": "Ace club",
