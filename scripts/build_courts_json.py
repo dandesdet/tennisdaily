@@ -108,6 +108,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
+.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -810,8 +811,6 @@ def club_page(k, by_id):
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
     tr = [t for t in TRAINERS if t.get("club") == kid]
-    if tr:
-        rows.append(("Тренеры", " · ".join(f'<a href="/trainers/{t["id"]}/">{esc(t["n"][0])}</a>' for t in tr)))
     if k.get("tel"):
         rows.append(("Телефон", f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
     links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]
@@ -836,6 +835,7 @@ def club_page(k, by_id):
 {club_logo(k)}
 <dl>{dl}</dl>
 {club_map(k, courts) if on_map else ""}
+{club_trainers(tr)}
 <p><a href="/clubs/">Все клубы</a></p>
 <p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 {FOOT}
@@ -843,6 +843,17 @@ def club_page(k, by_id):
 </body>
 </html>
 """, encoding="utf-8")
+
+
+def club_trainers(tr):
+    """Coach cards at the bottom of a club page: photo, name, short description, link to the coach page."""
+    if not tr:
+        return ""
+    items = "".join(
+        f'<li><a class="card" href="/trainers/{t["id"]}/">'
+        + (f'<img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">' if t.get("photo") and (ROOT / t["photo"]).exists() else "")
+        + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(t["d"][0])}</p></li>' for t in tr)
+    return f'<h2 class="club-coaches">Тренеры</h2>\n<ul class="grid">{items}</ul>'
 
 
 def club_map(k, courts):
