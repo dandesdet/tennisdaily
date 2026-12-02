@@ -80,6 +80,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
+.club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
+.club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -135,13 +137,13 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <main class="narrow">
 <div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span id="today"></span></div>
-<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/trainers/">Тренеры</a></nav>
+<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
 </div>
 <script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').textContent=`${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`}</script>
 <h1>TENS.Club</h1>
 <p class="lead">Чиланзар, рядом с ТРЦ Golden Life. Крытый хард теннисного клуба TENS.Club, раньше — Avenir. Корт ещё не открыт: ждём в декабре, точной даты нет, о старте брони клуб обещает сообщить. Тренировки для детей и взрослых любого уровня, индивидуально и в группах.</p>
 <figure class="gal" style="margin:0"><img class="ph" src="/img/courts/avenir.webp" alt="Теннисный корт «TENS.Club», Ташкент"><figcaption>фото до перестройки, 2ГИС</figcaption></figure>
-<dl><dt>Корты</dt><dd>Хард в зале</dd><dt>Часы работы</dt><dd>откроется в декабре</dd><dt>Телефон</dt><dd><a href="tel:+998999993975">+998 99 999-39-75</a></dd><dt>Бронь и связь</dt><dd><a class="ig" href="https://www.instagram.com/tens.court.club/" rel="noopener">@tens.court.club</a></dd><dt>Клубы</dt><dd><a href="/#club-tens">TENS.Club</a></dd><dt>Как добраться</dt><dd><a href="https://yandex.uz/maps/?rtext=~41.262904,69.209849&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a> · <a href="https://t.me/tennisdaily_uz_bot?start=court_tens_ru" rel="noopener">Отправить локацию в Telegram</a></dd></dl>
+<dl><dt>Корты</dt><dd>Хард в зале</dd><dt>Часы работы</dt><dd>откроется в декабре</dd><dt>Телефон</dt><dd><a href="tel:+998999993975">+998 99 999-39-75</a></dd><dt>Бронь и связь</dt><dd><a class="ig" href="https://www.instagram.com/tens.court.club/" rel="noopener">@tens.court.club</a></dd><dt>Клубы</dt><dd><a href="/clubs/tens/">TENS.Club</a></dd><dt>Как добраться</dt><dd><a href="https://yandex.uz/maps/?rtext=~41.262904,69.209849&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a> · <a href="https://t.me/tennisdaily_uz_bot?start=court_tens_ru" rel="noopener">Отправить локацию в Telegram</a></dd></dl>
 <p><a class="btn" href="/?court=tens">Открыть на карте Tennis Daily</a></p>
 
 <p class="note">Свободное время уточняйте по телефону или в онлайн-календаре брони. Данные о корте собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>

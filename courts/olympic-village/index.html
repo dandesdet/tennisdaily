@@ -80,6 +80,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
+.club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
+.club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -135,7 +137,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <main class="narrow">
 <div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span id="today"></span></div>
-<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/trainers/">Тренеры</a></nav>
+<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
 </div>
 <script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').textContent=`${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`}</script>
 <h1>Олимпийский городок</h1>

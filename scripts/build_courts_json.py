@@ -106,6 +106,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
+.club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
+.club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -309,7 +311,7 @@ def head(title, desc, url, image):
 
 
 # Language switch is hidden: these pages exist in Russian only (a visible control must work).
-NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/trainers/">Тренеры</a></nav>
+NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
 """
 TOP = """<div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span id="today"></span></div>
@@ -364,7 +366,7 @@ def court_page(c):
         rows.append(("Тренеры", " · ".join(f'<a href="/trainers/{t["id"]}/">{esc(t["n"][0])}</a>' for t in tr)))
     cl = [k for k in CLUBS if cid in k.get("courts", [])]
     if cl:
-        rows.append(("Клубы", " · ".join(f'<a href="/#club-{k["id"]}">{esc(k["n"])}</a>' for k in cl)))
+        rows.append(("Клубы", " · ".join(f'<a href="/clubs/{k["id"]}/">{esc(k["n"])}</a>' for k in cl)))
     ll = c.get("ll") or []
     if len(ll) == 2:
         rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
@@ -701,7 +703,7 @@ def trainer_page(t, by_id):
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
     if club:
-        rows.append(("Клуб", f'<a href="/#club-{club["id"]}">{esc(club["n"])}</a>'))
+        rows.append(("Клуб", f'<a href="/clubs/{club["id"]}/">{esc(club["n"])}</a>'))
     tels = t.get("tel") or []
     if tels:
         rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
@@ -766,6 +768,99 @@ def trainers_landing(trainers, by_id):
 
 
 NAV_T = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/trainers/">', '<a aria-current="page" href="/trainers/">')
+NAV_C = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/clubs/">', '<a aria-current="page" href="/clubs/">')
+CLUB_LINK = {"tg": "Telegram", "bot": "Бот", "playsport": "Бронь на PlaySport"}
+
+
+def club_logo(k, cls="club-logo"):
+    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}" alt="{esc(k["n"])}" loading="lazy"></div>'
+
+
+def club_page(k, by_id):
+    """Static club page /clubs/<id>/ (RU): what the club does, its courts, coaches and contacts."""
+    kid = k["id"]
+    folder = ROOT / "clubs" / kid
+    folder.mkdir(parents=True, exist_ok=True)
+    name, desc = k["n"], k["d"][0]
+    image = ""
+    if (ROOT / k["logo"]).exists():
+        canvas = Image.new("RGB", (1200, 630), k["bg"])
+        with Image.open(ROOT / k["logo"]) as im:
+            logo = ImageOps.contain(ImageOps.exif_transpose(im).convert("RGBA"), (630, 630))
+        canvas.paste(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2), logo)
+        canvas.save(folder / "preview.jpg", quality=82)
+        image = f"{SITE}clubs/{kid}/preview.jpg"
+    url = f"{SITE}clubs/{kid}/"
+    title = f"{name} — теннисный клуб в Ташкенте · Tennis Daily"
+    rows = []
+    courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
+    if courts:
+        rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+    tr = [t for t in TRAINERS if t.get("club") == kid]
+    if tr:
+        rows.append(("Тренеры", " · ".join(f'<a href="/trainers/{t["id"]}/">{esc(t["n"][0])}</a>' for t in tr)))
+    if k.get("tel"):
+        rows.append(("Телефон", f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
+    links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]
+    if links:
+        rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
+    if k.get("src"):
+        rows.append(("Источник", esc(k["src"])))
+    dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
+    ld = {"@context": "https://schema.org", "@type": "SportsClub", "name": name, "description": desc, "url": url,
+          "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
+          "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"},
+          "sameAs": [u for u, _, _ in k.get("links", [])]}
+    on_map = any(len(c.get("ll") or []) == 2 for c in courts)
+    (folder / "index.html").write_text(head(title, desc, url, image) +
+        '<script type="application/ld+json">' + json.dumps({a: b for a, b in ld.items() if b}, ensure_ascii=False) + "</script>" + f"""
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV_C)}
+<h1>{esc(name)}</h1>
+<p class="lead">{esc(desc)}</p>
+{club_logo(k)}
+<dl>{dl}</dl>
+{f'<p><a class="btn" href="/#club-{kid}">Корты клуба на карте</a></p>' if on_map else ""}
+<p><a href="/clubs/">Все клубы</a></p>
+<p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+def clubs_landing(by_id):
+    url = f"{SITE}clubs/"
+    title = "Теннисные клубы Ташкента · Tennis Daily"
+    desc = "Теннисные клубы и школы Ташкента: на каких кортах тренируют и как записаться."
+    items = []
+    for k in CLUBS:
+        courts = ", ".join(esc(by_id[i].get("ru")) for i in k.get("courts", []) if i in by_id)
+        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a><p>{esc(k["d"][0])}</p>'
+                     + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
+                              for i, k in enumerate(CLUBS)]}
+    folder = ROOT / "clubs"
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+</head>
+<body>
+<main>
+{TOP.replace("{NAV}", NAV_C)}
+<h1>Теннисные клубы Ташкента</h1>
+<p class="lead">На каких кортах тренируют и как записаться.</p>
+<ul class="grid">{"".join(items)}</ul>
+<p class="note">Ваш клуб? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим.</p>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
 def js_array(name):
     i = html.index(f"const {name} = [")
     return json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[i + len(f"const {name} = "):html.index("\n];", i) + 2] + "))"],
@@ -780,7 +875,8 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
-        [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS]
+        [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -819,6 +915,11 @@ for t in TRAINERS:
         raise SystemExit(f"Trainer without a valid id: {t['n'][0]}")
     trainer_page(t, by_id)
 trainers_landing(TRAINERS, by_id)
+for k in CLUBS:
+    if not re.fullmatch(r"[a-z0-9-]{1,40}", k["id"]):
+        raise SystemExit(f"Club without a valid id: {k['n']}")
+    club_page(k, by_id)
+clubs_landing(by_id)
 write_sitemap(sorted(seen))
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

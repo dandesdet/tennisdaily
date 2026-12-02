@@ -675,7 +675,6 @@ a.vplay{display:block}
 }
 @media (max-width:700px){.league-grid{grid-template-columns:1fr}}
 
-#coaches .sh{margin-bottom:12px}
 .coach-note{margin:0 0 24px;color:var(--muted)}
 .club-card{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px;scroll-margin-top:96px}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
@@ -683,13 +682,16 @@ a.vplay{display:block}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
 .club-card .club-copy{display:grid;align-content:start;gap:8px}
+.club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
+.club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;cursor:pointer;transition:transform .15s}
+.club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}
 .club-courts{font-size:15px;color:var(--muted)}
 .club-courts button{padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .club-courts button:hover{color:var(--court)}
 .club-courts a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.club-courts a:hover{color:var(--court)}
 .club-card .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
 .club-src{font-size:13px;color:var(--muted)}
-#coaches .sh h2 a{color:inherit;text-decoration:none}#coaches .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+#coaches .sh h2 a,#clubs .sh h2 a,.club-card h3 a{color:inherit;text-decoration:none}.club-card h3 a:hover,.club-logo-link:hover+.club-copy h3 a{color:var(--court)}#coaches .sh h2 a:hover,#clubs .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
 .coach-card>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:var(--r-inner);corner-shape:squircle;background:var(--court-soft)}
@@ -1570,7 +1572,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </section>
 
 <section id="clubs">
-  <div class="sh"><h2 data-ru>Клубы</h2><h2 data-uz>Klublar</h2><h2 data-en>Clubs</h2></div>
+  <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
 </section>
 
@@ -2978,14 +2980,58 @@ function renderClubs() {
       : `<a href="${u}" target="_blank" rel="noopener">${L_(...CLUB_LINK[k])}${t ? ' · ' + t : ''}</a>`);
     if (c.tel) links.push(`<a href="tel:${c.tel}">${L_('Тел.', 'Tel.', 'Tel.')} ${fmtTel(c.tel)}</a>`);
     return `<article class="club-card" id="club-${c.id}">
-      <div class="club-logo" style="background:${c.bg}"><img src="${c.logo}" alt="${c.n}" loading="lazy" width="320" height="320"></div>
-      <div class="club-copy"><h3>${c.n}</h3><p>${L_(...c.d)}</p>
+      <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.n}" loading="lazy" width="320" height="320"></a>
+      <div class="club-copy"><h3><a href="clubs/${c.id}/">${c.n}</a></h3><p>${L_(...c.d)}</p>
         ${courts.length ? `<p class="club-courts">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}
+        ${courts.some(hasLL) ? `<div class="club-map" data-club="${c.id}" role="img" aria-label="${L_('Карта кортов клуба', 'Klub kortlari xaritasi', 'Map of the club’s courts')}"></div>` : ''}
         ${coaches.length ? `<p class="club-courts">${L_('Тренеры', 'Murabbiylar', 'Coaches')}: ${coaches.map(t => `<a href="trainers/${t.id}/">${L_(...t.n)}</a>`).join(', ')}</p>` : ''}
         <div class="bk">${links.join('')}</div>
         <p class="club-src">${L_('Источник', 'Manba', 'Source')}: ${c.src}</p></div></article>`;
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
+  grid.querySelectorAll('.club-map').forEach(el => clubMapObserver.observe(el));
+}
+// Карта клуба: все его корты, метка — логотип клуба; клик по метке открывает карточку корта. Строится, когда карта видна.
+const clubMapObserver = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  clubMapObserver.unobserve(e.target);
+  drawClubMap(e.target, CLUBS.find(c => c.id === e.target.dataset.club));
+}), {rootMargin: '200px'});
+function drawClubMap(el, club, tries = 0) {
+  if (!el.isConnected || !club) return;
+  const courts = club.courts.map(id => COURTS.find(x => x.id === id)).filter(c => c && hasLL(c));
+  const pin = c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'club-pin'; b.style.background = club.bg;
+    b.title = c[lang] || c.ru; b.setAttribute('aria-label', b.title);
+    b.innerHTML = `<img src="${club.logo}" alt="">`;
+    b.onclick = e => { e.stopPropagation(); openCourtDetails(c); };
+    return b;
+  };
+  if (window.google?.maps?.Map) {
+    const g = google.maps;
+    const m = new g.Map(el, {center: {lat: courts[0].ll[0], lng: courts[0].ll[1]}, zoom: 14, gestureHandling: 'cooperative',
+      disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE});
+    class Pin extends g.OverlayView {
+      constructor(c) { super(); this.c = c; this.el = pin(c); this.setMap(m); }
+      onAdd() { this.getPanes().overlayMouseTarget.append(this.el); }
+      draw() { const p = this.getProjection().fromLatLngToDivPixel(new g.LatLng(this.c.ll[0], this.c.ll[1])); this.el.style.left = p.x + 'px'; this.el.style.top = p.y + 'px'; }
+      onRemove() { this.el.remove(); }
+    }
+    courts.forEach(c => new Pin(c));
+    if (courts.length > 1) {
+      const b = new g.LatLngBounds(); courts.forEach(c => b.extend({lat: c.ll[0], lng: c.ll[1]}));
+      m.fitBounds(b, 36);
+    }
+    return;
+  }
+  if (GMAPS_KEY && tries < 30) { setTimeout(() => drawClubMap(el, club, tries + 1), 200); return; }
+  const m = L.map(el, {scrollWheelZoom: false, zoomControl: false}).setView(courts[0].ll, 14);
+  m.attributionControl.setPrefix(false);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+  courts.forEach(c => { const mk = L.marker(c.ll, {icon: L.divIcon({className: '', html: '', iconSize: [0, 0]})}).addTo(m); mk.getElement().append(pin(c)); });
+  if (courts.length > 1) m.fitBounds(courts.map(c => c.ll), {padding: [36, 36]});
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
