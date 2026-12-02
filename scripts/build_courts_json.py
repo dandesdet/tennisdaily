@@ -351,6 +351,9 @@ def court_page(c):
         rows.append(("Цена", "<br>".join(esc(x) for x in prices) + (f'<br><span class="note">{esc(src)}</span>' if src else "")))
     if c.get("access"):
         rows.append(("Условия", esc(c["access"][0])))
+    am = [AMENITY_RU[k] for k in c.get("am", []) if k in AMENITY_RU]
+    if am:
+        rows.append(("Удобства", esc(", ".join(am)).capitalize()))
     if c.get("tel"):
         rows.append(("Телефон", f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
     links = booking_links(c)
@@ -918,6 +921,9 @@ def js_array(name):
 
 
 CLUBS = js_array("CLUBS")
+# RU labels of court amenities, taken from AMENITY in index.html.
+AMENITY_RU = {k: v[0] for k, v in json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[html.index("const AMENITY = ") + len("const AMENITY = "):html.index("};", html.index("const AMENITY = ")) + 1] + "))"],
+                                                             capture_output=True, text=True, check=True).stdout).items()}
 _cs = html.index("const COACHES = [")
 TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_cs + len("const COACHES = "):html.index("\n];", _cs) + 2] + "))"],
                                      capture_output=True, text=True, check=True).stdout)
