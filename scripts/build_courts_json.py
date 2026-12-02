@@ -684,6 +684,10 @@ def reviews_html(t):
             '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
 
 
+LANG_RU = {"ru": "русский", "uz": "узбекский", "en": "английский"}
+KIND_RU = {"women": "для женщин", "men": "для мужчин", "kids": "для детей", "adults": "для взрослых", "group": "группы", "private": "индивидуально"}
+
+
 def trainer_page(t, by_id):
     """Static trainer page /trainers/<id>/ (RU), the trainer's own address."""
     tid = t["id"]
@@ -704,6 +708,14 @@ def trainer_page(t, by_id):
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
     if club:
         rows.append(("Клуб", f'<a href="/clubs/{club["id"]}/">{esc(club["n"])}</a>'))
+    if t.get("lang"):
+        rows.append(("Языки" if len(t["lang"]) > 1 else "Язык", ", ".join(LANG_RU[x] for x in t["lang"]).capitalize()))
+    who = t.get("for", [])
+    if "women" in who and "men" in who:  # both: «для взрослых», not two separate words
+        who = [x for x in who if x not in ("women", "men")] + ["adults"]
+    kinds = [KIND_RU[x] for x in who + t.get("fmt", [])]
+    if kinds:
+        rows.append(("Занятия", ", ".join(kinds).capitalize()))
     tels = t.get("tel") or []
     if tels:
         rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))

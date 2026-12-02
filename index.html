@@ -692,6 +692,7 @@ a.vplay{display:block}
 .club-card .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
 .club-src{font-size:13px;color:var(--muted)}
 #coaches .sh h2 a,#clubs .sh h2 a,.club-card h3 a{color:inherit;text-decoration:none}.club-card h3 a:hover,.club-logo-link:hover+.club-copy h3 a{color:var(--court)}#coaches .sh h2 a:hover,#clubs .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+.coach-filt{margin:0 0 24px}.coach-filt:empty{display:none}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
 .coach-card>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:var(--r-inner);corner-shape:squircle;background:var(--court-soft)}
@@ -1621,6 +1622,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 
 <section id="coaches">
   <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
+  <div class="csort coach-filt" id="coach-filt" role="group" aria-label="Фильтры тренеров"></div>
+  <p class="cnote" id="coach-empty" hidden></p>
   <div class="coach-grid coach-real" id="coach-real"></div>
   <div class="coach-grid coach-add-row">
     <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
@@ -3077,17 +3080,17 @@ function drawClubMap(el, club, tries = 0) {
 const COACHES = [
   {id:'lyubov-smirnova', photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Тренер для женщин. Организатор турниров Tennis Family.', 'Ayollar uchun murabbiy. Tennis Family turnirlari tashkilotchisi.', 'Coach for women. Organizer of Tennis Family tournaments.'],
-   f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'],
+   f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'],
    courts:['uchqun', 'yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']]},
   {id:'abbos-sadykov', photo:'img/coaches/abbos-sadykov.webp', n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    d:['Тренер клуба Universal Tennis. Занимается с детьми и взрослыми любого уровня. Победитель и призёр республиканских и международных юниорских турниров, высшее профильное образование.', 'Universal Tennis klubi murabbiyi. Bolalar va har qanday darajadagi kattalar bilan shug‘ullanadi. Respublika va xalqaro o‘smirlar turnirlari g‘olibi va sovrindori, oliy ma’lumotli mutaxassis.', 'Coach at Universal Tennis. Works with children and adults of any level. Winner and medallist of national and international junior tournaments; degree in the field.'],
-   f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'],
+   for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998907570407', '+998974033883'],
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
   {id:'temur-muratov', photo:'img/coaches/temur-muratov.webp', n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
    d:['Персональный тренер, больше 30 лет в теннисе, 10 из них преподавал в США. Тренирует в Сингапурском институте (MDIS).', 'Shaxsiy murabbiy, tennisda 30 yildan ortiq, shundan 10 yil AQShda dars bergan. Singapur institutida (MDIS) mashg‘ulot o‘tkazadi.', 'Personal coach, 30+ years in tennis, 10 of them teaching in the US. Coaches at the Singapore Institute (MDIS).'],
-   f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], y:'30+',
+   f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'], y:'30+',
    courts:['mdis'], tel:['+998903535303'], links:[]},
   {id:'sardor-madrakhimov', photo:'img/coaches/sardor-madrakhimov.webp', n:['Сардор Мадрахимов', 'Sardor Madraximov', 'Sardor Madrakhimov'],
    d:['Тренер по теннису в Ташкенте.', 'Toshkentdagi tennis murabbiyi.', 'Tennis coach in Tashkent.'],
@@ -3095,11 +3098,36 @@ const COACHES = [
    courts:['tens'],
    links:[['https://www.instagram.com/sardor_coach_/', 'ig', '@sardor_coach_']]}
 ];
+// Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
+const COACH_TAGS = [
+  ['lang', 'en', 'На английском', 'Ingliz tilida', 'In English'], ['lang', 'uz', 'На узбекском', 'O‘zbek tilida', 'In Uzbek'], ['lang', 'ru', 'На русском', 'Rus tilida', 'In Russian'],
+  ['for', 'women', 'Для женщин', 'Ayollar uchun', 'For women'], ['for', 'men', 'Для мужчин', 'Erkaklar uchun', 'For men'], ['for', 'kids', 'Для детей', 'Bolalar uchun', 'For kids'],
+  ['fmt', 'group', 'Группы', 'Guruhlar', 'Groups'], ['fmt', 'private', 'Индивидуально', 'Yakka', 'Private']];
+const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
+const coachF = new Set();
+const coachMatch = (c, sel = coachF) => ['lang', 'for', 'fmt'].every(g => {
+  const want = [...sel].filter(k => k.startsWith(g + ':')).map(k => k.slice(g.length + 1));
+  return !want.length || want.some(v => (c[g] || []).includes(v));
+});
+function renderCoachFilt() {
+  const el = document.getElementById('coach-filt'); if (!el) return;
+  el.setAttribute('aria-label', L_('Фильтры тренеров', 'Murabbiy filtrlari', 'Coach filters'));
+  el.innerHTML = COACH_TAGS.filter(([g, v]) => COACHES.some(c => (c[g] || []).includes(v))).map(([g, v, ru, uz, en]) => {
+    const k = `${g}:${v}`, on = coachF.has(k);
+    return `<button type="button" data-k="${k}" aria-pressed="${on}">${L_(ru, uz, en)}</button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { coachF.has(b.dataset.k) ? coachF.delete(b.dataset.k) : coachF.add(b.dataset.k); renderCoaches(); });
+}
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
+  renderCoachFilt();
+  const shown = COACHES.filter(c => coachMatch(c));
+  const empty = document.getElementById('coach-empty');
+  empty.hidden = shown.length > 0;
+  empty.textContent = L_('Таких тренеров пока нет. Снимите один из фильтров.', 'Hozircha bunday murabbiylar yo‘q. Filtrlardan birini olib tashlang.', 'No coaches like that yet. Remove one of the filters.');
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
   const dots = r => `<span class="coach-dots" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, r - i)) * 100)}%"></i>`).join('')}</span>`;
-  grid.innerHTML = COACHES.map(c => {
+  grid.innerHTML = shown.map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const rated = (c.reviews || []).filter(r => r.r);
     const meta = [];
@@ -3108,6 +3136,7 @@ function renderCoaches() {
       meta.push(`<span class="coach-rating">${dots(avg)} ${avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',')}</span>`,
         `<span>${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta fikr`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}</span>`);
     } else meta.push(`<span>${L_('Отзывов пока нет', 'Hozircha fikrlar yo‘q', 'No reviews yet')}</span>`);
+    if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
     if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
     return `<article class="coach-card" id="coach-${c.id}">
       <img src="${c.photo}" alt="" width="960" height="720" loading="lazy" decoding="async">
