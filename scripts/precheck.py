@@ -2,7 +2,8 @@
 """Проверка перед пушем. Запуск из корня репозитория: python3 scripts/precheck.py
 
 Ловит то, что нельзя публиковать: битые обложки YouTube, отсутствующие локальные файлы,
-источник (.via) без логотипа, tg/teaser.txt в одном пуше с правками сайта.
+источник (.via) без логотипа, tg/teaser.txt в одном пуше с правками сайта,
+в tg/teaser.txt — голый @ник, который Telegram превратит в чужую или битую ссылку.
 Код выхода 1 — есть ошибки, каждая печатается строкой.
 """
 import re
@@ -29,11 +30,26 @@ def teaser_mixed():
     return 'tg/teaser.txt' in out and len(out) > 1
 
 
+def teaser_bad_mentions():
+    """Telegram сам делает ссылкой любой голый @ник и обрывает его на точке: «@tens.court.club» станет
+    ссылкой на несуществующего @tens. Ники не из Telegram (Instagram и др.) пишем только внутри <a href>."""
+    p = Path('tg/teaser.txt')
+    if not p.exists():
+        return []
+    text = re.sub(r'<a\b[^>]*>.*?</a>', '', p.read_text(encoding='utf-8'), flags=re.S)
+    bad = []
+    for m in re.finditer(r'(?<![\w/])@([A-Za-z0-9_]+)((?:\.[A-Za-z0-9_]+)*)', text):
+        if m.group(2) or not 5 <= len(m.group(1)) <= 32:
+            bad.append(m.group(0))
+    return bad
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
     errors += [f'MISSING file\t{f}' for f in missing_files(site)]
     errors += [f'VIA without logo\t{v}' for v in via_without_logo(site)]
+    errors += [f'TEASER mention\t{m}: Telegram сделает из этого ссылку на чужой или несуществующий ник, оберните в <a href>' for m in teaser_bad_mentions()]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:
