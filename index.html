@@ -2568,12 +2568,10 @@ function openCourtDetails(court, startImage) {
   courtDialog.querySelector('.court-share').hidden = !court.id;
   courtDialog.querySelector('h2').textContent = name;
   courtClose.setAttribute('aria-label', L_('Закрыть', 'Yopish', 'Close'));
-  const unavailable = L_('Не указано', 'Ko‘rsatilmagan', 'Not listed');
   const gallery = courtTypeCarousel(court);
   const media = document.createElement('div');
   media.className = 'court-detail-media';
   if (gallery) media.append(gallery);
-  else media.innerHTML = `<p class="court-detail-empty">${L_('Фото пока нет', 'Hozircha surat yo‘q', 'No photos yet')}</p>`;
   if (court.videos?.length) {
     const videoSection = document.createElement('div');
     videoSection.className = 'court-videos';
@@ -2604,12 +2602,11 @@ function openCourtDetails(court, startImage) {
   }
   const info = document.createElement('div');
   info.className = 'court-detail-info';
-  const entry = court.access ? L_(...court.access) : unavailable;
   const variants = gallery?.variants || [];
   const typeLabel = v => variants.length > 1 && v ? courtTypeLabel(v[0], v[1]) : '';
   info.innerHTML = `
-    <div><h3>${L_('О кортах', 'Kortlar haqida', 'About the courts')}</h3><p>${L_(court.dRu, court.dUz, court.dEn) || unavailable}</p>${hasLL(court) ? '<div class="court-mini-map"></div>' : ''}</div>
-    <div><h3>${L_('Условия входа', 'Kirish shartlari', 'Entry requirements')}</h3><p>${entry}</p></div>${court.am?.length ? `
+    ${court.dRu || hasLL(court) ? `<div><h3>${L_('О кортах', 'Kortlar haqida', 'About the courts')}</h3>${court.dRu ? `<p>${L_(court.dRu, court.dUz, court.dEn)}</p>` : ''}${hasLL(court) ? '<div class="court-mini-map"></div>' : ''}</div>` : ''}${court.access ? `
+    <div><h3>${L_('Условия входа', 'Kirish shartlari', 'Entry requirements')}</h3><p>${L_(...court.access)}</p></div>` : ''}${court.am?.length ? `
     <div><h3>${L_('Удобства', 'Qulayliklar', 'Amenities')}</h3>${amenitiesHtml(court)}</div>` : ''}
     <div class="court-hours">${hoursBoard(court, variants[0], typeLabel(variants[0]))}</div>${court.price ? `
     <div><h3>${L_('Стоимость', 'Narxi', 'Price')}</h3><p>${L_(...court.price)}</p></div>` : ''}
@@ -2657,8 +2654,7 @@ function renderCourts() {
 // Карта: Google Maps, если задан ключ; иначе — OpenStreetMap (Leaflet)
 const GMAPS_KEY = 'AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo';   // ключ Google Maps JavaScript API, ограниченный доменом tennisdaily.uz
 const COURT_DOT_COLORS = {h:'#2F6DB5', c:'#C2683A', k:'#4F7A4A', x:'#77746D'};
-const markerTypeLabel = ({surface, kind}) => courtTypeLabel(surface, kind) ||
-  L_('Покрытие не указано', 'Qoplama ko‘rsatilmagan', 'Surface not listed');
+const markerTypeLabel = ({surface, kind}) => courtTypeLabel(surface, kind) || '';
 
 const shortCourtName = court => court.short ? L_(...court.short) :
   (court[lang] || court.ru).split(/\s+(?:\(|·)/, 1)[0];
@@ -2727,7 +2723,7 @@ function initLeaflet() {
           html:`<span class="court-dot" style="--dot-color:${color}"></span>`,
           iconSize:[2 * radius,2 * radius], iconAnchor:[radius - offset,radius], popupAnchor:[offset,-radius],
         })).addTo(map);
-        const title = grouped ? c[lang] : `${c[lang]} · ${markerTypeLabel(type)}`;
+        const title = grouped ? c[lang] : [c[lang], markerTypeLabel(type)].filter(Boolean).join(' · ');
         marker.getElement().title = title;
         marker.getElement().setAttribute('aria-label', title);
         if (showLabel) {
@@ -2842,7 +2838,7 @@ window.initGoogle = () => {
         grouped = nextGrouped;
         color = nextColor;
         draw(radius);
-        marker.setTitle(grouped ? c[lang] : `${c[lang]} · ${markerTypeLabel(type)}`);
+        marker.setTitle(grouped ? c[lang] : [c[lang], markerTypeLabel(type)].filter(Boolean).join(' · '));
         marker.setLabel(showLabel ? {text:shortCourtName(c), className:'court-map-label'} : null);
         if (cur === marker) info.setContent(popup(c, type, grouped));
       },
@@ -3078,21 +3074,21 @@ function drawClubMap(el, club, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
-  {id:'lyubov-smirnova', photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
+  {id:'lyubov-smirnova', lang:['ru', 'en'], photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Организатор турниров Tennis Family.', 'Tennis Family turnirlari tashkilotchisi.', 'Organizer of Tennis Family tournaments.'],
    f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'],
    courts:['uchqun', 'yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']]},
-  {id:'abbos-sadykov', photo:'img/coaches/abbos-sadykov.webp', n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
+  {id:'abbos-sadykov', lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    d:['Работает с игроками любого уровня. Победитель и призёр республиканских и международных юниорских турниров, высшее профильное образование.', 'Har qanday darajadagi o‘yinchilar bilan ishlaydi. Respublika va xalqaro yoshlar turnirlari g‘olibi va sovrindori, oliy mutaxassislik ma’lumoti bor.', 'Works with players of any level. Winner and medallist of national and international junior tournaments, with a university degree in the field.'],
    for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998907570407', '+998974033883'],
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
-  {id:'temur-muratov', photo:'img/coaches/temur-muratov.webp', n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
+  {id:'temur-muratov', lang:['en', 'ru', 'uz'], photo:'img/coaches/temur-muratov.webp', n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
    d:['Больше 30 лет в теннисе, 10 из них преподавал в США.', 'Tennisda 30 yildan ortiq, shundan 10 yil AQShda dars bergan.', 'Over 30 years in tennis, 10 of them teaching in the US.'],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'], y:'30+',
    courts:['mdis'], tel:['+998903535303'], links:[]},
-  {id:'sardor-madrakhimov', photo:'img/coaches/sardor-madrakhimov.webp', n:['Сардор Мадрахимов', 'Sardor Madraximov', 'Sardor Madrakhimov'],
+  {id:'sardor-madrakhimov', lang:['uz', 'ru'], photo:'img/coaches/sardor-madrakhimov.webp', n:['Сардор Мадрахимов', 'Sardor Madraximov', 'Sardor Madrakhimov'],
    d:['Больше 7 лет опыта. Учит с нуля до уверенной игры. Записаться можно в Direct в Instagram.', 'Tajribasi 7 yildan ortiq. Noldan ishonchli o‘yingacha o‘rgatadi. Instagram’da Direct orqali yozilish mumkin.', 'Over 7 years of experience. Takes players from zero to confident play. Sign up via Instagram Direct.'],
    f:['С нуля до уверенной игры', 'Noldan ishonchli o‘yingacha', 'From zero to confident play'], fmt:['private'], y:'7+', club:'tens',
    courts:['tens', 'hadra'], tel:['+998999993975'],
@@ -3112,7 +3108,8 @@ const coachMatch = (c, sel = coachF) => ['lang', 'for', 'fmt'].every(g => {
 function renderCoachFilt() {
   const el = document.getElementById('coach-filt'); if (!el) return;
   el.setAttribute('aria-label', L_('Фильтры тренеров', 'Murabbiy filtrlari', 'Coach filters'));
-  el.innerHTML = COACH_TAGS.filter(([g, v]) => COACHES.some(c => (c[g] || []).includes(v))).map(([g, v, ru, uz, en]) => {
+  // A chip that matches nobody or everybody filters nothing, so it is not shown.
+  el.innerHTML = COACH_TAGS.filter(([g, v]) => { const n = COACHES.filter(c => (c[g] || []).includes(v)).length; return coachF.has(`${g}:${v}`) || (n && n < COACHES.length); }).map(([g, v, ru, uz, en]) => {
     const k = `${g}:${v}`, on = coachF.has(k);
     return `<button type="button" data-k="${k}" aria-pressed="${on}">${L_(ru, uz, en)}</button>`;
   }).join('');
@@ -3135,7 +3132,7 @@ function renderCoaches() {
       const avg = rated.reduce((a, r) => a + r.r, 0) / rated.length, n = rated.length;
       meta.push(`<span class="coach-rating">${dots(avg)} ${avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',')}</span>`,
         `<span>${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta fikr`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}</span>`);
-    } else meta.push(`<span>${L_('Отзывов пока нет', 'Hozircha fikrlar yo‘q', 'No reviews yet')}</span>`);
+    }
     if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
     if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
     return `<article class="coach-card" id="coach-${c.id}">

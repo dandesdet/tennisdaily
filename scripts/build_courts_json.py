@@ -678,9 +678,9 @@ def reviews_html(t):
     """Reviews block: approved reviews from COACHES[].reviews, plus a Telegram draft to the editors."""
     name = t["n"][0]
     items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}{f" · оценка {r['r']} из 5" if r.get("r") else ""}</p></li>' for r in t.get("reviews", []))
-    body = f'<ul class="rev">{items}</ul>' if items else f'<p>Отзывов пока нет. Занимались у тренера? Расскажите, как прошло.</p>'
+    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2>Занимались у тренера?</h2><p>Расскажите, как прошло.</p>'
     draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
-    return (f'<h2>Отзывы</h2>{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
+    return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
             '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
 
 
