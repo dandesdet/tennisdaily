@@ -702,10 +702,11 @@ def trainer_page(t, by_id):
     url = f"{SITE}trainers/{tid}/"
     title = f"{name} — тренер по теннису в Ташкенте · Tennis Daily"
     rows = []
-    courts = [by_id[i] for i in t.get("courts", []) if i in by_id]
+    club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
+    # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
+    courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
-    club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
     if club:
         rows.append(("Клуб", f'<a href="/clubs/{club["id"]}/">{esc(club["n"])}</a>'))
     if t.get("lang"):
