@@ -417,6 +417,9 @@ img[src*="courts/turin"]{object-position:50% 0}
   .court-type-track.has-next .court-type-slide:last-child{scroll-snap-align:end}
 }
 .court-detail-info{display:grid;align-content:start;gap:16px}
+.court-mini-map :is(.gm-bundled-control,.leaflet-control-zoom){opacity:0;transition:opacity .15s}
+.court-mini-map:is(:hover,:focus-within) :is(.gm-bundled-control,.leaflet-control-zoom){opacity:1}
+@media (hover:none){.court-mini-map :is(.gm-bundled-control,.leaflet-control-zoom){opacity:1}}
 .court-mini-map{height:180px;margin-top:12px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
 .court-detail-info .ty{margin:0}
 .court-detail-info .bk{margin:0}
@@ -2418,6 +2421,8 @@ const courtDialogBody = courtDialog.querySelector('.court-detail');
 const courtClose = courtDialog.querySelector('.share-close');
 courtClose.onclick = () => courtDialog.close();
 let courtMiniMap = null;
+// Tashkent within the ring road: the court mini map opens on the whole city.
+const CITY_BOUNDS = [{lat: 41.235, lng: 69.155}, {lat: 41.395, lng: 69.385}];
 courtDialog.addEventListener('close', () => {
   if (!courtDialog.open) { courtMiniMap?.remove(); courtMiniMap = null; courtDialogBody.replaceChildren(); openCourt = null; setCourtParam(''); }
 });
@@ -2557,12 +2562,14 @@ function drawCourtMiniMap(el, court, tries = 0) {
   if (!el.isConnected) return;
   if (window.google?.maps?.Map) {
     const g = google.maps, pos = {lat: court.ll[0], lng: court.ll[1]};
-    const m = new g.Map(el, {center: pos, zoom: 14, gestureHandling: 'cooperative', disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE});
+    const m = new g.Map(el, {center: pos, zoom: 11, gestureHandling: 'cooperative', disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: MAP_STYLE});
+    const city = new g.LatLngBounds(CITY_BOUNDS[0], CITY_BOUNDS[1]); city.extend(pos); m.fitBounds(city, 0);
+    g.event.addListenerOnce(m, 'idle', () => m.panToBounds(new g.LatLngBounds(pos, pos), 24));
     new g.Marker({position: pos, map: m, clickable: false, icon: {path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#1E4D3A', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
     return;
   }
   if (GMAPS_KEY && tries < 30) { setTimeout(() => drawCourtMiniMap(el, court, tries + 1), 200); return; }
-  courtMiniMap = L.map(el, {scrollWheelZoom: false, zoomControl: false}).setView(court.ll, 14);
+  courtMiniMap = L.map(el, {scrollWheelZoom: false}).fitBounds(L.latLngBounds([[CITY_BOUNDS[0].lat, CITY_BOUNDS[0].lng], [CITY_BOUNDS[1].lat, CITY_BOUNDS[1].lng]]).extend(court.ll));
   courtMiniMap.attributionControl.setPrefix(false);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(courtMiniMap);
