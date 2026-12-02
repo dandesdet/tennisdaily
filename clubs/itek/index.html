@@ -145,7 +145,35 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <p class="lead">Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Две площадки в центре города, одна из них — на стадионе «Старт» (Оккургон, 16). Есть пробная тренировка.</p>
 <div class="club-logo" style="background:#000"><img src="/img/clubs/itek.webp" alt="ITEK tennis club" loading="lazy"></div>
 <dl><dt>Связь</dt><dd><a href="https://t.me/itektennisclub" rel="noopener">Telegram @itektennisclub</a> · <a class="ig" href="https://www.instagram.com/itektennisclub/" rel="noopener">@itektennisclub</a></dd><dt>Источник</dt><dd>Instagram @itektennisclub</dd></dl>
-
+<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"></div>
+<style>.club-map{height:360px;margin:24px 0}.club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:#000;transition:transform .15s}.club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}</style>
+<script>
+window.initMap = () => {
+  const g = google.maps, P = [{"id": "", "n": "Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16", "ll": [41.324598, 69.306003]}];
+  const map = new g.Map(document.getElementById('map'), {center: {lat: P[0].ll[0], lng: P[0].ll[1]}, zoom: 14, gestureHandling: 'cooperative',
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: [
+  {featureType: 'poi', stylers: [{visibility: 'off'}]},
+  {featureType: 'transit', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels.icon', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.neighborhood', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.land_parcel', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
+]});
+  P.forEach(p => {
+    const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    a.innerHTML = '<img src="/img/clubs/itek.webp" alt="">';
+    const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
+    ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
+    ov.draw = () => { const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) { a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; } };
+    ov.onRemove = () => a.remove(); ov.setMap(map);
+  });
+  if (P.length > 1) { const b = new g.LatLngBounds(); P.forEach(p => b.extend({lat: p.ll[0], lng: p.ll[1]})); map.fitBounds(b, 48); }
+};
+const sc = document.createElement('script');
+sc.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+</script>
 
 <p><a href="/clubs/">Все клубы</a></p>
 <p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>

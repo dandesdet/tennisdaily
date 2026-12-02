@@ -162,7 +162,7 @@ window.initMap = () => {
   {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
 ]});
   P.forEach(p => {
-    const a = document.createElement('a'); a.className = 'club-pin'; a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
     a.innerHTML = '<img src="/img/clubs/tennis-city.webp" alt="">';
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);

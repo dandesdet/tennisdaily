@@ -2977,7 +2977,7 @@ const CLUBS = [
    src:'Instagram @avengerstennisteam, 2GIS'},
   {id:'itek', n:'ITEK tennis club', logo:'img/clubs/itek.webp', bg:'#000',
    d:['Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Две площадки в центре города, одна из них — на стадионе «Старт» (Оккургон, 16). Есть пробная тренировка.', 'Tennis klubi: turnirlarga tayyorgarlik, yoshlar, kort ijarasi. Shahar markazida ikkita maydon, biri — «Start» stadionida (Oqqo‘rg‘on, 16). Sinov mashg‘uloti bor.', 'A tennis club: tournament preparation, juniors, court rental. Two locations in the city centre, one at Start Stadium (Okkurgon 16). Trial sessions available.'],
-   courts:[],
+   courts:[], pts:[{ll:[41.324598,69.306003], n:['Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16', '«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16', 'Yoshlik stadium (formerly Start), Okkurgon 16']}],
    links:[['https://t.me/itektennisclub', 'tg', '@itektennisclub'], ['https://www.instagram.com/itektennisclub/', 'ig', '@itektennisclub']],
    src:'Instagram @itektennisclub'},
   {id:'tennis-city', n:'Tennis City', logo:'img/clubs/tennis-city.webp', bg:'#1d1d1f',
@@ -3045,7 +3045,9 @@ const clubMapObserver = new IntersectionObserver(es => es.forEach(e => {
 }), {rootMargin: '200px'});
 function drawClubMap(el, tries = 0) {
   if (!el.isConnected) return;
-  const spots = CLUBS.flatMap(club => club.courts.map(id => COURTS.find(x => x.id === id)).filter(c => c && hasLL(c)).map(c => ({club, ll: c.ll, name: c[lang] || c.ru})));
+  const li = {ru: 0, uz: 1, en: 2}[lang] ?? 0;
+  const spots = CLUBS.flatMap(club => [...club.courts.map(id => COURTS.find(x => x.id === id)).filter(c => c && hasLL(c)).map(c => ({club, ll: c.ll, name: c[lang] || c.ru})),
+    ...(club.pts || []).map(p => ({club, ll: p.ll, name: p.n[li]}))]);
   if (!spots.length) { el.remove(); return; }
   const courts = spots;
   const pin = s => {

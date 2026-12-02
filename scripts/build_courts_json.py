@@ -823,7 +823,7 @@ def club_page(k, by_id):
           "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
           "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"},
           "sameAs": [u for u, _, _ in k.get("links", [])]}
-    on_map = any(len(c.get("ll") or []) == 2 for c in courts)
+    on_map = any(len(c.get("ll") or []) == 2 for c in courts) or bool(k.get("pts"))
     (folder / "index.html").write_text(head(title, desc, url, image) +
         '<script type="application/ld+json">' + json.dumps({a: b for a, b in ld.items() if b}, ensure_ascii=False) + "</script>" + f"""
 </head>
@@ -859,6 +859,7 @@ def club_trainers(tr):
 def club_map(k, courts):
     """Map of the club's courts on its own page: club-logo pins, each opens the court page."""
     pts = [{"id": c["id"], "n": c.get("ru"), "ll": c["ll"]} for c in courts if len(c.get("ll") or []) == 2]
+    pts += [{"id": "", "n": p["n"][0], "ll": p["ll"]} for p in k.get("pts", [])]
     return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"></div>
 <style>.club-map{{height:360px;margin:24px 0}}.club-pin{{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:{k["bg"]};transition:transform .15s}}.club-pin:hover,.club-pin:focus-visible{{transform:scale(1.15)}}.club-pin img{{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}}</style>
 <script>
@@ -867,7 +868,7 @@ window.initMap = () => {{
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: P[0].ll[0], lng: P[0].ll[1]}}, zoom: 14, gestureHandling: 'cooperative',
     disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
   P.forEach(p => {{
-    const a = document.createElement('a'); a.className = 'club-pin'; a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
     a.innerHTML = '<img src="/{k["logo"]}" alt="">';
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
