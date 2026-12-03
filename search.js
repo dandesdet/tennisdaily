@@ -91,6 +91,8 @@
     load()?.then(run);
   };
   close.onclick = () => dlg.close();
+  // Safari: поле type=search забирает Esc себе, и окно не закрывается — закрываем явно.
+  dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); } });
   dlg.addEventListener('close', () => opener?.focus({preventScroll: true}));
   dlg.addEventListener('click', e => { if (e.target !== dlg) return; const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
   document.querySelectorAll('.ss-open').forEach(b => { b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', () => open(b)); });
