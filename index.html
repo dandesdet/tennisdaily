@@ -1966,7 +1966,7 @@ const COURTS = [
   {id:'krasnitsky', ru:'Стадион им. Красницкого (Водник)', short:['Стадион Красницкого','Krasnitskiy stadioni','Krasnitsky Stadium'], uz:'Krasnitskiy nomidagi stadion (Vodnik)', en:'Krasnitsky Stadium (Vodnik)', st:'off', stRu:'не работает', stUz:'ishlamaydi', stEn:'not operating', since:'2026-11-28', ll:[41.257405,69.37523], dRu:'Бектемир, Водник. Теннисный корт у стадиона имени Г. Красницкого. Сейчас не работает.', dUz:'Bektemir, Vodnik. G. Krasnitskiy nomidagi stadion yonidagi tennis korti. Hozir ishlamaydi.', dEn:'Bektemir, Vodnik. A tennis court by the G. Krasnitsky Stadium. Not operating at the moment.', bk:[], t:[['x','o','img/courts/krasnitsky.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
   {id:'tens', ru:'TENS.Club', uz:'TENS.Club', en:"TENS.Club", st:'off', stRu:'откроется в декабре', stUz:'dekabrda ochiladi', stEn:"opens in December", since:'2026-11-26', ll:[41.262904,69.209849], dRu:'Чиланзар, рядом с ТРЦ Golden Life. Крытый хард теннисного клуба TENS.Club, раньше — Avenir. Корт ещё не открыт: ждём в декабре, точной даты нет, о старте брони клуб обещает сообщить. Тренировки для детей и взрослых любого уровня, индивидуально и в группах.', dUz:'Chilonzor, Golden Life savdo markazi yonida. TENS.Club tennis klubining yopiq hardi, avvalgi nomi — Avenir. Kort hali ochilmagan: dekabrda kutilmoqda, aniq sana yo‘q, bron boshlanishi haqida klub xabar beradi. Bolalar va kattalar uchun har qanday darajada, yakka va guruhda mashg‘ulotlar.', dEn:"Chilanzar, near Golden Life mall. The indoor hard court of the TENS.Club tennis club, formerly Avenir. Not open yet: expected in December, no exact date; the club will announce when bookings open. Training for children and adults of any level, private and group.", h:'06:00–23:00', tel:'+998999993975', bk:[{u:'https://www.instagram.com/tens.court.club/', k:'ig', t:'@tens.court.club'}], t:[['h','i','img/courts/avenir.webp',['фото до перестройки, 2ГИС','qayta qurishdan oldingi surat, 2GIS','photo before the rebuild, 2GIS']]]},
   {id:'center-court', hide:true, ru:'Корт у сквера Амира Темура', uz:'Amir Temur xiyoboni yonidagi kort', en:"Court near Amir Temur Square", st:'ok', stRu:'открыт', stUz:'ochiq', stEn:"open", ll:[41.312124,69.2831], dRu:'Теннисный корт в центре, к востоку от сквера. Оплата наличными и картой. По данным 2ГИС на 25 ноября 2026.', dUz:'Markazdagi tennis korti, xiyobonning sharq tomonida. Naqd va karta orqali to‘lov. 2GIS ma’lumoti, 2026-yil 25-noyabr.', dEn:"Tennis court in the centre, east of the square. Cash and card. 2GIS data as of 25 November 2026.", h:'10:00–20:00', bk:[], t:[['x',null]]},
-  {id:'humson', ru:'Хумсон Булок', en:"Humson Buloq", stEn:"out of town", dEn:"Sanatorium in Bostanliq district, about 80 km from Tashkent, in the mountains. Ask whether the courts are open to non-guests.", uz:'Humson Buloq', st:'ok', stRu:'за городом', stUz:'shahar tashqarisida', far:true, ll:[41.658372,69.955048], dRu:'Санаторий в Бостанлыкском районе, в горах, около 80 км от Ташкента. Можно ли играть без проживания в санатории — уточняйте.', dUz:'Bo‘stonliq tumanidagi sanatoriy, tog‘da, Toshkentdan ~80 km. Mehmon bo‘lmaganlarni kortga kiritishadimi — aniqlang.', h:'00:00–24:00', access:['Уточните, пускают ли на корт без проживания в санатории.','Sanatoriyda yashamasdan kortga kirish mumkinligini aniqlang.','Ask whether the court is open to non-guests.'], tel:'+998933996000', bk:[], t:[["k","o",'img/courts/humson.webp']]},
+  {id:'humson', ru:'Хумсон Булок', en:"Humson Buloq", stEn:"out of town", dEn:"Sanatorium in the mountains of Bostanliq district, about 80 km from Tashkent.", uz:'Humson Buloq', st:'ok', stRu:'за городом', stUz:'shahar tashqarisida', far:true, ll:[41.658372,69.955048], dRu:'Санаторий в горах Бостанлыкского района, около 80 км от Ташкента.', dUz:'Bo‘stonliq tumani tog‘laridagi sanatoriy, Toshkentdan taxminan 80 km.', day:true, access:['Чтобы поиграть, забронируйте топчан по телефону. Ракетки и мячи берите свои.','O‘ynash uchun telefon orqali topchan band qiling. Raketka va to‘plarni o‘zingiz olib keling.','To play, book a topchan by phone. Bring your own rackets and balls.'], tel:'+998933996000', bk:[], t:[["k","o",'img/courts/humson.webp']]},
 ];
 COURTS.splice(0, COURTS.length, ...COURTS.filter(c => !c.hide));
 const TODAY = new Date('2026-11-07'), FRESH = 10; // дней, пока изменение считается новостью
@@ -2110,6 +2110,18 @@ const courtPhoto = c => (!isSurfaceFilter(CF) && !qKinds(CQ) && c.img) || courtT
 // Open right now by Tashkent time: any court type whose hours cover this minute (closures, days off and winter clay included).
 // Дождь или снег в Ташкенте сейчас (Open-Meteo): корты на улице в «Открыто сейчас» не показываем.
 let WET = false;
+// Сегодня от рассвета до заката по Ташкенту в точке ll — часы кортов без фонарей (day:true). Формулы SunCalc.
+function sunHours([lat, lng]) {
+  const rad = Math.PI / 180, e = rad * 23.4397, J0 = 0.0009, lw = rad * -lng, phi = rad * lat;
+  const d = Date.now() / 864e5 - 0.5 + 2440588 - 2451545, n = Math.round(d - J0 - lw / (2 * Math.PI));
+  const ds = J0 + lw / (2 * Math.PI) + n, M = rad * (357.5291 + 0.98560028 * ds);
+  const L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L)), transit = j => 2451545 + j + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+  const noon = transit(ds), w = Math.acos((Math.sin(rad * -0.833) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+  const set = transit(J0 + (w + lw) / (2 * Math.PI) + n), rise = noon - (set - noon);
+  const hm = j => { const t = new Date((j + 0.5 - 2440588) * 864e5 + 5 * 3600e3); return String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); };
+  return hm(rise) + '–' + hm(set);
+}
 fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&timezone=Asia%2FTashkent')
   .then(r => r.json()).then(d => {
     const {precipitation: p, weather_code: w} = d.current || {};
@@ -2428,19 +2440,20 @@ function courtHours(court, variant) {
   if (court.st === 'off') return {closed: court.stRu ? L_(court.stRu, court.stUz, court.stEn) : L_('Закрыт', 'Yopiq', 'Closed')};
   const key = variant ? variant[0] + (variant[1] || '') : '';
   if (SEASON_OFF[key]) return {closed: L_(...SEASON_OFF[key])};
-  return {text: (court.hT && court.hT[key]) || court.h || '', disc: (court.discT && court.discT[key]) || court.disc || [], price: court.pT && court.pT[key], src: court.pT && court.pT.src};
+  return {text: (court.hT && court.hT[key]) || court.h || (court.day && court.ll ? sunHours(court.ll) : ''), disc: (court.discT && court.discT[key]) || court.disc || [], price: court.pT && court.pT[key], src: court.pT && court.pT.src};
 }
 function hoursBoard(court, variant, label) {
   const {closed, text, disc, price, src} = courtHours(court, variant);
   const priceRow = price ? `<p class="hb-price">${L_(...price)}${src ? `<small>${L_(...src)}</small>` : ''}</p>` : '';
   const m = (text || '').match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
   const head = `<h3>${L_('Часы работы', 'Ish vaqti', 'Opening hours')}${label ? ` · <span class="hb-type">${label}</span>` : ''}</h3>`;
+  const dayRow = court.day ? `<p class="hb-price">${L_('Фонарей нет: играют от рассвета до заката', 'Chiroqlar yo‘q: tongdan shomgacha o‘ynashadi', 'No floodlights: play from sunrise to sunset')}</p>` : '';
   const scale = `<div class="hb-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
   if (!m) {
     const note = closed || (court.tel ? L_('Уточняйте по телефону', 'Telefon orqali aniqlang', 'Call to confirm') : '');
-    const time = closed ? L_('Закрыт', 'Yopiq', 'Closed') : L_('Не указаны', 'Ko‘rsatilmagan', 'Not listed');
+    const time = closed ? L_('Закрыт', 'Yopiq', 'Closed') : court.day ? L_('Днём', 'Kunduzi', 'Daytime') : L_('Не указаны', 'Ko‘rsatilmagan', 'Not listed');
     if (closed) return `${head}<div class="hb unknown"><div class="hb-top"><b class="hb-time">${time}</b></div><p class="hb-price">${closed}</p><div class="hb-bar"></div>${scale}</div>`;
-    return `${head}<div class="hb unknown"><div class="hb-top"><b class="hb-time">${time}</b><span class="hb-now">${note}</span></div><div class="hb-bar"></div>${scale}${priceRow}</div>`;
+    return `${head}<div class="hb unknown"><div class="hb-top"><b class="hb-time">${time}</b><span class="hb-now">${note}</span></div><div class="hb-bar"></div>${scale}${dayRow}${priceRow}</div>`;
   }
   const from = +m[1] * 60 + +m[2], to = +m[3] * 60 + +m[4];
   const allDay = from === 0 && to === 24 * 60;
@@ -2450,7 +2463,8 @@ function hoursBoard(court, variant, label) {
   // court.offDays — выходные дни недели по Ташкенту (0 — воскресенье)
   const DN = [['вс','ya','Sun'],['пн','du','Mon'],['вт','se','Tue'],['ср','ch','Wed'],['чт','pa','Thu'],['пт','ju','Fri'],['сб','sh','Sat']];
   const offDays = court.offDays || [], dayOff = offDays.includes(t.getUTCDay());
-  const open = !dayOff && spans.some(([a, b]) => now >= a && now < b);
+  const rain = WET && variant?.[1] === 'o';   // корт на улице, а в Ташкенте дождь или снег
+  const open = !dayOff && !rain && spans.some(([a, b]) => now >= a && now < b);
   const offRow = offDays.length ? `<p class="hb-price">${L_('Выходной', 'Dam olish kuni', 'Closed on')}: ${offDays.map(d => L_(...DN[d])).join(', ')}</p>` : '';
   const pc = v => (v / 1440 * 100).toFixed(2) + '%';
   const discSpans = disc.map(r => r.match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/)).filter(Boolean)
@@ -2458,8 +2472,8 @@ function hoursBoard(court, variant, label) {
   const inDisc = open && discSpans.some(([a, b]) => now >= a && now < b);
   const discRow = discSpans.length ? `<p class="hb-disc"><i></i><span>${L_('Скидочные часы', 'Chegirma soatlari', 'Discount hours')}: ${disc.map(r => `<b>${r}</b>`).join(', ')}</span></p>` : '';
   return `${head}<div class="hb"><div class="hb-top"><b class="hb-time">${allDay ? L_('Круглосуточно', 'Kecha-kunduz', 'Open 24/7') : text.replace('–', ' – ')}</b>` +
-    `<span class="hb-now${open ? ' open' : ''}">${open ? (inDisc ? L_('Открыто · скидка', 'Ochiq · chegirma', 'Open · discount') : L_('Открыто сейчас', 'Hozir ochiq', 'Open now')) : dayOff ? L_('Сегодня выходной', 'Bugun dam olish kuni', 'Closed today') : L_('Сейчас закрыто', 'Hozir yopiq', 'Closed now')}</span></div>` +
-    `<div class="hb-bar">${spans.map(([a, b]) => `<i style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}${discSpans.map(([a, b]) => `<i class="d" style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}<u style="left:${pc(now)}"></u></div>${scale}${offRow}${discRow}${priceRow}</div>`;
+    `<span class="hb-now${open ? ' open' : ''}">${open ? (inDisc ? L_('Открыто · скидка', 'Ochiq · chegirma', 'Open · discount') : L_('Открыто сейчас', 'Hozir ochiq', 'Open now')) : dayOff ? L_('Сегодня выходной', 'Bugun dam olish kuni', 'Closed today') : rain ? L_('Сейчас дождь', 'Hozir yomg‘ir', 'Raining now') : L_('Сейчас закрыто', 'Hozir yopiq', 'Closed now')}</span></div>` +
+    `<div class="hb-bar">${spans.map(([a, b]) => `<i style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}${discSpans.map(([a, b]) => `<i class="d" style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}<u style="left:${pc(now)}"></u></div>${scale}${dayRow}${offRow}${discRow}${priceRow}</div>`;
 }
 
 function courtTypeCarousel(court) {
@@ -3097,8 +3111,8 @@ const COACHES = [
    links:[['https://www.instagram.com/sardor_coach_/', 'ig', '@sardor_coach_']]},
   {id:'anton-podchevarov', lang:['ru'], photo:'img/coaches/anton-podchevarov.webp', n:['Антон Подчеваров', 'Anton Podchevarov', 'Anton Podchevarov'],
    d:['25 лет тренерского стажа. Энергичные занятия, на которых детям интересно учиться теннису.', 'Murabbiylik tajribasi 25 yil. Bolalar tennisni qiziqib o‘rganadigan g‘ayratli mashg‘ulotlar.', '25 years of coaching. Energetic lessons that keep children keen to learn tennis.'],
-   f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], y:'25', club:'tennis-for-all',
-   courts:['uchqun'],
+   f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], fmt:['private', 'group'], y:'25', club:'tennis-for-all',
+   courts:['uchqun'], tel:['+998977412901'],
    links:[['https://t.me/tennis_coach_Anton', 'tg', '@tennis_coach_Anton']]}
 ];
 // Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».

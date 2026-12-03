@@ -226,6 +226,8 @@ def types_text(c):
 def hours_text(c):
     if c.get("st") == "off":
         return c.get("stRu") or "закрыт"
+    if c.get("day"):
+        return "от рассвета до заката, фонарей нет"
     h = c.get("h") or ""
     if not h and c.get("hT"):
         h = next(iter(c["hT"].values()))
