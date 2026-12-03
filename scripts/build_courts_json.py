@@ -156,6 +156,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
   .cfilt{gap:8px}.cfilt button{height:44px;font-size:16px;padding:0 18px}.cfilt button:has(.ic){padding-left:6px}
 }
 .grid li[hidden]{display:none}
+.sm{margin:40px 0}.sm h2{margin:0 0 12px}.sm ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}.sm li{break-inside:avoid;padding:6px 0}.sm .meta{color:var(--muted);white-space:nowrap}.sm ul.sm-posts{columns:1}@media (max-width:640px){.sm ul{columns:1}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.map{height:420px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}"""
 
@@ -322,7 +323,7 @@ FOOT = """<footer>
 <div><h4>Главное за день — в Telegram</h4>
 <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>Подписывайтесь</a></p></div>
 <div><h4>Есть новость?</h4><p>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" rel="noopener">@dandesdet</a></p>
-<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a> · <a href="/?archive">Архив</a> · <a href="/courts/">Все корты Ташкента</a> · © 2026 tennisdaily.uz</p></div>
+<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a> · <a href="/?archive">Архив</a> · <a href="/courts/">Все корты Ташкента</a> · <a href="/sitemap/">Карта сайта</a> · © 2026 tennisdaily.uz</p></div>
 </footer>"""
 
 
@@ -932,11 +933,58 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}sitemap/"]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+
+
+MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+
+
+def site_posts():
+    """Posts with a share page post/<id>/: title from that page, date from the card's data-d in index.html."""
+    dates = dict(re.findall(r'<article\b[^>]*\bid="(post-[a-z0-9-]+)"[^>]*\bdata-d="(\d{4}-\d\d-\d\d)"', html))
+    out = []
+    for page in (ROOT / "post").glob("post-*/index.html"):
+        m = re.search(r"<h1>(.*?)</h1>", page.read_text(encoding="utf-8"), re.S)
+        pid = page.parent.name
+        if m and pid in dates:
+            out.append((dates[pid], pid, re.sub(r"<[^>]+>", "", m.group(1)).strip()))
+    return sorted(out, reverse=True)
+
+
+def sitemap_page(by_id):
+    """HTML site map /sitemap/: every page of the site on one page, for people and search engines."""
+    url = f"{SITE}sitemap/"
+    title = "Карта сайта · Tennis Daily"
+    desc = "Все страницы Tennis Daily: разделы, теннисные корты, клубы, тренеры и публикации."
+    link = lambda href, text: f'<li><a href="{href}">{esc(text)}</a></li>'
+    groups = [
+        ("Разделы", [("/", "Главная"), ("/#soon", "Турниры"), ("/#results", "Результаты"), ("/#news", "Новости"), ("/?archive", "Архив")]),
+        ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
+        ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
+        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS]),
+    ]
+    blocks = "".join(f'<section class="sm"><h2>{h}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
+    posts = "".join(f'<li><a href="/post/{pid}/">{esc(t)}</a> <span class="meta">{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}</span></li>'
+                    for d, pid, t in site_posts())
+    folder = ROOT / "sitemap"
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") + f"""
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"'))}
+<h1>Карта сайта</h1>
+{blocks}
+<section class="sm"><h2>Публикации</h2><ul class="sm-posts">{posts}</ul></section>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
 
 
 courts, seen = [], set()
@@ -976,6 +1024,7 @@ for k in CLUBS:
         raise SystemExit(f"Club without a valid id: {k['n']}")
     club_page(k, by_id)
 clubs_landing(by_id)
+sitemap_page(by_id)
 write_sitemap(sorted(seen))
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

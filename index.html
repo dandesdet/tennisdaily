@@ -61,7 +61,26 @@ img{display:block;max-width:100%}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"date weather langs";align-items:center;gap:16px;padding:20px 0}
 .date{grid-area:date;font-weight:500;color:var(--muted)}
 .date-short{display:none}
-.langs{grid-area:langs;justify-self:end;display:flex;gap:4px}
+.top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
+.langs{display:flex;gap:4px}
+.ss-open{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.ss-open:hover{color:var(--ink);background:var(--soft)}
+.ss-open:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.ss-dialog{width:min(640px,calc(100% - 24px));margin:10vh auto auto;max-height:80vh;display:none;flex-direction:column}
+.ss-dialog[open]{display:flex}
+.ss-field{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:4px;padding:0 20px;border-radius:var(--pill);corner-shape:squircle;background:var(--soft)}
+.ss-field input{flex:1;min-width:0;border:0;background:none;font:400 18px var(--body);color:var(--ink);outline:0}
+.ss-field svg{flex:none;color:var(--muted)}
+.ss-dialog .ss-field input:focus-visible{outline:0}.ss-field input::-webkit-search-cancel-button{display:none}.ss-field:focus-within{box-shadow:inset 0 0 0 2px var(--court)}
+.ss-res{overflow-y:auto;margin:12px -8px 0;padding:0 8px}
+.ss-res:empty{display:none}
+.ss-res h3{margin:16px 0 4px;font:600 13px var(--body);color:var(--muted)}
+.ss-res a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;margin:0 -8px;border-radius:var(--r-small);corner-shape:squircle;color:inherit;text-decoration:none}
+.ss-res a:is(:hover,:focus-visible,.on){background:var(--soft);outline:0}
+.ss-res img,.ss-res .ss-nopic{flex:none;width:44px;height:44px;border-radius:var(--r-small);corner-shape:squircle;object-fit:cover;background:var(--soft)}
+.ss-res b{display:block;font-weight:600}
+.ss-res small{display:block;color:var(--muted);font-size:13px}
+.ss-empty{margin:16px 0 4px;color:var(--muted)}
 .langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px var(--body);color:var(--muted);padding:6px 12px;border-radius:var(--pill);corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}
 .langs button:hover{color:var(--ink);background:var(--soft)}
 .langs button:active{transform:scale(.96)}
@@ -820,7 +839,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       <span data-ru>Прогноз загружается…</span><span data-uz>Prognoz yuklanmoqda…</span><span data-en>Loading forecast…</span>
     </p>
   </aside>
-  <div class="langs" role="group" aria-label="Язык"><button type="button" data-set="uz" aria-pressed="true">UZ</button><button type="button" data-set="ru" aria-pressed="false">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+  <div class="top-r"><button type="button" class="ss-open" id="ssOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="post-share-label"><span data-ru>Поиск по сайту</span><span data-uz>Saytdan qidirish</span><span data-en>Search the site</span></span></button>
+  <div class="langs" role="group" aria-label="Язык"><button type="button" data-set="uz" aria-pressed="true">UZ</button><button type="button" data-set="ru" aria-pressed="false">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div></div>
 <script>
 // Дата в шапке — всегда сегодняшняя (по Ташкенту)
 (() => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 6e4);
@@ -1664,7 +1684,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
     <h4 data-ru>Есть новость?</h4><h4 data-uz>Yangilik bormi?</h4><h4 data-en>Got news?</h4>
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
-    <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · © 2026 tennisdaily.uz</p>
+    <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · © 2026 tennisdaily.uz</p>
     <p><span data-ru>Прогноз погоды</span><span data-uz>Ob-havo prognozi</span><span data-en>Weather forecast</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
 </footer>
 </div>
@@ -1759,6 +1779,17 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   </div>
   <p class="share-status" role="status"></p>
 </dialog>
+<dialog class="share-dialog ss-dialog" id="site-search" aria-labelledby="ss-title">
+  <div class="share-head">
+    <h2 id="ss-title"><span data-ru>Поиск по сайту</span><span data-uz>Saytdan qidirish</span><span data-en>Search the site</span></h2>
+    <button type="button" class="share-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      <span class="post-share-label"><span data-ru>Закрыть</span><span data-uz>Yopish</span><span data-en>Close</span></span>
+    </button>
+  </div>
+  <label class="ss-field"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ss-q" autocomplete="off" enterkeyhint="go" aria-controls="ss-res"></label>
+  <div class="ss-res" id="ss-res" aria-live="polite"></div>
+</dialog>
 
 <script>
 // Дейли: анонсы — с сегодняшнего дня, итоги и новости — за последние 7 дней (по времени Ташкента).
@@ -1767,6 +1798,11 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   const params = new URLSearchParams(location.search);
   const ARCH = params.has('archive');
   const sharedPost = params.get('post');
+  // Site search needs every post, including the ones the feed hides below.
+  window.SITE_POSTS = [...document.querySelectorAll('article[id^="post-"][data-d]')].map(a => {
+    const h = l => (a.querySelector(`h3[data-${l}]`) || a.querySelector('h3'))?.textContent.trim() || '';
+    return {id: a.id, d: a.dataset.d, t: [h('ru'), h('uz'), h('en')], img: a.querySelector('img:not(.a):not([src^="av/"])')?.getAttribute('src') || ''};
+  }).filter(p => p.t[0]);
   const day = d => Date.parse(d + 'T00:00:00+05:00');
   const today = day(new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10));
   const keep = {soon: today, results: today - 7 * 864e5, video: today - 7 * 864e5, news: today - 7 * 864e5, gear: today - 7 * 864e5};
@@ -3363,6 +3399,58 @@ document.querySelectorAll('.ev, .mini, .res, .nw').forEach(card => {
     window.open(a.href, '_blank', 'noopener');
   });
 });
+
+// Поиск по сайту: корты, клубы, тренеры и публикации, включая архив.
+{
+  const dlg = document.getElementById('site-search'), input = document.getElementById('ss-q'), res = document.getElementById('ss-res'), opener = document.getElementById('ssOpen');
+  const hay = (...t) => qWords(t.flat().filter(Boolean).join(' ')).map(qFold);
+  let INDEX = null;
+  const build = () => INDEX || (INDEX = [
+    ...COURTS.map(c => ({g: 0, id: c.id, h: qHay(c), court: c})),
+    ...CLUBS.map(k => ({g: 1, id: k.id, h: hay(k.n, k.d), club: k})),
+    ...COACHES.map(c => ({g: 2, id: c.id, h: hay(c.n, c.f, c.d), coach: c})),
+    ...(window.SITE_POSTS || []).map(p => ({g: 3, id: p.id, h: hay(p.t), post: p}))]);
+  const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts']];
+  const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
+  const date = d => { const n = +d.slice(8), m = +d.slice(5, 7) - 1, y = d.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + d.slice(0, 4); return L_(`${n} ${MON[0][m]}`, `${n}-${MON[1][m]}`, `${n} ${MON[2][m]}`) + y; };
+  const pic = src => src ? `<img src="${src}" alt="" loading="lazy">` : '<span class="ss-nopic"></span>';
+  function row(x) {
+    if (x.court) { const c = x.court; return `<a href="courts/${c.id}/" data-court="${c.id}">${pic((c.t || []).find(t => t[2])?.[2] || c.img)}<span><b>${c[lang] || c.ru}</b><small>${[...new Set((c.t || []).map(t => courtTypeLabel(t[0], t[1])))].join(', ')}</small></span></a>`; }
+    if (x.club) { const k = x.club; return `<a href="clubs/${k.id}/">${pic(k.logo)}<span><b>${k.n}</b><small>${L_(...k.d)}</small></span></a>`; }
+    if (x.coach) { const c = x.coach; return `<a href="trainers/${c.id}/">${pic(c.photo)}<span><b>${L_(...c.n)}</b><small>${L_(...c.f)}</small></span></a>`; }
+    const p = x.post, onPage = document.getElementById(p.id);
+    return `<a href="${onPage ? '#' + p.id : `?post=${p.id}#${p.id}`}"${onPage ? ` data-post="${p.id}"` : ''}>${pic(p.img)}<span><b>${L_(...p.t) || p.t[0]}</b><small>${date(p.d)}</small></span></a>`;
+  }
+  function run() {
+    const words = qWords(input.value).map(qFold);
+    if (!words.length) { res.innerHTML = ''; return; }
+    const find = fuzzy => build().filter(x => words.every(w => x.h.some(h => wordHit(w, h, fuzzy))));
+    let hits = find(false); if (!hits.length) hits = find(true);
+    if (!hits.length) { res.innerHTML = `<p class="ss-empty">${L_('Ничего не нашлось. Попробуйте другое слово.', 'Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.', 'Nothing found. Try another word.')}</p>`; return; }
+    res.innerHTML = GROUPS.map((g, i) => {
+      let list = hits.filter(x => x.g === i);
+      if (i === 3) list = list.sort((a, b) => b.post.d.localeCompare(a.post.d)).slice(0, 8);
+      return list.length ? `<h3>${L_(...g)}</h3>${list.map(row).join('')}` : '';
+    }).join('');
+  }
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); res.querySelector('a')?.click(); } });
+  res.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.court) { e.preventDefault(); dlg.close(); openCourtDetails(COURTS.find(c => c.id === a.dataset.court)); }
+    else if (a.dataset.post) { e.preventDefault(); dlg.close(); document.getElementById(a.dataset.post).scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(history.state, '', '#' + a.dataset.post); }
+  });
+  const open = () => { input.placeholder = L_('Корт, клуб, тренер, турнир', 'Kort, klub, murabbiy, turnir', 'Court, club, coach, tournament'); run(); dlg.showModal(); input.focus(); input.select(); };
+  opener.onclick = open;
+  dlg.querySelector('.share-close').onclick = () => dlg.close();
+  dlg.addEventListener('close', () => opener.focus({preventScroll: true}));
+  dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+  document.addEventListener('keydown', e => {
+    if (dlg.open || document.querySelector('dialog[open]')) return;
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !e.target.closest('input, textarea, [contenteditable]'))) { e.preventDefault(); open(); }
+  });
+  document.addEventListener('langchange', () => { if (dlg.open) run(); });
+}
 </script>
 <p class="visits" id="visits" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl" data-ru>Посещений сайта:</span><span class="lbl" data-uz>Saytga tashriflar:</span><span class="lbl" data-en>Site visits:</span><span id="visits-n"></span></p>
 <script>
