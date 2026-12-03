@@ -65,7 +65,7 @@
     const find = fuzzy => INDEX.filter(e => words.every(w => e.h.some(h => wordHit(w, h, fuzzy))));
     let hits = find(false); if (!hits.length) hits = find(true);
     if (!hits.length) { res.innerHTML = `<p class="ss-empty">${T('Ничего не нашлось. Попробуйте другое слово.', 'Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.', 'Nothing found. Try another word.')}</p>`; return; }
-    res.innerHTML = GROUPS.map((gr, i) => {
+    res.innerHTML = [4, 0, 1, 2, 3].map(i => { const gr = GROUPS[i];
       let list = hits.filter(e => e.g === i);
       if (i === 3) list = list.sort((a, b) => b.x.d.localeCompare(a.x.d)).slice(0, 8);
       return list.length ? `<h3>${T(...gr)}</h3>${list.map(row).join('')}` : '';
