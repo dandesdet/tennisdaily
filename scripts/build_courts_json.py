@@ -1014,6 +1014,13 @@ STRINGING = [
      "club": "tennis-for-all", "court": "uchqun", "trainer": "anton-podchevarov",
      "tel": ["+998977412901"],
      "links": [("https://t.me/tennis_coach_Anton", "Telegram · @tennis_coach_Anton"), ("https://www.instagram.com/tennis_for_all.uz/", "@tennis_for_all.uz")]},
+    {"id": "amazing", "n": "Amazing Store",
+     "d": "Магазин Tecnifibre: натяжка на станке Tecnifibre X-Cord, струны Tecnifibre на выбор. Стрингер Александр в 2024 году натягивал ракетки игрокам ATP 250 в Алматы.",
+     "price": "70 000 сум за перетяжку", "price_src": "по каналу Amazing Store на 20 июня 2026",
+     "spots": [{"n": "Фидокор", "addr": 'Фидокор, 1/1, напротив <a href="/courts/msu/">МГУ</a>', "hours": "стрингер 11:00–13:30", "ll": [41.2992023, 69.2815002]},
+               {"n": "Осиё", "addr": "Осиё, 1А, Юнусабад", "hours": "стрингер 14:00–19:00", "ll": [41.3247843, 69.2973501]}],
+     "tel": ["+998712301153"],
+     "links": [("https://t.me/AmazingTennis_bot", "Заказ в Telegram · @AmazingTennis_bot"), ("https://t.me/amazingtennisuz", "Канал · @amazingtennisuz")]},
 ]
 
 
@@ -1032,6 +1039,8 @@ def stringing_page(by_id):
             rows.append(("Где", f'<a href="/courts/{p["court"]}/">Корты «{esc(by_id[p["court"]]["ru"])}»</a>'))
         elif p.get("addr"):
             rows.append(("Адрес", esc(p["addr"])))
+        for sp in p.get("spots", []):
+            rows.append(("Адрес", f'{sp["addr"]}, {esc(sp["hours"])}'))
         if p.get("hours"):
             rows.append(("Часы", esc(p["hours"])))
         tels = " · ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
@@ -1043,6 +1052,9 @@ def stringing_page(by_id):
         if ll:
             rows.append(("Карта", f'<a href="https://yandex.ru/maps/?pt={ll[1]},{ll[0]}&z=17&l=map" rel="noopener">Яндекс Карты</a>'))
             pts.append({"i": i, "id": p["id"], "n": p["n"], "ll": ll})
+        if p.get("spots"):
+            rows.append(("Карта", " · ".join(f'<a href="https://yandex.ru/maps/?pt={sp["ll"][1]},{sp["ll"][0]}&z=17&l=map" rel="noopener">{esc(sp["n"])}</a>' for sp in p["spots"])))
+            pts += [{"i": i, "id": p["id"], "n": f'{p["n"]} · {sp["n"]}', "ll": sp["ll"]} for sp in p["spots"]]
         name = f'<a href="/clubs/{p["club"]}/">{esc(p["n"])}</a>' if p.get("club") else esc(p["n"])
         dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
         cards.append(f'<section class="st" id="{p["id"]}"><h2><span class="st-n">{i}</span>{name}</h2><p>{esc(p["d"])}</p><dl>{dl}</dl></section>')
