@@ -1964,7 +1964,7 @@ const COURTS = [
    schools:[{n:'GoTennis', d:['Тренировки для детей и взрослых, любительские турниры, летний лагерь.','Bolalar va kattalar uchun mashg‘ulotlar, havaskor turnirlar, yozgi lager.','Coaching for kids and adults, amateur tournaments, summer camp.'], l:[{u:'https://t.me/Gotenniskidsbot', k:'training', t:'@Gotenniskidsbot'}, {u:'https://t.me/gotennisclub_team', k:'tg', t:'@gotennisclub_team'}, {u:'https://www.instagram.com/p/DXjjQ-VCCTW/', k:'post'}], src:['Источник: nechpul.uz, 8 мая 2026.','Manba: nechpul.uz, 2026-yil 8-may.','Source: nechpul.uz, 8 May 2026.']}],
    bk:[{u:'https://t.me/Gotenniskidsbot', k:'bot', t:'@Gotenniskidsbot'}, {u:'https://www.instagram.com/gotennisclub.uz/', k:'ig', t:'@gotennisclub.uz'}]},
   {id:'msu', ru:'МГУ им. Ломоносова', counts:{co:3}, en:"Lomonosov MSU", stEn:"closed until spring", dEn:"Amir Temur, 22. 3 outdoor clay courts. Tennis plus moved its groups indoors.", uz:'MGU', st:'off', stRu:'закрыт до весны', stUz:'bahorgacha yopiq', since:'2026-11-01', ll:[41.300731,69.280986], dRu:'Амира Темура, 22. 3 грунтовых корта на улице. Tennis plus перенёс группы в крытые залы.', dUz:'3 ta ochiq grunt. Guruhlar yopiq zallarga ko‘chdi.', tel:'+998900130140', h:'07:00–22:00', bk:[{"u": "https://t.me/tennis_plusbot", "k": "bot", "t": "@tennis_plusbot"}, {u:'https://www.instagram.com/tennis_plus_clubuz/', k:'ig', t:'@tennis_plus_clubuz'}], t:[["c", "o",'img/courts/mgu.webp']]},
-  {id:'uchqun', ru:'Учкун', counts:{co:6, hr:1, ki:1}, en:"Uchqun", stEn:"open", dEn:"6 outdoor clay courts, a covered hard court and an indoor carpet court.", uz:'Uchqun', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.359794,69.285046], dRu:'6 грунтовых кортов на улице, хард под навесом и крытый корт с ковровым покрытием.', dUz:'Ochiq havoda 6 ta grunt kort, ayvon ostida hard va yopiq zalda gilam kort.', tel:'+998999027802', bk:[], t:[["c", "o", 'img/courts/uchqun-clay.webp'], ["h", "r",'img/uchqun_hard.webp'], ["k", "i", 'img/courts/uchqun-indoor.webp']],
+  {id:'uchqun', ru:'Учкун', counts:{co:6, hr:2, ki:2}, en:"Uchqun", stEn:"open", dEn:"6 outdoor clay courts, 2 covered hard courts and 2 indoor carpet courts.", uz:'Uchqun', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.359794,69.285046], dRu:'6 грунтовых кортов на улице, 2 харда под навесом и 2 корта с ковровым покрытием в зале.', dUz:'Ochiq havoda 6 ta grunt kort, ayvon ostida 2 ta hard va yopiq zalda 2 ta gilam kort.', tel:'+998999027802', bk:[], t:[["c", "o", 'img/courts/uchqun-clay.webp'], ["h", "r",'img/uchqun_hard.webp'], ["k", "i", 'img/courts/uchqun-indoor.webp']],
    pT:{ki:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        hr:['140 000 сум в час.', 'Soatiga 140 000 so‘m.', '140,000 sum per hour.'],
        src:['Данные корта на 1 декабря 2026', 'Kort ma’lumoti, 2026-yil 1-dekabr', 'Court’s figures as of 1 December 2026']}},
@@ -3045,8 +3045,8 @@ const CLUBS = [
    links:[['https://t.me/smash_tennis_academy', 'tg', '@smash_tennis_academy'], ['https://www.instagram.com/smash_tennis_academy/', 'ig', '@smash_tennis_academy']],
    src:'Instagram и Telegram @smash_tennis_academy'},
   {id:'tennis-for-all', n:'Tennis for all', logo:'img/clubs/tennis-for-all.webp', bg:'#fbfbfb',
-   d:['Теннисный клуб тренера Антона: обучение с нуля, групповые, индивидуальные и семейные тренировки, спарринг, натяжка ракеток.', 'Murabbiy Antonning tennis klubi: noldan o‘rgatish, guruh, yakka va oilaviy mashg‘ulotlar, sparring, raketka torlash.', 'Coach Anton’s tennis club: lessons from scratch, group, private and family sessions, sparring and racket stringing.'],
-   courts:[],
+   d:['Обучение с нуля, групповые, индивидуальные и семейные тренировки, спарринг, натяжка ракеток.', 'Noldan o‘rgatish, guruh, yakka va oilaviy mashg‘ulotlar, sparring, raketka torlash.', 'Lessons from scratch, group, private and family sessions, sparring and racket stringing.'],
+   courts:['uchqun'],
    links:[['https://www.instagram.com/tennis_for_all.uz/', 'ig', '@tennis_for_all.uz']],
    src:'Instagram @tennis_for_all.uz'},
   {id:'tens', n:'TENS.Club', logo:'img/clubs/tens.webp', bg:'#283172',
@@ -3149,7 +3149,7 @@ const COACHES = [
    links:[['https://www.instagram.com/sardor_coach_/', 'ig', '@sardor_coach_']]},
   {id:'anton-podchevarov', lang:['ru'], photo:'img/coaches/anton-podchevarov.webp', n:['Антон Подчеваров', 'Anton Podchevarov', 'Anton Podchevarov'],
    d:['25 лет тренерского стажа. Энергичные занятия, на которых детям интересно учиться теннису.', 'Murabbiylik tajribasi 25 yil. Bolalar tennisni qiziqib o‘rganadigan g‘ayratli mashg‘ulotlar.', '25 years of coaching. Energetic lessons that keep children keen to learn tennis.'],
-   f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], y:'25',
+   f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], y:'25', club:'tennis-for-all',
    courts:['uchqun'],
    links:[['https://t.me/tennis_coach_Anton', 'tg', '@tennis_coach_Anton']]}
 ];
