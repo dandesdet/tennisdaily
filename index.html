@@ -58,7 +58,7 @@ img{display:block;max-width:100%}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,17,.35);border-radius:8px;corner-shape:squircle}
 
 /* верх */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs";align-items:center;gap:16px;padding:20px 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"date nav langs";align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .date{grid-area:date;font-weight:500;color:var(--muted)}
 .date-short{display:none}
 .top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
@@ -70,15 +70,16 @@ img{display:block;max-width:100%}
 
 .head{position:sticky;top:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax -1px);transition:transform .25s ease}
 .head.away{transform:translateY(-100%)}
-.section-nav{display:flex;gap:4px;padding-block:6px;border-block:1px solid var(--line);overflow-x:auto}
+.section-nav{grid-area:nav;display:flex;gap:4px;overflow-x:auto}
 .section-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:var(--r-small);corner-shape:squircle;font-weight:600;text-decoration:none;white-space:nowrap}
 .section-nav a:hover{color:var(--court);background:var(--court-soft)}
 .section-nav a:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
 @media (max-width:520px){
   .section-nav a{flex:1 0 auto;padding:0 12px}
 }
-@media (max-width:900px){
-  .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs";gap:8px 12px;padding:12px 0}
+@media (max-width:1280px){
+  .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "nav nav";gap:8px 12px;padding:12px 0 6px}
+  .section-nav{padding-top:6px;border-top:1px solid var(--line)}
 }
 @media (max-width:420px){
   .date-long{display:none}
@@ -664,6 +665,7 @@ a.vplay{display:block}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
 .club-card .club-copy{display:grid;align-content:start;gap:8px}
+.club-d{color:var(--muted)}
 .club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
 .club-map.club-map-all{height:440px;margin-bottom:40px}
 @media(max-width:600px){.club-map.club-map-all{height:360px}}
@@ -673,8 +675,6 @@ a.vplay{display:block}
 .club-courts button{padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .club-courts button:hover{color:var(--court)}
 .club-courts a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.club-courts a:hover{color:var(--court)}
-.club-card .bk{gap:0 8px;margin:0 0 0 -8px;font-size:15px}
-.club-src{font-size:13px;color:var(--muted)}
 #coaches .sh h2 a,#clubs .sh h2 a,.club-card h3 a{color:inherit;text-decoration:none}.club-card h3 a:hover,.club-logo-link:hover+.club-copy h3 a{color:var(--court)}#coaches .sh h2 a:hover,#clubs .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
 .coach-filt{margin:0 0 24px}.coach-filt:empty{display:none}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
@@ -792,6 +792,14 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 <div class="head" id="head">
 <div class="top">
   <div class="date" id="today"></div>
+  <nav class="section-nav" aria-label="Tennis Daily">
+    <a href="#soon"><span data-ru>Турниры</span><span data-uz>Turnirlar</span><span data-en>Tournaments</span></a>
+    <a href="#results"><span data-ru>Результаты</span><span data-uz>Natijalar</span><span data-en>Results</span></a>
+    <a href="#news"><span data-ru>Новости</span><span data-uz>Yangiliklar</span><span data-en>News</span></a>
+    <a href="#courts"><span data-ru>Корты</span><span data-uz>Kortlar</span><span data-en>Courts</span></a>
+    <a href="#clubs"><span data-ru>Клубы</span><span data-uz>Klublar</span><span data-en>Clubs</span></a>
+    <a href="#coaches"><span data-ru>Тренеры</span><span data-uz>Murabbiylar</span><span data-en>Coaches</span></a>
+  </nav>
   <div class="top-r"><button type="button" class="ss-open" id="ssOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="post-share-label"><span data-ru>Поиск по сайту</span><span data-uz>Saytdan qidirish</span><span data-en>Search the site</span></span></button>
   <div class="langs" role="group" aria-label="Язык"><button type="button" data-set="uz" aria-pressed="true">UZ</button><button type="button" data-set="ru" aria-pressed="false">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div></div>
 <script>
@@ -807,14 +815,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </script>
 </div>
 
-<nav class="section-nav" aria-label="Tennis Daily">
-  <a href="#soon"><span data-ru>Турниры</span><span data-uz>Turnirlar</span><span data-en>Tournaments</span></a>
-  <a href="#results"><span data-ru>Результаты</span><span data-uz>Natijalar</span><span data-en>Results</span></a>
-  <a href="#news"><span data-ru>Новости</span><span data-uz>Yangiliklar</span><span data-en>News</span></a>
-  <a href="#courts"><span data-ru>Корты</span><span data-uz>Kortlar</span><span data-en>Courts</span></a>
-  <a href="#clubs"><span data-ru>Клубы</span><span data-uz>Klublar</span><span data-en>Clubs</span></a>
-  <a href="#coaches"><span data-ru>Тренеры</span><span data-uz>Murabbiylar</span><span data-en>Coaches</span></a>
-</nav>
 </div>
 <script>
 // Шапка: прячется при прокрутке вниз, выезжает при прокрутке вверх — язык всегда под рукой
@@ -3026,24 +3026,12 @@ const CLUBS = [
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']],
    src:'Instagram @universaltennisuz'}
 ];
-const CLUB_LINK = {tg: ['Telegram', 'Telegram', 'Telegram'], bot: BK.bot, playsport: BK.playsport};
 function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
-  grid.innerHTML = CLUBS.map(c => {
-    const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
-    const coaches = COACHES.filter(t => t.club === c.id);
-    const links = c.links.map(([u, k, t]) => k === 'ig' ? `<a class="ig" href="${u}" target="_blank" rel="noopener">${t}</a>`
-      : `<a href="${u}" target="_blank" rel="noopener">${L_(...CLUB_LINK[k])}${t ? ' · ' + t : ''}</a>`);
-    if (c.tel) links.push(`<a href="tel:${c.tel}">${L_('Тел.', 'Tel.', 'Tel.')} ${fmtTel(c.tel)}</a>`);
-    return `<article class="club-card" id="club-${c.id}">
+  // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
+  grid.innerHTML = CLUBS.map(c => `<article class="club-card" id="club-${c.id}">
       <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.n}" loading="lazy" width="320" height="320"></a>
-      <div class="club-copy"><h3><a href="clubs/${c.id}/">${c.n}</a></h3><p>${L_(...c.d)}</p>
-        ${courts.length ? `<p class="club-courts">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}
-        ${coaches.length ? `<p class="club-courts">${L_('Тренеры', 'Murabbiylar', 'Coaches')}: ${coaches.map(t => `<a href="trainers/${t.id}/">${L_(...t.n)}</a>`).join(', ')}</p>` : ''}
-        <div class="bk">${links.join('')}</div>
-        <p class="club-src">${L_('Источник', 'Manba', 'Source')}: ${c.src}</p></div></article>`;
-  }).join('');
-  grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
+      <div class="club-copy"><h3><a href="clubs/${c.id}/">${c.n}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
   const all = document.getElementById('club-map-all');
   if (all) { all.setAttribute('aria-label', L_('Карта клубов', 'Klublar xaritasi', 'Map of clubs')); clubMapObserver.observe(all); }
 }
