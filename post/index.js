@@ -12,6 +12,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-dream-cup-rally-video",
   "post-early-morning-four-sets",
   "post-farkhodov-academy-dec-2",
+  "post-forehand-trace-ajou",
   "post-friday-slice-ajou",
   "post-gap-in-defense-ravshan",
   "post-gayrat-champion-oct-24",
