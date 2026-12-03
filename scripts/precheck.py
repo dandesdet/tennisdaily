@@ -24,6 +24,17 @@ def via_without_logo(site):
     return [m.group(0)[:80] for m in re.finditer(r'<span class="via">(?!\s*<img)[^<]*', site)]
 
 
+def search_stale(site):
+    """search.json (site search) and sitemap/ are built by build_courts_json.py; a new post must reach them."""
+    import json
+    p = Path('search.json')
+    if not p.exists():
+        return ['search.json отсутствует']
+    have = {x['id'] for x in json.loads(p.read_text(encoding='utf-8'))['posts']}
+    posts = set(re.findall(r'<article\b[^>]*\bid="(post-[a-z0-9-]+)"[^>]*\bdata-d=', site))
+    return sorted(posts - have)
+
+
 def teaser_mixed():
     out = subprocess.run(['git', 'diff', '--name-only', 'origin/main...HEAD'],
                          capture_output=True, text=True).stdout.split()
@@ -50,6 +61,7 @@ def main():
     errors += [f'MISSING file\t{f}' for f in missing_files(site)]
     errors += [f'VIA without logo\t{v}' for v in via_without_logo(site)]
     errors += [f'TEASER mention\t{m}: Telegram сделает из этого ссылку на чужой или несуществующий ник, оберните в <a href>' for m in teaser_bad_mentions()]
+    errors += [f'SEARCH stale\t{x}: запустите scripts/build_courts_json.py' for x in search_stale(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:

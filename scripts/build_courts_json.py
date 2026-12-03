@@ -156,6 +156,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
   .cfilt{gap:8px}.cfilt button{height:44px;font-size:16px;padding:0 18px}.cfilt button:has(.ic){padding-left:6px}
 }
 .grid li[hidden]{display:none}
+.bar-r{display:flex;align-items:center;gap:8px}.ds{display:none}@media (max-width:520px){.dl{display:none}.ds{display:inline}}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sm{margin:40px 0}.sm h2{margin:0 0 12px}.sm ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}.sm li{break-inside:avoid;padding:6px 0}.sm .meta{color:var(--muted);white-space:nowrap}.sm ul.sm-posts{columns:1}@media (max-width:640px){.sm ul{columns:1}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.map{height:420px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}"""
@@ -316,9 +317,10 @@ def head(title, desc, url, image):
 NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
 """
 TOP = """<div class="head">
-<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span id="today"></span></div>
+<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a><span class="bar-r"><span id="today"></span><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Поиск по сайту</span></button></span></div>
 {NAV}</div>
-<script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').textContent=`${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`}</script>"""
+<script src="/search.js" defer></script>
+<script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="ds">${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}</span>`}</script>"""
 FOOT = """<footer>
 <div><h4>Главное за день — в Telegram</h4>
 <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>Подписывайтесь</a></p></div>
@@ -987,6 +989,43 @@ def sitemap_page(by_id):
 """, encoding="utf-8")
 
 
+def js_obj(name):
+    i = html.index(f"const {name} = ") + len(f"const {name} = ")
+    return json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[i:html.index("};", i) + 1] + "))"],
+                                     capture_output=True, text=True, check=True).stdout)
+
+
+def search_index(all_courts):
+    """search.json for the site search (search.js) on every page: courts, clubs, coaches and every post, archive included."""
+    surf, kind, alias, dist, court_dist = js_obj("SURF"), js_obj("KIND"), js_obj("Q_ALIAS"), js_obj("Q_DIST"), js_obj("COURT_DIST")
+    absu = lambda u: u if not u or u.startswith(("/", "http")) else "/" + u
+    courts = []
+    for c in all_courts:
+        types = []
+        for t in c.get("t", []):
+            label = [" · ".join(x for x in (surf.get(t[0], ["", "", ""])[i], kind[t[1]][i] if len(t) > 1 and t[1] in kind else "") if x) for i in range(3)]
+            if label not in types:
+                types.append(label)
+        img = next((t[2] for t in c.get("t", []) if len(t) > 2 and t[2]), c.get("img", ""))
+        courts.append({"id": c["id"], "n": [c.get("ru", ""), c.get("uz") or c.get("ru", ""), c.get("en") or c.get("ru", "")],
+                       "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
+                       "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn")]))})
+    clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join(t["d"])} for t in TRAINERS]
+    posts = []
+    for m in re.finditer(r'<article\b([^>]*\bid="(post-[a-z0-9-]+)"[^>]*)>(.*?)</article>', html, re.S):
+        attrs, pid, body = m.groups()
+        d = re.search(r'\bdata-d="(\d{4}-\d\d-\d\d)"', attrs)
+        if not d:
+            continue
+        h = lambda l: (re.search(rf'<h3 data-{l}>(.*?)</h3>', body, re.S) or re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S))
+        t = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h(l).group(1))).strip() if h(l) else "" for l in ("ru", "uz", "en")]
+        img = re.search(r'<img\b(?![^>]*class="a")[^>]*\bsrc="((?!av/)[^"]+)"', body)
+        if t[0]:
+            posts.append({"id": pid, "d": d.group(1), "n": t, "img": absu(img.group(1)) if img else ""})
+    (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 courts, seen = [], set()
 for c in json.loads(raw):
     cid = c.get("id", "")
@@ -1025,6 +1064,7 @@ for k in CLUBS:
     club_page(k, by_id)
 clubs_landing(by_id)
 sitemap_page(by_id)
+search_index(json.loads(raw))
 write_sitemap(sorted(seen))
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
