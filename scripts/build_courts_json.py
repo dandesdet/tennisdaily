@@ -937,7 +937,7 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}sitemap/"]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}sitemap/"]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -966,7 +966,7 @@ def sitemap_page(by_id):
     desc = "Все страницы Tennis Daily: разделы, теннисные корты, клубы, тренеры и публикации."
     link = lambda href, text: f'<li><a href="{href}">{esc(text)}</a></li>'
     groups = [
-        ("Разделы", [("/", "Главная"), ("/#soon", "Турниры"), ("/#results", "Результаты"), ("/#news", "Новости"), ("/?archive", "Архив")]),
+        ("Разделы", [("/", "Главная"), ("/#soon", "Турниры"), ("/#results", "Результаты"), ("/#news", "Новости"), ("/?archive", "Архив"), ("/stringing/", "Где натянуть струны")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
         ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS]),
@@ -986,6 +986,100 @@ def sitemap_page(by_id):
 <section class="sm"><h2>Публикации</h2><ul class="sm-posts">{posts}</ul></section>
 {FOOT}
 </main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+# Где натянуть струны: отдельная страница /stringing/, на главную не выносится.
+# Цену публикуем только с первоисточником и датой сверки; нет данных — строки нет.
+STRINGING = [
+    {"id": "di-sport", "n": "Di Sport, сервисный центр",
+     "d": "Натяжка на станке, можно со своими струнами. Здесь же меняют намотку, ручку и защитную ленту на ободе.",
+     "price": "65 000 сум за натяжку теннисной ракетки",
+     "price_src": "по сайту di-sport.uz на 3 декабря 2026",
+     "addr": "Проспект Амира Темура, 60, рядом с метро «Абдулла Кадыри»", "ll": [41.322445, 69.2824],
+     "hours": "10:00–22:00 ежедневно", "tel": ["+998712358649"],
+     "links": [("https://t.me/DIservise_bot", "Запись в Telegram · @DIservise_bot"),
+               ("https://di-sport.uz/services/16-natyazhka-strun-na-tennisnuyu-raketku", "Онлайн-запись на сайте")]},
+    {"id": "multisport", "n": "Multisport",
+     "d": "Шоурум товаров для тенниса и падела со своим станком для натяжки. Струны можно выбрать на месте.",
+     "addr": "Ялангач, Мирзо-Улугбекский район", "ll": [41.348706, 69.340368],
+     "hours": "10:00–19:00, позвоните за 30 минут до приезда", "tel": ["+998901258770"],
+     "links": [("https://t.me/multisport_uz", "Telegram · @multisport_uz"), ("https://t.me/Multisportuz", "Канал · @Multisportuz")]},
+    {"id": "tennis-for-all", "n": "Tennis for all на «Учкуне»",
+     "d": "Теннисный клуб: кроме тренировок, натягивает ракетки.",
+     "club": "tennis-for-all", "court": "uchqun", "trainer": "anton-podchevarov",
+     "tel": ["+998977412901"],
+     "links": [("https://t.me/tennis_coach_Anton", "Telegram · @tennis_coach_Anton"), ("https://www.instagram.com/tennis_for_all.uz/", "@tennis_for_all.uz")]},
+]
+
+
+def stringing_page(by_id):
+    """Static page /stringing/ (RU): where to restring a racket in Tashkent, with contacts, prices and a map."""
+    url = f"{SITE}stringing/"
+    title = "Где натянуть струны на теннисную ракетку в Ташкенте · Tennis Daily"
+    desc = "Натяжка струн в Ташкенте: адреса, телефоны, часы работы и цены. Мастерские, магазины и клубы на карте."
+    pts, cards = [], []
+    for i, p in enumerate(STRINGING, 1):
+        ll = p.get("ll") or (by_id.get(p.get("court"), {}).get("ll"))
+        rows = []
+        if p.get("price"):
+            rows.append(("Цена", f'{esc(p["price"])} <span class="meta">({esc(p["price_src"])})</span>'))
+        if p.get("court") in by_id:
+            rows.append(("Где", f'<a href="/courts/{p["court"]}/">Корты «{esc(by_id[p["court"]]["ru"])}»</a>'))
+        elif p.get("addr"):
+            rows.append(("Адрес", esc(p["addr"])))
+        if p.get("hours"):
+            rows.append(("Часы", esc(p["hours"])))
+        tels = " · ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
+        tr = next((t for t in TRAINERS if t["id"] == p.get("trainer")), None)
+        if tels:
+            rows.append(("Телефон", tels + (f' (тренер <a href="/trainers/{tr["id"]}/">{esc(tr["n"][0])}</a>)' if tr else "")))
+        if p.get("links"):
+            rows.append(("Связь", " · ".join(link_html(u, n) for u, n in p["links"])))
+        if ll:
+            rows.append(("Карта", f'<a href="https://yandex.ru/maps/?pt={ll[1]},{ll[0]}&z=17&l=map" rel="noopener">Яндекс Карты</a>'))
+            pts.append({"i": i, "id": p["id"], "n": p["n"], "ll": ll})
+        name = f'<a href="/clubs/{p["club"]}/">{esc(p["n"])}</a>' if p.get("club") else esc(p["n"])
+        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
+        cards.append(f'<section class="st" id="{p["id"]}"><h2><span class="st-n">{i}</span>{name}</h2><p>{esc(p["d"])}</p><dl>{dl}</dl></section>')
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Где натянуть струны в Ташкенте", "url": url,
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": p["n"]} for i, p in enumerate(STRINGING, 1)]}
+    folder = ROOT / "stringing"
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+<style>.st{{border-top:1px solid var(--line,#e5e2da);padding:20px 0 4px}}.st h2{{display:flex;align-items:center;gap:12px;margin:0 0 8px}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-n,.st-pin{{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--court,#1f5c3f);color:#fff;font:600 15px/1 'Golos Text',sans-serif}}.st-pin{{position:absolute;margin:-15px 0 0 -15px;border:2px solid #fff;box-shadow:0 1px 4px #0005;text-decoration:none;transition:transform .15s}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"'))}
+<h1>Где натянуть струны</h1>
+<p class="lead">Мастерские, магазины и клубы Ташкента, где перетягивают теннисные ракетки.</p>
+<div class="map st-map" id="map" role="img" aria-label="Где натянуть струны: места на карте"></div>
+{"".join(cards)}
+<p class="note">Знаете ещё мастера или изменилась цена? Напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+{FOOT}
+</main>
+<script>
+window.initMap = () => {{
+  const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
+  const map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.31, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
+  const b = new g.LatLngBounds();
+  P.forEach(p => {{
+    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.textContent = p.i; a.title = p.n; a.setAttribute('aria-label', p.n);
+    const pos = new g.LatLng(...p.ll), ov = new g.OverlayView(); b.extend(pos);
+    ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
+    ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
+    ov.onRemove = () => a.remove(); ov.setMap(map);
+  }});
+  if (P.length > 1) map.fitBounds(b, 56);
+}};
+const sc = document.createElement('script');
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+</script>
 </body>
 </html>
 """, encoding="utf-8")
@@ -1066,6 +1160,7 @@ for k in CLUBS:
     club_page(k, by_id)
 clubs_landing(by_id)
 sitemap_page(by_id)
+stringing_page(by_id)
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
 out = ROOT / "courts.json"
