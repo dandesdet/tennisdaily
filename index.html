@@ -634,8 +634,6 @@ a.vplay{display:block}
 .cfind-x{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background .15s}
 .cfind-x:hover{background:var(--soft);color:var(--ink)}
 .cfind-x[hidden],.cfind-tok[hidden]{display:none}
-.cfind-share{position:relative}
-.cfind-share.done::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);padding:8px 12px;border-radius:8px;background:var(--ink);color:#fff;font:500 14px/1 var(--body);white-space:nowrap;pointer-events:none}
 .csort{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .csort button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--pill);corner-shape:squircle;background:none;color:var(--ink);font:500 15px/1 var(--body);cursor:pointer;transition:background .15s,border-color .15s}
 .csort button:hover{border-color:var(--ink)}
@@ -1604,7 +1602,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       </ul>
     </details>
     <div class="cfind" id="cfind">
-      <div class="cfind-bar" id="cfindBar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="cfind-tok" id="cfindTok" hidden></button><input type="search" id="csearch" autocomplete="off" enterkeyhint="search" aria-label="Поиск корта" aria-controls="cfilt" aria-expanded="false"><button type="button" class="cfind-x cfind-share" id="cfindShare" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v7h12v-7"/></svg></button><button type="button" class="cfind-x" id="cfindX" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="cfind-bar" id="cfindBar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="cfind-tok" id="cfindTok" hidden></button><input type="search" id="csearch" autocomplete="off" enterkeyhint="search" aria-label="Поиск корта" aria-controls="cfilt" aria-expanded="false"><button type="button" class="cfind-x cfind-share" id="cfindShare" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"/></svg></button><button type="button" class="cfind-x" id="cfindX" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="cfilt" id="cfilt" role="group" aria-label="Фильтры кортов" hidden></div>
     </div>
     <div class="csort" id="csort" role="group"></div>
@@ -2307,13 +2305,10 @@ function syncCourtUrl() {
   put('q', v); put('f', CF !== 'all' && CF); put('sort', CSORT);
   if (u.href !== location.href) history.replaceState(history.state, '', u);
 }
-async function shareCourtSearch() {
+// Same share dialog as posts and court cards.
+function shareCourtSearch() {
   const u = new URL(location.href); u.searchParams.delete('court'); u.hash = 'courts';
-  const btn = document.getElementById('cfindShare');
-  if (navigator.share && matchMedia('(hover:none)').matches) { try { await navigator.share({url: u.href}); } catch (e) {} return; }
-  try { await navigator.clipboard.writeText(u.href); } catch (e) { prompt(L_('Ссылка на поиск', 'Qidiruv havolasi', 'Search link'), u.href); return; }
-  btn.dataset.tip = L_('Ссылка скопирована', 'Havola nusxalandi', 'Link copied');
-  btn.classList.add('done'); clearTimeout(btn.t); btn.t = setTimeout(() => btn.classList.remove('done'), 1800);
+  openShare(u.href, L_('Теннисные корты Ташкента', 'Toshkent tennis kortlari', 'Tennis courts in Tashkent'), document.getElementById('cfindShare'));
 }
 // Адрес: если в названиях и ориентирах ничего нет, ищем место в OpenStreetMap и показываем корты в 3 км от него.
 const geoCache = {};
