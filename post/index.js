@@ -76,7 +76,6 @@ window.tennisDailyPostPreviews = new Set([
   "post-tml-shuffle-2026",
   "post-tml-winter-doubles-2026",
   "post-tulyaganova-school-nov-3",
-  "post-turin-indoor-court-nov-2",
   "post-uchqun-doubles-nov-15",
   "post-uchqun-doubles-nov-15-results",
   "post-uchqun-doubles-nov-8",

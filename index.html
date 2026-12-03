@@ -265,7 +265,6 @@ a.via:hover{color:var(--court)}
 .news{grid-auto-rows:auto}
 .nw{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:16px;padding:40px 0 0;align-content:start}
 .nw>div:not(.post-media){align-self:start}
-img[src*="courts/turin"]{object-position:50% 0}
 .nph.none{background:var(--soft) url(img/ball.png) center/56px no-repeat}
 .nph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-img);corner-shape:squircle;background:var(--soft)}
 .nw .ic{width:56px;height:56px;border-radius:var(--r-inner);corner-shape:squircle;display:grid;place-items:center}
@@ -1524,13 +1523,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
         </div>
       <div class="news-source"><span data-ru>Источник: </span><span data-uz>Manba: </span><span data-en>Source: </span><a href="https://t.me/tashkent_masters_league/8641" target="_blank" rel="noopener">Tashkent Masters League</a></div>
     </article>
-    <article class="nw" id="post-turin-indoor-court-nov-2" data-d="2026-11-02">
-      <img class="nph" src="img/turin_news.webp" alt="" loading="lazy">
-      <div><time class="post-date" datetime="2026-11-02" data-ru>2 ноября</time><time class="post-date" datetime="2026-11-02" data-uz>2-noyabr</time><time class="post-date" datetime="2026-11-02" data-en>2 November</time><h3 data-ru>Новый крытый корт: Туринский политех</h3><h3 data-uz>Yangi yopiq kort: Turin politexnikasi</h3><h3 data-en>New indoor court: Turin Polytechnic</h3>
-        <p data-ru>Малая кольцевая, 17. Раздевалки, душ, яркий свет. Группы для взрослых — Пн, Ср, Пт в 19:00 и 20:00, только по записи.</p><p data-uz>Kichik halqa yo‘li, 17. Kiyinish xonalari, dush. Kattalar guruhlari — Du, Ch, Ju 19:00 va 20:00.</p><p data-en>Kichik Halqa Yo‘li, 17. Changing rooms, showers, bright lights. Adult groups Mon, Wed, Fri at 19:00 and 20:00, by sign-up only.</p>
-        </div>
-      <div class="news-source"><span data-ru>Источник: </span><span data-uz>Manba: </span><span data-en>Source: </span><a href="https://t.me/c/2173137943/13596" target="_blank" rel="noopener">Tennis plus</a></div>
-    </article>
     <article class="nw" id="post-yoshlik-entry-fee-nov-1" data-d="2026-11-01">
       <img class="nph" src="img/yoshlik_news.webp" alt="" loading="lazy">
       <div><time class="post-date" datetime="2026-11-01" data-ru>1 ноября</time><time class="post-date" datetime="2026-11-01" data-uz>1-noyabr</time><time class="post-date" datetime="2026-11-01" data-en>1 November</time><h3 data-ru>Ёшлик: 50 000 сум за вход</h3><h3 data-uz>Yoshlik: kirish uchun 50 000 so‘m</h3><h3 data-en>Yoshlik: 50,000 sum entry fee</h3>
@@ -1893,7 +1885,6 @@ const COURTS = [
    pT:{xi:['200 000 сум в час. Зал занят на весь зимний сезон.', 'Soatiga 200 000 so‘m. Zal butun qishki mavsumga band.', '200,000 sum per hour. Booked for the whole winter season.'],
        co:['170 000 сум в час.', 'Soatiga 170 000 so‘m.', '170,000 sum per hour.'],
        src:['Данные администратора на 18 ноября 2026', 'Administrator ma’lumoti, 2026-yil 18-noyabr', 'Administrator’s figures as of 18 November 2026']}},
-  {id:'turin', ru:'Туринский политех', en:"Turin Polytechnic", stEn:"new", dEn:"Kichik Halqa Yo‘li, 17. Indoor court, changing rooms and showers. Tennis Plus training only: the court can’t be booked.", uz:'Turin politexnikasi', st:'new', stRu:'новый', stUz:'yangi', since:'2026-11-02', ll:[41.350545,69.222192], dRu:'Малая кольцевая, 17. Крытый корт, раздевалки и душ. Только тренировки Tennis Plus: корт не забронировать.', dUz:'Kichik halqa yo‘li, 17. Yopiq kort, dush. Faqat Tennis Plus mashg‘ulotlari: kortni bron qilib bo‘lmaydi.', access:['Только тренировки Tennis Plus, аренды корта нет.','Faqat Tennis Plus mashg‘ulotlari, kort ijarasi yo‘q.','Tennis Plus training only; no court rental.'], bk:[{u:'https://t.me/tennisplusss', k:'training', t:'@tennisplusss'}, {u:'https://www.instagram.com/tennis_plus_clubuz/', k:'ig', t:'@tennis_plus_clubuz'}], t:[["h", "i",'img/courts/turin-indoor-restored.webp',['Реконструкция по фото','Surat asosida tiklangan tasvir','Reconstruction from a photo']]]},
   {id:'tennisplus-yunusabad', ru:'Tennis Plus Юнусабад', en:"Tennis Plus Yunusabad", stEn:"new", dEn:"Yunusobod, 17th quarter, 96. A hard court under an unheated air dome, so it is cool in winter. Tennis Plus groups for children and adults, by sign-up.", uz:'Tennis Plus Yunusobod', st:'new', stRu:'новый', stUz:'yangi', since:'2026-11-27', counts:{hd:1}, ll:[41.3656,69.3112], dRu:'Юнусабад, 17-й квартал, 96. Хардовый корт под надувным куполом без отопления — зимой прохладно. Группы Tennis Plus для детей и взрослых, по записи.', dUz:'Yunusobod, 17-mavze, 96-uy. Isitilmaydigan havo gumbazi ostidagi hard kort — qishda salqin. Tennis Plus guruhlari bolalar va kattalar uchun, yozilish orqali.', h:'06:00–23:00', access:['Забронируйте корт в боте и позвоните Акмалю: он откроет корт к вашему приезду. Утром можно начать и раньше 06:00. Парковка на территории у корта: вечером заезжайте внутрь, днём оставляйте машину у корта.', 'Kortni botda bron qiling va Akmalga qo‘ng‘iroq qiling: u kelishingizga kortni ochib qo‘yadi. Ertalab 06:00 dan oldin ham boshlash mumkin. Avtoturargoh kort yonida, hudud ichida: kechqurun ichkariga kiring, kunduzi mashinani kort yonida qoldiring.', 'Book the court in the bot and call Akmal: he will open the court for your arrival. In the morning you can start before 06:00. Parking on the grounds by the court: in the evening drive in, during the day leave the car by the court.'], am:['changingRooms','shower','toilet','parking'], pT:{hd:['150 000 сум в час.', 'Soatiga 150 000 so‘m.', '150,000 sum per hour.']}, tel:'+998900130140', bk:[{u:'https://t.me/tennis_plusbot', k:'bot', t:'@tennis_plusbot'}, {u:'https://t.me/tennisplusss', k:'training', t:'@tennisplusss'}, {u:'https://www.instagram.com/tennis_plus_clubuz/', k:'ig', t:'@tennis_plus_clubuz'}], t:[['h','d','img/courts/tennisplus-yunusabad.webp']]},
   {id:'yoshlik', ru:'Ёшлик · зимние корты', uz:'Yoshlik · qishki kortlar', en:'Yoshlik · winter courts', short:['Ёшлик · зимние','Yoshlik · qishki','Yoshlik · winter'], counts:{hi:2}, st:'up', since:'2026-11-01', ll:[41.324598,69.306003],
    dRu:'Оккургон, 16 (бывший стадион «Старт»). Два крытых харда — зимние корты. Руководитель — Зайнаб Джалилова, бронь у неё.', dUz:'Oqqo‘rg‘on, 16 (sobiq «Start» stadioni). Ikkita yopiq hard — qishki kortlar. Rahbar — Zaynab Djalilova, bron undan.', dEn:'Okkurgon St, 16 (former Start stadium). Two indoor hard courts, the winter courts. Run by Zaynab Djalilova; book with her.',
@@ -2217,7 +2208,7 @@ const Q_DIST = {
   yak: 'Яккасарайский район Яккасарай Yakkasaroy tumani Yakkasaray district',
   bek: 'Бектемирский район Бектемир Bektemir tumani Bektemir district'
 };
-const COURT_DIST = {turin: 'al', 'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
+const COURT_DIST = {'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
   yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', cska: 'mu', umid: 'mu', 'center-court': 'mu',
   msu: 'mir', 'transport-university': 'mir', lokomotiv: 'mir',
   pakhtakor: 'sh', hadra: 'sh', ipakchi: 'sh', ajou: 'ya', 'ace-club': 'ya', 'olympic-village': 'ya',
@@ -2982,7 +2973,7 @@ const SOURCES = [
 const CLUBS = [
   {id:'tennis-plus', n:'Tennis Plus', logo:'img/clubs/tennis-plus.webp', bg:'#fff',
    d:['Аренда кортов, магазин, тренеры. Групповые и индивидуальные тренировки для всех возрастов.', 'Kort ijarasi, do‘kon, murabbiylar. Barcha yoshdagilar uchun guruh va yakka mashg‘ulotlar.', 'Court rental, a shop and coaches. Group and private training for all ages.'],
-   courts:['turin', 'tennisplus-yunusabad', 'msu', 'ajou'],
+   courts:['tennisplus-yunusabad', 'msu', 'ajou'],
    links:[['https://t.me/tennis_plusbot', 'bot', '@tennis_plusbot'], ['https://t.me/tennisplusclub', 'tg', '@tennisplusclub'], ['https://www.instagram.com/tennis_plus_clubuz/', 'ig', '@tennis_plus_clubuz']],
    src:'Telegram @tennisplusclub'},
   {id:'wiut-tennis', n:'WIUT Tennis Club', logo:'img/clubs/wiut-tennis.webp', bg:'#fff',
