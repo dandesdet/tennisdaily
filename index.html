@@ -58,7 +58,7 @@ img{display:block;max-width:100%}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,17,.35);border-radius:8px;corner-shape:squircle}
 
 /* верх */
-.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"date weather langs";align-items:center;gap:16px;padding:20px 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs";align-items:center;gap:16px;padding:20px 0}
 .date{grid-area:date;font-weight:500;color:var(--muted)}
 .date-short{display:none}
 .top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
@@ -70,7 +70,6 @@ img{display:block;max-width:100%}
 
 .head{position:sticky;top:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax -1px);transition:transform .25s ease}
 .head.away{transform:translateY(-100%)}
-@media (max-width:900px){.head.slim .weather{display:none}}   /* телефон: выезжающая шапка без прогноза */
 .section-nav{display:flex;gap:4px;border-block:1px solid var(--line);overflow-x:auto}
 .section-nav a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border-radius:var(--r-small);corner-shape:squircle;font-weight:600;text-decoration:none;white-space:nowrap}
 .section-nav a:hover{color:var(--court);background:var(--court-soft)}
@@ -78,26 +77,8 @@ img{display:block;max-width:100%}
 @media (max-width:520px){
   .section-nav a{flex:1 0 auto;padding:0 12px}
 }
-.weather{grid-area:weather;justify-self:center;width:100%;max-width:470px;min-width:0}
-.weather-status{margin:0;font-size:13px;color:var(--muted);text-align:center}
-.weather-window{overflow-x:auto;scrollbar-width:thin}
-.weather-window:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
-.weather-days{display:grid;grid-template-columns:repeat(7,minmax(36px,1fr));gap:2px;list-style:none;margin:0;padding:0}
-.weather-day{display:grid;justify-items:center;gap:3px;padding:4px 2px;border-radius:var(--r-small);corner-shape:squircle;font-variant-numeric:tabular-nums}
-.weather-icon{font-size:24px;line-height:1.15}
-.weather-reading{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:12px;line-height:1.25}
-.weather-reading time{color:var(--muted)}
-.weather-reading b{font-size:13px}
-.weather [hidden]{display:none}
-@media (max-width:460px){
-  .weather-reading{display:grid;justify-items:center;gap:1px}
-}
-@media (max-width:1160px) and (min-width:901px){
-  .date-long{display:none}
-  .date-short{display:inline}
-}
 @media (max-width:900px){
-  .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "weather weather";gap:8px 12px;padding:12px 0}
+  .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs";gap:8px 12px;padding:12px 0}
 }
 @media (max-width:420px){
   .date-long{display:none}
@@ -812,15 +793,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 <div class="head" id="head">
 <div class="top">
   <div class="date" id="today"></div>
-  <aside class="weather" aria-labelledby="weather-title">
-    <h2 class="post-share-label" id="weather-title"><span data-ru>Погода в Ташкенте</span><span data-uz>Toshkentda ob-havo</span><span data-en>Tashkent weather</span></h2>
-    <div class="weather-window" role="group" aria-labelledby="weather-title" tabindex="0" hidden>
-      <ol class="weather-days"></ol>
-    </div>
-    <p class="weather-status" role="status">
-      <span data-ru>Прогноз загружается…</span><span data-uz>Prognoz yuklanmoqda…</span><span data-en>Loading forecast…</span>
-    </p>
-  </aside>
   <div class="top-r"><button type="button" class="ss-open" id="ssOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="post-share-label"><span data-ru>Поиск по сайту</span><span data-uz>Saytdan qidirish</span><span data-en>Search the site</span></span></button>
   <div class="langs" role="group" aria-label="Язык"><button type="button" data-set="uz" aria-pressed="true">UZ</button><button type="button" data-set="ru" aria-pressed="false">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div></div>
 <script>
@@ -870,7 +842,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 })();
 </script>
 
-<script src="scripts/weather.js" defer></script>
 <script src="scripts/typo.js" defer></script>
 
 <header class="mast">
@@ -1673,7 +1644,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · © 2026 tennisdaily.uz</p>
-    <p><span data-ru>Прогноз погоды</span><span data-uz>Ob-havo prognozi</span><span data-en>Weather forecast</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
+    <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
 </footer>
 </div>
 
@@ -2131,24 +2102,34 @@ const isSurfaceFilter = filter => filter !== 'all' && filter !== '24h' && filter
 const courtTypeKey = (surface, kind) => surface + (kind || '');
 // Покрытие и тип площадки из поиска («дутики», «грунт в зале») сужают варианты так же, как кнопка фильтра.
 const qKinds = q => q && (q.S.size || q.K.size);
-const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kind]) =>
+const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kind], i, all) =>
+  (filter !== 'now' || typeOpenNow(c, all[i])) &&
   (!isSurfaceFilter(filter) || filter === surface || filter === courtTypeKey(surface, kind)) &&
   (!qKinds(q) || ((!q.S.size || q.S.has(surface)) && (!q.K.size || q.K.has(kind)))));
 const courtPhoto = c => (!isSurfaceFilter(CF) && !qKinds(CQ) && c.img) || courtTypes(c).find(([, , img]) => img)?.[2];
 // Open right now by Tashkent time: any court type whose hours cover this minute (closures, days off and winter clay included).
+// Дождь или снег в Ташкенте сейчас (Open-Meteo): корты на улице в «Открыто сейчас» не показываем.
+let WET = false;
+fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&timezone=Asia%2FTashkent')
+  .then(r => r.json()).then(d => {
+    const {precipitation: p, weather_code: w} = d.current || {};
+    WET = p > 0 || w >= 51;
+    if (WET && CF === 'now') renderCourts();
+  }).catch(() => {});
+function typeOpenNow(c, v) {
+  const t = new Date(Date.now() + 5 * 3600e3), now = t.getUTCHours() * 60 + t.getUTCMinutes();
+  if (v && v[1] === 'o' && WET) return false;
+  if (v && (c.full || []).includes(v[0] + (v[1] || ''))) return false;   // type booked for the season
+  const {closed, text} = courtHours(c, v);
+  const m = !closed && (text || '').match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
+  if (!m) return false;
+  const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+  return b > a ? now >= a && now < b : now >= a || now < b;
+}
 function openNow(c) {
   if (c.st === 'off') return false;
-  const t = new Date(Date.now() + 5 * 3600e3), now = t.getUTCHours() * 60 + t.getUTCMinutes();
-  if ((c.offDays || []).includes(t.getUTCDay())) return false;
-  const variants = (c.t && c.t.length) ? c.t : [null];
-  return variants.some(v => {
-    if (v && (c.full || []).includes(v[0] + (v[1] || ''))) return false;   // type booked for the season
-    const {closed, text} = courtHours(c, v);
-    const m = !closed && (text || '').match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
-    if (!m) return false;
-    const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
-    return b > a ? now >= a && now < b : now >= a || now < b;
-  });
+  if ((c.offDays || []).includes(new Date(Date.now() + 5 * 3600e3).getUTCDay())) return false;
+  return ((c.t && c.t.length) ? c.t : [null]).some(v => typeOpenNow(c, v));
 }
 const cMatch = (c, filter = CF) => qMatch(c) && (
   filter === 'now' ? openNow(c) :
