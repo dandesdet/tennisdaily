@@ -2127,6 +2127,7 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&cur
     const {precipitation: p, weather_code: w} = d.current || {};
     WET = p > 0 || w >= 51;
     if (WET && CF === 'now') renderCourts();
+    if (WET && courtDialog.open) courtDialog.refreshHours?.();
   }).catch(() => {});
 function typeOpenNow(c, v) {
   const t = new Date(Date.now() + 5 * 3600e3), now = t.getUTCHours() * 60 + t.getUTCMinutes();
@@ -2626,9 +2627,9 @@ function openCourtDetails(court, startImage) {
     <div><h3>${L_('Бронь и контакты', 'Bron va aloqa', 'Booking and contacts')}</h3>${bookHtml(court)}</div>${court.schools?.length ? `
     <div><h3>${L_('Школы и тренировки', 'Maktablar va mashg‘ulotlar', 'Schools and coaching')}</h3>${schoolsHtml(court)}</div>` : ''}
     ${hasLL(court) ? `<div><h3>${L_('Локация', 'Joylashuv', 'Location')}</h3>${locHtml(court)}</div>` : ''}`;
-  gallery?.addEventListener('slide', e => {
-    info.querySelector('.court-hours').innerHTML = hoursBoard(court, variants[e.detail], typeLabel(variants[e.detail]));
-  });
+  let shown = 0;
+  courtDialog.refreshHours = () => { const box = info.querySelector('.court-hours'); if (box) box.innerHTML = hoursBoard(court, variants[shown], typeLabel(variants[shown])); };
+  gallery?.addEventListener('slide', e => { shown = e.detail; courtDialog.refreshHours(); });
   courtMiniMap?.remove(); courtMiniMap = null;
   courtDialogBody.replaceChildren(media, info);
   courtDialog.showModal();
