@@ -1121,7 +1121,11 @@ def search_index(all_courts):
         img = re.search(r'<img\b(?![^>]*class="a")[^>]*\bsrc="((?!av/)[^"]+)"', body)
         if t[0]:
             posts.append({"id": pid, "d": d.group(1), "n": t, "img": absu(img.group(1)) if img else ""})
-    (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
+              "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
+              "k": "струны струна натяжка натянуть перетянуть перетяжка ракетка ракетки стрингинг намотка tor tortish raketka string strings restring stringing racket "
+                   + " ".join(x["n"] for x in STRINGING)}]
+    (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts, "pages": pages}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 courts, seen = [], set()

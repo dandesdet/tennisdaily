@@ -44,9 +44,9 @@
   const load = () => DATA || (DATA = fetch('/search.json').then(r => r.json()).then(d => {
     const hay = (...t) => qWords(t.flat().filter(Boolean).join(' ')).map(qFold);
     INDEX = [...d.courts.map(x => ({g: 0, x, h: hay(x.n, x.k)})), ...d.clubs.map(x => ({g: 1, x, h: hay(x.n, x.s)})),
-      ...d.coaches.map(x => ({g: 2, x, h: hay(x.n, x.s, x.k)})), ...d.posts.map(x => ({g: 3, x, h: hay(x.n)}))];
+      ...d.coaches.map(x => ({g: 2, x, h: hay(x.n, x.s, x.k)})), ...d.posts.map(x => ({g: 3, x, h: hay(x.n)})), ...(d.pages || []).map(x => ({g: 4, x, h: hay(x.n, x.s, x.k)}))];
   }).catch(() => { DATA = null; }));
-  const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts']];
+  const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts'], ['Страницы', 'Sahifalar', 'Pages']];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const date = d => { const n = +d.slice(8), m = +d.slice(5, 7) - 1, y = d.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + d.slice(0, 4); return T(`${n} ${MON[0][m]}`, `${n}-${MON[1][m]}`, `${n} ${MON[2][m]}`) + y; };
   const pic = src => src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<i></i>';
@@ -56,7 +56,7 @@
       const here = document.getElementById(x.id) && location.pathname === '/';
       return `<a href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}>${pic(x.img)}<span><b>${esc(name(x.n))}</b><small>${date(x.d)}</small></span></a>`;
     }
-    const href = ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
+    const href = g === 4 ? x.url : ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
     return `<a href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}>${pic(x.img)}<span><b>${esc(name(x.n))}</b><small>${esc(name(x.s))}</small></span></a>`;
   }
   function run() {
