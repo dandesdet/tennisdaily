@@ -966,7 +966,7 @@ def sitemap_page(by_id):
     desc = "Все страницы Tennis Daily: разделы, теннисные корты, клубы, тренеры и публикации."
     link = lambda href, text: f'<li><a href="{href}">{esc(text)}</a></li>'
     groups = [
-        ("Разделы", [("/", "Главная"), ("/#soon", "Турниры"), ("/#results", "Результаты"), ("/#news", "Новости"), ("/?archive", "Архив"), ("/stringing/", "Где натянуть струны")]),
+        ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
         ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS]),
