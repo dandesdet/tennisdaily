@@ -38,7 +38,7 @@ GMAPS_KEY = re.search(r"const GMAPS_KEY = '([^']+)'", html)[1]   # domain-restri
 
 SURF = {"c": "грунт", "h": "хард", "k": "ковер", "x": ""}
 KIND = {"o": "на улице", "r": "под навесом", "i": "в зале", "d": "под куполом"}
-BK = {"playon": "PlayOn", "playsport": "PlaySport", "tg": "Telegram", "site": "Сайт", "ig": "Instagram",
+BK = {"playon": "PlayOn", "playsport": "PlaySport", "tg": "Telegram", "site": "Сайт", "resort": "Сайт санатория", "ig": "Instagram",
       "training": "Запись на тренировки", "photos": "Фото кортов"}
 DAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"]
 SCHEMA_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
