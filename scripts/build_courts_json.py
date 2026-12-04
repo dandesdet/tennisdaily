@@ -479,7 +479,7 @@ def landing_page(all_courts):
 <body>
 <main>
 {TOP.replace("{NAV}", "")}
-<h1>Теннисные корты Ташкента</h1>
+<h1>Корты Ташкента</h1>
 <p class="lead">Где поиграть в теннис в Ташкенте: {places} — часы работы, цены, телефоны и ссылки на бронь. Все корты на одной карте — на <a href="/#courts">главной Tennis Daily</a>, там же фильтр «Открыто сейчас».</p>
 </div>
 <div class="cmap-wrap"><div class="map" id="map"></div><button type="button" class="me-btn" id="me-btn"></button></div>
@@ -780,7 +780,7 @@ def trainers_landing(trainers, by_id):
 <body>
 <main>
 {TOP.replace("{NAV}", NAV_T)}
-<h1>Тренеры по теннису в Ташкенте</h1>
+<h1>{esc("Тренеры в Ташкенте")}</h1>
 <p class="lead">На каких кортах занимаются и как записаться.</p>
 <ul class="grid">{"".join(items)}</ul>
 <p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>
@@ -913,7 +913,7 @@ def clubs_landing(by_id):
 <body>
 <main>
 {TOP.replace("{NAV}", NAV_C)}
-<h1>Теннисные клубы Ташкента</h1>
+<h1>Клубы Ташкента</h1>
 <p class="lead">На каких кортах тренируют и как записаться.</p>
 <ul class="grid">{"".join(items)}</ul>
 <p class="note">Ваш клуб? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим.</p>
@@ -1031,7 +1031,7 @@ def fergana_page():
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
-<h1>{esc("Тренеры по теннису в Фергане")}</h1>
+<h1>{esc("Тренеры в Фергане")}</h1>
 <p class="lead">{esc("Кого тренируют и как записаться.")}</p>
 {"".join(cards)}
 <p><a href="/trainers/">Тренеры в Ташкенте</a></p>
