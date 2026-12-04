@@ -735,7 +735,8 @@ def trainer_page(t, by_id):
             ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0.3)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
-    title = f"{name} — тренер по теннису в Ташкенте · Tennis Daily"
+    city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", "Все тренеры")
+    title = f"{name} — тренер по теннису в {city} · Tennis Daily"
     rows = []
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
     # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
@@ -772,10 +773,10 @@ def trainer_page(t, by_id):
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{esc(name)}</h1>
 <p class="lead">{esc(desc)}</p>
-<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, Ташкент">
+<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{' style="max-width:412px"' if t.get("small_photo") else ""}>
 <dl>{dl}</dl>
 {reviews_html(t)}
-<p><a href="/trainers/">Все тренеры</a></p>
+<p><a href="{back}">{back_t}</a></p>
 <p class="note">Данные о тренерах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 {FOOT}
 </main>
@@ -964,7 +965,7 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}courts/cemetery/", f"{SITE}sitemap/"]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}courts/cemetery/", f"{SITE}sitemap/"] + [f"{SITE}trainers/{t['id']}/" for t in FERGANA]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -996,7 +997,7 @@ def sitemap_page(by_id):
         ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны"), ("/courts/cemetery/", "Кладбище кортов")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
-        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")]),
+        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")] + [(f"/trainers/{t['id']}/", t["n"]) for t in FERGANA]),
     ]
     blocks = "".join(f'<section class="sm"><h2>{h}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
     posts = "".join(f'<li><a href="/post/{pid}/">{esc(t)}</a> <span class="meta">{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}</span></li>'
@@ -1040,8 +1041,8 @@ def fergana_page():
         if t.get("links"):
             rows.append(("Связь", " · ".join(link_html(u, n) for u, n in t["links"])))
         dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
-        cards.append(f'<section class="fg" id="{t["id"]}"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана">'
-                     f'<h2>{esc(t["n"])}</h2><p>{esc(t["d"])}</p><dl>{dl}</dl></section>')
+        cards.append(f'<section class="fg" id="{t["id"]}"><a href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана"></a>'
+                     f'<h2><a href="/trainers/{t["id"]}/">{esc(t["n"])}</a></h2><p>{esc(t["d"])}</p><dl>{dl}</dl></section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Фергане", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Person", "name": t["n"], "jobTitle": "Тренер по теннису",
                                "telephone": (t.get("tel") or [None])[0], "sameAs": [u for u, _ in t.get("links", [])]}}
@@ -1340,6 +1341,10 @@ clubs_landing(by_id)
 sitemap_page(by_id)
 stringing_page(by_id)
 fergana_page()
+for t in FERGANA:  # своя страница у каждого тренера Ферганы, как у тренеров Ташкента
+    trainer_page({"id": t["id"], "n": [t["n"]], "d": [t["d"]], "photo": t["photo"], "tel": t.get("tel"),
+                  "links": [(u, "", n) for u, n in t.get("links", [])],
+                  "city": ("Фергане", "Фергана", "/trainers/fergana/", "Тренеры в Фергане"), "small_photo": True}, by_id)
 cemetery_page()
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
