@@ -1058,19 +1058,20 @@ def stringing_page(by_id):
             bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
             rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
                                           f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
-            pts.append({"i": i, "id": p["id"], "n": p["n"], "ll": ll})
         club = next((k for k in CLUBS if k["id"] == p.get("club")), None)
         logo, bg = (club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
+        if ll:
+            pts.append({"id": p["id"], "n": p["n"], "ll": ll, "logo": "/" + logo, "bg": bg})
         name = f'<a href="/clubs/{p["club"]}/">{esc(p["n"])}</a>' if p.get("club") else esc(p["n"])
         dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
-        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"><span class="st-n">{i}</span></span><h2>{name}</h2></header><p>{p["d"] if "<a " in p["d"] else esc(p["d"])}</p><dl>{dl}</dl></section>')
+        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"></span><h2>{name}</h2></header><p>{p["d"] if "<a " in p["d"] else esc(p["d"])}</p><dl>{dl}</dl></section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Где натянуть струны в Ташкенте", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "name": p["n"]} for i, p in enumerate(STRINGING, 1)]}
     folder = ROOT / "stringing"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
-<style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st-logo .st-n{{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;font-size:13px;border:2px solid #fff}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-n,.st-pin{{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--court,#1f5c3f);color:#fff;font:600 15px/1 'Golos Text',sans-serif}}.st-pin{{position:absolute;margin:-15px 0 0 -15px;border:2px solid #fff;box-shadow:0 1px 4px #0005;text-decoration:none;transition:transform .15s}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
+<style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-pin{{position:absolute;display:block;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;corner-shape:squircle;border:2px solid #fff;box-shadow:0 1px 4px #0005;overflow:hidden;transition:transform .15s}}.st-pin img{{display:block;width:100%;height:100%;object-fit:contain}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
 </head>
 <body>
 <main class="narrow">
@@ -1089,7 +1090,7 @@ window.initMap = () => {{
     disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
   const b = new g.LatLngBounds();
   P.forEach(p => {{
-    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.textContent = p.i; a.title = p.n; a.setAttribute('aria-label', p.n);
+    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); a.title = p.n; a.setAttribute('aria-label', p.n);
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView(); b.extend(pos);
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
     ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
