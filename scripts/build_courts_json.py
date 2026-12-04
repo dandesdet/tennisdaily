@@ -996,7 +996,7 @@ def sitemap_page(by_id):
 # Где натянуть струны: отдельная страница /stringing/, на главную не выносится.
 # Цену публикуем только с первоисточником и датой сверки; нет данных — строки нет.
 STRINGING = [
-    {"id": "di-sport", "n": "Di Sport, сервисный центр",
+    {"id": "di-sport", "n": "Di Sport, сервисный центр", "logo": "img/stringing/di-sport.webp", "bg": "#fff",
      "d": "Натяжка на станке, можно со своими струнами. Здесь же меняют намотку, ручку и защитную ленту на ободе.",
      "price": "65 000 сум за натяжку теннисной ракетки",
      "price_src": "по сайту di-sport.uz на 3 декабря 2026",
@@ -1004,7 +1004,7 @@ STRINGING = [
      "hours": "10:00–22:00 ежедневно", "tel": ["+998712358649"],
      "links": [("https://t.me/DIservise_bot", "Запись в Telegram · @DIservise_bot"),
                ("https://di-sport.uz/services/16-natyazhka-strun-na-tennisnuyu-raketku", "Онлайн-запись на сайте")]},
-    {"id": "multisport", "n": "Multisport",
+    {"id": "multisport", "n": "Multisport", "logo": "img/stringing/multisport.webp",
      "d": "Шоурум товаров для тенниса и падела со своим станком для натяжки. Струны можно выбрать на месте.",
      "addr": "Ялангач, Мирзо-Улугбекский район", "ll": [41.348706, 69.340368],
      "hours": "10:00–19:00, позвоните за 30 минут до приезда", "tel": ["+998901258770"],
@@ -1014,12 +1014,17 @@ STRINGING = [
      "club": "tennis-for-all", "court": "uchqun", "trainer": "anton-podchevarov",
      "tel": ["+998977412901"],
      "links": [("https://t.me/tennis_coach_Anton", "Telegram · @tennis_coach_Anton"), ("https://www.instagram.com/tennis_for_all.uz/", "@tennis_for_all.uz")]},
-    {"id": "amazing", "n": "Amazing Store",
-     "d": "Магазин Tecnifibre: натяжка на станке Tecnifibre X-Cord, струны Tecnifibre на выбор. Стрингер Александр в 2024 году натягивал ракетки игрокам ATP 250 в Алматы.",
+    {"id": "amazing-fidokor", "n": "Amazing Store на Фидокоре", "logo": "img/stringing/amazing.webp",
+     "d": 'Магазин Tecnifibre: натяжка на станке Tecnifibre X-Cord, струны Tecnifibre на выбор. Стрингер Александр в 2024 году натягивал ракетки игрокам ATP 250 в Алматы. После обеда он работает в <a href="#amazing-osiyo">филиале на Осиё</a>.',
      "price": "70 000 сум за перетяжку", "price_src": "по каналу Amazing Store на 20 июня 2026",
-     "spots": [{"n": "Фидокор", "addr": 'Фидокор, 1/1, напротив <a href="/courts/msu/">МГУ</a>', "hours": "стрингер 11:00–13:30", "ll": [41.2992023, 69.2815002]},
-               {"n": "Осиё", "addr": "Осиё, 1А, Юнусабад", "hours": "стрингер 14:00–19:00", "ll": [41.3247843, 69.2973501]}],
-     "tel": ["+998712301153"],
+     "addr_html": 'Фидокор, 1/1, напротив <a href="/courts/msu/">МГУ</a>', "ll": [41.2992023, 69.2815002],
+     "hours": "стрингер 11:00–13:30", "tel": ["+998712301153"],
+     "links": [("https://t.me/AmazingTennis_bot", "Заказ в Telegram · @AmazingTennis_bot"), ("https://t.me/amazingtennisuz", "Канал · @amazingtennisuz")]},
+    {"id": "amazing-osiyo", "n": "Amazing Store на Осиё", "logo": "img/stringing/amazing.webp",
+     "d": 'Второй филиал Amazing Store с тем же стрингером: до обеда он работает <a href="#amazing-fidokor">на Фидокоре</a>.',
+     "price": "70 000 сум за перетяжку", "price_src": "по каналу Amazing Store на 20 июня 2026",
+     "addr": "Осиё, 1А, Юнусабад", "ll": [41.3247843, 69.2973501],
+     "hours": "стрингер 14:00–19:00", "tel": ["+998712301153"],
      "links": [("https://t.me/AmazingTennis_bot", "Заказ в Telegram · @AmazingTennis_bot"), ("https://t.me/amazingtennisuz", "Канал · @amazingtennisuz")]},
 ]
 
@@ -1037,10 +1042,10 @@ def stringing_page(by_id):
             rows.append(("Цена", f'{esc(p["price"])} <span class="meta">({esc(p["price_src"])})</span>'))
         if p.get("court") in by_id:
             rows.append(("Где", f'<a href="/courts/{p["court"]}/">Корты «{esc(by_id[p["court"]]["ru"])}»</a>'))
+        elif p.get("addr_html"):
+            rows.append(("Адрес", p["addr_html"]))
         elif p.get("addr"):
             rows.append(("Адрес", esc(p["addr"])))
-        for sp in p.get("spots", []):
-            rows.append(("Адрес", f'{sp["addr"]}, {esc(sp["hours"])}'))
         if p.get("hours"):
             rows.append(("Часы", esc(p["hours"])))
         tels = " · ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
@@ -1050,21 +1055,22 @@ def stringing_page(by_id):
         if p.get("links"):
             rows.append(("Связь", " · ".join(link_html(u, n) for u, n in p["links"])))
         if ll:
-            rows.append(("Карта", f'<a href="https://yandex.ru/maps/?pt={ll[1]},{ll[0]}&z=17&l=map" rel="noopener">Яндекс Карты</a>'))
+            bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
+            rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
+                                          f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
             pts.append({"i": i, "id": p["id"], "n": p["n"], "ll": ll})
-        if p.get("spots"):
-            rows.append(("Карта", " · ".join(f'<a href="https://yandex.ru/maps/?pt={sp["ll"][1]},{sp["ll"][0]}&z=17&l=map" rel="noopener">{esc(sp["n"])}</a>' for sp in p["spots"])))
-            pts += [{"i": i, "id": p["id"], "n": f'{p["n"]} · {sp["n"]}', "ll": sp["ll"]} for sp in p["spots"]]
+        club = next((k for k in CLUBS if k["id"] == p.get("club")), None)
+        logo, bg = (club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
         name = f'<a href="/clubs/{p["club"]}/">{esc(p["n"])}</a>' if p.get("club") else esc(p["n"])
         dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
-        cards.append(f'<section class="st" id="{p["id"]}"><h2><span class="st-n">{i}</span>{name}</h2><p>{esc(p["d"])}</p><dl>{dl}</dl></section>')
+        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"><span class="st-n">{i}</span></span><h2>{name}</h2></header><p>{p["d"] if "<a " in p["d"] else esc(p["d"])}</p><dl>{dl}</dl></section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Где натянуть струны в Ташкенте", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "name": p["n"]} for i, p in enumerate(STRINGING, 1)]}
     folder = ROOT / "stringing"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
-<style>.st{{border-top:1px solid var(--line,#e5e2da);padding:20px 0 4px}}.st h2{{display:flex;align-items:center;gap:12px;margin:0 0 8px}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-n,.st-pin{{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--court,#1f5c3f);color:#fff;font:600 15px/1 'Golos Text',sans-serif}}.st-pin{{position:absolute;margin:-15px 0 0 -15px;border:2px solid #fff;box-shadow:0 1px 4px #0005;text-decoration:none;transition:transform .15s}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
+<style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st-logo .st-n{{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;font-size:13px;border:2px solid #fff}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-n,.st-pin{{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--court,#1f5c3f);color:#fff;font:600 15px/1 'Golos Text',sans-serif}}.st-pin{{position:absolute;margin:-15px 0 0 -15px;border:2px solid #fff;box-shadow:0 1px 4px #0005;text-decoration:none;transition:transform .15s}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
 </head>
 <body>
 <main class="narrow">
@@ -1181,6 +1187,9 @@ sitemap_page(by_id)
 stringing_page(by_id)
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
+# Stringing places for the location bot (it reads only id, name and coordinates).
+courts += [{"id": f'str-{p["id"]}', "name": {"ru": p["n"], "uz": p["n"], "en": p["n"]}, "lat": p["ll"][0], "lon": p["ll"][1]}
+           for p in STRINGING if p.get("ll")]
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"Wrote {len(courts)} courts to {out.name} and {len(seen)} pages to courts/")

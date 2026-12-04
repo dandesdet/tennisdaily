@@ -239,6 +239,46 @@
    },
    "lat": 41.658372,
    "lon": 69.955048
+  },
+  {
+   "id": "str-di-sport",
+   "name": {
+    "ru": "Di Sport, сервисный центр",
+    "uz": "Di Sport, сервисный центр",
+    "en": "Di Sport, сервисный центр"
+   },
+   "lat": 41.322445,
+   "lon": 69.2824
+  },
+  {
+   "id": "str-multisport",
+   "name": {
+    "ru": "Multisport",
+    "uz": "Multisport",
+    "en": "Multisport"
+   },
+   "lat": 41.348706,
+   "lon": 69.340368
+  },
+  {
+   "id": "str-amazing-fidokor",
+   "name": {
+    "ru": "Amazing Store на Фидокоре",
+    "uz": "Amazing Store на Фидокоре",
+    "en": "Amazing Store на Фидокоре"
+   },
+   "lat": 41.2992023,
+   "lon": 69.2815002
+  },
+  {
+   "id": "str-amazing-osiyo",
+   "name": {
+    "ru": "Amazing Store на Осиё",
+    "uz": "Amazing Store на Осиё",
+    "en": "Amazing Store на Осиё"
+   },
+   "lat": 41.3247843,
+   "lon": 69.2973501
   }
  ]
 }
