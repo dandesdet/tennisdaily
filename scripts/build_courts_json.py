@@ -84,6 +84,7 @@ h1{font:500 clamp(36px,6vw,64px)/1.05 'Literata',Georgia,serif;margin:32px 0 12p
 h2{font:500 clamp(26px,3vw,36px)/1.15 'Literata',Georgia,serif;margin:48px 0 12px}
 h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--ink);text-decoration:none}
 .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:760px}
+.closed{display:inline-block;margin:0 0 16px;padding:8px 16px;border-radius:999px;corner-shape:squircle;background:var(--ink);color:#fff;font-weight:600;font-size:18px}
 .ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-img);background:var(--soft)}
 dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px;margin:20px 0}dt{color:var(--muted)}dd{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--ball);color:var(--ink);font-weight:600;text-decoration:none}
@@ -212,17 +213,34 @@ def photos_of(c):
            ([c["img"]] if c.get("img") and (ROOT / c["img"]).exists() else [])
 
 
-def types_text(c):
+NUM_RU = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
+          "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать",
+          "восемнадцать", "девятнадцать", "двадцать"]
+NOUN_RU = {"c": ("грунт", "грунта", "грунтов"), "h": ("хард", "харда", "хардов"), "k": ("ковер", "ковра", "ковров"),
+           "x": ("корт", "корта", "кортов")}
+
+
+def types_text(c, photo=False):
+    """«Три грунта», «шесть грунтов на улице, два харда и два ковра в зале».
+    Где корты, говорим только когда их несколько видов или фото нет."""
     counts = c.get("counts") or {}
-    seen, out = set(), []
+    seen, groups = set(), {}
     for t in c.get("t", []):
         key = t[0] + (t[1] or "")
         if key in seen:
             continue
         seen.add(key)
-        label = " ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x) or "корт"
         n = counts.get(key)
-        out.append(f"{label}: {n}" if n else label)
+        nouns = NOUN_RU.get(t[0], NOUN_RU["x"])
+        word = (f"{NUM_RU[n] if n <= 20 else n} {ru_plural(n, *nouns)}" if n and n > 1 else nouns[0] if t[0] != "x" or n else "")
+        groups.setdefault(t[1] or "", []).append(word)
+    kinds = [k for k in groups if k]
+    say_kind = len(kinds) > 1 or not photo
+    out = []
+    for k, words in groups.items():
+        words = [w for w in words if w] or ["корт"]
+        part = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " и " + words[-1]
+        out.append(part + (f" {KIND[k]}" if say_kind and k in KIND else ""))
     return ", ".join(out)
 
 
@@ -350,9 +368,12 @@ def court_page(c):
     title = f"Теннисный корт «{name}» в Ташкенте — часы, цены, бронь · Tennis Daily"
     url = f"{SITE}courts/{cid}/"
     rows = []
-    if types_text(c):
-        rows.append(("Корты", types_text(c).capitalize()))
-    if hours_text(c):
+    tt = types_text(c, photo=bool(photos))
+    if tt and tt != "корт":  # одно «Корт» ничего не добавляет
+        rows.append(("Корты", tt[0].upper() + tt[1:]))
+    # Закрытый корт: статус сразу под названием, строка часов его бы повторила
+    closed = c.get("st") == "off"
+    if hours_text(c) and not closed:
         rows.append(("Часы работы", hours_text(c)))
     prices, src = price_lines(c)
     if prices:
@@ -392,8 +413,9 @@ def court_page(c):
         pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото">‹</button>'
                f'<button type="button" class="nav next" aria-label="Следующее фото">›</button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
-        # One photo of the only court type: the caption would repeat the «Корты» row, so it is left out.
-        cap = "" if items[0][1].lower() == types_text(c).lower() else f"<figcaption>{esc(items[0][1])}</figcaption>"
+        # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
+        one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
+        cap = "" if one_type and items[0][1] != "Общий вид" else f"<figcaption>{esc(items[0][1])}</figcaption>"
         pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="Теннисный корт «{esc(name)}», Ташкент">{cap}</figure>'
     else:
         pic = ""
@@ -403,6 +425,7 @@ def court_page(c):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV)}
 <h1>{esc(name)}</h1>
+{f'<p class="closed">{esc((c.get("stRu") or "закрыто").capitalize())}</p>' if closed else ""}
 <p class="lead">{esc(desc)}</p>
 {pic}
 <dl>{dl}</dl>
