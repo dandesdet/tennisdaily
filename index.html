@@ -1903,7 +1903,7 @@ function ytFrame(id, title) {
 </script>
 <script src="post/index.js"></script>
 <script src="/search.js" defer></script>
-<script src="/city.js" defer></script>
+
 <script src="vendor/leaflet.js"></script>
 <script>
 const COURTS = [
@@ -3146,7 +3146,7 @@ const COACHES = [
   {id:'rudolf-avanesov', lang:['ru'], photo:'img/coaches/rudolf-avanesov.webp', n:['Рудольф Аванесов', 'Rudolf Avanesov', 'Rudolf Avanesov'],
    d:['Работает с детьми от 4 до 18 лет и со взрослыми.', '4 yoshdan 18 yoshgacha bolalar va kattalar bilan ishlaydi.', 'Works with children aged 4 to 18 and with adults.'],
    f:['Дети от 4 лет и взрослые', '4 yoshdan bolalar va kattalar', 'Children from 4 and adults'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
-   courts:[], tel:['+998998340043'],
+   courts:['yunusabad'], tel:['+998998340043'],
    links:[['https://www.instagram.com/tennis_tashkent/', 'ig', '@tennis_tashkent']]}
 ];
 // Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
@@ -3194,7 +3194,7 @@ function renderCoaches() {
       <img src="${c.photo}" alt="" width="960" height="720" loading="lazy" decoding="async">
       <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
         <div class="coach-meta">${meta.join('')}</div>
-        ${courts.length ? `<p class="club-courts coach-where">${L_('Корты', 'Kortlar', 'Courts')}: ${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}</div></article>`;
+        ${courts.length ? `<p class="club-courts coach-where">${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}</div></article>`;
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }

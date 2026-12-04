@@ -343,7 +343,7 @@ NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/#soon">Т�
 TOP = """<div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><span id="today"></span><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Поиск по сайту</span></button></span></div>
 </div>
-<script src="/search.js" defer></script><script src="/city.js" defer></script>
+<script src="/search.js" defer></script>
 <script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="ds">${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}</span>`}</script>"""
 FOOT = """<footer>
 <div><h4>Главное за день — в Telegram</h4>
@@ -811,9 +811,9 @@ def trainers_landing(trainers, by_id):
     desc = "Тренеры по теннису в Ташкенте: на каких кортах занимаются и как записаться."
     items = []
     for t in trainers:
-        courts = ", ".join(esc(by_id[i].get("ru")) for i in t.get("courts", []) if i in by_id)
+        courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in t.get("courts", []) if i in by_id)
         items.append(f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">'
-                     f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
+                     f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
                               for i, t in enumerate(trainers)]}
@@ -828,7 +828,7 @@ def trainers_landing(trainers, by_id):
 <h1>{esc("Тренеры в Ташкенте")}</h1>
 <p class="lead">На каких кортах занимаются и как записаться.</p>
 <ul class="grid">{"".join(items)}</ul>
-<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>
+{'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 <p class="note">Вы тренер? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
 {FOOT}
 </main>
@@ -944,9 +944,9 @@ def clubs_landing(by_id):
     desc = "Теннисные клубы и школы Ташкента: на каких кортах тренируют и как записаться."
     items = []
     for k in CLUBS:
-        courts = ", ".join(esc(by_id[i].get("ru")) for i in k.get("courts", []) if i in by_id)
+        courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in k.get("courts", []) if i in by_id)
         items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a>{catalog_text(k["id"], k["d"][0])}'
-                     + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
+                     + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
                               for i, k in enumerate(CLUBS)]}
@@ -985,7 +985,7 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}courts/cemetery/", f"{SITE}sitemap/"] + [f"{SITE}trainers/{t['id']}/" for t in FERGANA]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/"] + [f"{SITE}trainers/fergana/"] * bool(FERGANA) + [f"{SITE}courts/cemetery/", f"{SITE}sitemap/"] + [f"{SITE}trainers/{t['id']}/" for t in FERGANA]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -1017,7 +1017,7 @@ def sitemap_page(by_id):
         ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны"), ("/courts/cemetery/", "Кладбище кортов")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
-        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")] + [(f"/trainers/{t['id']}/", t["n"]) for t in FERGANA]),
+        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")] * bool(FERGANA) + [(f"/trainers/{t['id']}/", t["n"]) for t in FERGANA]),
     ]
     blocks = "".join(f'<section class="sm"><h2>{h}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
     posts = "".join(f'<li><a href="/post/{pid}/">{esc(t)}</a> <span class="meta">{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}</span></li>'
@@ -1040,12 +1040,15 @@ def sitemap_page(by_id):
 
 
 # Тренеры за пределами Ташкента: отдельная страница города /trainers/fergana/.
-FERGANA = [
+FERGANA_HIDDEN = [
     {"id": "saida-urinbaeva", "n": "Саида Уринбаева", "photo": "img/coaches/saida-urinbaeva.webp",
      "d": "Тренирует детей с 5 лет и женщин. Тренерский стаж — 14 лет, высшее образование и высшая тренерская категория. Её воспитанники 40 раз выигрывали чемпионаты Узбекистана и становились призёрами, а на международных турнирах Азиатской теннисной федерации (ATF) до 14 лет занимали первые, вторые и третьи места. В сентябре 2026 года пара её учениц 2013 года рождения заняла третье место на Кубке Узбекистана.",
      "tel": ["+998916718799"], "free": "11:00–14:00 и 18:30–21:30",
      "links": [("https://www.instagram.com/saida_tennis_fargona/", "Instagram · @saida_tennis_fargona"), ("https://t.me/+GViUeWQMoJdhNWEy", "Канал в Telegram")]},
 ]
+# Пользователь, 4.12.2026: Фергану (переключатель города и тренеров) прячем, пока там нет хотя бы нескольких кортов.
+# Вернуть: FERGANA = FERGANA_HIDDEN и подключить /city.js в index.html и в шапке TOP.
+FERGANA = []
 
 
 def fergana_page():
@@ -1302,9 +1305,9 @@ def search_index(all_courts):
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
               "k": "струны струна натяжка натянуть перетянуть перетяжка ракетка ракетки стрингинг намотка tor tortish raketka string strings restring stringing racket "
                    + " ".join(x["n"] for x in STRINGING)},
-             {"url": "/trainers/fergana/", "n": ["Тренеры по теннису в Фергане", "Farg‘onadagi tennis murabbiylari", "Tennis coaches in Fergana"],
+             *([{"url": "/trainers/fergana/", "n": ["Тренеры по теннису в Фергане", "Farg‘onadagi tennis murabbiylari", "Tennis coaches in Fergana"],
               "s": ["Фергана", "Farg‘ona", "Fergana"], "img": "/" + FERGANA[0]["photo"],
-              "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)},
+              "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)}] if FERGANA else []),
              {"url": "/courts/cemetery/", "n": ["Кладбище кортов", "Kortlar qabristoni", "Court graveyard"],
               "s": ["Снесённые и закрытые корты", "Buzilgan va yopilgan kortlar", "Demolished and closed courts"], "img": "/img/og-site.jpg",
               "k": "кладбище снесли снос снесённые закрыли закрытые бывшие корты buzildi qabriston demolished closed graveyard "
@@ -1351,7 +1354,8 @@ for k in CLUBS:
 clubs_landing(by_id)
 sitemap_page(by_id)
 stringing_page(by_id)
-fergana_page()
+if FERGANA:
+    fergana_page()
 for t in FERGANA:  # своя страница у каждого тренера Ферганы, как у тренеров Ташкента
     trainer_page({"id": t["id"], "n": [t["n"]], "d": [t["d"]], "photo": t["photo"], "tel": t.get("tel"), "free": t.get("free"),
                   "links": [(u, "", n) for u, n in t.get("links", [])],
