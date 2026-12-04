@@ -59,7 +59,7 @@ img{display:block;max-width:100%}
 
 /* верх */
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"date nav langs";align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.date{grid-area:date;font-weight:500;color:var(--muted)}
+.date{grid-area:date;font-weight:500;color:var(--muted);white-space:nowrap}
 .date-short{display:none}
 .top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
 .langs{display:flex;gap:4px}
@@ -77,7 +77,7 @@ img{display:block;max-width:100%}
 @media (max-width:520px){
   .section-nav a{flex:1 0 auto;padding:0 12px}
 }
-@media (max-width:1280px){
+@media (max-width:1380px){
   .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "nav nav";gap:8px 12px;padding:12px 0 6px}
   .section-nav{padding-top:6px;border-top:1px solid var(--line)}
 }
@@ -1872,6 +1872,7 @@ function ytFrame(id, title) {
 </script>
 <script src="post/index.js"></script>
 <script src="/search.js" defer></script>
+<script src="/city.js" defer></script>
 <script src="vendor/leaflet.js"></script>
 <script>
 const COURTS = [
