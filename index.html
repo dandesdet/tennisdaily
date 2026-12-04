@@ -784,6 +784,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 :is(.ev,.res) h3 a{color:inherit;text-decoration:none}
 :is(.ev,.res) h3 a:hover{color:var(--court)}
 .ph-link{display:block}
+/* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
+:root{--visited:#6E8379}
 </style>
 </head>
 <body>
