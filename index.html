@@ -3057,7 +3057,11 @@ const CLUBS = [
    d:['Теннис и падел для взрослых и детей: индивидуальные и групповые занятия, турниры.', 'Kattalar va bolalar uchun tennis va padel: yakka va guruh mashg‘ulotlari, turnirlar.', 'Tennis and padel for adults and children: private and group sessions, tournaments.'],
    courts:['dinamo'], tel:'+998974033883',
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']],
-   src:'Instagram @universaltennisuz'}
+   src:'Instagram @universaltennisuz'},
+  {id:'smart-tennis', n:'Smart Tennis School', logo:'img/clubs/smart-tennis.webp', bg:'#02966f',
+   d:['Школа для юниоров и взрослых любителей. Учат по методике Международной федерации тенниса (Play and Stay): технику подбирают под игрока, а не под эталон. Первое занятие бесплатно.', 'Yoshlar va havaskor kattalar uchun maktab. Xalqaro tennis federatsiyasi uslubi (Play and Stay) bo‘yicha o‘qitishadi: texnika andozaga emas, o‘yinchiga moslanadi. Birinchi mashg‘ulot bepul.', 'A school for juniors and adult amateurs. Teaches by the International Tennis Federation method (Play and Stay): technique is fitted to the player, not to a template. The first session is free.'],
+   courts:[],
+   links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]}
 ];
 function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
@@ -3117,12 +3121,12 @@ function drawClubMap(el, tries = 0) {
 const COACHES = [
   {id:'lyubov-smirnova', lang:['ru', 'en'], photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Организатор турниров Tennis Family.', 'Tennis Family turnirlari tashkilotchisi.', 'Organizer of Tennis Family tournaments.'],
-   f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'],
+   f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'], fmt:['private'],
    courts:['yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']]},
   {id:'abbos-sadykov', lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    d:['Работает с игроками любого уровня. Победитель и призёр республиканских и международных юниорских турниров, высшее профильное образование.', 'Har qanday darajadagi o‘yinchilar bilan ishlaydi. Respublika va xalqaro yoshlar turnirlari g‘olibi va sovrindori, oliy mutaxassislik ma’lumoti bor.', 'Works with players of any level. Winner and medallist of national and international junior tournaments, with a university degree in the field.'],
-   for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'],
+   for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'], fmt:['private', 'sparring'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998907570407', '+998974033883'],
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
   {id:'temur-muratov', lang:['en', 'ru', 'uz'], photo:'img/coaches/temur-muratov.webp', n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
@@ -3138,13 +3142,18 @@ const COACHES = [
    d:['25 лет тренерского стажа. Энергичные занятия, на которых детям интересно учиться теннису.', 'Murabbiylik tajribasi 25 yil. Bolalar tennisni qiziqib o‘rganadigan g‘ayratli mashg‘ulotlar.', '25 years of coaching. Energetic lessons that keep children keen to learn tennis.'],
    f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], fmt:['private', 'group'], y:'25', club:'tennis-for-all',
    courts:['uchqun'], tel:['+998977412901'],
-   links:[['https://t.me/tennis_coach_Anton', 'tg', '@tennis_coach_Anton']]}
+   links:[['https://t.me/tennis_coach_Anton', 'tg', '@tennis_coach_Anton']]},
+  {id:'rudolf-avanesov', lang:['ru'], photo:'img/coaches/rudolf-avanesov.webp', n:['Рудольф Аванесов', 'Rudolf Avanesov', 'Rudolf Avanesov'],
+   d:['Работает с детьми от 4 до 18 лет и со взрослыми.', '4 yoshdan 18 yoshgacha bolalar va kattalar bilan ishlaydi.', 'Works with children aged 4 to 18 and with adults.'],
+   f:['Дети от 4 лет и взрослые', '4 yoshdan bolalar va kattalar', 'Children from 4 and adults'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
+   courts:[], tel:['+998998340043'],
+   links:[['https://www.instagram.com/tennis_tashkent/', 'ig', '@tennis_tashkent']]}
 ];
 // Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
 const COACH_TAGS = [
   ['lang', 'en', 'На английском', 'Ingliz tilida', 'In English'], ['lang', 'uz', 'На узбекском', 'O‘zbek tilida', 'In Uzbek'], ['lang', 'ru', 'На русском', 'Rus tilida', 'In Russian'],
   ['for', 'women', 'Для женщин', 'Ayollar uchun', 'For women'], ['for', 'men', 'Для мужчин', 'Erkaklar uchun', 'For men'], ['for', 'kids', 'Для детей', 'Bolalar uchun', 'For kids'],
-  ['fmt', 'group', 'Группы', 'Guruhlar', 'Groups'], ['fmt', 'private', 'Индивидуально', 'Yakka', 'Private']];
+  ['fmt', 'group', 'Группы', 'Guruhlar', 'Groups'], ['fmt', 'private', 'Индивидуально', 'Yakka', 'Private'], ['fmt', 'sparring', 'Спарринг', 'Sparring', 'Sparring']];
 const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
 const coachF = new Set();
 const coachMatch = (c, sel = coachF) => ['lang', 'for', 'fmt'].every(g => {
