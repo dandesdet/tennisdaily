@@ -1072,23 +1072,23 @@ def fergana_page():
 # найденное самостоятельно — со ссылкой на источник и датой.
 CEMETERY = [
     ("Снесены в Ташкенте", [
-        {"id": "aviasozlar", "n": "Авиасозлар (стадион Лисунова)", "meta": "7 кортов · снесён в 2024 году",
+        {"id": "aviasozlar", "n": "Авиасозлар (стадион Лисунова)", "meta": "Снесён в 2024 году · 7 кортов",
          "where": "Яшнабадский район, напротив Дворца авиастроителей.",
          "d": "Пять открытых и два крытых корта. В мае 2023 года комплекс продали почти за 31 млрд сумов. В сентябре против сноса выступили Федерация тенниса, теннисистка Ирода Туляганова и жители района, но в январе 2024 года площадку обнесли забором под снос.",
          "src": [("https://www.gazeta.uz/ru/2023/09/15/tennis/", "Gazeta.uz, 15 сентября 2023"), ("https://t.me/tennisaddicts/4021", "Tennis addicts, 2 января 2024")]},
-        {"id": "matonat", "n": "Матонат (Буревестник)", "meta": "4 корта · снесены в 2026 году",
+        {"id": "matonat", "n": "Матонат (Буревестник)", "meta": "Снесены в 2026 году · 4 корта",
          "where": "Юнусабад, массив Киёт, 88.",
          "d": "Корты с первого по четвёртый снесли под реконструкцию. Остались четыре грунта на улице и два корта в зале.",
          "src": [("https://t.me/tashkent_masters_league/4910", "Tashkent Masters League, 3 февраля 2026")]},
-        {"id": "jar", "n": "JAR (Жар)", "meta": "1 корт · снесён в 2026 году",
+        {"id": "jar", "n": "JAR (Жар)", "meta": "Снесён в 2026 году · 1 корт",
          "where": "Проспект Беруни, 3, рядом с Чорсу.",
          "d": "Снесли летний корт на улице, остался крытый зал."},
     ]),
     ("Снесены в регионах", [
-        {"id": "jizzakh", "n": "Джизак", "meta": "2 стадиона · снесены до 2023 года",
+        {"id": "jizzakh", "n": "Джизак", "meta": "Снесены до 2023 года · 2 стадиона",
          "d": "",
          "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
-        {"id": "termez", "n": "Термез", "meta": "1 стадион · снесён до 2023 года",
+        {"id": "termez", "n": "Термез", "meta": "Снесён до 2023 года · 1 стадион",
          "d": "Стадион международного уровня: на нём проходили международные турниры.",
          "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
     ]),
@@ -1118,7 +1118,7 @@ def cemetery_page():
     folder = ROOT / "courts" / "cemetery"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") + f"""
-<style>.cm{{margin:0 0 32px;max-width:680px}}.cm h3{{margin:0 0 4px}}.cm p{{margin:0}}.cm .cm-meta{{color:var(--muted);margin-bottom:8px}}.cm .note{{margin-top:8px}}main h2{{margin:48px 0 20px}}</style>
+<style>.cm{{margin:0 0 32px;max-width:680px}}.cm h3{{margin:0 0 4px}}.cm p{{margin:0}}.cm .cm-meta{{color:var(--ink);font-weight:600;margin-bottom:8px}}.cm .note{{margin-top:8px}}main h2{{margin:48px 0 20px}}</style>
 </head>
 <body>
 <main class="narrow">
