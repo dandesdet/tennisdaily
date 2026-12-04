@@ -946,7 +946,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
         <p class="note" data-ru>Организатор отменил турнир из-за резкого похолодания. До отмены записались 10 игроков из 24.</p><p class="note" data-uz>Tashkilotchi keskin sovuq tufayli turnirni bekor qildi. Bekor qilinguncha 24 tadan 10 o‘yinchi yozilgan edi.</p><p class="note" data-en>The organizer cancelled the tournament because of a sharp cold snap. 10 of 24 players had signed up.</p>
       </div>
     </article>
-    <article class="ev" id="post-meridian-doubles-dec-5" data-d="2026-12-05" data-start="2026-12-05T16:00" data-end="2026-12-05T22:00" data-registration-until="2026-12-03T20:00" data-checked="2026-12-03T11:33">
+    <article class="ev" id="post-meridian-doubles-dec-5" data-d="2026-12-05" data-start="2026-12-05T16:00" data-end="2026-12-05T22:00" data-checked="2026-12-04T11:00">
       <div class="ph"><a class="ph-link" href="https://playon.uz/tournaments/cmx1gyrmh00h301oi3drmf5vn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/courts/meridian.webp" alt="Корты Меридиан"></a><div class="when"><small data-ru>сб</small><small data-uz>sh</small><small data-en>Sat</small><b>5</b><small data-ru>дек</small><small data-uz>dek</small><small data-en>Dec</small></div></div>
       <div class="bd">
         <span class="via"><img src="av/mirzaev.webp" alt=""><span data-ru>Абдукарим Мирзаев</span><span data-uz>Abdukarim Mirzayev</span><span data-en>Abdukarim Mirzaev</span></span>
@@ -956,8 +956,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
           <div class="lbl"><span data-ru>Пары</span><span data-uz>Juftlar</span><span data-en>Pairs</span><span data-ru>11 из 12</span><span data-uz>12 tadan 11</span><span data-en>11 of 12</span></div>
           <div class="bar" aria-hidden="true"><i class="in" style="width:92%"></i></div>
         </div>
-        <p class="note" data-ru>4 группы по 3 пары, потом плей-офф, сет до 6. Во взнос входят корт, мячи и ужин. Состав подтверждает организатор, заявки готовых пар в приоритете. Запись до 3 декабря, 20:00.</p><p class="note" data-uz>3 juftdan 4 guruh, keyin pley-off, set 6 gacha. Badalga kort, to‘plar va kechki ovqat kiradi. Tarkibni tashkilotchi tasdiqlaydi, tayyor juftlar arizalari ustuvor. Yozilish 3-dekabr, 20:00 gacha.</p><p class="note" data-en>4 groups of 3 pairs, then playoffs, one set to 6. The fee covers court, balls and dinner. The organizer confirms entries; ready-made pairs have priority. Sign-up closes 3 December, 20:00.</p>
-        <div class="spots-row"><span class="spots open"><span data-ru>Осталось 1 место для пары</span><span data-uz>1 juftga joy bor</span><span data-en>1 pair spot left</span></span><a class="dm" href="https://t.me/Abdukarim_87" target="_blank" rel="noopener"><span data-ru>или напишите организатору · Абдукарим</span><span data-uz>yoki tashkilotchiga yozing · Abdukarim</span><span data-en>or message the organizer · Abdukarim</span></a><span class="chk" data-ru>сверено с PlayOn 3 декабря в 11:33</span><span class="chk" data-uz>PlayOn bilan 3-dekabr 11:33 da tekshirildi</span><span class="chk" data-en>checked on PlayOn on 3 December at 11:33</span></div>
+        <p class="note" data-ru>4 группы по 3 пары, потом плей-офф, сет до 6. Во взнос входят корт, мячи и ужин. Состав подтверждает организатор, заявки готовых пар в приоритете.</p><p class="note" data-uz>3 juftdan 4 guruh, keyin pley-off, set 6 gacha. Badalga kort, to‘plar va kechki ovqat kiradi. Tarkibni tashkilotchi tasdiqlaydi, tayyor juftlar arizalari ustuvor.</p><p class="note" data-en>4 groups of 3 pairs, then playoffs, one set to 6. The fee covers court, balls and dinner. The organizer confirms entries; ready-made pairs have priority.</p>
+        <div class="spots-row"><span class="spots open"><span data-ru>Осталось 1 место для пары</span><span data-uz>1 juftga joy bor</span><span data-en>1 pair spot left</span></span><a class="dm" href="https://t.me/Abdukarim_87" target="_blank" rel="noopener"><span data-ru>или напишите организатору · Абдукарим</span><span data-uz>yoki tashkilotchiga yozing · Abdukarim</span><span data-en>or message the organizer · Abdukarim</span></a><span class="chk" data-ru>сверено с PlayOn 4 декабря в 11:00</span><span class="chk" data-uz>PlayOn bilan 4-dekabr 11:00 da tekshirildi</span><span class="chk" data-en>checked on PlayOn on 4 December at 11:00</span></div>
         <p class="ct"><a class="cta" data-registration-action href="https://playon.uz/tournaments/cmx1gyrmh00h301oi3drmf5vn" target="_blank" rel="noopener"><span data-ru>Подать заявку</span><span data-uz>Ariza berish</span><span data-en>Apply</span></a></p>
       </div>
     </article>
@@ -3420,18 +3420,18 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
     const now = Date.now();
     document.querySelectorAll('#soon article[data-start]').forEach(a => {
       const st = Date.parse(a.dataset.start + ':00+05:00'), en = Date.parse(a.dataset.end + ':00+05:00');
-      // запись закрылась (срок data-registration-until или начало) — места и кнопку записи не показываем;
-      // ссылка на турнир остаётся в заголовке и на фото
-      if (!a.dataset.closed && (now >= st || now >= Date.parse(a.dataset.registrationUntil + ':00+05:00'))) {
+      // турнир начался — места и кнопку записи не показываем; ссылка на турнир остаётся в заголовке и на фото
+      // запись закрылась до начала: мест и резерва нет — карточку не показываем
+      if (now < st && now >= Date.parse(a.dataset.registrationUntil + ':00+05:00')) { a.remove(); return; }
+      if (!a.dataset.closed && now >= st) {
         a.dataset.closed = '1';
         a.querySelectorAll('[data-registration-action], .cta, .dm, .fill, .spots, .chk').forEach(e => e.remove());
         a.querySelectorAll('.spots-row, .ct').forEach(e => { if (!e.children.length) e.remove(); });
       }
       if (now < st) {
-        // счётчик мест старше суток после data-checked не показываем
+        // сверка старше суток: полоска остаётся, у строки сверки появляется оговорка
         if (!a.dataset.closed && !a.dataset.stale && now >= Date.parse(a.dataset.checked + ':00+05:00') + 864e5) {
           a.dataset.stale = '1';
-          a.querySelectorAll('.fill, .spots').forEach(e => e.remove());
           const pre = {ru: 'Число мест могло измениться: ', uz: 'Joylar soni o‘zgargan bo‘lishi mumkin: ', en: 'Spot count may have changed: '};
           a.querySelectorAll('.chk').forEach(c => { const l = ['ru', 'uz', 'en'].find(k => c.hasAttribute('data-' + k)); if (l) c.textContent = pre[l] + c.textContent; });
         }

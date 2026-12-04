@@ -261,6 +261,16 @@
    "lon": 69.340368
   },
   {
+   "id": "str-itek",
+   "name": {
+    "ru": "ITEK tennis club",
+    "uz": "ITEK tennis club",
+    "en": "ITEK tennis club"
+   },
+   "lat": 41.324598,
+   "lon": 69.306003
+  },
+  {
    "id": "str-amazing-fidokor",
    "name": {
     "ru": "Amazing Store на Фидокоре",
