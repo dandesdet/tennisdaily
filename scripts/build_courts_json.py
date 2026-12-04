@@ -516,6 +516,7 @@ def landing_page(all_courts):
 <p>Онлайн-бронь со свободным временем: <a href="https://playon.uz/korty-tashkent" rel="noopener">PlayOn</a> и <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" rel="noopener">PlaySport</a> (Пахтакор), а также боты <a href="https://t.me/tennis_plusbot" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" rel="noopener">@ace_club_courts_bot</a>. В остальных клубах бронь по телефону — номера в списке ниже.</p>
 <h2>Все корты</h2>
 <ul class="grid">{"".join(items)}</ul>
+<p><a href="/courts/cemetery/">Кладбище кортов</a>: какие корты снесли или закрыли</p>
 <p class="note">Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 {FOOT}
 </main>
@@ -963,7 +964,7 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}sitemap/"]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}courts/cemetery/", f"{SITE}sitemap/"]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -992,7 +993,7 @@ def sitemap_page(by_id):
     desc = "Все страницы Tennis Daily: разделы, теннисные корты, клубы, тренеры и публикации."
     link = lambda href, text: f'<li><a href="{href}">{esc(text)}</a></li>'
     groups = [
-        ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны")]),
+        ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны"), ("/courts/cemetery/", "Кладбище кортов")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
         ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")]),
@@ -1059,6 +1060,73 @@ def fergana_page():
 {"".join(cards)}
 <p><a href="/trainers/">Тренеры в Ташкенте</a></p>
 <p class="note">Вы тренер в Фергане? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+# Кладбище кортов: снесённые и закрытые корты, /courts/cemetery/. Данные пользователя — без источника,
+# найденное самостоятельно — со ссылкой на источник и датой.
+CEMETERY = [
+    ("Снесены в Ташкенте", [
+        {"id": "aviasozlar", "n": "Авиасозлар (стадион Лисунова)", "meta": "7 кортов · снесён в 2024 году",
+         "where": "Яшнабадский район, напротив Дворца авиастроителей.",
+         "d": "Пять открытых и два крытых корта. В мае 2023 года комплекс продали почти за 31 млрд сумов. В сентябре против сноса выступили Федерация тенниса, теннисистка Ирода Туляганова и жители района, но в январе 2024 года площадку обнесли забором под снос.",
+         "src": [("https://www.gazeta.uz/ru/2023/09/15/tennis/", "Gazeta.uz, 15 сентября 2023"), ("https://t.me/tennisaddicts/4021", "Tennis addicts, 2 января 2024")]},
+        {"id": "matonat", "n": "Матонат (Буревестник)", "meta": "4 корта · снесены в 2026 году",
+         "where": "Юнусабад, массив Киёт, 88.",
+         "d": "Корты с первого по четвёртый снесли под реконструкцию. Остались четыре грунта на улице и два корта в зале.",
+         "src": [("https://t.me/tashkent_masters_league/4910", "Tashkent Masters League, 3 февраля 2026")]},
+        {"id": "jar", "n": "JAR (Жар)", "meta": "1 корт · снесён в 2026 году",
+         "where": "Проспект Беруни, 3, рядом с Чорсу.",
+         "d": "Снесли летний корт на улице, остался крытый зал."},
+    ]),
+    ("Снесены в регионах", [
+        {"id": "jizzakh", "n": "Джизак", "meta": "2 стадиона · снесены до 2023 года",
+         "d": "",
+         "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
+        {"id": "termez", "n": "Термез", "meta": "1 стадион · снесён до 2023 года",
+         "d": "Стадион международного уровня: на нём проходили международные турниры.",
+         "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
+    ]),
+    ("Не работают", [
+        {"id": "krasnitsky", "n": "Стадион им. Красницкого (Водник)", "href": "/courts/krasnitsky/",
+         "where": "Бектемир.", "d": ""},
+    ]),
+]
+
+
+def cemetery_page():
+    """Static page /courts/cemetery/ (RU): demolished and closed courts."""
+    url = f"{SITE}courts/cemetery/"
+    title = "Снесённые и закрытые теннисные корты Узбекистана · Tennis Daily"
+    desc = "Кладбище кортов: какие теннисные корты в Ташкенте и регионах снесли или закрыли и когда."
+    secs = []
+    for h, items in CEMETERY:
+        cards = []
+        for x in items:
+            name = f'<a href="{x["href"]}">{esc(x["n"])}</a>' if x.get("href") else esc(x["n"])
+            src = " · ".join(f'<a href="{esc(u)}" rel="noopener">{esc(t)}</a>' for u, t in x.get("src", []))
+            cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
+                         + (f'<p class="cm-meta">{esc(x["meta"])}</p>' if x.get("meta") else "")
+                         + (f'<p>{esc(t)}</p>' if (t := " ".join(y for y in [x.get("where", ""), x["d"]] if y)) else "")
+                         + (f'<p class="note">Источник: {src}</p>' if src else "") + "</section>")
+        secs.append(f"<h2>{esc(h)}</h2>" + "".join(cards))
+    folder = ROOT / "courts" / "cemetery"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") + f"""
+<style>.cm{{margin:0 0 32px;max-width:680px}}.cm h3{{margin:0 0 4px}}.cm p{{margin:0}}.cm .cm-meta{{color:var(--muted);margin-bottom:8px}}.cm .note{{margin-top:8px}}main h2{{margin:48px 0 20px}}</style>
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV)}
+<h1>{esc("Кладбище кортов Узбекистана")}</h1>
+<p class="lead">{esc("С 2024 года в Ташкенте снесли 12 кортов, о которых мы знаем. В сентябре 2023 года Федерация тенниса насчитала больше 20 снесённых кортов в столице за несколько лет.")}</p>
+{"".join(secs)}
+<p class="note">Знаете о снесённом или закрытом корте? Напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p><a href="/courts/">Корты, где можно играть</a></p>
 {FOOT}
 </main>
 </body>
@@ -1224,7 +1292,11 @@ def search_index(all_courts):
                    + " ".join(x["n"] for x in STRINGING)},
              {"url": "/trainers/fergana/", "n": ["Тренеры по теннису в Фергане", "Farg‘onadagi tennis murabbiylari", "Tennis coaches in Fergana"],
               "s": ["Фергана", "Farg‘ona", "Fergana"], "img": "/" + FERGANA[0]["photo"],
-              "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)}]
+              "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)},
+             {"url": "/courts/cemetery/", "n": ["Кладбище кортов", "Kortlar qabristoni", "Court graveyard"],
+              "s": ["Снесённые и закрытые корты", "Buzilgan va yopilgan kortlar", "Demolished and closed courts"], "img": "/img/og-site.jpg",
+              "k": "кладбище снесли снос снесённые закрыли закрытые бывшие корты buzildi qabriston demolished closed graveyard "
+                   + " ".join(x["n"] for _, xs in CEMETERY for x in xs)}]
     (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts, "pages": pages}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -1268,6 +1340,7 @@ clubs_landing(by_id)
 sitemap_page(by_id)
 stringing_page(by_id)
 fergana_page()
+cemetery_page()
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
 # Stringing places for the location bot (it reads only id, name and coordinates).
