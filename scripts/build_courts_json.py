@@ -785,6 +785,22 @@ def trainer_page(t, by_id):
 """, encoding="utf-8")
 
 
+# Каталоги показывают только главное — первую фразу описания; детали на странице тренера или клуба.
+# Где первая фраза слабая, задаём свою; пустая строка — описания в каталоге нет.
+CATALOG_SHORT = {
+    "abbos-sadykov": "Призёр республиканских и международных юниорских турниров, работает с игроками любого уровня.",
+    "sardor-madrakhimov": "Учит с нуля до уверенной игры, больше 7 лет опыта.",
+    "crown": "Тренирует Олег Ким, занятия на нескольких площадках города.",
+    "smash": "",
+    "saida-urinbaeva": "Тренирует детей с 5 лет и женщин. Стаж 14 лет, высшая тренерская категория.",
+}
+
+
+def catalog_text(i, d):
+    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«])", d)[0]
+    return f"<p>{esc(t)}</p>" if t else ""
+
+
 def trainers_landing(trainers, by_id):
     url = f"{SITE}trainers/"
     title = "Тренеры по теннису в Ташкенте · Tennis Daily"
@@ -793,7 +809,7 @@ def trainers_landing(trainers, by_id):
     for t in trainers:
         courts = ", ".join(esc(by_id[i].get("ru")) for i in t.get("courts", []) if i in by_id)
         items.append(f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">'
-                     f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(t["d"][0])}</p>' + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
+                     f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
                               for i, t in enumerate(trainers)]}
@@ -925,7 +941,7 @@ def clubs_landing(by_id):
     items = []
     for k in CLUBS:
         courts = ", ".join(esc(by_id[i].get("ru")) for i in k.get("courts", []) if i in by_id)
-        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a><p>{esc(k["d"][0])}</p>'
+        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a>{catalog_text(k["id"], k["d"][0])}'
                      + (f'<p class="meta">Корты: {courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
@@ -1033,16 +1049,8 @@ def fergana_page():
     url = f"{SITE}trainers/fergana/"
     title = "Тренеры по теннису в Фергане · Tennis Daily"
     desc = "Тренеры по теннису в Фергане: кого тренируют и как записаться."
-    cards = []
-    for t in FERGANA:
-        rows = []
-        if t.get("tel"):
-            rows.append(("Телефон", " · ".join(f'<a href="tel:{x}">{fmt_tel(x)}</a>' for x in t["tel"])))
-        if t.get("links"):
-            rows.append(("Связь", " · ".join(link_html(u, n) for u, n in t["links"])))
-        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
-        cards.append(f'<section class="fg" id="{t["id"]}"><a href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана"></a>'
-                     f'<h2><a href="/trainers/{t["id"]}/">{esc(t["n"])}</a></h2><p>{esc(t["d"])}</p><dl>{dl}</dl></section>')
+    cards = [f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана" loading="lazy">'
+             f'<h3>{esc(t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in FERGANA]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Фергане", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Person", "name": t["n"], "jobTitle": "Тренер по теннису",
                                "telephone": (t.get("tel") or [None])[0], "sameAs": [u for u, _ in t.get("links", [])]}}
@@ -1051,14 +1059,13 @@ def fergana_page():
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
-<style>.fg{{margin:0 0 40px}}.fg .ph{{max-width:412px}}.fg h2{{margin:16px 0 8px}}.fg p{{margin:0;max-width:680px}}.fg dl{{margin:12px 0 0}}</style>
 </head>
 <body>
-<main class="narrow">
+<main>
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{esc("Тренеры в Фергане")}</h1>
 <p class="lead">{esc("Кого тренируют и как записаться.")}</p>
-{"".join(cards)}
+<ul class="grid">{"".join(cards)}</ul>
 <p><a href="/trainers/">Тренеры в Ташкенте</a></p>
 <p class="note">Вы тренер в Фергане? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
 {FOOT}
