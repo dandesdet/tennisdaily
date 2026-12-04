@@ -783,6 +783,7 @@ def trainers_landing(trainers, by_id):
 <h1>Тренеры по теннису в Ташкенте</h1>
 <p class="lead">На каких кортах занимаются и как записаться.</p>
 <ul class="grid">{"".join(items)}</ul>
+<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>
 <p class="note">Вы тренер? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
 {FOOT}
 </main>
@@ -939,7 +940,7 @@ TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.s
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}sitemap/"]
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/", f"{SITE}trainers/fergana/", f"{SITE}sitemap/"]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -971,7 +972,7 @@ def sitemap_page(by_id):
         ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны")]),
         ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
         ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
-        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS]),
+        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")]),
     ]
     blocks = "".join(f'<section class="sm"><h2>{h}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
     posts = "".join(f'<li><a href="/post/{pid}/">{esc(t)}</a> <span class="meta">{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}</span></li>'
@@ -986,6 +987,55 @@ def sitemap_page(by_id):
 <h1>Карта сайта</h1>
 {blocks}
 <section class="sm"><h2>Публикации</h2><ul class="sm-posts">{posts}</ul></section>
+{FOOT}
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
+# Тренеры за пределами Ташкента: отдельная страница города /trainers/fergana/.
+FERGANA = [
+    {"id": "saida-urinbaeva", "n": "Саида Уринбаева", "photo": "img/coaches/saida-urinbaeva.webp",
+     "d": "Тренирует детей с 5 лет и женщин. Больше 10 лет её ученики берут призовые места на чемпионате и Кубке Узбекистана. В сентябре 2026 года пара её учениц 2013 года рождения заняла третье место на Кубке Узбекистана.",
+     "tel": ["+998916718799"],
+     "links": [("https://www.instagram.com/saida_tennis_fargona/", "Instagram · @saida_tennis_fargona"), ("https://t.me/+GViUeWQMoJdhNWEy", "Канал в Telegram")]},
+]
+
+
+def fergana_page():
+    """Static page /trainers/fergana/ (RU): tennis coaches in Fergana."""
+    url = f"{SITE}trainers/fergana/"
+    title = "Тренеры по теннису в Фергане · Tennis Daily"
+    desc = "Тренеры по теннису в Фергане: кого тренируют и как записаться."
+    cards = []
+    for t in FERGANA:
+        rows = []
+        if t.get("tel"):
+            rows.append(("Телефон", " · ".join(f'<a href="tel:{x}">{fmt_tel(x)}</a>' for x in t["tel"])))
+        if t.get("links"):
+            rows.append(("Связь", " · ".join(link_html(u, n) for u, n in t["links"])))
+        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
+        cards.append(f'<section class="fg" id="{t["id"]}"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана">'
+                     f'<h2>{esc(t["n"])}</h2><p>{esc(t["d"])}</p><dl>{dl}</dl></section>')
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Фергане", "url": url,
+          "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Person", "name": t["n"], "jobTitle": "Тренер по теннису",
+                               "telephone": (t.get("tel") or [None])[0], "sameAs": [u for u, _ in t.get("links", [])]}}
+                              for i, t in enumerate(FERGANA, 1)]}
+    folder = ROOT / "trainers" / "fergana"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+<style>.fg{{margin:0 0 40px}}.fg .ph{{max-width:412px}}.fg h2{{margin:16px 0 8px}}.fg p{{margin:0;max-width:680px}}.fg dl{{margin:12px 0 0}}</style>
+</head>
+<body>
+<main class="narrow">
+{TOP.replace("{NAV}", NAV_T)}
+<h1>{esc("Тренеры по теннису в Фергане")}</h1>
+<p class="lead">{esc("Кого тренируют и как записаться.")}</p>
+{"".join(cards)}
+<p><a href="/trainers/">Тренеры в Ташкенте</a></p>
+<p class="note">Вы тренер в Фергане? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
 {FOOT}
 </main>
 </body>
@@ -1143,7 +1193,10 @@ def search_index(all_courts):
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
               "k": "струны струна натяжка натянуть перетянуть перетяжка ракетка ракетки стрингинг намотка tor tortish raketka string strings restring stringing racket "
-                   + " ".join(x["n"] for x in STRINGING)}]
+                   + " ".join(x["n"] for x in STRINGING)},
+             {"url": "/trainers/fergana/", "n": ["Тренеры по теннису в Фергане", "Farg‘onadagi tennis murabbiylari", "Tennis coaches in Fergana"],
+              "s": ["Фергана", "Farg‘ona", "Fergana"], "img": "/" + FERGANA[0]["photo"],
+              "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)}]
     (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts, "pages": pages}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -1186,6 +1239,7 @@ for k in CLUBS:
 clubs_landing(by_id)
 sitemap_page(by_id)
 stringing_page(by_id)
+fergana_page()
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
 # Stringing places for the location bot (it reads only id, name and coordinates).
