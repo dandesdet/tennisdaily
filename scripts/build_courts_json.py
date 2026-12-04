@@ -754,6 +754,8 @@ def trainer_page(t, by_id):
     kinds = [KIND_RU[x] for x in who + t.get("fmt", [])]
     if kinds:
         rows.append(("Занятия", ", ".join(kinds).capitalize()))
+    if t.get("free"):
+        rows.append(("Свободное время", esc(t["free"])))
     tels = t.get("tel") or []
     if tels:
         rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
@@ -1041,7 +1043,7 @@ def sitemap_page(by_id):
 FERGANA = [
     {"id": "saida-urinbaeva", "n": "Саида Уринбаева", "photo": "img/coaches/saida-urinbaeva.webp",
      "d": "Тренирует детей с 5 лет и женщин. Тренерский стаж — 14 лет, высшее образование и высшая тренерская категория. Её воспитанники 40 раз выигрывали чемпионаты Узбекистана и становились призёрами, а на международных турнирах Азиатской теннисной федерации (ATF) до 14 лет занимали первые, вторые и третьи места. В сентябре 2026 года пара её учениц 2013 года рождения заняла третье место на Кубке Узбекистана.",
-     "tel": ["+998916718799"],
+     "tel": ["+998916718799"], "free": "11:00–14:00 и 18:30–21:30",
      "links": [("https://www.instagram.com/saida_tennis_fargona/", "Instagram · @saida_tennis_fargona"), ("https://t.me/+GViUeWQMoJdhNWEy", "Канал в Telegram")]},
 ]
 
@@ -1351,7 +1353,7 @@ sitemap_page(by_id)
 stringing_page(by_id)
 fergana_page()
 for t in FERGANA:  # своя страница у каждого тренера Ферганы, как у тренеров Ташкента
-    trainer_page({"id": t["id"], "n": [t["n"]], "d": [t["d"]], "photo": t["photo"], "tel": t.get("tel"),
+    trainer_page({"id": t["id"], "n": [t["n"]], "d": [t["d"]], "photo": t["photo"], "tel": t.get("tel"), "free": t.get("free"),
                   "links": [(u, "", n) for u, n in t.get("links", [])],
                   "city": ("Фергане", "Фергана", "/trainers/fergana/", "Тренеры в Фергане"), "small_photo": True}, by_id)
 cemetery_page()
