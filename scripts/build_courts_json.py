@@ -117,6 +117,13 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
 .rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin-top:6px;color:var(--muted);font-size:14px}
+.rev li.pending>p:first-child,.rev li.pending .meta{opacity:.6}.rev li.pending .note{margin:6px 0 0}
+.rf{margin:16px 0}.rf summary{list-style:none;cursor:pointer;width:max-content}.rf summary::-webkit-details-marker{display:none}.rf[open] summary{display:none}
+.rf-form{display:grid;gap:14px;max-width:560px}.rf-form p{margin:0}.rf-form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.rf-form input:not([type=radio]),.rf-form textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-inner);background:#fff}
+.rf-form input:focus-visible,.rf-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:-1px}.rf-form button{border:0;font:inherit;font-weight:600;cursor:pointer}.rf-form button:disabled{opacity:.5}
+.rf-stars{display:flex;flex-wrap:wrap;gap:6px 16px;border:0;padding:0;margin:0}.rf-stars legend{font-size:14px;color:var(--muted);margin-bottom:6px;padding:0}.rf-stars label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
 .gal{position:relative}.gal figure{margin:0}.gal figure[hidden]{display:none}.gal figcaption{margin-top:8px;color:var(--muted)}
 .gal .nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:var(--ink);font:400 26px/1 'Golos Text',sans-serif;cursor:pointer;box-shadow:0 1px 6px #0003}
 .gal .nav:hover{background:#fff}.gal .prev{left:12px}.gal .next{right:12px}
@@ -726,14 +733,44 @@ def landing_page(all_courts):
 """, encoding="utf-8")
 
 
+# Адрес Cloudflare Worker (worker/reviews.js), который пересылает отзыв редакции в Telegram.
+# Пока пусто — кнопка открывает черновик сообщения в Telegram, как раньше.
+REVIEW_URL = ""
+REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const K='rev:'+f.dataset.coach,day=864e5;
+const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
+const pub=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
+const show=r=>{const li=document.createElement('li');li.className='pending';li.innerHTML='<p></p><p class="meta"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
+li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when,r.rating?'оценка '+r.rating+' из 5':''].filter(Boolean).join(' · ');list().prepend(li)};
+const mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!pub.has(r.text.trim())&&Date.now()-r.at<30*day);
+localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);
+f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');
+d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;
+try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
+const x={name:d.name.trim(),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),at:Date.now()};mine.push(x);localStorage.setItem(K,JSON.stringify(mine));
+show(x);f.reset();f.closest('details').open=false;list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
+
+
 def reviews_html(t):
-    """Reviews block: approved reviews from COACHES[].reviews, plus a Telegram draft to the editors."""
+    """Reviews block: approved reviews from COACHES[].reviews; the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
     items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}{f" · оценка {r['r']} из 5" if r.get("r") else ""}</p></li>' for r in t.get("reviews", []))
-    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2>Занимались у тренера?</h2><p>Расскажите, как прошло.</p>'
-    draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
-    return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
-            '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
+    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2>Занимались у тренера?</h2><p>Расскажите, как прошло.</p>'
+    if not REVIEW_URL:
+        draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
+        return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
+                '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
+    stars = "".join(f'<label><input type="radio" name="rating" value="{i}">{i}</label>' for i in range(1, 6))
+    return (f'{body}<details class="rf"><summary class="btn">Оставить отзыв</summary>'
+            f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
+            '<label>Ваше имя<input name="name" required maxlength="80" autocomplete="name"></label>'
+            '<label>Когда занимались<input name="when" maxlength="80" placeholder="Например, осенью 2026"></label>'
+            f'<fieldset class="rf-stars"><legend>Оценка</legend>{stars}</fieldset>'
+            '<label>Отзыв<textarea name="text" required minlength="10" maxlength="2000" rows="5"></textarea></label>'
+            '<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            '<p><button class="btn" type="submit">Отправить</button></p>'
+            '<p class="note rf-err" hidden>Не получилось отправить. Попробуйте ещё раз чуть позже.</p>'
+            '<p class="note">Отзыв появится на сайте после проверки редакцией.</p></form></details>'
+            f'<script>{REVIEW_JS}</script>')
 
 
 LANG_RU = {"ru": "русский", "uz": "узбекский", "en": "английский"}
