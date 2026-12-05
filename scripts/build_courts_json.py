@@ -112,7 +112,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
-.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
+.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -973,8 +973,7 @@ def club_page(k, by_id):
     courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
-    # тренеры клуба; у клуба-хозяина кортов — ещё и все, кто работает на этих кортах
-    tr = [t for t in TRAINERS if t.get("club") == kid or (k.get("host") and set(t.get("courts", [])) & set(k.get("courts", [])))]
+    tr = club_coaches(k)
     if k.get("tel"):
         rows.append(("Телефон", f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
     links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]
@@ -1007,6 +1006,17 @@ def club_page(k, by_id):
 </body>
 </html>
 """, encoding="utf-8")
+
+
+def club_coaches(k):
+    """Coaches of a club; a club that owns its courts (host) also gets every coach working on them."""
+    return [t for t in TRAINERS if t.get("club") == k["id"] or (k.get("host") and set(t.get("courts", [])) & set(k.get("courts", [])))]
+
+
+def club_chips(k):
+    """Coaches of a club in the /clubs/ catalog: avatar and name, link to the coach page (same as the club cards on the main page)."""
+    tr = club_coaches(k)
+    return ('<p class="coach-chips">' + "".join(f'<a href="/trainers/{t["id"]}/"><img src="/{t["photo"]}" alt="" loading="lazy" width="28" height="28">{esc(t["n"][0])}</a>' for t in tr) + "</p>") if tr else ""
 
 
 def club_trainers(tr):
@@ -1054,7 +1064,7 @@ def clubs_landing(by_id):
     for k in CLUBS:
         courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in k.get("courts", []) if i in by_id)
         items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a>{catalog_text(k["id"], k["d"][0])}'
-                     + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
+                     + (f'<p class="meta">{courts}</p>' if courts else "") + club_chips(k) + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
                               for i, k in enumerate(CLUBS)]}

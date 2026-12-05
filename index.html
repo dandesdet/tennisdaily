@@ -667,6 +667,7 @@ a.vplay{display:block}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
 .club-card .club-copy{display:grid;align-content:start;gap:8px}
+.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
 .club-d{color:var(--muted)}
 .club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
 .club-map.club-map-all{height:440px;margin-bottom:40px}
@@ -3065,18 +3066,24 @@ const CLUBS = [
    d:['Школа для юниоров и взрослых любителей. Учат по методике Международной федерации тенниса (Play and Stay): технику подбирают под игрока, а не под эталон. Первое занятие бесплатно.', 'Yoshlar va havaskor kattalar uchun maktab. Xalqaro tennis federatsiyasi uslubi (Play and Stay) bo‘yicha o‘qitishadi: texnika andozaga emas, o‘yinchiga moslanadi. Birinchi mashg‘ulot bepul.', 'A school for juniors and adult amateurs. Teaches by the International Tennis Federation method (Play and Stay): technique is fitted to the player, not to a template. The first session is free.'],
    courts:[],
    links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]},
-  // host: клуб — хозяин своих кортов, поэтому на его странице карточки всех тренеров, которые на них работают
-  {id:'yunusobod', n:'Yunusobod Sport Complex', logo:'img/clubs/yunusobod.webp', bg:'#2c3c7c', host:true,
+  // host: клуб — хозяин своих кортов, поэтому у него показаны все тренеры, которые на них работают
+  {id:'yunusobod', n:'Спорткомплекс «Юнусабад»', nUz:'«Yunusobod» sport majmuasi', nEn:'Yunusobod Sport Complex', logo:'img/clubs/yunusobod.webp', bg:'#2c3c7c', host:true,
    d:['Один из крупнейших спорткомплексов страны, хозяин кортов у телебашни. Теннисная школа для детей, занятия для начинающих, группы и индивидуальные тренировки; помогают найти спарринг-партнёра.', 'Mamlakatdagi eng yirik sport majmualaridan biri, teleminora yonidagi kortlar egasi. Bolalar uchun tennis maktabi, yangi boshlovchilar uchun mashg‘ulotlar, guruh va yakka mashg‘ulotlar; sparring sherik topishga yordam berishadi.', 'One of the largest sports complexes in the country and the owner of the courts by the TV tower. A tennis school for children, lessons for beginners, group and private training; they help find a sparring partner.'],
    courts:['yunusabad'], tel:'+998712347760',
    links:[['https://yunsc.uz/sport/tennis', 'site', 'yunsc.uz'], ['https://t.me/YunusobodSC', 'tg', '@YunusobodSC'], ['https://www.instagram.com/yunusabad.sc/', 'ig', '@yunusabad.sc']]}
 ];
+const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
+// Тренеры клуба (поле club у тренера; у клуба-хозяина кортов — все, кто на них работает): аватар и имя, ссылка на страницу тренера.
+function clubCoaches(c) {
+  const tr = COACHES.filter(t => t.club === c.id || (c.host && (t.courts || []).some(id => c.courts.includes(id))));
+  return tr.length ? `<p class="coach-chips">${tr.map(t => `<a href="trainers/${t.id}/"><img src="${t.photo}" alt="" loading="lazy" width="28" height="28">${L_(...t.n)}</a>`).join('')}</p>` : '';
+}
 function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
   grid.innerHTML = CLUBS.map(c => `<article class="club-card" id="club-${c.id}">
-      <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.n}" loading="lazy" width="320" height="320"></a>
-      <div class="club-copy"><h3><a href="clubs/${c.id}/">${c.n}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
+      <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${clubName(c)}" loading="lazy" width="320" height="320"></a>
+      <div class="club-copy"><h3><a href="clubs/${c.id}/">${clubName(c)}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p>${clubCoaches(c)}</div></article>`).join('');
   const all = document.getElementById('club-map-all');
   if (all) { all.setAttribute('aria-label', L_('Карта клубов', 'Klublar xaritasi', 'Map of clubs')); clubMapObserver.observe(all); }
 }
@@ -3096,7 +3103,7 @@ function drawClubMap(el, tries = 0) {
   const pin = s => {
     const b = document.createElement('a');
     b.className = 'club-pin'; b.style.background = s.club.bg; b.href = `clubs/${s.club.id}/`;
-    b.title = `${s.club.n} · ${s.name}`; b.setAttribute('aria-label', b.title);
+    b.title = `${clubName(s.club)} · ${s.name}`; b.setAttribute('aria-label', b.title);
     b.innerHTML = `<img src="${s.club.logo}" alt="">`;
     return b;
   };
