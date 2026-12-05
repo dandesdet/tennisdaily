@@ -18,6 +18,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-friday-slice-ajou",
   "post-gap-in-defense-ravshan",
   "post-gayrat-champion-oct-24",
+  "post-greedy-net-ajou-dec-4",
   "post-hadra-update-nov-29",
   "post-hidoyatov-masters-dec-13",
   "post-hidoyatov-masters-dec-27",
