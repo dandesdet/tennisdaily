@@ -864,7 +864,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </header>
 
 <nav class="ticker" aria-label="Коротко">
-  <a href="#soon"><span>●</span><span data-ru>Мужские пары в Меридиане сегодня, сб 5 декабря: 12 пар, сетка готова, старт в 16:00</span><span data-uz>Meridianda erkaklar juftligi bugun, sh 5-dekabr: 12 juft, setka tayyor, boshlanishi 16:00 da</span><span data-en>Men’s doubles at Meridian today, Sat 5 Dec: 12 pairs, draw is set, starts at 16:00</span></a>
   <a href="#soon"><span>●</span><span data-ru>Женские пары в РТШОР, вс 6 декабря, 11:00–16:00: осталось одно место</span><span data-uz>RTSHORda ayollar juftligi, ya 6-dekabr, 11:00–16:00: bitta joy qoldi</span><span data-en>Women’s doubles at the Olympic Reserve School, Sun 6 Dec, 11:00–16:00: one spot left</span></a>
   <a href="#results"><span>●</span><span data-ru>Мастерс в Меридиане, 29 ноября: победил Святослав Ларионов</span><span data-uz>Meridiandagi Masters, 29-noyabr: Svyatoslav Larionov g‘olib</span><span data-en>Masters at Meridian, 29 Nov: Svyatoslav Larionov wins</span></a>
   <a href="#results"><span>●</span><span data-ru>Меридиан, 28 ноября: командный турнир Бойцовского клуба выиграла Admin team</span><span data-uz>Meridian, 28-noyabr: Boytsovskiy klub jamoaviy turnirida Admin team g‘olib</span><span data-en>Meridian, 28 Nov: Admin team wins the Fight Club team tournament</span></a>
@@ -3478,13 +3477,16 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
   t.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
 </script>
 <script>
-// Анонсы по времени (Ташкент): началось — «Уже идёт», запись и метка мест убираются; закончилось — «Завершился, итоги скоро»
+// Анонсы по времени (Ташкент): начавшийся турнир уходит с главной; в архиве и по ссылке на пост — «Уже идёт», потом «Завершился, итоги скоро»
 (() => {
   const L = (ru, uz, en) => `<span data-ru>${ru}</span><span data-uz>${uz}</span><span data-en>${en}</span>`;
+  const q = new URLSearchParams(location.search), arch = q.has('archive'), shared = q.get('post');
   const tick = () => {
     const now = Date.now();
     document.querySelectorAll('#soon article[data-start]').forEach(a => {
       const st = Date.parse(a.dataset.start + ':00+05:00'), en = Date.parse(a.dataset.end + ':00+05:00');
+      // на главной начавшийся турнир не показываем; в архиве и по прямой ссылке на пост он остаётся с меткой
+      if (now >= st && !arch && a.id !== shared) { a.remove(); return; }
       // турнир начался — места и кнопку записи не показываем; ссылка на турнир остаётся в заголовке и на фото
       // запись закрылась до начала: мест и резерва нет — карточку не показываем
       if (now < st && now >= Date.parse(a.dataset.registrationUntil + ':00+05:00')) { a.remove(); return; }
@@ -3512,6 +3514,9 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
       badge.className = 'live' + (done ? ' done' : '');
       badge.innerHTML = done ? L('Завершился — итоги скоро', 'Yakunlandi — natijalar tez orada', 'Finished — results soon') : L('Уже идёт', 'Hozir bo‘lyapti', 'On now');
     });
+    // анонсов не осталось — убираем раздел и ссылки на него
+    const soon = document.getElementById('soon');
+    if (soon && !soon.querySelector('article')) { soon.remove(); document.querySelectorAll('a[href="#soon"]').forEach(l => l.remove()); }
   };
   tick(); setInterval(tick, 60000);
 })();
