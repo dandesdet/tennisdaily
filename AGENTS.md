@@ -41,3 +41,4 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 - If data is missing, leave the line out. Never write that something is missing («Не указано», «Фото пока нет», «Отзывов пока нет»). Every line and word on a page must add to the picture: the lead text does not repeat the rows below it, and two rows do not show the same name.
 - A control or link that does nothing useful must not be on the site. Remove it, or keep it hidden until it has something to show (example: the Tashkent/Fergana switcher stays off until Fergana has at least a few courts).
 - Every regalia or achievement in a coach's description (titles, ranks, ratings, certificates, education) links to its proof: write `[text](url)` in `d`, the build turns it into a link. A claim with no proof found is left out.
+- When a form opens, the caret is already in its first field: focus it on open.

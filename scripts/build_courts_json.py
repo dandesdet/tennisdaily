@@ -743,6 +743,7 @@ const show=r=>{const li=document.createElement('li');li.className='pending';li.i
 li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when,r.rating?'оценка '+r.rating+' из 5':''].filter(Boolean).join(' · ');list().prepend(li)};
 const mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!pub.has(r.text.trim())&&Date.now()-r.at<30*day);
 localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);
+f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');
 d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
