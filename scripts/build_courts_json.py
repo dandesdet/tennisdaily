@@ -119,7 +119,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
-.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
+.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -1033,12 +1033,6 @@ def club_coaches(k):
     return [t for t in TRAINERS if t.get("club") == k["id"] or (k.get("host") and set(t.get("courts", [])) & set(k.get("courts", [])))]
 
 
-def club_chips(k):
-    """Coaches of a club in the /clubs/ catalog: avatar and name, link to the coach page (same as the club cards on the main page)."""
-    tr = club_coaches(k)
-    return ('<p class="coach-chips">' + "".join(f'<a href="/trainers/{t["id"]}/"><img src="/{t["photo"]}" alt="" loading="lazy" width="28" height="28">{esc(t["n"][0])}</a>' for t in tr) + "</p>") if tr else ""
-
-
 def club_trainers(tr):
     """Coach cards at the bottom of a club page: photo, name, short description, link to the coach page."""
     if not tr:
@@ -1085,7 +1079,7 @@ def clubs_landing(by_id):
     for k in CLUBS:
         courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in k.get("courts", []) if i in by_id)
         items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a>{catalog_text(k["id"], k["d"][0])}'
-                     + (f'<p class="meta">{courts}</p>' if courts else "") + club_chips(k) + "</li>")
+                     + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
                               for i, k in enumerate(CLUBS)]}
