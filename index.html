@@ -439,6 +439,7 @@ a.via:hover{color:var(--court)}
 .lm-label{font:600 14px var(--body)!important;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
 .lm{position:relative;width:40px;height:40px;pointer-events:none}
 .lm[hidden]{display:none}
+.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:var(--pill);corner-shape:squircle;background:var(--paper);color:var(--ink);font:600 15px var(--body);box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}
 .lm-button{display:block;pointer-events:auto;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:none;cursor:zoom-in}
 .lm-button img{transition:transform .15s;width:100%;height:100%;object-fit:cover;border:2px solid var(--paper);border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .lm-button:focus-visible{outline:2px solid var(--court);outline-offset:3px}
@@ -2597,7 +2598,7 @@ function drawCourtMiniMap(el, court, tries = 0) {
   if (!el.isConnected) return;
   if (window.google?.maps?.Map) {
     const g = google.maps, pos = {lat: court.ll[0], lng: court.ll[1]};
-    const m = new g.Map(el, {center: pos, zoom: 11, gestureHandling: 'cooperative', disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: MAP_STYLE});
+    const m = new g.Map(el, {center: pos, zoom: 11, gestureHandling: 'cooperative', disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: MAP_STYLE_POI}); satToggle(g, m);
     const city = new g.LatLngBounds(CITY_BOUNDS[0], CITY_BOUNDS[1]); city.extend(pos); m.fitBounds(city, 0);
     g.event.addListenerOnce(m, 'idle', () => m.panToBounds(new g.LatLngBounds(pos, pos), 24));
     new g.Marker({position: pos, map: m, clickable: false, icon: {path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#1E4D3A', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
@@ -2808,6 +2809,16 @@ const MAP_STYLE = [
   {featureType: 'administrative', elementType: 'labels', stylers: [{visibility: 'off'}]},
   {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
 ];
+// Карты без своих ориентиров: показываем достопримечательности, парки, храмы и спорткомплексы Google — магазины и кафе по-прежнему скрыты
+const MAP_STYLE_POI = MAP_STYLE.concat(['poi.attraction', 'poi.park', 'poi.place_of_worship', 'poi.sports_complex'].map(featureType => ({featureType, stylers: [{visibility: 'on'}]})));
+// Кнопка «Спутник / Карта» на всех картах: снимок со спутника с подписями ориентиров (hybrid). Та же кнопка на статических страницах — SAT_JS в build_courts_json.py.
+function satToggle(g, m) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'map-sat';
+  const set = () => { b.textContent = m.getMapTypeId() === 'hybrid' ? L_('Карта', 'Xarita', 'Map') : L_('Спутник', 'Sputnik', 'Satellite'); };
+  b.onclick = () => { m.setMapTypeId(m.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); set(); };
+  document.addEventListener('langchange', set); set();
+  m.controls[g.ControlPosition.TOP_LEFT].push(b);
+}
 
 // Ориентиры на карте — не кликаются, только помогают понять, где что
 const LANDMARKS = [
@@ -2849,7 +2860,7 @@ function updateLandmarkVisibility() {
 window.initGoogle = () => {
   const g = google.maps;
   map = new g.Map(document.getElementById('cmap'), {center: {lat: 41.33, lng: 69.28}, zoom: 12, gestureHandling: 'cooperative',
-    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: MAP_STYLE});
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: MAP_STYLE}); satToggle(g, map);
   const info = new g.InfoWindow({maxWidth: 300}); let cur = null;
   info.addListener('close', () => { cur = null; });
   map.addListener('click', () => info.close());
@@ -2927,7 +2938,7 @@ window.gm_authFailure = () => { const el = document.getElementById('cmap'); el.i
 function initMap() {
   if (!GMAPS_KEY) return initLeaflet();
   const sc = document.createElement('script');
-  sc.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&callback=initGoogle&loading=async`;
+  sc.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&language=${lang}&callback=initGoogle&loading=async`;
   sc.async = true; sc.onerror = initLeaflet; document.head.appendChild(sc);
 }
 initMap();
@@ -3110,7 +3121,7 @@ function drawClubMap(el, tries = 0) {
   if (window.google?.maps?.Map) {
     const g = google.maps;
     const m = new g.Map(el, {center: {lat: courts[0].ll[0], lng: courts[0].ll[1]}, zoom: 14, gestureHandling: 'cooperative',
-      disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE});
+      disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE_POI}); satToggle(g, m);
     class Pin extends g.OverlayView {
       constructor(c) { super(); this.c = c; this.el = pin(c); this.setMap(m); }
       onAdd() { this.getPanes().overlayMouseTarget.append(this.el); }

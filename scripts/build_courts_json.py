@@ -30,6 +30,13 @@ raw = json.dumps([c for c in json.loads(raw) if not c.get("hide")])  # hide:true
 SITE = "https://tennisdaily.uz/"
 _ms = html.index("const MAP_STYLE = [")
 MAP_STYLE = html[_ms + len("const MAP_STYLE = "):html.index("\n];", _ms) + 2]
+# As MAP_STYLE_POI in index.html: landmarks, parks, places of worship and sports complexes stay visible; shops and cafes stay hidden.
+MAP_STYLE_POI = MAP_STYLE[:-1] + "".join(f"  {{featureType: '{f}', stylers: [{{visibility: 'on'}}]}},\n" for f in ("poi.attraction", "poi.park", "poi.place_of_worship", "poi.sports_complex")) + "]"
+# «Спутник / Карта» button on every map (hybrid: satellite with landmark labels), as satToggle() in index.html.
+SAT_JS = ("{ const b = document.createElement('button'); b.type = 'button'; b.className = 'map-sat';"
+          " const set = () => { b.textContent = map.getMapTypeId() === 'hybrid' ? 'Карта' : 'Спутник'; };"
+          " b.onclick = () => { map.setMapTypeId(map.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); set(); };"
+          " set(); map.controls[g.ControlPosition.TOP_LEFT].push(b); }")
 _ls = html.index("const LANDMARKS = [")
 LANDMARKS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_ls + len("const LANDMARKS = "):html.index("\n];", _ls) + 2] + "))"],
                                       capture_output=True, text=True, check=True).stdout)
@@ -112,7 +119,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
-.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
+.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -432,8 +439,7 @@ def court_page(c):
         rows.append(("Клубы", " · ".join(f'<a href="/clubs/{k["id"]}/">{esc(k["n"])}</a>' for k in cl)))
     ll = c.get("ll") or []
     if len(ll) == 2:
-        rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
-                                      f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{cid}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
+        rows.append(("Как добраться", route_links(ll, cid)))
     dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа', 'Тренеры', 'Клубы') else esc(v)}</dd>" for k, v in rows)
     items = gallery_items(c)
     if len(items) > 1:
@@ -556,7 +562,7 @@ def landing_page(all_courts):
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
   const F = {json.dumps(F, ensure_ascii=False)};
-  const STYLE = {MAP_STYLE};
+  const STYLE = {MAP_STYLE_POI};
   // Same filters as the map on the main page.
   const TYPES = [['all','Все'],['now','Открыто сейчас'],['h','Весь хард'],['c','Весь грунт'],['hi','Хард в зале'],['hd','Хард под куполом'],
     ['ho','Хард на улице'],['hr','Хард под навесом'],['co','Грунт на улице'],['ci','Грунт в зале'],['24h','24/7']];
@@ -639,6 +645,7 @@ def landing_page(all_courts):
     const g = google.maps;
     map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.33, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
       disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: STYLE}});
+    {SAT_JS}
     const info = new g.InfoWindow({{maxWidth: 300}}), bounds = new g.LatLngBounds();
     let cur = null;
     info.addListener('close', () => {{ cur = null; }});
@@ -732,7 +739,7 @@ def landing_page(all_courts):
   meLabel(''); meBtn.onclick = () => locateMe(true);
   window.meReady = () => navigator.permissions?.query({{name: 'geolocation'}}).then(r => {{ if (r.state === 'granted') locateMe(false); }}).catch(() => {{}});
   const sc = document.createElement('script');
-  sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&callback=initMap&loading=async';
+  sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async';
   sc.async = true; document.head.append(sc);
 }})();
 </script>
@@ -979,8 +986,9 @@ def club_page(k, by_id):
     links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]
     if links:
         rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
-    if k.get("src"):
-        rows.append(("Источник", esc(k["src"])))
+    places = club_places(k, courts)
+    if places:
+        rows.append(("Как добраться", "<br>".join((f"{esc(n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
     dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
     ld = {"@context": "https://schema.org", "@type": "SportsClub", "name": name, "description": desc, "url": url,
           "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
@@ -1006,6 +1014,18 @@ def club_page(k, by_id):
 </body>
 </html>
 """, encoding="utf-8")
+
+
+def route_links(ll, bot):
+    """«Как добраться»: route in Yandex Maps and the location sent by the Telegram bot (same as on court pages)."""
+    return (f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
+            f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Отправить локацию в Telegram</a>')
+
+
+def club_places(k, courts):
+    """Places of a club on the map: its courts and its own points (pts); the bot knows points as club-<id>-<n> from courts.json."""
+    return ([(c.get("ru"), c["ll"], c["id"]) for c in courts if len(c.get("ll") or []) == 2]
+            + [(p["n"][0], p["ll"], f'club-{k["id"]}-{i + 1}') for i, p in enumerate(k.get("pts", []))])
 
 
 def club_coaches(k):
@@ -1040,7 +1060,8 @@ def club_map(k, courts):
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: P[0].ll[0], lng: P[0].ll[1]}}, zoom: 14, gestureHandling: 'cooperative',
-    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
+  {SAT_JS}
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
     a.innerHTML = '<img src="/{k["logo"]}" alt="">';
@@ -1052,7 +1073,7 @@ window.initMap = () => {{
   if (P.length > 1) {{ const b = new g.LatLngBounds(); P.forEach(p => b.extend({{lat: p.ll[0], lng: p.ll[1]}})); map.fitBounds(b, 48); }}
 }};
 const sc = document.createElement('script');
-sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>"""
 
 
@@ -1335,8 +1356,7 @@ def stringing_page(by_id):
             rows.append(("Связь", " · ".join(link_html(u, n) for u, n in p["links"])))
         if ll:
             bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
-            rows.append(("Как добраться", f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
-                                          f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Отправить локацию в Telegram</a>'))
+            rows.append(("Как добраться", route_links(ll, bot)))
         club = next((k for k in CLUBS if k["id"] == p.get("club")), None)
         logo, bg = (club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
         if ll:
@@ -1366,7 +1386,8 @@ def stringing_page(by_id):
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.31, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
-    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE}}});
+    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
+  {SAT_JS}
   const b = new g.LatLngBounds();
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); a.title = p.n; a.setAttribute('aria-label', p.n);
@@ -1378,7 +1399,7 @@ window.initMap = () => {{
   if (P.length > 1) map.fitBounds(b, 56);
 }};
 const sc = document.createElement('script');
-sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>
 </body>
 </html>
@@ -1481,9 +1502,11 @@ for t in FERGANA:  # своя страница у каждого тренера 
 cemetery_page()
 search_index(json.loads(raw))
 write_sitemap(sorted(seen))
-# Stringing places for the location bot (it reads only id, name and coordinates).
+# Stringing places and club points for the location bot (it reads only id, name and coordinates).
 courts += [{"id": f'str-{p["id"]}', "name": {"ru": p["n"], "uz": p["n"], "en": p["n"]}, "lat": p["ll"][0], "lon": p["ll"][1]}
            for p in STRINGING if p.get("ll")]
+courts += [{"id": f'club-{k["id"]}-{i + 1}', "name": dict(zip(("ru", "uz", "en"), p["n"])), "lat": p["ll"][0], "lon": p["ll"][1]}
+           for k in CLUBS for i, p in enumerate(k.get("pts", []))]
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"Wrote {len(courts)} courts to {out.name} and {len(seen)} pages to courts/")

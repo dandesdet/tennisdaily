@@ -289,6 +289,16 @@
    },
    "lat": 41.3247843,
    "lon": 69.2973501
+  },
+  {
+   "id": "club-itek-1",
+   "name": {
+    "ru": "Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16",
+    "uz": "«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16",
+    "en": "Yoshlik stadium (formerly Start), Okkurgon 16"
+   },
+   "lat": 41.324598,
+   "lon": 69.306003
   }
  ]
 }

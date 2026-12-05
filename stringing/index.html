@@ -86,7 +86,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
-.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
+.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}.coach-chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.coach-chips a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.coach-chips a:hover{color:var(--clay)}.coach-chips img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 30%}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}
@@ -190,7 +190,12 @@ window.initMap = () => {
   {featureType: 'administrative.land_parcel', stylers: [{visibility: 'off'}]},
   {featureType: 'administrative', elementType: 'labels', stylers: [{visibility: 'off'}]},
   {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
+  {featureType: 'poi.attraction', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.park', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.place_of_worship', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.sports_complex', stylers: [{visibility: 'on'}]},
 ]});
+  { const b = document.createElement('button'); b.type = 'button'; b.className = 'map-sat'; const set = () => { b.textContent = map.getMapTypeId() === 'hybrid' ? 'Карта' : 'Спутник'; }; b.onclick = () => { map.setMapTypeId(map.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); set(); }; set(); map.controls[g.ControlPosition.TOP_LEFT].push(b); }
   const b = new g.LatLngBounds();
   P.forEach(p => {
     const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); a.title = p.n; a.setAttribute('aria-label', p.n);
@@ -202,7 +207,7 @@ window.initMap = () => {
   if (P.length > 1) map.fitBounds(b, 56);
 };
 const sc = document.createElement('script');
-sc.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+sc.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>
 </body>
 </html>
