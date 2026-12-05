@@ -769,9 +769,9 @@ const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect
 rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
 st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
 fetch('/reviews.json',{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
-const have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
-all.filter(r=>r.coach===f.dataset.coach&&!have.has(r.t.trim())).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(r.t.trim())});
-mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(r.text.trim())&&Date.now()-r.at<30*day);
+const nt=t=>t.replace(/\s+/g,' ').trim(),have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>nt(p.textContent)));
+all.filter(r=>r.coach===f.dataset.coach&&!have.has(nt(r.t))).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(nt(r.t))});
+mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(nt(r.text))&&Date.now()-r.at<30*day);
 localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);heads(have.size||mine.length);mode()});
 const dt=f.closest('details'),sm=dt.querySelector('summary'),D='revd:'+f.dataset.coach,EDIT=15*6e4;let tm;
 const heads=n=>{const h=document.querySelector('.rev-h');if(h&&n){h.textContent='Отзывы';document.querySelector('.rev-ask')?.remove()}};
