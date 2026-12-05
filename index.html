@@ -2144,8 +2144,9 @@ const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kin
   (!qKinds(q) || ((!q.S.size || q.S.has(surface)) && (!q.K.size || q.K.has(kind)))));
 const courtPhoto = c => (!isSurfaceFilter(CF) && !qKinds(CQ) && c.img) || courtTypes(c).find(([, , img]) => img)?.[2];
 // Open right now by Tashkent time: any court type whose hours cover this minute (closures, days off and winter clay included).
-// Дождь или снег в Ташкенте сейчас (Open-Meteo): корты на улице в «Открыто сейчас» не показываем.
-let WET = false;
+// Дождь или снег в Ташкенте (Open-Meteo): сейчас (RAIN), за последние 3 часа или в ближайший час (WET) — корты на улице мокрые,
+// в «Открыто сейчас» их не показываем. Модель часто «заканчивает» дождь раньше, поэтому одного текущего значения мало.
+let WET = false, RAIN = false;
 // Сегодня от рассвета до заката по Ташкенту в точке ll — часы кортов без фонарей (day:true). Формулы SunCalc.
 function sunHours([lat, lng]) {
   const rad = Math.PI / 180, e = rad * 23.4397, J0 = 0.0009, lw = rad * -lng, phi = rad * lat;
@@ -2158,10 +2159,11 @@ function sunHours([lat, lng]) {
   const hm = j => { const t = new Date((j + 0.5 - 2440588) * 864e5 + 5 * 3600e3); return String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); };
   return hm(rise) + '–' + hm(set);
 }
-fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&timezone=Asia%2FTashkent')
+fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
   .then(r => r.json()).then(d => {
-    const {precipitation: p, weather_code: w} = d.current || {};
-    WET = p > 0 || w >= 51;
+    const wet = (p, w) => p > 0 || w >= 51, {precipitation: p, weather_code: w} = d.current || {}, h = d.hourly || {};
+    RAIN = wet(p, w);
+    WET = RAIN || (h.precipitation || []).some((x, i) => wet(x, h.weather_code[i]));
     if (WET && CF === 'now') renderCourts();
     if (WET && courtDialog.open) courtDialog.refreshHours?.();
   }).catch(() => {});
@@ -2509,7 +2511,7 @@ function hoursBoard(court, variant, label) {
   const inDisc = open && discSpans.some(([a, b]) => now >= a && now < b);
   const discRow = discSpans.length ? `<p class="hb-disc"><i></i><span>${L_('Скидочные часы', 'Chegirma soatlari', 'Discount hours')}: ${disc.map(r => `<b>${r}</b>`).join(', ')}</span></p>` : '';
   return `${head}<div class="hb"><div class="hb-top"><b class="hb-time">${allDay ? L_('Круглосуточно', 'Kecha-kunduz', 'Open 24/7') : text.replace('–', ' – ')}</b>` +
-    `<span class="hb-now${open ? ' open' : ''}">${open ? (inDisc ? L_('Открыто · скидка', 'Ochiq · chegirma', 'Open · discount') : L_('Открыто сейчас', 'Hozir ochiq', 'Open now')) : dayOff ? L_('Сегодня выходной', 'Bugun dam olish kuni', 'Closed today') : rain ? L_('Сейчас дождь', 'Hozir yomg‘ir', 'Raining now') : L_('Сейчас закрыто', 'Hozir yopiq', 'Closed now')}</span></div>` +
+    `<span class="hb-now${open ? ' open' : ''}">${open ? (inDisc ? L_('Открыто · скидка', 'Ochiq · chegirma', 'Open · discount') : L_('Открыто сейчас', 'Hozir ochiq', 'Open now')) : dayOff ? L_('Сегодня выходной', 'Bugun dam olish kuni', 'Closed today') : rain ? (RAIN ? L_('Сейчас дождь', 'Hozir yomg‘ir', 'Raining now') : L_('Корт ещё мокрый', 'Kort hali ho‘l', 'Court still wet')) : L_('Сейчас закрыто', 'Hozir yopiq', 'Closed now')}</span></div>` +
     `<div class="hb-bar">${spans.map(([a, b]) => `<i style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}${discSpans.map(([a, b]) => `<i class="d" style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}<u style="left:${pc(now)}"></u></div>${scale}${dayRow}${offRow}${discRow}${priceRow}</div>`;
 }
 
