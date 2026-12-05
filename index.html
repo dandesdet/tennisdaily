@@ -822,7 +822,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 
 </div>
 <script>
-// Шапка: прячется при прокрутке вниз, выезжает при прокрутке вверх — язык всегда под рукой
+// Шапка: уезжает вместе с прокруткой вниз, выезжает при прокрутке вверх — язык всегда под рукой
 (() => {
   const head = document.getElementById('head'); let last = scrollY;
   const mobile = matchMedia('(max-width:900px)');
@@ -835,19 +835,23 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       if (dh > 0) { scrollBy(0, -dh); last -= dh; }
     } else if (head.classList.contains('slim') && y < 4) head.classList.remove('slim');
   };
-  // Прячется не сразу: после пары оборотов колеса вниз (~140 px), выезжает после короткой прокрутки вверх (~40 px) или у самого верха.
-  let run = 0;
+  // Шапка прицеплена к прокрутке: уезжает в потолок ровно на столько, на сколько прокрутили вниз, и так же выезжает при прокрутке вверх.
+  // Остановились на полпути — мягко доезжает до ближайшего края.
+  let off = 0, idle;
+  const put = () => { head.style.transform = off ? `translateY(${-off}px)` : ''; head.classList.toggle('away', off >= head.offsetHeight + 16); };
   addEventListener('scroll', () => {
     const y = scrollY, d = y - last;
     slim(y);
     last = y;
-    if (y < head.offsetHeight) { run = 0; head.classList.remove('away'); return; }
-    if (Math.sign(d) !== Math.sign(run)) run = 0;
-    run += d;
-    if (run > 140) head.classList.add('away');
-    else if (run < -40) head.classList.remove('away');
+    const H = head.offsetHeight + 16;
+    off = Math.min(H, Math.max(0, off + d), Math.max(0, y));
+    head.style.transition = 'none'; put();
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      if (off > 0 && off < H) { off = Math.min(off > H / 2 ? H : 0, Math.max(0, scrollY)); head.style.transition = ''; put(); }
+    }, 120);
   }, {passive: true});
-  head.addEventListener('focusin', () => head.classList.remove('away'));
+  head.addEventListener('focusin', () => { off = 0; head.style.transition = ''; put(); });
 })();
 </script>
 
