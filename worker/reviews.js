@@ -33,7 +33,7 @@ export default {
     const origin = req.headers.get('Origin') || '';
     const cors = {'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
                   'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type'};
-    const reply = (status, ok, error) => new Response(JSON.stringify({ok, error}), {status, headers: {...cors, 'Content-Type': 'application/json'}});
+    const reply = (status, ok, error, id) => new Response(JSON.stringify({ok, error, id}), {status, headers: {...cors, 'Content-Type': 'application/json'}});
     if (req.method === 'OPTIONS') return new Response(null, {headers: cors});
     if (req.method !== 'POST' || !ORIGINS.includes(origin)) return reply(405, false);
     let d;
@@ -45,12 +45,16 @@ export default {
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
     const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3)
       .filter(p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,') && p.length < 4e6);
-    const id = crypto.randomUUID().slice(0, 8);
-    await env.REVIEWS.put(id, JSON.stringify({coach, name, when, rating, text, photos}), {expirationTtl: 60 * 60 * 24 * 30});
+    const edit = /^[0-9a-f]{8}$/.test(d.edit || '') ? d.edit : '';
+    const old = edit ? await env.REVIEWS.get(edit, 'json') : null;
+    if (edit && !old) return reply(409, false, 'checked');
+    const id = edit || crypto.randomUUID().slice(0, 8);
+    const keep = edit && !photos.length ? old.photos : null;
 
     if (photos.length) {
       const fd = new FormData(), blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
       fd.append('chat_id', env.CHAT_ID);
+      if (old) fd.append('reply_to_message_id', old.mid);
       if (photos.length === 1) fd.append('photo', blob(photos[0]), 'p1.jpg');
       else {
         fd.append('media', JSON.stringify(photos.map((_, i) => ({type: 'photo', media: `attach://p${i}`}))));
@@ -60,10 +64,16 @@ export default {
     }
     const msg = `Отзыв о тренере: ${coachName || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
                 `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}` +
-                `${photos.length ? `\nФото: ${photos.length}, выше` : ''}\n\n${text}`;
-    const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true,
-      reply_markup: {inline_keyboard: [[{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]}});
-    if (res.ok) return reply(200, true);
+                `${(keep || photos).length ? `\nФото: ${(keep || photos).length}` : ''}${old ? '\nИсправлен автором' : ''}\n\n${text}`;
+    const buttons = {inline_keyboard: [[{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]};
+    const res = old
+      ? await tg('editMessageText', {chat_id: env.CHAT_ID, message_id: old.mid, text: msg, disable_web_page_preview: true, reply_markup: buttons})
+      : await tg('sendMessage', {chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true, reply_markup: buttons});
+    if (res.ok) {
+      const mid = old ? old.mid : (await res.json()).result.message_id;
+      await env.REVIEWS.put(id, JSON.stringify({coach, name, when, rating, text, photos: keep || photos, mid}), {expirationTtl: 60 * 60 * 24 * 30});
+      return reply(200, true, undefined, id);
+    }
     return reply(502, false, (await res.json().catch(() => ({}))).description);
   }
 };

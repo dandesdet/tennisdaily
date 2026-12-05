@@ -762,16 +762,23 @@ st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('cli
 fetch('/reviews.json',{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
 const have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
 all.filter(r=>r.coach===f.dataset.coach&&!have.has(r.t.trim())).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(r.t.trim())});
-const h=document.querySelector('.rev-h');if(h&&have.size){h.textContent='Отзывы';document.querySelector('.rev-ask')?.remove()}
 mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(r.text.trim())&&Date.now()-r.at<30*day);
-localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show)});
+localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);heads(have.size||mine.length);mode()});
+const dt=f.closest('details'),sm=dt.querySelector('summary'),D='revd:'+f.dataset.coach,EDIT=15*6e4;let tm;
+const heads=n=>{const h=document.querySelector('.rev-h');if(h&&n){h.textContent='Отзывы';document.querySelector('.rev-ask')?.remove()}};
+const mode=()=>{const me=JSON.parse(localStorage.getItem(D)||'null');clearTimeout(tm);if(!me)return;const left=me.at+EDIT-Date.now();
+if(left<=0||!mine.some(r=>r.id===me.id)){dt.open=false;dt.hidden=true;return}sm.textContent='Отредактировать отзыв';tm=setTimeout(mode,left)};
+dt.addEventListener('toggle',()=>{const me=JSON.parse(localStorage.getItem(D)||'null'),x=me&&mine.find(r=>r.id===me.id);if(!dt.open||!x)return;
+f.name.value=x.name;f.when.value=x.when;f.rating.value=x.rating||0;paint(f.rating.value);f.text.value=x.text;hint.textContent=x.ph&&x.ph.length?'Прежние фото останутся, если не выбрать новые':'До трёх'});
 f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');delete d.photos;
-d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;
+d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;const me=JSON.parse(localStorage.getItem(D)||'null');if(me)d.edit=me.id;
 try{d.photos=await Promise.all(files.map(x=>shrink(x,1600,.82)));const th=await Promise.all(files.map(x=>shrink(x,320,.7)));
-const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
-const x={name:d.name.trim(),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),ph:th,at:Date.now()};mine.push(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch{x.ph=[];localStorage.setItem(K,JSON.stringify(mine))}
-show(x);f.reset();paint(0);files=[];hint.textContent='До трёх';pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
+const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+if(r.status===409){err.textContent='Отзыв уже проверен редакцией, изменить его нельзя.';localStorage.setItem(D,JSON.stringify({...me,at:0}));mine=mine.filter(q=>q.id!==me.id);localStorage.setItem(K,JSON.stringify(mine));err.hidden=false;b.disabled=false;return}if(!r.ok)throw 0;const id=(await r.json()).id;
+const prev=me&&mine.find(q=>q.id===me.id);const x={id,name:d.name.trim(),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),ph:th.length?th:(prev?prev.ph:[]),at:prev?prev.at:Date.now()};
+if(prev){mine=mine.filter(q=>q!==prev);document.querySelector('.rev li.pending')?.remove()}else localStorage.setItem(D,JSON.stringify({id,at:x.at}));mine.push(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch{x.ph=[];localStorage.setItem(K,JSON.stringify(mine))}
+show(x);heads(1);f.reset();paint(0);files=[];hint.textContent='До трёх';pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;mode();list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
 
 
 def stars_html(v):
