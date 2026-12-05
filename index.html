@@ -68,8 +68,11 @@ img{display:block;max-width:100%}
 .langs button:active{transform:scale(.96)}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
-.head{position:sticky;top:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax -1px);transition:transform .25s ease}
-.head.away{transform:translateY(-100%)}
+/* Шапка парит над страницей: стекло с размытием, плавно уезжает вверх и плавно возвращается */
+.head{position:sticky;top:8px;z-index:20;margin-inline:-16px;padding-inline:16px;border-radius:20px;corner-shape:squircle;background:color-mix(in srgb,#fff 70%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 0 0 1px #0000000a,0 8px 28px #00000012;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.head .top{border-bottom:0}
+.head.away{transform:translateY(calc(-100% - 16px));box-shadow:none}
+@media (prefers-reduced-motion:reduce){.head{transition:none}}
 .section-nav{grid-area:nav;display:flex;gap:4px;overflow-x:auto}
 .section-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:var(--r-small);corner-shape:squircle;font-weight:600;text-decoration:none;white-space:nowrap}
 .section-nav a:hover{color:var(--court);background:var(--court-soft)}
@@ -832,12 +835,17 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       if (dh > 0) { scrollBy(0, -dh); last -= dh; }
     } else if (head.classList.contains('slim') && y < 4) head.classList.remove('slim');
   };
+  // Прячется не сразу: после пары оборотов колеса вниз (~140 px), выезжает после короткой прокрутки вверх (~40 px) или у самого верха.
+  let run = 0;
   addEventListener('scroll', () => {
     const y = scrollY, d = y - last;
     slim(y);
-    if (Math.abs(d) < 6) return;
-    head.classList.toggle('away', d > 0 && y > head.offsetHeight);
     last = y;
+    if (y < head.offsetHeight) { run = 0; head.classList.remove('away'); return; }
+    if (Math.sign(d) !== Math.sign(run)) run = 0;
+    run += d;
+    if (run > 140) head.classList.add('away');
+    else if (run < -40) head.classList.remove('away');
   }, {passive: true});
   head.addEventListener('focusin', () => head.classList.remove('away'));
 })();
