@@ -58,9 +58,13 @@ img{display:block;max-width:100%}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,17,.35);border-radius:8px;corner-shape:squircle}
 
 /* верх */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"date nav langs";align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);grid-template-areas:"date nav langs";align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .date{grid-area:date;font-weight:500;color:var(--muted);white-space:nowrap}
-.date-short{display:none}
+/* Дата занимает место, только пока меню помещается в одну строку: полная → «Сб, 5 дек» → нет (fitTop) */
+.date-mid{display:none}
+.top[data-date=mid] .date-long{display:none}.top[data-date=mid] .date-mid{display:inline}
+.top[data-date=none] .date{display:none}
+.top[data-date=none]:not(.two){grid-template-columns:auto minmax(max-content,1fr);grid-template-areas:"nav langs"}
 .top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
 .langs{display:flex;gap:4px}
 .langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px var(--body);color:var(--muted);padding:6px 12px;border-radius:var(--pill);corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}
@@ -80,14 +84,9 @@ img{display:block;max-width:100%}
 @media (max-width:520px){
   .section-nav a{flex:1 0 auto;padding:0 12px}
 }
-@media (max-width:1380px){
-  .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "nav nav";gap:8px 12px;padding:12px 0 6px}
-  .section-nav{padding-top:6px;border-top:1px solid var(--line)}
-}
-@media (max-width:420px){
-  .date-long{display:none}
-  .date-short{display:inline}
-}
+/* меню не влезло в строку даже без даты — уходит на вторую строку */
+.top.two{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "nav nav";gap:8px 12px;padding:12px 0 6px}
+.top.two .section-nav{padding-top:6px;border-top:1px solid var(--line)}
 .post-media,.post-share-fallback{position:relative}
 .post-share{position:absolute;z-index:2;top:8px;right:8px;display:grid;justify-items:end}
 .post-share button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--court);cursor:pointer}
@@ -176,7 +175,7 @@ section{padding:96px 0 0}
 .ev .ph img{width:100%;height:320px;object-fit:cover;transition:transform .4s}
 .ev .ph img:hover{transform:scale(1.02)}
 .ev.big .ph img{height:640px;object-position:50% 30%}
-.when{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border-radius:var(--r-tiny);corner-shape:squircle;padding:8px 12px;text-align:center;line-height:1}
+.when{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border-radius:28px;corner-shape:squircle;padding:8px 12px;text-align:center;line-height:1}
 .when b{display:block;font:500 48px/1 var(--serif)}
 .when small{font:600 16px var(--body);color:var(--muted)}
 .ev .bd{padding:24px 0 0;display:flex;flex-direction:column;gap:16px;flex:1}
@@ -810,12 +809,26 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 <script>
 // Дата в шапке — всегда сегодняшняя (по Ташкенту)
 (() => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 6e4);
-  const ruD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'], ruM=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  const uzD=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'], uzM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+  const ruD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'], ruS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'], ruM=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const uzD=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'], uzS=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'], uzSM=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'], uzM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
   const enD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enM=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const w=d.getDay(), n=d.getDate(), m=d.getMonth(), y=d.getFullYear();
   const day = String(n).padStart(2, '0'), month = String(m + 1).padStart(2, '0');
-  document.getElementById('today').innerHTML = `<time datetime="${y}-${month}-${day}"><span class="date-long"><span data-ru>${ruD[w]}, ${n} ${ruM[m]} ${y}</span><span data-uz>${uzD[w]}, ${n}-${uzM[m]} ${y}</span><span data-en>${enD[w]}, ${n} ${enM[m]} ${y}</span></span><span class="date-short">${day}.${month}</span></time>`;
+  document.getElementById('today').innerHTML = `<time datetime="${y}-${month}-${day}"><span class="date-long"><span data-ru>${ruD[w]}, ${n} ${ruM[m]} ${y}</span><span data-uz>${uzD[w]}, ${n}-${uzM[m]} ${y}</span><span data-en>${enD[w]}, ${n} ${enM[m]} ${y}</span></span><span class="date-mid"><span data-ru>${ruS[w]}, ${n} ${ruM[m].slice(0, 3)}</span><span data-uz>${uzS[w]}, ${n}-${uzSM[m]}</span><span data-en>${enD[w].slice(0, 3)}, ${enM[m].slice(0, 3)} ${n}</span></span></time>`;
+})();
+// Меню всегда в одну строку: дата полная, короче или скрыта — что первым помещается; иначе меню уходит на вторую строку
+(() => {
+  const top = document.querySelector('#head .top'), nav = top.querySelector('.section-nav'), date = top.querySelector('.date');
+  const fits = two => (two || nav.scrollWidth <= nav.clientWidth + 1) && top.scrollWidth <= top.clientWidth + 1 && (getComputedStyle(date).display === 'none' || date.scrollWidth <= date.clientWidth + 1);
+  const fit = () => {
+    for (const two of [false, true]) for (const d of ['long', 'mid', 'none']) {
+      top.classList.toggle('two', two); top.dataset.date = d;
+      if (fits(two)) return;
+    }
+  };
+  let w = 0;
+  fit(); new ResizeObserver(() => { if (top.clientWidth !== w) { w = top.clientWidth; fit(); } }).observe(top); document.fonts?.ready.then(fit);
+  new MutationObserver(fit).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 })();
 </script>
 </div>

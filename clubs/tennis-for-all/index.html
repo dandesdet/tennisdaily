@@ -29,7 +29,7 @@ main{max-width:1240px;margin:0 auto;padding:20px 20px 64px}main.narrow{max-width
 .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo nav r";align-items:center;gap:12px 16px;min-height:56px;padding-block:6px;border-bottom:1px solid var(--line);color:var(--muted)}
 .bar .logo{grid-area:logo;justify-self:start}.bar-r{grid-area:r;justify-self:end}#today{white-space:nowrap}
 @media(min-width:1521px){main .head{margin-inline:calc((100% - min(1320px, 100vw - 80px))/2 - 16px)}}
-@media(max-width:1520px){.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo r" "nav nav";gap:6px 12px;padding-block:6px}.bar .section-nav{justify-self:stretch;padding-top:6px;border-top:1px solid var(--line)}.bar:not(:has(.section-nav)){grid-template-areas:"logo r"}}
+.bar.two{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo r" "nav nav";gap:6px 12px;padding-block:6px}.bar.two .section-nav{justify-self:stretch;padding-top:6px;border-top:1px solid var(--line)}.bar:not(:has(.section-nav)){grid-template-areas:"logo r"}
 .bar .logo{font:500 26px/1 'Literata',Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .logo .i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .logo .b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--ball);vertical-align:.02em;margin:0 .02em;position:relative}
@@ -147,7 +147,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
   .cfilt{gap:8px}.cfilt button{height:44px;font-size:16px;padding:0 18px}.cfilt button:has(.ic){padding-left:6px}
 }
 .grid li[hidden]{display:none}
-.bar-r{display:flex;align-items:center;gap:8px}.ds{display:none}@media (max-width:520px){.dl{display:none}.ds{display:inline}}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar-r{display:flex;align-items:center;gap:8px}.dm{display:none}.bar[data-date=mid] .dl{display:none}.bar[data-date=mid] .dm{display:inline}.bar[data-date=none] #today{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sm{margin:40px 0}.sm h2{margin:0 0 12px}.sm ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}.sm li{break-inside:avoid;padding:6px 0}.sm .meta{color:var(--muted);white-space:nowrap}.sm ul.sm-posts{columns:1}@media (max-width:640px){.sm ul{columns:1}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.map{height:420px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
@@ -162,7 +162,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 </div>
 <script src="/search.js" defer></script>
 <script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16)};addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
-<script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="ds">${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}</span>`}</script>
+<script>{const d=new Date(),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],S=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="dm">${S[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0,3)}</span>`}</script>
+<script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>
 <h1>Tennis for all</h1>
 <p class="lead">Обучение с нуля, групповые, индивидуальные и семейные тренировки, спарринг, натяжка ракеток.</p>
 <div class="club-logo" style="background:#fbfbfb"><img src="/img/clubs/tennis-for-all.webp" alt="Tennis for all" loading="lazy"></div>
