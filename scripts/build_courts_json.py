@@ -122,7 +122,10 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .rf-form{display:grid;gap:14px;max-width:560px}.rf-form p{margin:0}.rf-form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .rf-form input:not([type=radio]),.rf-form textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-inner);background:#fff}
 .rf-form input:focus-visible,.rf-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:-1px}.rf-form button{border:0;font:inherit;font-weight:600;cursor:pointer}.rf-form button:disabled{opacity:.5}
-.rf-stars{display:flex;flex-wrap:wrap;gap:6px 16px;border:0;padding:0;margin:0}.rf-stars legend{font-size:14px;color:var(--muted);margin-bottom:6px;padding:0}.rf-stars label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:16px}
+.stars{--v:0;display:inline-block;width:160px;height:32px;vertical-align:middle;background:linear-gradient(90deg,var(--court) calc(var(--v)*10%),var(--line) 0);-webkit-mask:var(--star) 0 0/32px 32px repeat-x;mask:var(--star) 0 0/32px 32px repeat-x;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z'/%3E%3C/svg%3E")}
+.stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin-top:6px}
+.rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
+.rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .gal{position:relative}.gal figure{margin:0}.gal figure[hidden]{display:none}.gal figcaption{margin-top:8px;color:var(--muted)}
 .gal .nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:var(--ink);font:400 26px/1 'Golos Text',sans-serif;cursor:pointer;box-shadow:0 1px 6px #0003}
@@ -740,7 +743,13 @@ REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;con
 const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
 const pub=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
 const show=r=>{const li=document.createElement('li');li.className='pending';li.innerHTML='<p></p><p class="meta"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
-li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when,r.rating?'оценка '+r.rating+' из 5':''].filter(Boolean).join(' · ');list().prepend(li)};
+li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when].filter(Boolean).join(' · ');
+if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);li.children[1].after(s)}list().prepend(li)};
+const rt=f.querySelector('.rate'),st=rt.querySelector('.stars'),rg=rt.querySelector('input'),out=f.querySelector('.rf-val');
+const paint=v=>{st.style.setProperty('--v',v);out.textContent=+v?String(v/2).replace('.',',')+' из 5':''};
+const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect().left)/st.offsetWidth*10)));
+rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
+st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
 const mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!pub.has(r.text.trim())&&Date.now()-r.at<30*day);
 localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);
 f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
@@ -748,24 +757,33 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntr
 d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
 const x={name:d.name.trim(),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),at:Date.now()};mine.push(x);localStorage.setItem(K,JSON.stringify(mine));
-show(x);f.reset();f.closest('details').open=false;list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
+show(x);f.reset();paint(0);f.closest('details').open=false;list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
+
+
+def stars_html(v):
+    """Оценка из 10 = звёзды с половинками: 9 — четыре с половиной звезды."""
+    if not v:
+        return ""
+    s = f"{v / 2:g}".replace(".", ",")
+    return f'<span class="stars sm" style="--v:{v}" role="img" aria-label="Оценка {s} из 5"></span>'
 
 
 def reviews_html(t):
     """Reviews block: approved reviews from COACHES[].reviews; the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
-    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}{f" · оценка {r['r']} из 5" if r.get("r") else ""}</p></li>' for r in t.get("reviews", []))
+    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}</p>{stars_html(r.get("r"))}</li>' for r in t.get("reviews", []))
     body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2>Занимались у тренера?</h2><p>Расскажите, как прошло.</p>'
     if not REVIEW_URL:
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
                 '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
-    stars = "".join(f'<label><input type="radio" name="rating" value="{i}">{i}</label>' for i in range(1, 6))
     return (f'{body}<details class="rf"><summary class="btn">Оставить отзыв</summary>'
             f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
             '<label>Ваше имя<input name="name" required maxlength="80" autocomplete="name"></label>'
             '<label>Когда занимались<input name="when" maxlength="80" placeholder="Например, осенью 2026"></label>'
-            f'<fieldset class="rf-stars"><legend>Оценка</legend>{stars}</fieldset>'
+            '<div class="rf-rate"><span>Оценка</span><span class="rate"><span class="stars"></span>'
+            '<input type="range" name="rating" min="0" max="10" step="1" value="0" aria-label="Оценка, звёзды от половины до пяти"></span>'
+            '<span class="rf-val"></span></div>'
             '<label>Отзыв<textarea name="text" required minlength="10" maxlength="2000" rows="5"></textarea></label>'
             '<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
             '<p><button class="btn" type="submit">Отправить</button></p>'

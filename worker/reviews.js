@@ -12,10 +12,10 @@ export default {
     if (d.site) return reply(200, true);
     const s = (v, n) => String(v || '').trim().slice(0, n);
     const coach = s(d.coach, 60), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
-    const rating = Math.min(5, Math.max(0, parseInt(d.rating) || 0));
+    const rating = Math.min(10, Math.max(0, parseInt(d.rating) || 0));
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
     const msg = `Отзыв о тренере: ${s(d.coachName, 80) || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
-                `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? rating + ' из 5' : '—'}\n\n${text}`;
+                `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}\n\n${text}`;
     const tg = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true})});
