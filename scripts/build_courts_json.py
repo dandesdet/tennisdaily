@@ -291,6 +291,22 @@ def fmt_tel(t):
     return f"+998\u00a0{m[1]}\u00a0{m[2]}-{m[3]}-{m[4]}" if m else esc(t)
 
 
+# Регалии в описании тренера — со ссылкой на подтверждение: [текст](url).
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def plain(s):
+    return MD_LINK.sub(r"\1", s)
+
+
+def rich(s):
+    out, pos = [], 0
+    for m in MD_LINK.finditer(s):
+        out += [esc(s[pos:m.start()]), f'<a href="{esc(m[2])}" rel="noopener">{esc(m[1])}</a>']
+        pos = m.end()
+    return "".join(out) + esc(s[pos:])
+
+
 def link_html(u, n):
     """Ссылка брони; у Instagram — цветная иконка, как на главной."""
     cls = ' class="ig"' if "instagram.com/" in u else ""
@@ -729,7 +745,7 @@ def trainer_page(t, by_id):
     tid = t["id"]
     folder = ROOT / "trainers" / tid
     folder.mkdir(parents=True, exist_ok=True)
-    name, desc = t["n"][0], t["d"][0]
+    name, desc = t["n"][0], plain(t["d"][0])
     image = ""
     if (ROOT / t["photo"]).exists():
         with Image.open(ROOT / t["photo"]) as im:
@@ -775,7 +791,7 @@ def trainer_page(t, by_id):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{esc(name)}</h1>
-<p class="lead">{esc(desc)}</p>
+<p class="lead">{rich(t["d"][0])}</p>
 <img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{' style="max-width:412px"' if t.get("small_photo") else ""}>
 <dl>{dl}</dl>
 {reviews_html(t)}
@@ -795,13 +811,14 @@ CATALOG_SHORT = {
     "sardor-madrakhimov": "Учит с нуля до уверенной игры, больше 7 лет опыта.",
     "crown": "Тренирует Олег Ким, занятия на нескольких площадках города.",
     "smash": "",
+    "kamila-erkhodzhaeva": "Сертифицированный тренер, в теннисе с 7 лет.",
     "smart-tennis": "Школа для юниоров и взрослых любителей, первое занятие бесплатно.",
     "saida-urinbaeva": "Тренирует детей с 5 лет и женщин. Стаж 14 лет, высшая тренерская категория.",
 }
 
 
 def catalog_text(i, d):
-    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«])", d)[0]
+    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«])", plain(d))[0]
     return f"<p>{esc(t)}</p>" if t else ""
 
 
@@ -908,7 +925,7 @@ def club_trainers(tr):
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
         + (f'<img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">' if t.get("photo") and (ROOT / t["photo"]).exists() else "")
-        + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(t["d"][0])}</p></li>' for t in tr)
+        + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(plain(t["d"][0]))}</p></li>' for t in tr)
     return f'<h2 class="club-coaches">Тренеры</h2>\n<ul class="grid">{items}</ul>'
 
 
@@ -1289,7 +1306,7 @@ def search_index(all_courts):
                        "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
                        "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn")]))})
     clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
-    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join(t["d"])} for t in TRAINERS]
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": plain(" ".join(t["d"]))} for t in TRAINERS]
     posts = []
     for m in re.finditer(r'<article\b([^>]*\bid="(post-[a-z0-9-]+)"[^>]*)>(.*?)</article>', html, re.S):
         attrs, pid, body = m.groups()
