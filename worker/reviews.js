@@ -4,14 +4,12 @@ export default {
     const tg = (method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, body instanceof FormData
       ? {method: 'POST', body} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
 
-    if (url.pathname === '/setup') {
-      if (url.searchParams.get('key') !== env.TG_SECRET) return new Response('Неверный ключ', {status: 403});
-      const r = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: env.TG_SECRET, allowed_updates: ['callback_query']});
-      return new Response(await r.text(), {headers: {'Content-Type': 'application/json; charset=utf-8'}});
-    }
+    // Ключ, по которому Worker узнаёт запросы от Telegram, выводится из токена бота: отдельный секрет не нужен.
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tennisdaily-reviews:' + env.BOT_TOKEN));
+    const secret = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 48);
 
     if (url.pathname === '/tg') {
-      if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.TG_SECRET) return new Response('', {status: 403});
+      if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== secret) return new Response('', {status: 403});
       const q = (await req.json()).callback_query;
       if (!q || String(q.from.id) !== String(env.CHAT_ID)) return new Response('ok');
       const [act, id] = String(q.data).split(':');
@@ -49,6 +47,10 @@ export default {
     const old = edit ? await env.REVIEWS.get(edit, 'json') : null;
     if (edit && !old) return reply(409, false, 'checked');
     const id = edit || crypto.randomUUID().slice(0, 8);
+    if (await env.REVIEWS.get('_hook') !== secret) { // кнопки в Telegram: подключаем один раз, сами
+      const h = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: secret, allowed_updates: ['callback_query']});
+      if (h.ok) await env.REVIEWS.put('_hook', secret);
+    }
     const keep = edit && !photos.length ? old.photos : null;
 
     if (photos.length) {
