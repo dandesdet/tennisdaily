@@ -42,3 +42,4 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 - A control or link that does nothing useful must not be on the site. Remove it, or keep it hidden until it has something to show (example: the Tashkent/Fergana switcher stays off until Fergana has at least a few courts).
 - Every regalia or achievement in a coach's description (titles, ranks, ratings, certificates, education) links to its proof: write `[text](url)` in `d`, the build turns it into a link. A claim with no proof found is left out.
 - When a form opens, the caret is already in its first field: focus it on open.
+- Approved coach reviews live in `reviews.json` and their photos in `img/reviews/`; the review Worker (`worker/reviews.js`) commits them to `main` when the editor presses «Опубликовать» in Telegram. Fetch before editing; change them by hand only to remove a review.

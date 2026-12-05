@@ -1,5 +1,34 @@
 export default {
   async fetch(req, env) {
+    const url = new URL(req.url);
+    const tg = (method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, body instanceof FormData
+      ? {method: 'POST', body} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+
+    if (url.pathname === '/setup') {
+      if (url.searchParams.get('key') !== env.TG_SECRET) return new Response('Неверный ключ', {status: 403});
+      const r = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: env.TG_SECRET, allowed_updates: ['callback_query']});
+      return new Response(await r.text(), {headers: {'Content-Type': 'application/json; charset=utf-8'}});
+    }
+
+    if (url.pathname === '/tg') {
+      if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.TG_SECRET) return new Response('', {status: 403});
+      const q = (await req.json()).callback_query;
+      if (!q || String(q.from.id) !== String(env.CHAT_ID)) return new Response('ok');
+      const [act, id] = String(q.data).split(':');
+      const r = await env.REVIEWS.get(id, 'json');
+      let note, done = false;
+      if (!r) note = 'Этот отзыв уже обработан';
+      else if (act === 'no') { await env.REVIEWS.delete(id); note = 'Отклонён'; done = true; }
+      else {
+        try { await publish(id, r, env); await env.REVIEWS.delete(id); note = 'Опубликован, на сайте через минуту'; done = true; }
+        catch (e) { note = 'Не получилось опубликовать: ' + e.message; }
+      }
+      await tg('answerCallbackQuery', {callback_query_id: q.id, text: note});
+      if (done) await tg('editMessageText', {chat_id: q.message.chat.id, message_id: q.message.message_id,
+        text: `${q.message.text}\n\n${act === 'no' ? 'Отклонён' : 'Опубликован на сайте'}`, disable_web_page_preview: true});
+      return new Response('ok');
+    }
+
     const ORIGINS = ['https://tennisdaily.uz', 'http://127.0.0.1:8788'];
     const origin = req.headers.get('Origin') || '';
     const cors = {'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
@@ -11,30 +40,57 @@ export default {
     try { d = await req.json(); } catch { return reply(400, false); }
     if (d.site) return reply(200, true);
     const s = (v, n) => String(v || '').trim().slice(0, n);
-    const coach = s(d.coach, 60), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
+    const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
     const rating = Math.min(10, Math.max(0, parseInt(d.rating) || 0));
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
-    const msg = `Отзыв о тренере: ${s(d.coachName, 80) || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
-                `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}\n\n${text}`;
-    const tg = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true})});
-    if (tg.ok) {
-      const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3).filter(p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,') && p.length < 4e6);
-      if (photos.length) {
-        const id = (await tg.json()).result.message_id, fd = new FormData();
-        const blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
-        fd.append('chat_id', env.CHAT_ID);
-        fd.append('reply_to_message_id', id);
-        if (photos.length === 1) fd.append('photo', blob(photos[0]), 'p0.jpg');
-        else {
-          fd.append('media', JSON.stringify(photos.map((_, i) => ({type: 'photo', media: `attach://p${i}`}))));
-          photos.forEach((p, i) => fd.append(`p${i}`, blob(p), `p${i}.jpg`));
-        }
-        await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${photos.length === 1 ? 'sendPhoto' : 'sendMediaGroup'}`, {method: 'POST', body: fd});
+    const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3)
+      .filter(p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,') && p.length < 4e6);
+    const id = crypto.randomUUID().slice(0, 8);
+    await env.REVIEWS.put(id, JSON.stringify({coach, name, when, rating, text, photos}), {expirationTtl: 60 * 60 * 24 * 30});
+
+    if (photos.length) {
+      const fd = new FormData(), blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
+      fd.append('chat_id', env.CHAT_ID);
+      if (photos.length === 1) fd.append('photo', blob(photos[0]), 'p1.jpg');
+      else {
+        fd.append('media', JSON.stringify(photos.map((_, i) => ({type: 'photo', media: `attach://p${i}`}))));
+        photos.forEach((p, i) => fd.append(`p${i}`, blob(p), `p${i + 1}.jpg`));
       }
-      return reply(200, true);
+      await tg(photos.length === 1 ? 'sendPhoto' : 'sendMediaGroup', fd);
     }
-    return reply(502, false, (await tg.json().catch(() => ({}))).description);
+    const msg = `Отзыв о тренере: ${coachName || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
+                `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}` +
+                `${photos.length ? `\nФото: ${photos.length}, выше` : ''}\n\n${text}`;
+    const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true,
+      reply_markup: {inline_keyboard: [[{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]}});
+    if (res.ok) return reply(200, true);
+    return reply(502, false, (await res.json().catch(() => ({}))).description);
   }
 };
+
+// Одобренный отзыв: фото в img/reviews/, запись в reviews.json — оба коммитом в main через GitHub API.
+async function publish(id, r, env) {
+  const gh = (path, init = {}) => fetch(`https://api.github.com/repos/dandesdet/tennisdaily/contents/${path}`, {...init,
+    headers: {Authorization: `Bearer ${env.GH_TOKEN}`, 'User-Agent': 'tennisdaily-reviews', Accept: 'application/vnd.github+json'}});
+  const ph = [];
+  for (const [i, p] of r.photos.entries()) {
+    const path = `img/reviews/${id}-${i + 1}.jpg`;
+    const res = await gh(path, {method: 'PUT', body: JSON.stringify({message: `Review photo ${id}-${i + 1}`, content: p.split(',')[1]})});
+    if (!res.ok && res.status !== 422) throw new Error(`фото, GitHub ${res.status}`);
+    ph.push(path);
+  }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const cur = await gh('reviews.json');
+    if (!cur.ok) throw new Error(`reviews.json, GitHub ${cur.status}`);
+    const j = await cur.json();
+    const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+    if (!list.some(x => x.id === id)) list.push({id, coach: r.coach, t: r.text, n: r.name, ...(r.when && {w: r.when}),
+      ...(r.rating && {r: r.rating}), ...(ph.length && {ph}), d: new Date().toISOString().slice(0, 10)});
+    const bytes = new TextEncoder().encode(JSON.stringify(list, null, 1) + '\n');
+    const put = await gh('reviews.json', {method: 'PUT', body: JSON.stringify({message: `Review of ${r.coach} by ${r.name}`,
+      content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')), sha: j.sha})});
+    if (put.ok) return;
+    if (put.status !== 409) throw new Error(`reviews.json, GitHub ${put.status}`);
+  }
+  throw new Error('reviews.json занят, попробуйте ещё раз');
+}

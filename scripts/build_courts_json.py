@@ -744,11 +744,11 @@ def landing_page(all_courts):
 REVIEW_URL = "https://delicate-cloud-ab08.danya2a01.workers.dev/"
 REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const K='rev:'+f.dataset.coach,day=864e5;
 const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
-const pub=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
-const show=r=>{const li=document.createElement('li');li.className='pending';li.innerHTML='<p></p><p class="meta"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
+const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p></p><p class="meta"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
 li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when].filter(Boolean).join(' · ');
 if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);li.children[1].after(s)}
-if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='Фото к отзыву';g.append(i)});li.querySelector('.note').before(g)}list().prepend(li)};
+if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='Фото к отзыву';g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
+const show=r=>list().prepend(mk(r,1));let mine=[];
 const shrink=(file,max,q)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');
 c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',q))};i.onerror=no;i.src=URL.createObjectURL(file)});
 const fi=f.querySelector('input[type=file]'),pv=f.querySelector('.rf-ph');let files=[];
@@ -759,8 +759,12 @@ const paint=v=>{st.style.setProperty('--v',v);out.textContent=+v?String(v/2).rep
 const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect().left)/st.offsetWidth*10)));
 rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
 st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
-const mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!pub.has(r.text.trim())&&Date.now()-r.at<30*day);
-localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);
+fetch('/reviews.json',{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
+const have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
+all.filter(r=>r.coach===f.dataset.coach&&!have.has(r.t.trim())).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(r.t.trim())});
+const h=document.querySelector('.rev-h');if(h&&have.size){h.textContent='Отзывы';document.querySelector('.rev-ask')?.remove()}
+mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(r.text.trim())&&Date.now()-r.at<30*day);
+localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show)});
 f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');delete d.photos;
 d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;
@@ -783,11 +787,16 @@ def rev_photos(ph):
     return f'<div class="rev-ph">{"".join(f"<a href=\"/{esc(p)}\"><img src=\"/{esc(p)}\" alt=\"Фото к отзыву\" loading=\"lazy\"></a>" for p in ph)}</div>' if ph else ""
 
 
+# Одобренные отзывы: Worker дописывает их в reviews.json по кнопке «Опубликовать» в Telegram.
+REVIEWS = json.loads((ROOT / "reviews.json").read_text(encoding="utf-8")) if (ROOT / "reviews.json").exists() else []
+
+
 def reviews_html(t):
-    """Reviews block: approved reviews from COACHES[].reviews; the form sends a new one to the editors via REVIEW_URL."""
+    """Reviews block: approved reviews (COACHES[].reviews and reviews.json); the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
-    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(r["n"])} · {esc(r["w"])}</p>{stars_html(r.get("r"))}{rev_photos(r.get("ph"))}</li>' for r in t.get("reviews", []))
-    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2>Занимались у тренера?</h2><p>Расскажите, как прошло.</p>'
+    revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
+    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(" · ".join(x for x in (r.get("n"), r.get("w")) if x))}</p>{stars_html(r.get("r"))}{rev_photos(r.get("ph"))}</li>' for r in revs)
+    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2 class="rev-h">Занимались у тренера?</h2><p class="rev-ask">Расскажите, как прошло.</p>'
     if not REVIEW_URL:
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
