@@ -973,7 +973,8 @@ def club_page(k, by_id):
     courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
     if courts:
         rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
-    tr = [t for t in TRAINERS if t.get("club") == kid]
+    # тренеры клуба; у клуба-хозяина кортов — ещё и все, кто работает на этих кортах
+    tr = [t for t in TRAINERS if t.get("club") == kid or (k.get("host") and set(t.get("courts", [])) & set(k.get("courts", [])))]
     if k.get("tel"):
         rows.append(("Телефон", f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
     links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]

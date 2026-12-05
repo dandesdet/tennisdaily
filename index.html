@@ -3064,7 +3064,12 @@ const CLUBS = [
   {id:'smart-tennis', n:'Smart Tennis School', logo:'img/clubs/smart-tennis.webp', bg:'#02966f',
    d:['Школа для юниоров и взрослых любителей. Учат по методике Международной федерации тенниса (Play and Stay): технику подбирают под игрока, а не под эталон. Первое занятие бесплатно.', 'Yoshlar va havaskor kattalar uchun maktab. Xalqaro tennis federatsiyasi uslubi (Play and Stay) bo‘yicha o‘qitishadi: texnika andozaga emas, o‘yinchiga moslanadi. Birinchi mashg‘ulot bepul.', 'A school for juniors and adult amateurs. Teaches by the International Tennis Federation method (Play and Stay): technique is fitted to the player, not to a template. The first session is free.'],
    courts:[],
-   links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]}
+   links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]},
+  // host: клуб — хозяин своих кортов, поэтому на его странице карточки всех тренеров, которые на них работают
+  {id:'yunusobod', n:'Yunusobod Sport Complex', logo:'img/clubs/yunusobod.webp', bg:'#2c3c7c', host:true,
+   d:['Один из крупнейших спорткомплексов страны, хозяин кортов у телебашни. Теннисная школа для детей, занятия для начинающих, группы и индивидуальные тренировки; помогают найти спарринг-партнёра.', 'Mamlakatdagi eng yirik sport majmualaridan biri, teleminora yonidagi kortlar egasi. Bolalar uchun tennis maktabi, yangi boshlovchilar uchun mashg‘ulotlar, guruh va yakka mashg‘ulotlar; sparring sherik topishga yordam berishadi.', 'One of the largest sports complexes in the country and the owner of the courts by the TV tower. A tennis school for children, lessons for beginners, group and private training; they help find a sparring partner.'],
+   courts:['yunusabad'], tel:'+998712347760',
+   links:[['https://yunsc.uz/sport/tennis', 'site', 'yunsc.uz'], ['https://t.me/YunusobodSC', 'tg', '@YunusobodSC'], ['https://www.instagram.com/yunusabad.sc/', 'ig', '@yunusabad.sc']]}
 ];
 function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
