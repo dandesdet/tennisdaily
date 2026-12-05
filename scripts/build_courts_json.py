@@ -735,7 +735,7 @@ def landing_page(all_courts):
 
 # Адрес Cloudflare Worker (worker/reviews.js), который пересылает отзыв редакции в Telegram.
 # Пока пусто — кнопка открывает черновик сообщения в Telegram, как раньше.
-REVIEW_URL = ""
+REVIEW_URL = "https://delicate-cloud-ab08.danya2a01.workers.dev/"
 REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const K='rev:'+f.dataset.coach,day=864e5;
 const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
 const pub=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>p.textContent.trim()));
