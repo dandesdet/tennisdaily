@@ -133,7 +133,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin:6px 0 0}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
-.rev-ph{display:flex;gap:8px;margin-top:10px}.rev-ph img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner);display:block}.rf-ph{margin-top:-6px}
+.rev-ph{display:flex;gap:8px;margin-top:10px}.rev-ph img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner);display:block;cursor:zoom-in}.rf-ph{margin-top:-6px}
 .rf-add{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.rf-btn{display:inline-flex!important;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--soft);color:var(--ink)!important;font-size:16px!important;font-weight:600;cursor:pointer;transition:background .15s}.rf-btn:hover{background:var(--line)}.rf-btn:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
 .rf-btn input{position:absolute;width:1px;height:1px;opacity:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
@@ -807,12 +807,21 @@ def rev_photos(ph):
 REVIEWS = json.loads((ROOT / "reviews.json").read_text(encoding="utf-8")) if (ROOT / "reviews.json").exists() else []
 
 
+# Фото к отзывам (опубликованным, на модерации и в форме) открываются крупно в том же окне, что и фото ориентиров на картах.
+REV_LB = ('<dialog class="lb" id="rev-photo"><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt="Фото к отзыву"></dialog>'
+          "<script>{const lb=document.getElementById('rev-photo'),im=lb.querySelector('img');"
+          "lb.addEventListener('click',e=>{if(e.target===lb||e.target===im)lb.close()});"
+          "document.addEventListener('click',e=>{const i=e.target.closest('.rev-ph img');if(!i)return;e.preventDefault();"
+          "im.src=i.closest('a')?.href||i.src;lb.showModal()})}</script>")
+
+
 def reviews_html(t):
     """Reviews block: approved reviews (COACHES[].reviews and reviews.json); the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
     revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
     items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(" · ".join(x for x in (r.get("n"), r.get("w")) if x))}</p>{stars_html(r.get("r"))}{rev_photos(r.get("ph"))}</li>' for r in revs)
     body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2 class="rev-h">Занимались у тренера?</h2><p class="rev-ask">Расскажите, как прошло.</p>'
+    body += REV_LB
     if not REVIEW_URL:
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
