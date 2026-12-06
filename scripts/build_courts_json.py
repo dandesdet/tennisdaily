@@ -853,12 +853,17 @@ def trainer_page(t, by_id):
     folder.mkdir(parents=True, exist_ok=True)
     name, desc = t["n"][0], plain(t["d"][0])
     image = ""
-    if (ROOT / t["photo"]).exists():
+    portrait = ""
+    if t.get("photo") and (ROOT / t["photo"]).is_file():
         with Image.open(ROOT / t["photo"]) as im:
             ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0.3)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
     city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", "Все тренеры")
+    if image:
+        small = ' style="max-width:412px"' if t.get("small_photo") else ""
+        portrait = f'<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
+
     title = f"{name} — тренер по теннису в {city} · Tennis Daily"
     rows = []
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
@@ -898,7 +903,7 @@ def trainer_page(t, by_id):
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{esc(name)}</h1>
 <p class="lead">{rich(t["d"][0])}</p>
-<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{' style="max-width:412px"' if t.get("small_photo") else ""}>
+{portrait}
 <dl>{dl}</dl>
 {reviews_html(t)}
 <p><a href="{back}">{back_t}</a></p>
@@ -935,7 +940,9 @@ def trainers_landing(trainers, by_id):
     items = []
     for t in trainers:
         courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in t.get("courts", []) if i in by_id)
-        items.append(f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">'
+        portrait = (f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy">'
+                    if t.get("photo") and (ROOT / t["photo"]).is_file() else "")
+        items.append(f'<li><a class="card" href="/trainers/{t["id"]}/">{portrait}'
                      f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
