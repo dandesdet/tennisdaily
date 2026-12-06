@@ -133,7 +133,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin:6px 0 0}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
-.coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(140px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-videos video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:var(--r-img)}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+.coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(140px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-video-open{position:relative;display:block;border-radius:var(--r-img);overflow:hidden;background:#111}.coach-video-open img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}.coach-video-open svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;padding:12px;box-sizing:border-box;pointer-events:none}.coach-video-open:focus-visible{outline:3px solid var(--court);outline-offset:3px}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}dialog.coach-player{max-width:94vw;max-height:94dvh;overflow:visible}dialog.coach-player video{display:block;max-width:94vw;max-height:88vh;max-height:88dvh;width:auto;height:auto;background:#111;border-radius:12px}dialog.coach-player .coach-video-close{position:absolute;top:8px;right:8px;width:44px;height:44px;z-index:1;border:0;border-radius:50%;background:#fffd;color:#111;font-size:26px;cursor:pointer}body:has(dialog.coach-player[open]){overflow:hidden}
 .rev-ph{display:flex;gap:8px;margin-top:10px}.rev-ph img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner);display:block;cursor:zoom-in}.rf-ph{margin-top:-6px}
 .rf-add{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.rf-btn{display:inline-flex!important;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--soft);color:var(--ink)!important;font-size:16px!important;font-weight:600;cursor:pointer;transition:background .15s}.rf-btn:hover{background:var(--line)}.rf-btn:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
 .rf-btn input{position:absolute;width:1px;height:1px;opacity:0}
@@ -868,8 +868,13 @@ def trainer_page(t, by_id):
 
     videos = ""
     if t.get("videos"):
-        cards = "".join(f'<figure><video controls playsinline preload="none" poster="/{esc(v["poster"])}" aria-label="{esc(v["label"])}"><source src="/{esc(v["src"])}" type="video/mp4"><a href="/{esc(v["src"])}">Смотреть видео</a></video><figcaption>{esc(v["label"])}</figcaption></figure>' for v in t["videos"])
-        videos = '<section aria-label="Видео занятий"><div class="coach-videos">' + cards + '</div></section>'
+        cards = "".join(f'<figure><a class="coach-video-open" href="/{esc(v["src"])}" data-poster="/{esc(v["poster"])}" aria-label="Смотреть видео: {esc(v["label"])}"><img src="/{esc(v["poster"])}" alt="" width="140" height="249" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg></a><figcaption>{esc(v["label"])}</figcaption></figure>' for v in t["videos"])
+        videos = ('<section aria-label="Видео занятий"><div class="coach-videos">' + cards + '</div></section>'
+                  '<dialog class="lb coach-player" aria-label="Видео занятия"><button type="button" class="coach-video-close" aria-label="Закрыть видео" autofocus>×</button><video controls playsinline preload="none"></video></dialog>'
+                  '''<script>(()=>{const box=document.querySelector('.coach-videos'),d=document.querySelector('.coach-player'),v=d.querySelector('video');
+box.addEventListener('click',e=>{const a=e.target.closest('.coach-video-open');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();v.poster=a.dataset.poster;v.src=a.href;v.setAttribute('aria-label',a.getAttribute('aria-label'));d.showModal();v.play().catch(()=>{})});
+d.querySelector('.coach-video-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})();</script>''')
 
     title = f"{name} — тренер по теннису в {city} · Tennis Daily"
     rows = []
