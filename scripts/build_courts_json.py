@@ -133,6 +133,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin:6px 0 0}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
+.coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(280px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-videos video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:var(--r-img)}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}
 .rev-ph{display:flex;gap:8px;margin-top:10px}.rev-ph img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner);display:block;cursor:zoom-in}.rf-ph{margin-top:-6px}
 .rf-add{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.rf-btn{display:inline-flex!important;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--soft);color:var(--ink)!important;font-size:16px!important;font-weight:600;cursor:pointer;transition:background .15s}.rf-btn:hover{background:var(--line)}.rf-btn:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
 .rf-btn input{position:absolute;width:1px;height:1px;opacity:0}
@@ -865,6 +866,11 @@ def trainer_page(t, by_id):
         small = ' style="' + ";".join(styles) + '"' if styles else ""
         portrait = f'<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
 
+    videos = ""
+    if t.get("videos"):
+        cards = "".join(f'<figure><video controls playsinline preload="none" poster="/{esc(v["poster"])}" aria-label="{esc(v["label"])}"><source src="/{esc(v["src"])}" type="video/mp4"><a href="/{esc(v["src"])}">Смотреть видео</a></video><figcaption>{esc(v["label"])}</figcaption></figure>' for v in t["videos"])
+        videos = '<section aria-labelledby="coach-video-title"><h2 id="coach-video-title">На корте</h2><div class="coach-videos">' + cards + '</div></section>'
+
     title = f"{name} — тренер по теннису в {city} · Tennis Daily"
     rows = []
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
@@ -906,6 +912,7 @@ def trainer_page(t, by_id):
 <p class="lead">{rich(t["d"][0])}</p>
 {portrait}
 <dl>{dl}</dl>
+{videos}
 {reviews_html(t)}
 <p><a href="{back}">{back_t}</a></p>
 <p class="note">Данные о тренерах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
@@ -919,7 +926,7 @@ def trainer_page(t, by_id):
 # Каталоги показывают только главное — первую фразу описания; детали на странице тренера или клуба.
 # Где первая фраза слабая, задаём свою; пустая строка — описания в каталоге нет.
 CATALOG_SHORT = {
-    "alexander-beglaryan": "Индивидуальные и групповые занятия.",
+    "alexander-beglaryan": "Дети и взрослые: с нуля до подготовки к соревнованиям.",
     "abbos-sadykov": "Призёр республиканских и международных юниорских турниров, работает с игроками любого уровня.",
     "sardor-madrakhimov": "Учит с нуля до уверенной игры, больше 7 лет опыта.",
     "crown": "Тренирует Олег Ким, занятия на нескольких площадках города.",
