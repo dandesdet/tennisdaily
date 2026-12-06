@@ -856,12 +856,13 @@ def trainer_page(t, by_id):
     portrait = ""
     if t.get("photo") and (ROOT / t["photo"]).is_file():
         with Image.open(ROOT / t["photo"]) as im:
-            ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0.3)).save(folder / "preview.jpg", quality=82)
+            ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0 if t.get("photo_top") else 0.3)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
     city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", "Все тренеры")
     if image:
-        small = ' style="max-width:412px"' if t.get("small_photo") else ""
+        styles = (["max-width:412px"] if t.get("small_photo") else []) + (["object-position:center top"] if t.get("photo_top") else [])
+        small = ' style="' + ";".join(styles) + '"' if styles else ""
         portrait = f'<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
 
     title = f"{name} — тренер по теннису в {city} · Tennis Daily"
@@ -940,7 +941,7 @@ def trainers_landing(trainers, by_id):
     items = []
     for t in trainers:
         courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in t.get("courts", []) if i in by_id)
-        portrait = (f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy">'
+        portrait = (f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy"{' style="object-position:center top"' if t.get("photo_top") else ""}>'
                     if t.get("photo") and (ROOT / t["photo"]).is_file() else "")
         items.append(f'<li><a class="card" href="/trainers/{t["id"]}/">{portrait}'
                      f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
@@ -1055,7 +1056,7 @@ def club_trainers(tr):
         return ""
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
-        + (f'<img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy">' if t.get("photo") and (ROOT / t["photo"]).exists() else "")
+        + (f'<img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy"{' style="object-position:center top"' if t.get("photo_top") else ""}>' if t.get("photo") and (ROOT / t["photo"]).exists() else "")
         + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(plain(t["d"][0]))}</p></li>' for t in tr)
     return f'<h2 class="club-coaches">Тренеры</h2>\n<ul class="grid">{items}</ul>'
 

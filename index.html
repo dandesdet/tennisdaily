@@ -3142,11 +3142,11 @@ function drawClubMap(el, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
-  {id:'alexander-beglaryan', photo:'', n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
+  {id:'alexander-beglaryan', photo:'img/coaches/alexander-beglaryan.webp', photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
    d:['Ведёт [канал Aleks.Tennis.Coach](https://t.me/arendaKorta_Nbu_Start) с объявлениями о тренировках и любительских турнирах.', 'Mashg‘ulotlar va havaskor turnirlar haqidagi [Aleks.Tennis.Coach kanalini](https://t.me/arendaKorta_Nbu_Start) yuritadi.', 'Runs the [Aleks.Tennis.Coach channel](https://t.me/arendaKorta_Nbu_Start) with updates about lessons and amateur tournaments.'],
-   f:['Тренировки по теннису', 'Tennis mashg‘ulotlari', 'Tennis coaching'],
+   f:['Индивидуальные и групповые занятия', 'Yakka tartibdagi va guruh mashg‘ulotlari', 'Private and group lessons'], fmt:['private', 'group'],
    courts:['uchqun', 'ajou'],
-   links:[['https://t.me/aleks_coachh', 'tg', '@aleks_coachh']]},
+   links:[['https://t.me/aleks_coachh', 'tg', '@aleks_coachh'], ['https://www.instagram.com/aleks.tennis.coach/', 'ig', '@aleks.tennis.coach']]},
   {id:'lyubov-smirnova', lang:['ru', 'en'], photo:'img/coaches/smirnova.webp', n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    d:['Организатор турниров Tennis Family.', 'Tennis Family turnirlari tashkilotchisi.', 'Organizer of Tennis Family tournaments.'],
    f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'], fmt:['private'],
@@ -3229,7 +3229,7 @@ function renderCoaches() {
     if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
     if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
     return `<article class="coach-card" id="coach-${c.id}">
-      ${c.photo ? `<img src="${c.photo}" alt="${L_(...c.n)}" width="960" height="720" loading="lazy" decoding="async">` : ''}
+      ${c.photo ? `<img src="${c.photo}" alt="${L_(...c.n)}" ${c.photo_top ? 'style="object-position:center top"' : ''} width="960" height="720" loading="lazy" decoding="async">` : ''}
       <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
         <div class="coach-meta">${meta.join('')}</div>
         ${courts.length ? `<p class="club-courts coach-where">${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}</div></article>`;
