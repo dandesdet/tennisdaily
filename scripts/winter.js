@@ -2,8 +2,6 @@
 (() => {
   const month = new Date(Date.now() + 5 * 36e5).getUTCMonth();
   if (month !== 11 && month !== 0) return;
-  document.querySelectorAll('.mast h1,.bar .logo').forEach(e => e.classList.add('winter-logo'));
-  document.querySelectorAll('.head').forEach(e => e.classList.add('winter-header'));
   const canvas = document.createElement('canvas');
   canvas.className = 'winter-snow'; canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d'); if (!ctx) return;

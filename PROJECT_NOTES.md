@@ -410,3 +410,5 @@
 7 Dec: User requested falling snow, snow-covered header/logo, and viewport-wide navigation. Shared styles/site-header.css and styles/winter.css plus scripts/winter.js cover the home and generated pages. Snow uses 24/48 particles, pauses in hidden tabs, respects reduced-motion by default, has a 44px RU/UZ/EN toggle with saved preference. Decoration active in December/January. Header keeps desktop menu in one line when it fits; existing responsive date falls back to abbreviated day/month, then hides only as necessary. Generated header date now uses Tashkent time.
 
 7 Dec: User chose round snow only, no stars/crystals. Winter v2 uses three depth layers of cached soft circular sprites, small distant flakes and large blurred foreground bokeh, irregular wind, 50 mobile / 96 desktop particles. Removed stroked bubble outlines; toggle icon also uses circles. Existing pause, reduced-motion and header snow preserved.
+
+7 Dec: User rejected the static snow caps. Removed snow buildup from header and logo; retained viewport-wide navigation and soft round falling snow with pause control. Winter CSS v2 / JS v3.

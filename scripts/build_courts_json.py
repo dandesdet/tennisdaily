@@ -373,8 +373,8 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=1">
-<link rel="stylesheet" href="/styles/winter.css?v=1">
-<script src="/scripts/winter.js?v=2" defer></script>
+<link rel="stylesheet" href="/styles/winter.css?v=2">
+<script src="/scripts/winter.js?v=3" defer></script>
 """
 
 
