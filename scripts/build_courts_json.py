@@ -1059,8 +1059,8 @@ def club_page(k, by_id):
 
 def route_links(ll, bot):
     """«Как добраться»: route in Yandex Maps and the location sent by the Telegram bot (same as on court pages)."""
-    return (f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Маршрут в Яндекс Картах</a>'
-            f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Отправить локацию в Telegram</a>')
+    return (f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Яндекс Карты</a>'
+            f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Локация в Telegram</a>')
 
 
 def club_places(k, courts):

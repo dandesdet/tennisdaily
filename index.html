@@ -2037,7 +2037,7 @@ function locHtml(c) {
   const yandex = `https://yandex.uz/maps/?rtext=~${lat},${lon}&rtt=auto`;
   const tg = LOC_BOT && c.id ? `https://t.me/${LOC_BOT}?start=court_${c.id}_${lang}` : '';
   return `<div class="loc"><a href="${yandex}" target="_blank" rel="noopener">${L_('Яндекс Карты', 'Yandex Xarita', 'Yandex Maps')}</a>` +
-    (tg ? `<a class="court-map-link" href="${tg}" target="_blank" rel="noopener">${L_('Отправить в Telegram', 'Telegramga yuborish', 'Send to Telegram')}</a>` : '') + `</div>`;
+    (tg ? `<a class="court-map-link" href="${tg}" target="_blank" rel="noopener">${L_('Локация в Telegram', 'Telegramda joylashuv', 'Location in Telegram')}</a>` : '') + `</div>`;
 }
 // Школы при корте: {n: название, d: [ru, uz, en], src: [ru, uz, en], l: [{u, k, t}]} — k из BK.
 function schoolsHtml(c) {
