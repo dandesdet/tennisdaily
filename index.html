@@ -3021,6 +3021,10 @@ const SOURCES = [
 ];
 // Клубы: школы и сообщества, которые тренируют и арендуют корты. Корты в карточке клуба открывают карточку корта.
 const CLUBS = [
+  {id:'start-tennis', n:'Start Tennis', logo:'img/clubs/start-tennis.webp', bg:'#fff',
+   d:['Тренировки для детей и взрослых: индивидуально и в группах.', 'Bolalar va kattalar uchun yakka va guruh mashg‘ulotlari.', 'Private and group tennis lessons for children and adults.'],
+   courts:['yoshlik'], tel:'+998931712333',
+   links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/start_tennis_club', 'tg', '@start_tennis_club']]},
   {id:'tennis-plus', n:'Tennis Plus', logo:'img/clubs/tennis-plus.webp', bg:'#fff',
    d:['Аренда кортов, магазин, тренеры. Групповые и индивидуальные тренировки для всех возрастов.', 'Kort ijarasi, do‘kon, murabbiylar. Barcha yoshdagilar uchun guruh va yakka mashg‘ulotlar.', 'Court rental, a shop and coaches. Group and private training for all ages.'],
    courts:['tennisplus-yunusabad', 'msu', 'ajou'],
@@ -3142,6 +3146,11 @@ function drawClubMap(el, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
+  {id:'zaynab-djalilova', photo:'img/coaches/zaynab-djalilova.webp', photo_top:true, n:['Зайнаб Джалилова', 'Zaynab Jalilova', 'Zaynab Djalilova'],
+   d:['Основательница и тренер [клуба Start Tennis](https://tennisdaily.uz/clubs/start-tennis/).', '[Start Tennis klubi](https://tennisdaily.uz/clubs/start-tennis/) asoschisi va murabbiyi.', 'Founder and coach of [Start Tennis club](https://tennisdaily.uz/clubs/start-tennis/).'],
+   f:['Дети и взрослые: индивидуально и в группах.', 'Bolalar va kattalar: yakka va guruh mashg‘ulotlari.', 'Private and group lessons for children and adults.'], for:['kids','women','men'], fmt:['private','group'],
+   club:'start-tennis', courts:['yoshlik'], tel:['+998931712333'],
+   links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/start_tennis_club', 'tg', '@start_tennis_club']]},
   {id:'djanibek-orazaliev', photo:'img/coaches/djanibek-orazaliev.webp', photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
    d:['Мастер спорта и абсолютный чемпион Узбекистана. Основатель [школы Universal Tennis](https://tennisdaily.uz/clubs/universal-tennis/), готовит юных теннисистов к профессиональной карьере.', 'Sport ustasi va O‘zbekistonning mutlaq chempioni. [Universal Tennis maktabi](https://tennisdaily.uz/clubs/universal-tennis/) asoschisi, yosh tennischilarni professional faoliyatga tayyorlaydi.', 'Master of Sport and overall champion of Uzbekistan. Founder of [Universal Tennis school](https://tennisdaily.uz/clubs/universal-tennis/), preparing young tennis players for a professional career.'],
    f:['Мастер спорта. Подготовка юниоров к профессиональному теннису.', 'Sport ustasi. Yoshlarni professional tennisga tayyorlaydi.', 'Master of Sport. Prepares juniors for professional tennis.'], for:['kids'],
