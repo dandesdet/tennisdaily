@@ -1,0 +1,8 @@
+.winter-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.winter-logo{position:relative;display:inline-block}
+.winter-logo::before,.winter-header::before{content:'';position:absolute;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 60' preserveAspectRatio='none'%3E%3Cpath d='M2 34Q14 12 38 22Q60 3 85 17Q112 5 138 19Q160 0 186 16Q219 5 245 21Q269 1 298 17Q329 4 352 20Q377 3 406 16Q439 8 464 24Q490 12 498 35L488 42L465 39L460 57L453 39L416 44L385 39L378 51L371 39L331 44L294 38L281 46L252 39L222 44L197 39L189 56L181 40L144 45L113 40L85 46L58 39L49 51L43 39L15 43Z' fill='%23fff' stroke='%23c9dfe9' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 1px #b7cfd84d)}
+.winter-logo::before{left:-1%;right:-1%;top:-.14em;height:.25em;z-index:1}
+.winter-header::before{left:10px;right:10px;top:-8px;height:16px;z-index:1}
+.winter-toggle{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:26;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid #d6e4e9;border-radius:50%;background:#f7fbfd;color:#476777;cursor:pointer}
+.winter-toggle svg{width:22px;height:22px}.winter-toggle[aria-pressed=false]{color:#87999f;background:#fff}.winter-toggle:hover{background:#e6f0f4}.winter-toggle:focus-visible{outline:2px solid #315d6b;outline-offset:3px}
+@media print{.winter-snow,.winter-toggle,.winter-logo::before,.winter-header::before{display:none}}

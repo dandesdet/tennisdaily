@@ -791,6 +791,9 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
 :root{--visited:#6E8379}
 </style>
+<link rel="stylesheet" href="/styles/site-header.css?v=1">
+<link rel="stylesheet" href="/styles/winter.css?v=1">
+<script src="/scripts/winter.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -3071,7 +3074,7 @@ const SOURCES = [
 ];
 // Клубы: школы и сообщества, которые тренируют и арендуют корты. Корты в карточке клуба открывают карточку корта.
 const CLUBS = [
-  {id:'start-tennis', n:'Start Tennis', logo:'img/clubs/start-tennis.webp', bg:'#fff',
+  {id:'start-tennis', n:'Start Tennis', logo:'img/clubs/start-tennis-2.webp', bg:'#fff',
    d:['Тренировки для детей и взрослых: индивидуально и в группах.', 'Bolalar va kattalar uchun yakka va guruh mashg‘ulotlari.', 'Private and group tennis lessons for children and adults.'],
    courts:['yoshlik', 'tennisplus-yunusabad'], tel:'+998931712333',
    links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/start_tennis_club', 'tg', '@start_tennis_club']]},
