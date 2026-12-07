@@ -924,9 +924,9 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{esc(name)}</h1>
-<p class="lead">{rich(t["d"][0])}</p>
 {portrait}
 <dl>{dl}</dl>
+<p class="lead">{rich(t["d"][0])}</p>
 {videos}
 {reviews_html(t)}
 <p><a href="{back}">{back_t}</a></p>
