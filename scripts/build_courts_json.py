@@ -118,7 +118,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
-.club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;outline:1px solid rgba(17,17,17,.08);outline-offset:-1px}
+.club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;isolation:isolate}
+.club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
 .map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
@@ -373,8 +374,8 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=1">
-<link rel="stylesheet" href="/styles/winter.css?v=2">
-<script src="/scripts/winter.js?v=3" defer></script>
+<link rel="stylesheet" href="/styles/winter.css?v=3">
+<script src="/scripts/winter.js?v=4" defer></script>
 """
 
 

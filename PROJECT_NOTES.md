@@ -412,3 +412,5 @@
 7 Dec: User chose round snow only, no stars/crystals. Winter v2 uses three depth layers of cached soft circular sprites, small distant flakes and large blurred foreground bokeh, irregular wind, 50 mobile / 96 desktop particles. Removed stroked bubble outlines; toggle icon also uses circles. Existing pause, reduced-motion and header snow preserved.
 
 7 Dec: User rejected the static snow caps. Removed snow buildup from header and logo; retained viewport-wide navigation and soft round falling snow with pause control. Winter CSS v2 / JS v3.
+
+- 8.12: по просьбе пользователя удалена кнопка управления снегом; снег автоматически учитывает prefers-reduced-motion. Для логотипов клубов на главной и генерируемых страницах добавлен единый лёгкий серый оверлей с рамкой поверх картинки, чтобы белый фон не сливался со страницей и изображение не перекрывало обводку. Проверено локально на десктопе и 390×844: рамки цельные, кнопки снега нет, горизонтального переполнения нет. Ветка codex/beglaryan; публикация после precheck.

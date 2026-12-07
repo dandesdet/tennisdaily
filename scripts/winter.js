@@ -5,21 +5,10 @@
   const canvas = document.createElement('canvas');
   canvas.className = 'winter-snow'; canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d'); if (!ctx) return;
-  const button = document.createElement('button');
-  button.type = 'button'; button.className = 'winter-toggle';
-  button.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="2" opacity=".55"/><circle cx="16" cy="10" r="3" opacity=".8"/><circle cx="9" cy="17" r="2.5"/></svg>';
-  document.body.append(canvas, button);
+  document.body.append(canvas);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let preference;
-  try { preference = localStorage.getItem('td-winter-snow'); } catch (_) {}
-  let enabled = preference === 'on' || (!reduced.matches && preference !== 'off');
+  let enabled = !reduced.matches;
   let width = 0, height = 0, frame = 0, last = 0, flakes = [];
-  const text = () => {
-    const lang = document.documentElement.lang;
-    const words = lang === 'uz' ? ['Qorni yoqish','Qorni o‘chirish'] : lang === 'en' ? ['Turn snow on','Turn snow off'] : ['Включить снег','Выключить снег'];
-    button.title = words[enabled ? 1 : 0]; button.setAttribute('aria-label', button.title);
-    button.setAttribute('aria-pressed', String(enabled));
-  };
   // Cache three soft circular sprites: distant snow, midground and near bokeh.
   const sprites = [0, 1, 2].map(layer => {
     const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
@@ -31,7 +20,7 @@
     glow.addColorStop(1, 'rgba(203,221,232,0)');
     c.fillStyle = glow; c.fillRect(0, 0, 64, 64); return sprite;
   });
-  if (sprites.some(sprite => !sprite)) { canvas.remove(); button.remove(); return; }
+  if (sprites.some(sprite => !sprite)) { canvas.remove(); return; }
   const resize = () => {
     width = document.documentElement.clientWidth; height = innerHeight;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -67,16 +56,14 @@
   };
   const sync = () => {
     cancelAnimationFrame(frame); frame=0;last=0;
-    canvas.hidden=!enabled; text();
+    canvas.hidden=!enabled;
     if(enabled && !document.hidden) frame=requestAnimationFrame(draw);
     else ctx.clearRect(0,0,width,height);
   };
-  button.addEventListener('click', () => { enabled=!enabled;preference=enabled?'on':'off';try{localStorage.setItem('td-winter-snow',preference);}catch(_){}sync(); });
-  reduced.addEventListener('change', () => {enabled=preference==='on'||(!reduced.matches&&preference!=='off');sync();});
+  reduced.addEventListener('change', () => {enabled=!reduced.matches;sync();});
   document.addEventListener('visibilitychange',sync);
   addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;});
   addEventListener('pageshow',sync);
   addEventListener('resize',resize,{passive:true});
-  new MutationObserver(text).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   resize();sync();
 })();
