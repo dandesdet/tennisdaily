@@ -374,7 +374,7 @@ def head(title, desc, url, image):
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=1">
 <link rel="stylesheet" href="/styles/winter.css?v=1">
-<script src="/scripts/winter.js?v=1" defer></script>
+<script src="/scripts/winter.js?v=2" defer></script>
 """
 
 
