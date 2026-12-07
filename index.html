@@ -3142,6 +3142,11 @@ function drawClubMap(el, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
+  {id:'djanibek-orazaliev', photo:'img/coaches/djanibek-orazaliev.webp', photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
+   d:['[Мастер спорта и абсолютный чемпион Узбекистана](https://www.instagram.com/p/CmrcRWvNUnn/). Основатель школы, готовит юных теннисистов к профессиональной карьере.', '[Sport ustasi va O‘zbekistonning mutlaq chempioni](https://www.instagram.com/p/CmrcRWvNUnn/). Maktab asoschisi, yosh tennischilarni professional faoliyatga tayyorlaydi.', '[Master of Sport and overall champion of Uzbekistan](https://www.instagram.com/p/CmrcRWvNUnn/). School founder who prepares young tennis players for a professional career.'],
+   f:['Мастер спорта. Подготовка юниоров к профессиональному теннису.', 'Sport ustasi. Yoshlarni professional tennisga tayyorlaydi.', 'Master of Sport. Prepares juniors for professional tennis.'], for:['kids'],
+   club:'universal-tennis', courts:[],
+   links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
   {id:'alexander-beglaryan', photo:'img/coaches/alexander-beglaryan.webp', photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
    d:['От постановки техники с нуля до подготовки к соревнованиям. [Выступал в Российском теннисном туре](https://www.rustennistur.com/players/5227).', 'Texnikani noldan o‘rgatishdan musobaqalarga tayyorlashgacha. [Rossiya tennis turida qatnashgan](https://www.rustennistur.com/players/5227).', 'From learning technique from scratch to preparing for competitions. [Competed on the Russian Tennis Tour](https://www.rustennistur.com/players/5227).'],
    f:['Дети и взрослые любого уровня', 'Har qanday darajadagi bolalar va kattalar', 'Children and adults of all levels'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
