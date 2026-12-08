@@ -239,6 +239,28 @@ def photos_of(c):
            ([c["img"]] if c.get("img") and (ROOT / c["img"]).exists() else [])
 
 
+# Превью для списка кортов на главной: строка показывает фото шириной 112 точек (на телефоне — полколонки),
+# поэтому вместо полного файла грузим копию шириной 560 точек. Путь: img/courts/x.webp → img/thumbs/courts/x.webp.
+THUMB_W = 560
+
+
+def thumb_path(p):
+    return "img/thumbs/" + re.sub(r"\.\w+$", ".webp", p[4:] if p.startswith("img/") else p)
+
+
+def court_thumbs(c):
+    for p in photos_of(c):
+        src, out = ROOT / p, ROOT / thumb_path(p)
+        if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            if im.width > THUMB_W:
+                im = im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS)
+            im.save(out, "WEBP", quality=80, method=6)
+
+
 NUM_RU = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
           "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать",
           "восемнадцать", "девятнадцать", "двадцать"]
@@ -1517,6 +1539,7 @@ for c in json.loads(raw):
         raise SystemExit(f"Duplicate court id: {cid}")
     seen.add(cid)
     court_page(c)
+    court_thumbs(c)
     # Old address court/<id>/ (19.11, a few hours) forwards to courts/<id>/.
     (ROOT / "court" / cid).mkdir(parents=True, exist_ok=True)
     (ROOT / "court" / cid / "index.html").write_text(
