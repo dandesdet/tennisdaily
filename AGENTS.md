@@ -46,3 +46,5 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 - Approved coach reviews live in `reviews.json` and their photos in `img/reviews/`; the review Worker (`worker/reviews.js`) commits them to `main` when the editor presses «Опубликовать» in Telegram. Fetch before editing; change them by hand only to remove a review.
 
 - Keep interface labels and descriptions as short as clarity allows. Avoid redundant action words when the surrounding heading already explains the action: under «Как добраться», use «Яндекс Карты» and «Локация в Telegram». Preserve specific meaning and accessible link names in RU, UZ and EN.
+
+- Coach photos: keep heads at approximately the same visual size and with similar top spacing across cards. Check the rendered crop beside other coaches, not just the source dimensions. Use framing/zoom where possible without clipping the head; if the original cannot fit, outpaint the background while preserving the person, or ask the user for another photo. Keep originals intact.

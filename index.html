@@ -683,8 +683,9 @@ a.vplay{display:block}
 .coach-filt{margin:0 0 24px}.coach-filt:empty{display:none}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
-.coach-card:not(:has(>img)){grid-template-columns:1fr}
-.coach-card>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:var(--r-inner);corner-shape:squircle;background:var(--court-soft)}
+.coach-card:not(:has(>.coach-portrait)){grid-template-columns:1fr}
+.coach-portrait{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:var(--r-inner);corner-shape:squircle}
+.coach-portrait img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:var(--r-inner);corner-shape:squircle;background:var(--court-soft)}
 .coach-card-copy{display:grid;align-content:start;gap:8px}
 .coach-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .coach-card p{margin:0}
@@ -3200,7 +3201,7 @@ function drawClubMap(el, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
-  {id:'timur-salikhov', photo:'img/coaches/timur-salikhov.webp', photo_top:true, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
+  {id:'timur-salikhov', photo:'img/coaches/timur-salikhov.webp', photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
    d:['Кандидат в мастера спорта. В теннисе с 7 лет, тренерский опыт — 8 лет. Работает с детьми и взрослыми любого уровня.', 'Sport ustaligiga nomzod. 7 yoshidan tennis bilan shug‘ullanadi, murabbiylik tajribasi — 8 yil. Har qanday darajadagi bolalar va kattalar bilan ishlaydi.', 'Candidate for Master of Sport. Playing tennis since age 7, with 8 years of coaching experience. Works with children and adults of all levels.'],
    f:['КМС. Дети и взрослые любого уровня.', 'Sport ustaligiga nomzod. Har qanday darajadagi bolalar va kattalar.', 'Candidate for Master of Sport. Children and adults of all levels.'], for:['kids','women','men'], fmt:['private','group'], y:'8',
    club:'start-tennis', courts:[], tel:['+998949594742'], links:[]},
@@ -3304,7 +3305,7 @@ function renderCoaches() {
     if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
     if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
     return `<article class="coach-card" id="coach-${c.id}">
-      ${c.photo ? `<img src="${c.photo}" alt="${L_(...c.n)}" ${c.photo_top ? 'style="object-position:center top"' : ''} width="960" height="720" loading="lazy" decoding="async">` : ''}
+      ${c.photo ? `<span class="coach-portrait"><img src="${c.photo}" alt="${L_(...c.n)}" style="object-position:center ${c.photo_top ? 'top' : '38%'};transform:scale(${c.photo_zoom || 1})" width="960" height="720" loading="lazy" decoding="async"></span>` : ''}
       <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
         <div class="coach-meta">${meta.join('')}</div>
         ${courts.length ? `<p class="club-courts coach-where">${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}</div></article>`;

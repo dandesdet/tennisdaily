@@ -118,6 +118,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
+.coach-thumb{display:block;overflow:hidden}.coach-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;isolation:isolate}
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
@@ -963,6 +964,17 @@ def catalog_text(i, d):
     return f"<p>{esc(t)}</p>" if t else ""
 
 
+def coach_thumb(t):
+    if not t.get("photo") or not (ROOT / t["photo"]).is_file():
+        return ""
+    if not t.get("photo_zoom"):
+        style = ' style="object-position:center top"' if t.get("photo_top") else ""
+        return f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy"{style}>'
+    position = "top" if t.get("photo_top") else "50%"
+    zoom = float(t.get("photo_zoom", 1))
+    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
+
+
 def trainers_landing(trainers, by_id):
     url = f"{SITE}trainers/"
     title = "Тренеры по теннису в Ташкенте · Tennis Daily"
@@ -970,8 +982,7 @@ def trainers_landing(trainers, by_id):
     items = []
     for t in trainers:
         courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in t.get("courts", []) if i in by_id)
-        portrait = (f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy"{' style="object-position:center top"' if t.get("photo_top") else ""}>'
-                    if t.get("photo") and (ROOT / t["photo"]).is_file() else "")
+        portrait = coach_thumb(t)
         items.append(f'<li><a class="card" href="/trainers/{t["id"]}/">{portrait}'
                      f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
@@ -1085,7 +1096,7 @@ def club_trainers(tr):
         return ""
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
-        + (f'<img class="ph" src="/{t["photo"]}" alt="{esc(t["n"][0])}" loading="lazy"{' style="object-position:center top"' if t.get("photo_top") else ""}>' if t.get("photo") and (ROOT / t["photo"]).exists() else "")
+        + coach_thumb(t)
         + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(plain(t["d"][0]))}</p></li>' for t in tr)
     return f'<h2 class="club-coaches">Тренеры</h2>\n<ul class="grid">{items}</ul>'
 

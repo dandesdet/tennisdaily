@@ -84,6 +84,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
+.coach-thumb{display:block;overflow:hidden}.coach-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;isolation:isolate}
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
@@ -208,7 +209,7 @@ const sc = document.createElement('script');
 sc.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>
 <h2 class="club-coaches">Тренеры</h2>
-<ul class="grid"><li><a class="card" href="/trainers/timur-salikhov/"><img class="ph" src="/img/coaches/timur-salikhov.webp" alt="Тимур Салихов" loading="lazy" style="object-position:center top"><h3>Тимур Салихов</h3></a><p>Кандидат в мастера спорта. В теннисе с 7 лет, тренерский опыт — 8 лет. Работает с детьми и взрослыми любого уровня.</p></li><li><a class="card" href="/trainers/zaynab-djalilova/"><img class="ph" src="/img/coaches/zaynab-djalilova-2.webp" alt="Зайнаб Джалилова" loading="lazy" style="object-position:center top"><h3>Зайнаб Джалилова</h3></a><p>Основатель клуба Start Tennis.</p></li></ul>
+<ul class="grid"><li><a class="card" href="/trainers/timur-salikhov/"><span class="ph coach-thumb"><img src="/img/coaches/timur-salikhov.webp" alt="Тимур Салихов" loading="lazy" style="object-position:center top;transform:scale(1.7)"></span><h3>Тимур Салихов</h3></a><p>Кандидат в мастера спорта. В теннисе с 7 лет, тренерский опыт — 8 лет. Работает с детьми и взрослыми любого уровня.</p></li><li><a class="card" href="/trainers/zaynab-djalilova/"><img class="ph" src="/img/coaches/zaynab-djalilova-2.webp" alt="Зайнаб Джалилова" loading="lazy" style="object-position:center top"><h3>Зайнаб Джалилова</h3></a><p>Основатель клуба Start Tennis.</p></li></ul>
 <p><a href="/clubs/">Все клубы</a></p>
 <p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
 <footer>
