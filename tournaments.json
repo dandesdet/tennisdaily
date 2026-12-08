@@ -1,0 +1,4843 @@
+{
+ "aliases": {
+  "Жамолиддинхожа Абдужаббаров": "Джамолиддинхужа Абдужаббаров",
+  "Ураков Дамир": "Дамир Ураков",
+  "Ахмедов Сухроб": "Сухроб Ахмедов"
+ },
+ "tournaments": [
+  {
+   "id": "meridian-masters-2026-12-27",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmws8kuci001t01nx7mle8g0z"
+   },
+   "start": "2026-12-27T16:00",
+   "end": "2026-12-27T21:00",
+   "unit": "players",
+   "limit": null,
+   "count": 8,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmws8kuci001t01nx7mle8g0z"
+   },
+   "status": "closed",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Нодирбек Корчиев",
+       "ph": "av/korchiev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Михаил Лим",
+       "av": "https://playon.uz/api/uploads/avatars/b137c11840d16a193d0f161faf4775d6.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хатам Мусаджанов",
+       "av": "https://playon.uz/api/uploads/avatars/b4fe32362680c3e44b1c0662af6cce9f.jpg",
+       "ph": "av/musadjanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахриддин Камилов",
+       "av": "https://playon.uz/api/uploads/avatars/811a3264e16d1c5e1533b641ff80033f.jpg",
+       "ph": "av/kamilov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Святослав Ларионов",
+       "av": "https://playon.uz/api/uploads/avatars/dd6a6eddedaee4a089c74d3d5df48d1a.jpg",
+       "ph": "av/larionov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фаррух Шамуратов",
+       "av": "https://playon.uz/api/uploads/avatars/208280585c8f2d18e686b1df328e6231.jpg",
+       "ph": "av/shamuratov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мастерс · Меридиан",
+   "organizer": {
+    "n": "Тахир Хидоятов",
+    "ph": "av/khidoyatov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-hidoyatov-masters-dec-27"
+   ],
+   "level": "NTRP 4.5–5.0",
+   "cover": "img/meridian_ev.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "rtshor-singles-2026-12-20",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmxd6nh4j00q001pld6zejmeo"
+   },
+   "start": "2026-12-20T11:00",
+   "end": "2026-12-20T17:00",
+   "unit": "players",
+   "limit": null,
+   "count": 23,
+   "fee": "400 000 сум",
+   "place": "РТШОР",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmxd6nh4j00q001pld6zejmeo"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Адхамжонов",
+       "av": "https://playon.uz/api/uploads/avatars/b1286fe98907a1587c89eb7e8d5994dd.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдуллох Ахмедходжаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Данияр Башаров",
+       "av": "https://playon.uz/api/uploads/avatars/ee458afaf47f778e6e7caea592934524.png"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Артём Кащей",
+       "ph": "av/kashey.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Энвер Крубаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шохрух Ниязов",
+       "av": "https://playon.uz/api/uploads/avatars/487dc786237ef344c24d0a80056e74d1.jpg",
+       "ph": "av/niyazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Гайрат Рахматуллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азиз Туйчиев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Пётр Хан",
+       "ph": "av/khan.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тухтапулатбек Хасанов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хусанбой Абдуллаев",
+       "av": "https://playon.uz/api/uploads/avatars/bb31bff6115496a40e9ccac9595f6fdb.jpg",
+       "ph": "av/abdullaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азимжон Азизов",
+       "av": "https://playon.uz/api/uploads/avatars/6ad187c734ec7d084dad86017b9e66df.jpg",
+       "ph": "av/azizov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шерзодбек Гуламов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Имрон Ирматов",
+       "av": "https://playon.uz/api/uploads/avatars/8d074a17657d60e2aa61796bc809d7a9.jpg",
+       "ph": "av/irmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Хакназаров",
+       "av": "https://playon.uz/api/uploads/avatars/08e9e72bcbe0e4e6079d3483b559d4c4.jpg",
+       "ph": "av/khaknazarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужская одиночка · РТШОР",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-rtshor-singles-dec-20"
+   ],
+   "level": "NTRP 2.5–4.0",
+   "court": "olympic-reserve",
+   "cover": "img/courts/rtshor-hall-1.webp",
+   "about": "Три крытых харда <a href=\"/courts/olympic-reserve/\">РТШОР</a>, без надувных куполов. 8 групп по 3, по двое выходят в основную сетку; для третьих мест — дополнительный турнир. Сет до 6, тай-брейк при 5:5. Фуршет и лёгкий обед для участников. Заявки подтверждает организатор."
+  },
+  {
+   "id": "meridian-doubles-2026-12-13",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmxeg0ty2002a01nzgvda2wcm"
+   },
+   "start": "2026-12-13T10:00",
+   "end": "2026-12-13T16:00",
+   "unit": "pairs",
+   "limit": 12,
+   "count": 8,
+   "fee": "700 000 сум за пару",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmxeg0ty2002a01nzgvda2wcm"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      },
+      {
+       "n": "Миррауф Адилов",
+       "ph": "av/adilov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Родион Ким",
+       "av": "https://playon.uz/api/uploads/avatars/018ca5413671a6e229458e3a4725b844.png"
+      },
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азиз Туйчиев"
+      },
+      {
+       "n": "Дилшод Хабибуллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулбосит Халилжонов"
+      },
+      {
+       "n": "Ильхом Халилжонов",
+       "av": "https://playon.uz/api/uploads/avatars/c02038fd2989e6fe8ebaac4bf596b25d.jpg",
+       "ph": "av/khaliljonov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Абдуллох Тошмирзаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      },
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Усманов"
+      },
+      {
+       "n": "Бахтиёр Мухамедов",
+       "ph": "av/mukhamedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужские пары · Меридиан",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-doubles-dec-13"
+   ],
+   "court": "meridian",
+   "cover": "img/courts/meridian.webp",
+   "about": "В <a href=\"/courts/meridian/\">Меридиане</a>: 4 группы по 3 пары, по двое выходят в основную сетку; для третьих мест — дополнительный турнир. Сет до 6, тай-брейк при 5:5. Заявки подтверждает организатор, который может изменить формат в зависимости от числа участников."
+  },
+  {
+   "id": "rtshor-women-doubles-2026-12-13",
+   "src": {
+    "kind": "matchball",
+    "id": 517,
+    "url": "https://kz-matchball-app.onrender.com/t/517"
+   },
+   "start": "2026-12-13",
+   "end": null,
+   "count": 0,
+   "unit": "players",
+   "limit": 8,
+   "fee": "350 000 сум",
+   "place": "РТШОР",
+   "reg": {
+    "url": "https://kz-matchball-app.onrender.com/t/517",
+    "until": "2026-12-13T08:00"
+   },
+   "status": "open",
+   "entries": [],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Предновогодние женские пары · РТШОР",
+   "organizer": {
+    "n": "Universal Tennis",
+    "ph": "img/groups/universal-tennis.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-rtshor-women-doubles-dec-13"
+   ],
+   "level": "NTRP пары до 8.0",
+   "court": "olympic-reserve",
+   "club": "universal-tennis",
+   "cover": "img/rtshor-women-doubles-dec-13.webp",
+   "about": "Scandi Home и <a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводят женский парный турнир под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева."
+  },
+  {
+   "id": "fc-masters-doubles-2026-12-12",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmx78kqw8005v01nsvtez5x50"
+   },
+   "start": "2026-12-12T16:00",
+   "end": "2026-12-12T22:00",
+   "unit": "players",
+   "limit": 16,
+   "count": 16,
+   "fee": "350 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmx78kqw8005v01nsvtez5x50"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Олимжон Ахмаджонов",
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Артём Кащей"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/502f3aa595ed592bcdce586fa9d34a65.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мухтор Мухаммадалиев",
+       "av": "https://playon.uz/api/uploads/avatars/d8bea3e6b00c0c947afe28709402faae.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Баходир Раимов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Артем Фетисов",
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бурхон Алиматов",
+       "av": "https://playon.uz/api/uploads/avatars/f5ae76b0373cb73f7dae913175a8822f.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азимжон Азизов",
+       "av": "https://playon.uz/api/uploads/avatars/6ad187c734ec7d084dad86017b9e66df.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сарвар Исабоев",
+       "av": "https://playon.uz/api/uploads/avatars/5c4729033f67178f81ad36cee0953ea6.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Миразим Жураев",
+       "av": "https://playon.uz/api/uploads/avatars/325d7d64bec07a1918df741491504794.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужские пары, Мастерс · Меридиан",
+   "organizer": {
+    "n": "Бойцовский клуб",
+    "ph": "img/groups/fc.webp"
+   },
+   "checked": "2026-12-08T21:38",
+   "posts": [
+    "post-fc-masters-doubles-dec-12"
+   ],
+   "level": "NTRP 3.3–5.5",
+   "cover": "img/courts/meridian.webp",
+   "court": "meridian",
+   "about": "Заявка индивидуальная: пары составит организатор жребием по уровню, чтобы силы пар были равны. Группы примерно по 4 пары, в плей-офф выходят по две лучшие, сет до 6. Запись до 11 декабря, 20:00."
+  },
+  {
+   "id": "meridian-doubles-2026-12-05",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmx1gyrmh00h301oi3drmf5vn"
+   },
+   "start": "2026-12-05T16:00",
+   "end": "2026-12-05T22:00",
+   "unit": "pairs",
+   "limit": null,
+   "count": 12,
+   "fee": "700 000 сум за пару",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmx1gyrmh00h301oi3drmf5vn"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      },
+      {
+       "n": "Мунимхон Мумтозхонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдуллох Ахмедходжаев"
+      },
+      {
+       "n": "Олимжон Ахмаджонов",
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Абдуллох Тошмирзаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      },
+      {
+       "n": "Миррауф Адилов",
+       "ph": "av/adilov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      },
+      {
+       "n": "Акмал Ахмедов",
+       "av": "https://playon.uz/api/uploads/avatars/8893e13025aadb2073a261bb8a81acb9.jpg",
+       "ph": "av/akhmedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      },
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулбосит Халилжонов"
+      },
+      {
+       "n": "Ильхом Халилжонов",
+       "av": "https://playon.uz/api/uploads/avatars/c02038fd2989e6fe8ebaac4bf596b25d.jpg",
+       "ph": "av/khaliljonov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Даврон Дадаев",
+       "av": "https://playon.uz/api/uploads/avatars/29d4dcedc032e6e75b46f9b9fd46466e.jpg",
+       "ph": "av/dadaev.webp"
+      },
+      {
+       "n": "Абдуллох Саидахмедов",
+       "av": "https://playon.uz/api/uploads/avatars/ba1a7e6209c99f948baea9c00254dc9d.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      },
+      {
+       "n": "Ахмад Усманов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Хабибуллаев"
+      },
+      {
+       "n": "Бахтиёр Мухамедов",
+       "ph": "av/mukhamedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Хакназаров",
+       "av": "https://playon.uz/api/uploads/avatars/08e9e72bcbe0e4e6079d3483b559d4c4.jpg",
+       "ph": "av/khaknazarov.webp"
+      },
+      {
+       "n": "Абубакир Акбаров",
+       "av": "https://playon.uz/api/uploads/avatars/f3c9f3e9e53f963c33a723fca7dd44a6.jpg",
+       "ph": "av/akbarov-abubakir.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 7,
+         "b": 6,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 5,
+         "b": 3,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 1,
+         "b": 0,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 11,
+         "b": 2,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 6,
+         "b": 3,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 0,
+         "b": 2,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 3,
+         "b": 2,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 8,
+         "b": 4,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 10,
+         "b": 9,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 8,
+         "b": 9,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 3
+    },
+    {
+     "place": 2,
+     "e": 2
+    },
+    {
+     "place": 3,
+     "e": 6
+    },
+    {
+     "place": 3,
+     "e": 0
+    }
+   ],
+   "title": "Мужские пары · Меридиан",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-doubles-dec-5",
+    "post-meridian-doubles-dec-5-results"
+   ],
+   "level": "NTRP до 3.6, пара до 7.5",
+   "cover": "img/courts/meridian.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "meridian-masters-2026-11-29",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmw1r91jt004n01mpisc11xky"
+   },
+   "start": "2026-11-29T16:00",
+   "end": "2026-11-29T21:00",
+   "unit": "players",
+   "limit": null,
+   "count": 8,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmw1r91jt004n01mpisc11xky"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Нодирбек Корчиев",
+       "ph": "av/korchiev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Михаил Лим",
+       "av": "https://playon.uz/api/uploads/avatars/b137c11840d16a193d0f161faf4775d6.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хатам Мусаджанов",
+       "av": "https://playon.uz/api/uploads/avatars/b4fe32362680c3e44b1c0662af6cce9f.jpg",
+       "ph": "av/musadjanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Антон Рогозин",
+       "av": "https://playon.uz/api/uploads/avatars/873e41dba82b0b2be12669e8bda18a08.jpg",
+       "ph": "av/rogozin.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Святослав Ларионов",
+       "av": "https://playon.uz/api/uploads/avatars/dd6a6eddedaee4a089c74d3d5df48d1a.jpg",
+       "ph": "av/larionov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фаррух Шамуратов",
+       "av": "https://playon.uz/api/uploads/avatars/208280585c8f2d18e686b1df328e6231.jpg",
+       "ph": "av/shamuratov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 6,
+         "b": 0,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 7,
+         "b": 3,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 6,
+         "b": 3,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 2,
+         "b": 5,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 4,
+         "b": 1,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 2,
+         "b": 1,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 6
+    },
+    {
+     "place": 2,
+     "e": 3
+    },
+    {
+     "place": 3,
+     "e": 0
+    },
+    {
+     "place": 3,
+     "e": 7
+    }
+   ],
+   "title": "Мастерс · Меридиан",
+   "organizer": {
+    "n": "Тахир Хидоятов",
+    "ph": "av/khidoyatov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-hidoyatov-masters-nov-29",
+    "post-hidoyatov-masters-nov-29-results"
+   ],
+   "level": "NTRP 4.5–5.0",
+   "cover": "img/meridian_ev.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "meridian-singles-2026-11-22",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmvy5to56003u01l57e0k2y0c"
+   },
+   "start": "2026-11-22T16:00",
+   "end": "2026-11-22T21:00",
+   "unit": "players",
+   "limit": null,
+   "count": 8,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmvy5to56003u01l57e0k2y0c"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Артём Кащей",
+       "ph": "av/kashey.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Артем Фетисов",
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg",
+       "ph": "av/fetisov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Егор Ходырев",
+       "av": "https://playon.uz/api/uploads/avatars/361cdf6c1c72e9df8f2bc0f831453d7a.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шерзодбек Гуламов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фирдавс Мухитдинов",
+       "ph": "av/mukhitdinov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 6,
+         "b": 7,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 2,
+         "b": 0,
+         "s": [
+          [
+           6,
+           7,
+           1,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 7,
+         "b": 0,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 1,
+         "b": 4,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 3,
+         "b": 5,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 4,
+         "b": 5,
+         "s": [
+          [
+           7,
+           6,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 7
+    },
+    {
+     "place": 2,
+     "e": 0
+    },
+    {
+     "place": 3,
+     "e": 6
+    },
+    {
+     "place": 3,
+     "e": 2
+    }
+   ],
+   "title": "Одиночка · Меридиан",
+   "organizer": {
+    "n": "Тахир Хидоятов",
+    "ph": "av/khidoyatov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-hidoyatov-singles-nov-2026",
+    "post-hidoyatov-singles-nov-22-results"
+   ],
+   "level": "NTRP 3.8–4.0",
+   "cover": "img/tahir_meridian.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "olympic-singles-2026-11-22",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmwgf5z0y001x01od2mc08w8x"
+   },
+   "start": "2026-11-22T11:00",
+   "end": "2026-11-22T16:00",
+   "unit": "players",
+   "limit": null,
+   "count": 24,
+   "fee": "375 000 сум",
+   "place": "Олимпийский городок",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmwgf5z0y001x01od2mc08w8x"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сергей Левцов",
+       "ph": "av/levsov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Гайрат Рахматуллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Амирхан Рашидов",
+       "av": "https://playon.uz/api/uploads/avatars/64972219b56a974df3e64d6c574b46be.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сарвар Назаров",
+       "av": "https://playon.uz/api/uploads/avatars/22f47ea974e7848ce696329718878cd7.jpg",
+       "ph": "av/nazarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахтиёр Ахмедов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Камиль Мавлютов",
+       "ph": "av/mavlyutov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Таньхоу Юй",
+       "ph": "av/yuy.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Миррауф Адилов",
+       "ph": "av/adilov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азамат Давлетяров",
+       "ph": "av/davletyarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Рахматуллаевич",
+       "av": "https://playon.uz/api/uploads/avatars/bb9abb24c6426fa20450a61d28005b08.jpg",
+       "ph": "av/rakhmatullaevich.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рустам Юсупов",
+       "av": "https://playon.uz/api/uploads/avatars/a551c54c3974600d6436567acccbc7dd.jpg",
+       "ph": "av/yusupov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Адхамжонов",
+       "av": "https://playon.uz/api/uploads/avatars/b1286fe98907a1587c89eb7e8d5994dd.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахтиёр Саломов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шохайдар Шотурсунов",
+       "ph": "av/shotursunov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Даврон Файзиев",
+       "ph": "av/fayziev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Нодир Хусниддинов",
+       "ph": "av/khusniddinov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рамз Кучкаров",
+       "av": "https://playon.uz/api/uploads/avatars/ae7fb24b84c30d52f725138e09e573f5.jpg",
+       "ph": "av/kuchkarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тимур Мухамеджанов"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/8 финала",
+       "matches": [
+        {
+         "a": 6,
+         "b": 3,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 21,
+         "b": 12,
+         "s": [
+          [
+           0,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 9,
+         "b": 5,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 15,
+         "b": 1,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 10,
+         "b": 2,
+         "s": [
+          [
+           5,
+           6,
+           5,
+           7
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 19,
+         "b": 0,
+         "s": [
+          [
+           1,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 8,
+         "b": 11,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 7,
+         "b": 4,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 3,
+         "b": 12,
+         "s": [
+          [
+           1,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 9,
+         "b": 15,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 2,
+         "b": 0,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 11,
+         "b": 7,
+         "s": [
+          [
+           6,
+           0
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 12,
+         "b": 9,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 0,
+         "b": 11,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 12,
+         "b": 11,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 23,
+         "b": 17,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 20,
+         "b": 13,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 22,
+         "b": 16,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 18,
+         "b": 14,
+         "s": [
+          [
+           0,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 17,
+         "b": 20,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 16,
+         "b": 14,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 17–18 места",
+       "matches": [
+        {
+         "a": 17,
+         "b": 14,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 12
+    },
+    {
+     "place": 2,
+     "e": 11
+    },
+    {
+     "place": 3,
+     "e": 9
+    },
+    {
+     "place": 3,
+     "e": 0
+    }
+   ],
+   "title": "Мужская одиночка · Олимпийский городок",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-olympic-singles-nov-22",
+    "post-olympic-singles-nov-22-results"
+   ],
+   "level": "NTRP до 3.8",
+   "cover": "img/courts/olympic-village-court1.webp",
+   "court": "olympic-village"
+  },
+  {
+   "id": "meridian-doubles-2026-11-21",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmwi416kb001b01ob489q3pdf"
+   },
+   "start": "2026-11-21T16:00",
+   "end": "2026-11-21T22:00",
+   "unit": "pairs",
+   "limit": null,
+   "count": 12,
+   "fee": "700 000 сум за пару",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmwi416kb001b01ob489q3pdf"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Нематжон Ахмеджанов",
+       "ph": "av/akhmedjanov.webp"
+      },
+      {
+       "n": "Асилхон Хошимов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматилло Кучкаров"
+      },
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахтиёр Маткурбанов",
+       "ph": "av/matkurbanov.webp"
+      },
+      {
+       "n": "Бобур Азимов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      },
+      {
+       "n": "Ахмад Усманов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мансурхон Нурматов"
+      },
+      {
+       "n": "Бахтиер Ашурматов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      },
+      {
+       "n": "Бозорбой Рустамов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      },
+      {
+       "n": "Мухтор Мухаммадалиев",
+       "av": "https://playon.uz/api/uploads/avatars/d8bea3e6b00c0c947afe28709402faae.jpg",
+       "ph": "av/mukhammadaliev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Хабибуллаев"
+      },
+      {
+       "n": "Бахтиёр Мухамедов",
+       "ph": "av/mukhamedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулбосит Халилжонов"
+      },
+      {
+       "n": "Ильхом Халилжонов",
+       "av": "https://playon.uz/api/uploads/avatars/c02038fd2989e6fe8ebaac4bf596b25d.jpg",
+       "ph": "av/khaliljonov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Абдуллох Тошмирзаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      },
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Баходир Раимов",
+       "ph": "av/raimov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 0,
+         "b": 4,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 3,
+         "b": 2,
+         "s": [
+          [
+           0,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 6,
+         "b": 11,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 5,
+         "b": 9,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 0,
+         "b": 2,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 6,
+         "b": 9,
+         "s": [
+          [
+           7,
+           6,
+           8,
+           6
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 0,
+         "b": 6,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 1,
+         "b": 10,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 8,
+         "b": 7,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 10,
+         "b": 8,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 0
+    },
+    {
+     "place": 2,
+     "e": 6
+    },
+    {
+     "place": 3,
+     "e": 2
+    },
+    {
+     "place": 3,
+     "e": 9
+    }
+   ],
+   "title": "Мужские пары · Меридиан",
+   "organizer": {
+    "n": "Рахматжон Закиров",
+    "ph": "av/zakirov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-doubles-nov-21",
+    "post-meridian-doubles-nov-21-results"
+   ],
+   "level": "NTRP 2.5–4.0",
+   "cover": "img/courts/meridian.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "tennis-family-autumn-2026-11-21",
+   "src": {
+    "kind": "matchball",
+    "id": 480,
+    "url": "https://kz-matchball-app.onrender.com/t/480"
+   },
+   "start": "2026-11-21T10:00",
+   "end": "2026-11-21T16:00",
+   "count": 16,
+   "unit": "pairs",
+   "limit": 16,
+   "fee": "300 000 сум с игрока",
+   "place": "Humson Buloq",
+   "reg": {
+    "url": "https://kz-matchball-app.onrender.com/t/480",
+    "until": "2026-11-20T18:00"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Музаффар Сатаев"
+      },
+      {
+       "n": "Анастасия Фахрутдинова"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Данияр Башаров",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/6949/1786683322709401.jpg"
+      },
+      {
+       "n": "Вероника Хушвакова"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Любовь Смирнова",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/5396/1775034710922920.jpg",
+       "ph": "av/smirnova.webp"
+      },
+      {
+       "n": "Маъмурбек Каримов",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/7498/1789624585964339.jpg",
+       "ph": "av/karimov-mamurbek.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Олеся Грущак",
+       "ph": "av/grushak.webp"
+      },
+      {
+       "n": "Далер Максадов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мера Сеитова"
+      },
+      {
+       "n": "Фуркат Каримов",
+       "ph": "av/karimov-furkat.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Анжелика Розыева",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/8579/1795103276020866.jpg"
+      },
+      {
+       "n": "Дамир Ураков",
+       "ph": "av/damir.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мурод Ибрагимов",
+       "ph": "av/ibragimov.webp"
+      },
+      {
+       "n": "Наргиза Ходжаева",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/7544/1789967230543407.jpg",
+       "ph": "av/khodjaeva.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Заррух Ниязов",
+       "ph": "av/niyazov-zarrukh.webp"
+      },
+      {
+       "n": "Дина Саидова",
+       "ph": "av/saidova.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фарида Мусина",
+       "ph": "av/musina.webp"
+      },
+      {
+       "n": "Улугбек Бухаров",
+       "ph": "av/bukharov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Акмал Файзутдинов"
+      },
+      {
+       "n": "Зилола Расулова",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/6940/1786531850504129.jpg",
+       "ph": "av/rasulova.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобирбек Каримов",
+       "ph": "av/karimov-bobirbek.webp"
+      },
+      {
+       "n": "Наталья Майорова",
+       "ph": "av/mayorova.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Александра Ткаченко",
+       "ph": "av/tkachenko.webp"
+      },
+      {
+       "n": "Антон Ширко",
+       "ph": "av/shirko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хамдам Таджиев",
+       "ph": "av/tadjiev.webp"
+      },
+      {
+       "n": "Ирина Орманова",
+       "ph": "av/ormanova.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Петро Захарченко",
+       "ph": "av/zakharchenko.webp"
+      },
+      {
+       "n": "Ранай Уткельбаева",
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/6953/1786701287938170.jpg",
+       "ph": "av/utkelbaeva.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шохрух Ниязов",
+       "ph": "av/niyazov.webp"
+      },
+      {
+       "n": "Малика Оразалиева",
+       "ph": "av/orazalieva.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахритдин Комилов"
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "name": "Группа A",
+     "rows": [
+      {
+       "e": 13,
+       "place": 1,
+       "w": 3,
+       "g": [
+        18,
+        20
+       ]
+      },
+      {
+       "e": 4,
+       "place": 2,
+       "w": 2,
+       "g": [
+        14,
+        23
+       ]
+      },
+      {
+       "e": 1,
+       "place": 3,
+       "w": 1,
+       "g": [
+        7,
+        21
+       ]
+      },
+      {
+       "e": 3,
+       "place": 4,
+       "w": 0,
+       "g": [
+        4,
+        22
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 13,
+       "b": 4,
+       "s": [
+        [
+         6,
+         2
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 13,
+       "b": 1,
+       "s": [
+        [
+         6,
+         0
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 4,
+       "b": 1,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 13,
+       "b": 3,
+       "s": [
+        [
+         6,
+         0
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 4,
+       "b": 3,
+       "s": [
+        [
+         6,
+         2
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "s": [
+        [
+         6,
+         2
+        ]
+       ],
+       "w": 0
+      }
+     ]
+    },
+    {
+     "name": "Группа B",
+     "rows": [
+      {
+       "e": 14,
+       "place": 1,
+       "w": 2,
+       "g": [
+        12,
+        15
+       ]
+      },
+      {
+       "e": 6,
+       "place": 2,
+       "w": 1,
+       "g": [
+        8,
+        14
+       ]
+      },
+      {
+       "e": 12,
+       "place": 3,
+       "w": 0,
+       "g": [
+        1,
+        13
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 6,
+       "b": 14,
+       "s": [
+        [
+         2,
+         6
+        ]
+       ],
+       "w": 1
+      },
+      {
+       "a": 6,
+       "b": 12,
+       "s": [
+        [
+         6,
+         0
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 14,
+       "b": 12,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      }
+     ]
+    },
+    {
+     "name": "Группа C",
+     "rows": [
+      {
+       "e": 7,
+       "place": 1,
+       "w": 3,
+       "g": [
+        18,
+        22
+       ]
+      },
+      {
+       "e": 8,
+       "place": 2,
+       "w": 2,
+       "g": [
+        13,
+        20
+       ]
+      },
+      {
+       "e": 0,
+       "place": 3,
+       "w": 1,
+       "g": [
+        7,
+        23
+       ]
+      },
+      {
+       "e": 2,
+       "place": 4,
+       "w": 0,
+       "g": [
+        7,
+        25
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 7,
+       "b": 8,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 7,
+       "b": 2,
+       "s": [
+        [
+         6,
+         2
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 8,
+       "b": 2,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 7,
+       "b": 0,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 8,
+       "b": 0,
+       "s": [
+        [
+         6,
+         0
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 2,
+       "b": 0,
+       "s": [
+        [
+         4,
+         6
+        ]
+       ],
+       "w": 1
+      }
+     ]
+    },
+    {
+     "name": "Группа D",
+     "rows": [
+      {
+       "e": 9,
+       "place": 1,
+       "w": 3,
+       "g": [
+        18,
+        22
+       ]
+      },
+      {
+       "e": 10,
+       "place": 2,
+       "w": 2,
+       "g": [
+        13,
+        22
+       ]
+      },
+      {
+       "e": 11,
+       "place": 3,
+       "w": 1,
+       "g": [
+        10,
+        26
+       ]
+      },
+      {
+       "e": 5,
+       "place": 4,
+       "w": 0,
+       "g": [
+        6,
+        24
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 9,
+       "b": 10,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 9,
+       "b": 5,
+       "s": [
+        [
+         6,
+         0
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 10,
+       "b": 5,
+       "s": [
+        [
+         6,
+         2
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 9,
+       "b": 11,
+       "s": [
+        [
+         6,
+         3
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 10,
+       "b": 11,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 5,
+       "b": 11,
+       "s": [
+        [
+         4,
+         6
+        ]
+       ],
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "brackets": [
+    {
+     "name": "Мастерс",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 13,
+         "b": 8,
+         "s": [
+          [
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 14,
+         "b": 10,
+         "s": [
+          [
+           6,
+           0
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 4,
+         "b": 7,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 6,
+         "b": 9,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 13,
+         "b": 14,
+         "s": [
+          [
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 7,
+         "b": 6,
+         "s": [
+          [
+           5,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 13,
+         "b": 6,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Фьючерс",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 1,
+         "b": 2,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 12,
+         "b": 5,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 3,
+         "b": 0,
+         "s": [
+          [
+           1,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 1,
+         "b": 12,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 0,
+         "b": 11,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 1,
+         "b": 11,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 13
+    },
+    {
+     "place": 2,
+     "e": 6
+    },
+    {
+     "place": 3,
+     "e": 14
+    }
+   ],
+   "title": "Микст Tennis Family «Золотая осень»",
+   "organizer": {
+    "n": "Tennis Family",
+    "ph": "img/groups/tf.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-tennis-family-autumn-nov-21"
+   ],
+   "cover": "img/courts/olympic-village-court1.webp",
+   "court": "olympic-village"
+  },
+  {
+   "id": "uchqun-doubles-2026-11-15",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmw925a15000101s4o67pf9kq"
+   },
+   "start": "2026-11-15T16:00",
+   "end": "2026-11-15T22:00",
+   "unit": "pairs",
+   "limit": null,
+   "count": 8,
+   "fee": "700 000 сум за пару",
+   "place": "Учкун",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmw925a15000101s4o67pf9kq"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Имрон Ирматов",
+       "av": "https://playon.uz/api/uploads/avatars/8d074a17657d60e2aa61796bc809d7a9.jpg",
+       "ph": "av/irmatov.webp"
+      },
+      {
+       "n": "Дилмурод Чориев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      },
+      {
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Баходир Раимов",
+       "ph": "av/raimov.webp"
+      },
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ильхом Халилжонов",
+       "av": "https://playon.uz/api/uploads/avatars/c02038fd2989e6fe8ebaac4bf596b25d.jpg",
+       "ph": "av/khaliljonov.webp"
+      },
+      {
+       "n": "Абдулбосит Халилжонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдуллох Ахмедходжаев"
+      },
+      {
+       "n": "Акмал Ахмедов",
+       "av": "https://playon.uz/api/uploads/avatars/8893e13025aadb2073a261bb8a81acb9.jpg",
+       "ph": "av/akhmedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      },
+      {
+       "n": "Ахмад Усманов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      },
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Хабибуллаев"
+      },
+      {
+       "n": "Мухтор Мухаммадалиев",
+       "av": "https://playon.uz/api/uploads/avatars/d8bea3e6b00c0c947afe28709402faae.jpg",
+       "ph": "av/mukhammadaliev.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 3,
+         "b": 2,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 5,
+         "b": 0,
+         "s": [
+          [
+           0,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 2,
+         "b": 0,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 7,
+         "b": 4,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 1,
+         "b": 6,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 7,
+         "b": 1,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 0
+    },
+    {
+     "place": 2,
+     "e": 2
+    },
+    {
+     "place": 3,
+     "e": 3
+    },
+    {
+     "place": 3,
+     "e": 5
+    }
+   ],
+   "title": "Мужские пары · Учкун",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-uchqun-doubles-nov-15",
+    "post-uchqun-doubles-nov-15-results"
+   ],
+   "level": "NTRP до 3.6",
+   "cover": "img/uchqun_hard.webp",
+   "court": "uchqun"
+  },
+  {
+   "id": "meridian-masters-2026-11-15",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmvpjrom5001y01nul8p92nu0"
+   },
+   "start": "2026-11-15T16:00",
+   "end": "2026-11-15T21:00",
+   "unit": "players",
+   "limit": null,
+   "count": 8,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmvpjrom5001y01nul8p92nu0"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Алишер Абдувахидов",
+       "av": "https://playon.uz/api/uploads/avatars/f5c3b1d7bc892345ff0c8c87b6cc9619.jpg",
+       "ph": "av/abduvakhidov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Нодирбек Корчиев",
+       "ph": "av/korchiev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Михаил Лим",
+       "av": "https://playon.uz/api/uploads/avatars/b137c11840d16a193d0f161faf4775d6.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахтияр Муминов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хатам Мусаджанов",
+       "av": "https://playon.uz/api/uploads/avatars/b4fe32362680c3e44b1c0662af6cce9f.jpg",
+       "ph": "av/musadjanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Заррух Ниязов",
+       "ph": "av/niyazov-zarrukh.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джахонгир Ширинов",
+       "ph": "av/shirinov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахриддин Камилов",
+       "av": "https://playon.uz/api/uploads/avatars/811a3264e16d1c5e1533b641ff80033f.jpg",
+       "ph": "av/kamilov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 1,
+         "b": 2,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 6,
+         "b": 0,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 1,
+         "b": 6,
+         "s": [
+          [
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Матч за третье место",
+       "matches": [
+        {
+         "a": 2,
+         "b": 0,
+         "s": [
+          [
+           5,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 4,
+         "b": 7,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 3,
+         "b": 5,
+         "s": [],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 4,
+         "b": 3,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 1
+    },
+    {
+     "place": 2,
+     "e": 6
+    },
+    {
+     "place": 3,
+     "e": 0
+    }
+   ],
+   "title": "Мастерс в Меридиане",
+   "organizer": {
+    "n": "Тахир Хидоятов",
+    "ph": "av/khidoyatov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-masters-nov-15-results"
+   ],
+   "cover": "img/courts/meridian.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "meridian-singles-2026-11-14",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmw7g2e1p002e01m2mzci5jfo"
+   },
+   "start": "2026-11-14T16:00",
+   "end": "2026-11-14T22:00",
+   "unit": "players",
+   "limit": null,
+   "count": 12,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmw7g2e1p002e01m2mzci5jfo"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бахтиёр Ахмедов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ойбек Қодиров"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Гайрат Рахматуллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Жамолиддин Султанов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Артем Фетисов",
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg",
+       "ph": "av/fetisov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сарвар Исабоев",
+       "av": "https://playon.uz/api/uploads/avatars/5c4729033f67178f81ad36cee0953ea6.jpg",
+       "ph": "av/isaboev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фирдавс Мухитдинов",
+       "ph": "av/mukhitdinov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 7,
+         "b": 2,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 8,
+         "b": 3,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 11,
+         "b": 5,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 6,
+         "b": 9,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 7,
+         "b": 8,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 11,
+         "b": 9,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 7,
+         "b": 11,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 0,
+         "b": 1,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 10,
+         "b": 4,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 0,
+         "b": 10,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 11
+    },
+    {
+     "place": 2,
+     "e": 7
+    },
+    {
+     "place": 3,
+     "e": 8
+    },
+    {
+     "place": 3,
+     "e": 9
+    }
+   ],
+   "title": "Мужская одиночка · Меридиан",
+   "organizer": {
+    "n": "Бойцовский клуб",
+    "ph": "img/groups/fc.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-singles-nov-14",
+    "post-meridian-singles-nov-14-results"
+   ],
+   "level": "NTRP до 4.0",
+   "cover": "img/fc_logo.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "uchqun-doubles-2026-11-08",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmvze2g4r00a001l5fjiovrjy"
+   },
+   "start": "2026-11-08T16:00",
+   "end": "2026-11-08T22:00",
+   "unit": "pairs",
+   "limit": null,
+   "count": 12,
+   "fee": "700 000 сум за пару",
+   "place": "Учкун",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmvze2g4r00a001l5fjiovrjy"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Олимжон Ахмаджонов",
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+      },
+      {
+       "n": "Абдуллох Ахмедходжаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобурхан Абдурахманов",
+       "av": "https://playon.uz/api/uploads/avatars/c32d3df8cfd0e0e6b095f75d1389b63b.jpg"
+      },
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Хабибуллаев"
+      },
+      {
+       "n": "Абдуллох Тошмирзаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Усманов"
+      },
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тимур Авазметов"
+      },
+      {
+       "n": "Михаил"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулбосит Халилжонов"
+      },
+      {
+       "n": "Ильхом Халилжонов",
+       "av": "https://playon.uz/api/uploads/avatars/c02038fd2989e6fe8ebaac4bf596b25d.jpg",
+       "ph": "av/khaliljonov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      },
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Искандар",
+       "av": "https://playon.uz/api/uploads/avatars/99ad0a36e1905999a6728e7b6e1faee2.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      },
+      {
+       "n": "Миромил Миркамилов",
+       "ph": "av/mirkamilov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
+      },
+      {
+       "n": "Жахонгир Камалов",
+       "av": "https://playon.uz/api/uploads/avatars/9e448c8530494472cba586be878d98c0.jpg"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Саиданвархон Саидакбаров"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сардор Тураббев"
+      },
+      {
+       "n": "Нурсултан Ташматов"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 6,
+         "b": 10,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 4,
+         "b": 0,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 3,
+         "b": 9,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 5,
+         "b": 2,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 6,
+         "b": 4,
+         "s": [
+          [
+           5,
+           0
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 3,
+         "b": 2,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 6,
+         "b": 2,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 1,
+         "b": 11,
+         "s": [
+          [
+           6,
+           0
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 7,
+         "b": 8,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 1,
+         "b": 7,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 6
+    },
+    {
+     "place": 2,
+     "e": 2
+    },
+    {
+     "place": 3,
+     "e": 4
+    },
+    {
+     "place": 3,
+     "e": 3
+    }
+   ],
+   "title": "Мужские пары в Учкуне",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-uchqun-doubles-nov-8"
+   ],
+   "cover": "img/uchqun.webp",
+   "court": "uchqun"
+  },
+  {
+   "id": "meridian-singles-2026-11-08",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmvp0a1y2000001moscqlfrjp"
+   },
+   "start": "2026-11-08T16:00",
+   "end": "2026-11-08T22:00",
+   "unit": "players",
+   "limit": null,
+   "count": 8,
+   "fee": "400 000 сум",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmvp0a1y2000001moscqlfrjp"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Артём Кащей",
+       "ph": "av/kashey.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Отабек Халиков"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шерзодбек Гуламов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фирдавс Мухитдинов",
+       "ph": "av/mukhitdinov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 2,
+         "b": 5,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 0,
+         "b": 7,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 2,
+         "b": 7,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Матч за третье место",
+       "matches": [
+        {
+         "a": 5,
+         "b": 0,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 3,
+         "b": 4,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 6,
+         "b": 1,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 3,
+         "b": 6,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 2
+    },
+    {
+     "place": 2,
+     "e": 7
+    },
+    {
+     "place": 3,
+     "e": 5
+    }
+   ],
+   "title": "Одиночка в Меридиане",
+   "organizer": {
+    "n": "Тахир Хидоятов",
+    "ph": "av/khidoyatov.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-singles-nov-8"
+   ],
+   "cover": "img/tahir_meridian.webp",
+   "court": "meridian"
+  },
+  {
+   "id": "meridian-doubles-2026-10-31",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmvqmu14v006x01nuob7i8pp3"
+   },
+   "start": "2026-10-31T16:00",
+   "end": "2026-10-31T22:00",
+   "unit": "pairs",
+   "limit": null,
+   "count": 12,
+   "fee": "700 000 сум за пару",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmvqmu14v006x01nuob7i8pp3"
+   },
+   "status": "done",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Михаил Нур",
+       "av": "https://playon.uz/api/uploads/avatars/45ff389fb40358dbbcb316adb0dff0ac.jpg",
+       "ph": "av/nur.webp"
+      },
+      {
+       "n": "Имрон Ирматов",
+       "av": "https://playon.uz/api/uploads/avatars/8d074a17657d60e2aa61796bc809d7a9.jpg",
+       "ph": "av/irmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дилшод Хабибуллаев"
+      },
+      {
+       "n": "Бахтиёр Мухамедов",
+       "ph": "av/mukhamedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Искандар",
+       "av": "https://playon.uz/api/uploads/avatars/99ad0a36e1905999a6728e7b6e1faee2.jpg"
+      },
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Мунимхон Мумтозхонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бехзод Муминов"
+      },
+      {
+       "n": "Жамолиддин Султанов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сухроб Ахмедов"
+      },
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдуллох Тошмирзаев"
+      },
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      },
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Медведчума Медведев",
+       "av": "https://playon.uz/api/uploads/avatars/1de3e8638911006dd5eecec6968cfdc9.jpg"
+      },
+      {
+       "n": "Артем Фетисов",
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg",
+       "ph": "av/fetisov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фирдавс Мухитдинов",
+       "ph": "av/mukhitdinov.webp"
+      },
+      {
+       "n": "Миразим Жураев",
+       "av": "https://playon.uz/api/uploads/avatars/325d7d64bec07a1918df741491504794.jpg",
+       "ph": "av/juraev-mirazim.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Усманов"
+      },
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 11,
+         "b": 2,
+         "s": [
+          [
+           6,
+           3
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 4,
+         "b": 9,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 6,
+         "b": 8,
+         "s": [
+          [
+           3,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 7,
+         "b": 0,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 11,
+         "b": 4,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 8,
+         "b": 7,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 11,
+         "b": 7,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 10,
+         "b": 3,
+         "s": [
+          [
+           6,
+           0
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 1,
+         "b": 5,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 10,
+         "b": 1,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 7
+    },
+    {
+     "place": 2,
+     "e": 11
+    },
+    {
+     "place": 3,
+     "e": 4
+    },
+    {
+     "place": 3,
+     "e": 8
+    }
+   ],
+   "title": "Мужские пары в Меридиане",
+   "organizer": {
+    "n": "Бойцовский клуб",
+    "ph": "img/groups/fc.webp"
+   },
+   "checked": "2026-12-08T21:27",
+   "posts": [
+    "post-meridian-doubles-oct-31"
+   ],
+   "cover": "img/oct31.webp",
+   "court": "meridian"
+  }
+ ]
+}
