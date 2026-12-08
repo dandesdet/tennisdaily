@@ -15,6 +15,8 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 
 ## Project conventions
 
+- Monitor participants and registration status of visible upcoming tournaments hourly (Asia/Tashkent), independently of daily news updates. The Codex heartbeat «Tennis Daily — места на турнирах» reports confirmed differences in this chat and has read-only scope. Recurring automatic publication requires explicit user approval after the 8 December auto-review rejection. When publishing an authorized update, synchronize RU/UZ/EN, the fill bar and actual check time, and keep archive links. Inaccessible sources do not imply closure.
+
 - `index.html` contains the site, court directory, filters and map. Keep Russian, Uzbek and English in sync.
 - Keep each court location in one record. Associate each photo with the matching court type. Use confirmed details for opening hours, access and booking.
 - Link to the live booking calendar for slot-dependent prices. Publish a fixed court tariff only with a current primary source and the date it was verified. Remove a tariff when the source no longer confirms it.
