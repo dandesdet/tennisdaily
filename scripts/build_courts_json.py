@@ -1059,9 +1059,9 @@ def club_page(k, by_id):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_C)}
 <h1>{esc(name)}</h1>
-<p class="lead">{esc(desc)}</p>
 {club_logo(k)}
 <dl>{dl}</dl>
+<p class="lead">{esc(desc)}</p>
 {club_map(k, courts) if on_map else ""}
 {club_trainers(tr)}
 <p><a href="/clubs/">Все клубы</a></p>

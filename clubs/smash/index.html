@@ -171,9 +171,9 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <script>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*60000),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],S=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="dm">${S[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0,3)}</span>`}</script>
 <script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>
 <h1>Smash tennis academy</h1>
-<p class="lead">Теннис для детей от 4 лет и взрослых. Индивидуальные и групповые занятия для взрослых любого уровня.</p>
 <div class="club-logo" style="background:#02308e"><img src="/img/clubs/smash.webp" alt="Smash tennis academy" loading="lazy"></div>
 <dl><dt>Связь</dt><dd><a href="https://smash-tennis.uz/" rel="noopener">smash-tennis.uz</a> · <a href="https://t.me/smash_tennis_academy" rel="noopener">Telegram @smash_tennis_academy</a> · <a class="ig" href="https://www.instagram.com/smash_tennis_academy/" rel="noopener">@smash_tennis_academy</a></dd></dl>
+<p class="lead">Теннис для детей от 4 лет и взрослых. Индивидуальные и групповые занятия для взрослых любого уровня.</p>
 
 
 <p><a href="/clubs/">Все клубы</a></p>

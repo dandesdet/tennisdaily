@@ -729,14 +729,14 @@ a.vplay{display:block}
 .court-suggestion-dialog{width:min(480px,calc(100% - 24px))}
 .coach-add-row{margin-top:28px}
 .coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.coach-add .cth{width:100%;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
+.coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
 .coach-add:hover .court-suggestion-action{background:#D0E03A}
 .coach-add:focus-visible{outline:2px solid var(--court);outline-offset:4px}
 .coach-form textarea{min-height:96px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400;resize:vertical}
 .coach-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 @media (max-width:820px){.coach-grid{grid-template-columns:1fr}}
 @media (max-width:620px){
-  .coach-card{grid-template-columns:min(40%,144px) minmax(0,1fr);gap:12px}
+  .coach-card,.coach-add{grid-template-columns:min(40%,144px) minmax(0,1fr);gap:12px}
   .coach-card h3{font-size:20px}
   .coach-card-copy{gap:4px}
   .coach-detail{grid-template-columns:1fr}

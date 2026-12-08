@@ -171,9 +171,9 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 <script>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*60000),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],S=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="dm">${S[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0,3)}</span>`}</script>
 <script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>
 <h1>Match Point</h1>
-<p class="lead">Тренировки для детей и взрослых, любителей и профи, с 2016 года. На первое занятие дадут ракетку. Запись — у Дониёра.</p>
 <div class="club-logo" style="background:#1c2e52"><img src="/img/clubs/match-point.webp" alt="Match Point" loading="lazy"></div>
 <dl><dt>Телефон</dt><dd><a href="tel:+998971571395">+998 97 157-13-95</a></dd><dt>Связь</dt><dd><a href="https://t.me/don_tad" rel="noopener">Telegram @don_tad</a> · <a class="ig" href="https://www.instagram.com/matchpoint__uz/" rel="noopener">@matchpoint__uz</a></dd></dl>
+<p class="lead">Тренировки для детей и взрослых, любителей и профи, с 2016 года. На первое занятие дадут ракетку. Запись — у Дониёра.</p>
 
 
 <p><a href="/clubs/">Все клубы</a></p>
