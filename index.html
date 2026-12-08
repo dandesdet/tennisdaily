@@ -579,32 +579,51 @@ html.standalone body{overscroll-behavior-y:contain}
 .vids>.vid.wide{flex-basis:480px}.vid.wide .vplay{aspect-ratio:16/9}
 @media (max-width:600px){.vids>.vid.wide{flex-basis:78vw}}
 a.vplay{display:block}
-.vrow{font:600 20px/1.2 var(--body);margin:0 0 16px}.vids+.vrow{margin-top:48px}
-/* Короткие ролики: лента вертикальных карточек до краёв экрана; ролик в кадре играет сам без звука, по кругу */
-.reel{gap:16px;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+/* Короткие ролики: лента вертикальных карточек до краёв экрана; по нажатию ролик открывается в окне просмотра */
+.vids+.vids{margin-top:48px}
+.reel{--w:clamp(220px,21vw,300px);gap:16px;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
 .reel::-webkit-scrollbar{display:none}
-.reel>.vid{position:relative;isolation:isolate;flex:0 0 clamp(220px,21vw,300px);aspect-ratio:9/16;gap:4px;justify-content:flex-end;padding:20px 18px 18px;border-radius:var(--r-card);corner-shape:squircle;overflow:hidden;background:#111;color:#fff}
-@media (max-width:600px){.reel>.vid{flex-basis:64vw;padding:16px 14px 14px}}
+@media (max-width:600px){.reel{--w:64vw}}
+/* текст начинается на одной высоте во всех карточках, ссылка «На YouTube» — у нижнего края */
+.reel>.vid{position:relative;isolation:isolate;flex:0 0 var(--w);height:calc(var(--w) * 16 / 9);gap:4px;justify-content:flex-start;padding:calc(var(--w) * 16 / 9 - 156px) 18px 16px;border-radius:var(--r-card);corner-shape:squircle;overflow:hidden;background:#111;color:#fff;cursor:pointer}
 .reel>.vid>:is(.vplay,.post-media){position:absolute;inset:0;z-index:-1;margin:0}
 .reel .vplay{height:100%;aspect-ratio:auto;border-radius:0}
 .reel .vplay img{position:absolute;inset:0}
-.reel .vplay iframe{top:-60px;height:calc(100% + 120px);pointer-events:none;opacity:0}
-.reel .vplay.on iframe{opacity:1;transition:opacity .5s}
+.reel .vplay .pl{display:none}
 .reel>.vid::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
 .reel>.vid>:is(h3,p){position:relative;z-index:1;pointer-events:none}
 .reel>.vid>h3{font:600 18px/1.25 var(--body);color:#fff}
 .reel>.vid>p.muted{font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
-.reel>.vid>.ct{margin:6px 0 0 -8px;font:600 14px/1.3 var(--body)}
+.reel>.vid>.ct{margin:auto 0 0 -8px;font:600 14px/1.3 var(--body)}
 .reel>.vid>p a,.reel>.vid>p a:visited{color:inherit;text-decoration-color:currentColor;pointer-events:auto}.reel>.vid>.ct a,.reel>.vid>.ct a:visited{color:#fff}.reel>.vid>p a:hover{color:#fff}.reel>.vid>.ct a:hover{color:rgba(255,255,255,.72)}
-@media (prefers-reduced-motion:no-preference){.reel .vplay .pl{display:none}}
-.reel .vplay:hover img{transform:none}
-.vsnd{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
-.vsnd svg{width:20px;height:20px}.vsnd .on,.vsnd[aria-pressed="true"] .off{display:none}.vsnd[aria-pressed="true"] .on{display:block}
-/* Кнопка звука — только когда нужна: при наведении, с клавиатуры, со включённым звуком и на сенсорных экранах */
-.reel>.vid:hover .vsnd,.vsnd:focus-visible,.vsnd[aria-pressed="true"]{opacity:1}
-@media (hover:none){.vsnd{opacity:1}}
-.vsnd:hover{background:rgba(17,17,17,.56)}.vsnd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* значок «смотреть» в углу — только когда нужен: при наведении, с клавиатуры и на сенсорных экранах */
+.reel .vplay::after{content:"";position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(17,17,17,.36) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/18px no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+.reel>.vid:hover .vplay::after,.reel .vplay:focus-visible::after{opacity:1}
+@media (hover:none){.reel .vplay::after{opacity:1}}
+.reel .vplay:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .reel .post-share{top:60px;right:10px}
+/* Окно просмотра коротких роликов: листаются свайпом, стрелками и клавишами ←/→; грузится текущий ролик и следующий */
+.shv{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);color:#fff;overflow:hidden}
+.shv::backdrop{background:transparent}
+.shv-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.shv-track::-webkit-scrollbar{display:none}
+.shv-slide{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.shv-frame{position:relative;isolation:isolate;height:min(calc(100dvh - 48px),calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;border-radius:var(--r-card);corner-shape:squircle;overflow:hidden;background:#111;cursor:pointer}
+.shv-frame>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.shv-frame iframe{position:absolute;left:0;top:-60px;z-index:-1;width:100%;height:calc(100% + 120px);border:0;pointer-events:none;opacity:0}
+.shv-frame.on iframe{opacity:1;transition:opacity .3s}
+.shv-frame::before{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
+.shv-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:0 20px 18px;pointer-events:none}
+.shv-cap h3{margin:0;font:600 20px/1.25 var(--body);color:#fff}
+.shv-cap p{margin:0;font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
+.shv-cap a{pointer-events:auto}.shv-cap a,.shv-cap a:visited{color:inherit;text-decoration-color:currentColor}.shv-cap a:hover{color:#fff}
+.shv-cap .ct{margin:6px 0 0 -8px;font:600 14px/1.3 var(--body)}.shv-cap .ct a,.shv-cap .ct a:visited{color:#fff}.shv-cap .ct a:hover{color:rgba(255,255,255,.72)}
+.shv-frame.paused::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(17,17,17,.36) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/28px no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.shv .share-close{position:fixed;top:12px;right:12px;z-index:3;margin:0;cursor:pointer;color:var(--ink)}
+.shv-arr{position:fixed;top:50%;z-index:3;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;padding:0 0 2px;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;font:400 26px/1 var(--body);transition:background .2s}
+.shv-arr:hover{background:rgba(17,17,17,.56)}.shv-arr:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.shv-arr[data-step="-1"]{left:16px}.shv-arr[data-step="1"]{right:16px}.shv-arr[hidden]{display:none}
+@media (max-width:600px){.shv-arr{display:none}}
 .res .pic.wide img{aspect-ratio:auto}
 .res .pic.cover{position:relative}
 .pod-av{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:14px;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
@@ -1294,7 +1313,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 <!-- ====== VIDEO ====== -->
 <section id="video">
   <div class="sh"><h2 data-ru>Видео с кортов</h2><h2 data-uz>Kortlardan video</h2><h2 data-en>Videos from the courts</h2></div>
-  <h3 class="vrow" data-ru>Короткие ролики</h3><h3 class="vrow" data-uz>Qisqa videolar</h3><h3 class="vrow" data-en>Shorts</h3>
   <div class="vids reel">
     <article class="vid" id="post-lobs-dec-8" data-d="2026-12-08">
       <button type="button" class="vplay" data-id="FwvFJBfkywc" aria-label="YouTube"><img src="https://i.ytimg.com/vi/FwvFJBfkywc/oar2.jpg" alt="" loading="lazy"><span class="pl"></span></button>
@@ -1472,7 +1490,6 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       <p class="ct"><a href="https://www.youtube.com/shorts/1sYwySHxVy4" target="_blank" rel="noopener"><span data-ru>На YouTube</span><span data-uz>YouTube’da</span><span data-en>On YouTube</span></a></p>
     </article>
   </div>
-  <h3 class="vrow" data-ru>Матчи целиком</h3><h3 class="vrow" data-uz>To‘liq o‘yinlar</h3><h3 class="vrow" data-en>Full matches</h3>
   <div class="vids">
     <article class="vid wide" id="post-morning-battle-5-part-4" data-d="2026-12-08">
       <a class="vplay" href="https://www.youtube.com/watch?v=9cnH2TG7qsI" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/9cnH2TG7qsI/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
@@ -1814,6 +1831,17 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </dialog>
 
 
+<dialog class="shv" id="shorts-viewer" aria-label="YouTube Shorts">
+  <form method="dialog">
+    <button type="submit" class="share-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      <span class="post-share-label" data-ru>Закрыть</span><span class="post-share-label" data-uz>Yopish</span><span class="post-share-label" data-en>Close</span>
+    </button>
+  </form>
+  <div class="shv-track"></div>
+  <button type="button" class="shv-arr" data-step="-1">‹</button>
+  <button type="button" class="shv-arr" data-step="1">›</button>
+</dialog>
 <dialog class="court-dialog" id="court-dialog" aria-labelledby="court-dialog-title">
   <div class="court-dialog-head">
     <h2 id="court-dialog-title"></h2>
@@ -2010,83 +2038,102 @@ function ytFrame(id, title) {
   });
   return f;
 }
-// Видео. Широкие ролики: сначала картинка, по нажатию — плеер со звуком.
-// Короткие (лента .reel): ролик, видный в ленте хотя бы на 60 %, играет сам — без звука и по кругу (так браузеры разрешают
-// автозапуск, и на iPhone тоже); ушёл из виду — плеер убираем, чтобы не грузить все ролики разом. Кнопка в углу или нажатие
-// на карточку включает звук. Со звуком играет всегда один ролик. При «меньше движения» и экономии трафика автозапуска нет.
+// Видео. Широкие ролики: сначала картинка, по нажатию — плеер со звуком; играет всегда один.
+// Короткие (лента .reel) — только обложки; по нажатию открывается окно просмотра (#shorts-viewer).
 (() => {
-  const btns = [...document.querySelectorAll('button.vplay')];
-  const shorts = btns.filter(b => b.closest('.reel')), wide = btns.filter(b => !shorts.includes(b));
-  btns.forEach(b => b.dataset.cover = b.innerHTML);
+  const wide = [...document.querySelectorAll('button.vplay')].filter(b => !b.closest('.reel'));
+  wide.forEach(b => b.dataset.cover = b.innerHTML);
   const stop = b => { if (b.querySelector('iframe')) b.innerHTML = b.dataset.cover; };
-  const cmd = (f, func, args = []) => f?.contentWindow?.postMessage(JSON.stringify({event: 'command', func, args}), '*');
-  const T = (ru, uz, en) => ({uz, en})[document.documentElement.lang] || ru;
-  const snd = new Map();
-  const setSound = (b, on) => {
-    const s = snd.get(b); b.dataset.snd = on ? '1' : '';
-    s.setAttribute('aria-pressed', on); s.setAttribute('aria-label', on ? T('Выключить звук', 'Ovozni o‘chirish', 'Mute') : T('Включить звук', 'Ovozni yoqish', 'Unmute'));
-    const f = b.querySelector('iframe'); if (f) { cmd(f, on ? 'unMute' : 'mute'); cmd(f, 'playVideo'); }
-  };
-  const start = b => {
-    if (b.querySelector('iframe')) return;
-    const id = b.dataset.id, f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1`;
-    f.title = 'YouTube'; f.tabIndex = -1;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; compute-pressure';
-    f.addEventListener('load', () => {
-      f.contentWindow?.postMessage(JSON.stringify({event: 'listening', id: 1}), '*');
-      [300, 900, 1800].forEach(t => setTimeout(() => { if (b.dataset.snd) { cmd(f, 'unMute'); cmd(f, 'playVideo'); } }, t));
-    });
-    b.append(f);
-  };
-  const stopShort = b => { clearTimeout(b.dataset.t); delete b.dataset.t; b.classList.remove('on'); stop(b); if (b.dataset.snd) setSound(b, false); };
-  // обложку прячем, только когда ролик действительно пошёл — без чёрной вспышки и заставки YouTube
-  addEventListener('message', e => {
-    if (!/youtube/.test(e.origin)) return;
-    let d; try { d = JSON.parse(e.data); } catch (_) { return; }
-    const st = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : null;
-    const b = shorts.find(b => b.querySelector('iframe')?.contentWindow === e.source); if (!b) return;
-    const f = b.querySelector('iframe');
-    // по кругу: за полсекунды до конца перематываем на начало сами — в конце ролика (и с параметром loop)
-    // YouTube показывает поверх кадра свои кнопки
-    const i = (d.event === 'infoDelivery' && d.info) || {};
-    if (i.duration) b.dataset.dur = i.duration;
-    if (i.currentTime < 1) delete b.dataset.seek;
-    // после старта, перемотки и подгрузки кнопки YouTube видны около трёх секунд — всё это время показываем обложку
-    const hide = () => { clearTimeout(b.dataset.t); delete b.dataset.t; b.classList.remove('on'); };
-    if (st === 0 || i.currentTime > b.dataset.dur - .5 && !b.dataset.seek) { b.dataset.seek = 1; hide(); cmd(f, 'seekTo', [0, true]); cmd(f, 'playVideo'); }
-    else if (st != null && st !== 1) hide();
-    else if (st === 1 && !b.dataset.t) b.dataset.t = setTimeout(() => { if (b.contains(f)) b.classList.add('on'); }, 3200);
-  });
-  const toggle = b => {
-    const on = !b.dataset.snd;
-    if (on) { shorts.forEach(o => o !== b && o.dataset.snd && setSound(o, false)); wide.forEach(stop); }
-    setSound(b, on); start(b);
-  };
-  const svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  const spk = '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>';
-  shorts.forEach(b => {
-    const s = document.createElement('button');
-    s.type = 'button'; s.className = 'vsnd';
-    s.innerHTML = `${svg.replace('aria', 'class="off" aria')}${spk}<path d="m16 9.5 5 5m0-5-5 5"/></svg>${svg.replace('aria', 'class="on" aria')}${spk}<path d="M16 9a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/></svg>`;
-    b.closest('.vid').append(s); snd.set(b, s); setSound(b, false);
-    s.addEventListener('click', () => toggle(b));
-    b.addEventListener('click', () => toggle(b));
-  });
   wide.forEach(b => b.addEventListener('click', () => {
     if (b.querySelector('iframe')) return;
     wide.forEach(o => o !== b && stop(o));
-    shorts.forEach(o => o.dataset.snd && setSound(o, false));
     b.innerHTML = '';
     b.append(ytFrame(b.dataset.id, 'YouTube'));
   }));
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const b = e.target, isShort = shorts.includes(b);
-    if (!isShort) { if (e.intersectionRatio < .5) stop(b); return; }
-    if (e.intersectionRatio < .6) stopShort(b); else if (!calm) start(b);
-  }), {threshold: [0, .5, .6]});
-  btns.forEach(b => io.observe(b));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio < .5) stop(e.target); }), {threshold: [0, .5]});
+  wide.forEach(b => io.observe(b));
+
+  // Окно просмотра. Сеть бережём: плеер есть только у текущего ролика (со звуком) и у следующего — тот заранее
+  // загружается и встаёт на паузу в начале, поэтому при перелистывании стартует сразу. Остальные — лишь обложки.
+  const cards = [...document.querySelectorAll('.reel > .vid')];
+  const dlg = document.getElementById('shorts-viewer');
+  if (!cards.length || !dlg) return;
+  const track = dlg.querySelector('.shv-track'), arrows = [...dlg.querySelectorAll('.shv-arr')];
+  const T = (ru, uz, en) => ({uz, en})[document.documentElement.lang] || ru;
+  const cmd = (f, func, args = []) => f?.contentWindow?.postMessage(JSON.stringify({event: 'command', func, args}), '*');
+  const frames = cards.map(card => {
+    const fr = document.createElement('div'), slide = document.createElement('div'), cap = document.createElement('div');
+    fr.className = 'shv-frame'; slide.className = 'shv-slide'; cap.className = 'shv-cap';
+    fr.dataset.id = card.querySelector('.vplay').dataset.id;
+    const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.src = card.querySelector('.vplay img').src;
+    card.querySelectorAll(':scope > h3, :scope > p').forEach(e => cap.append(e.cloneNode(true)));
+    fr.append(img, cap); slide.append(fr); track.append(slide);
+    return fr;
+  });
+  let cur = -1;
+  const player = (fr, live) => {
+    let f = fr.querySelector('iframe');
+    if (!f) {
+      const id = fr.dataset.id;
+      f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&playsinline=1&rel=0&enablejsapi=1`;
+      f.title = 'YouTube'; f.tabIndex = -1;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; compute-pressure';
+      f.addEventListener('load', () => {
+        f.contentWindow?.postMessage(JSON.stringify({event: 'listening', id: 1}), '*');
+        [300, 900, 1800].forEach(t => setTimeout(() => { if (fr.dataset.live) { cmd(f, 'unMute'); cmd(f, 'playVideo'); } }, t));
+      });
+      fr.append(f);
+    }
+    fr.classList.remove('paused');
+    if (live) { fr.dataset.live = 1; cmd(f, 'unMute'); cmd(f, 'playVideo'); }
+    else delete fr.dataset.live;
+  };
+  const drop = fr => { fr.querySelector('iframe')?.remove(); fr.classList.remove('on', 'paused'); delete fr.dataset.live; delete fr.dataset.ready; delete fr.dataset.seek; };
+  const go = i => {
+    if (i === cur) return; cur = i;
+    frames.forEach((fr, k) => { if (k !== i && k !== i + 1) drop(fr); });
+    player(frames[i], true);
+    if (frames[i + 1]) player(frames[i + 1], false);
+    arrows[0].hidden = i === 0; arrows[1].hidden = i === frames.length - 1;
+  };
+  addEventListener('message', e => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = JSON.parse(e.data); } catch (_) { return; }
+    const fr = frames.find(fr => fr.querySelector('iframe')?.contentWindow === e.source); if (!fr) return;
+    const f = fr.querySelector('iframe'), i = (d.event === 'infoDelivery' && d.info) || {};
+    const st = d.event === 'onStateChange' ? d.info : i.playerState;
+    if (i.duration) fr.dataset.dur = i.duration;
+    if (st === 1 && !fr.dataset.live && !fr.dataset.ready) { fr.dataset.ready = 1; cmd(f, 'pauseVideo'); cmd(f, 'seekTo', [0, true]); return; }
+    if (!fr.dataset.live) return;
+    if (st === 1) fr.classList.add('on');
+    // по кругу: за полсекунды до конца перематываем на начало — на конце ролика YouTube показывает свои кнопки
+    if (i.currentTime < 1) delete fr.dataset.seek;
+    if (st === 0 || i.currentTime > fr.dataset.dur - .5 && !fr.dataset.seek) { fr.dataset.seek = 1; cmd(f, 'seekTo', [0, true]); cmd(f, 'playVideo'); }
+  });
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  let settle;
+  track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => go(at()), 120); }, {passive: true});
+  const step = d => track.scrollBy({left: d * track.clientWidth, behavior: 'smooth'});
+  arrows.forEach(a => {
+    a.setAttribute('aria-label', a.dataset.step < 0 ? T('Предыдущий ролик', 'Oldingi video', 'Previous video') : T('Следующий ролик', 'Keyingi video', 'Next video'));
+    a.addEventListener('click', () => step(+a.dataset.step));
+  });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  // нажатие на ролик — пауза и продолжение
+  frames.forEach(fr => fr.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const f = fr.querySelector('iframe'); if (!f) return;
+    const p = fr.classList.toggle('paused'); cmd(f, p ? 'pauseVideo' : 'playVideo');
+  }));
+  dlg.addEventListener('close', () => { frames.forEach(drop); cur = -1; });
+  cards.forEach((card, k) => card.addEventListener('click', e => {
+    if (e.target.closest('a, .post-share')) return;
+    dlg.showModal();
+    track.scrollTo({left: k * track.clientWidth, behavior: 'instant'});
+    go(k);
+    dlg.querySelector('.share-close').focus();
+  }));
 })();
 </script>
 <script src="post/index.js"></script>
@@ -3807,6 +3854,10 @@ document.querySelectorAll('#video .vids').forEach(v => {
   });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 })();
+</script>
+<script>
+// кеш для повторных визитов: картинки и шрифты — сразу из кеша, страница и данные — из сети (sw.js)
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
 </script>
 </body>
 </html>
