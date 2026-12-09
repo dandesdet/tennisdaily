@@ -44,7 +44,7 @@
   --ball:#DCEB4C; --court:#1E4D3A; --court-soft:#E1ECE4; --clay:#B5432A; --clay-soft:#F7E3DC;
   --serif:"Literata",Georgia,serif; --body:"Golos Text",-apple-system,sans-serif; --hand:"Neucha",cursive;
   --display:var(--serif);
-  --r-card:24px; --r-img:16px; --r-inner:12px; --r-small:8px; --r-tiny:4px; --pill:999px; /* inner = outer − inset: 16−12=4 */
+  --r-card:24px; --r-img:24px; --r-inner:12px; --r-small:8px; --r-tiny:4px; --pill:999px; --inset:8px; --r-nest:calc(var(--r-img) - var(--inset)); /* концентрично: плашка внутри фото в --inset от угла, радиус = внешний − отступ = 16 */
   --gut:64px;
 }
 *{box-sizing:border-box}
@@ -88,8 +88,8 @@ img{display:block;max-width:100%}
 .top.two{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date langs" "nav nav";gap:8px 12px;padding:12px 0 6px}
 .top.two .section-nav{padding-top:6px;border-top:1px solid var(--line)}
 .post-media,.post-share-fallback{position:relative}
-.post-share{position:absolute;z-index:2;top:8px;right:8px;display:grid;justify-items:end}
-.post-share button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--court);cursor:pointer}
+.post-share{position:absolute;z-index:2;top:var(--inset);right:var(--inset);display:grid;justify-items:end}
+.post-share button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:var(--r-nest);corner-shape:squircle;background:var(--paper);color:var(--court);cursor:pointer}
 .post-share svg{width:21px;height:21px}
 .post-share-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .post-share button:hover{background:var(--court-soft)}
@@ -175,7 +175,7 @@ section{padding:96px 0 0}
 .ev .ph img{width:100%;height:320px;object-fit:cover;transition:transform .4s}
 .ev .ph img:hover{transform:scale(1.02)}
 .ev.big .ph img{height:640px;object-position:50% 30%}
-.when{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border-radius:28px;corner-shape:squircle;padding:8px 12px;text-align:center;line-height:1}
+.when{position:absolute;left:var(--inset);top:var(--inset);background:var(--paper);color:var(--ink);border-radius:var(--r-nest);corner-shape:squircle;padding:8px 12px;text-align:center;line-height:1}
 .when b{display:block;font:500 48px/1 var(--serif)}
 .when small{font:600 16px var(--body);color:var(--muted)}
 .ev .bd{padding:24px 0 0;display:flex;flex-direction:column;gap:16px;flex:1}
