@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'},1500)},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Батыр Сапаев — тренер по теннису в Ташкенте · Tennis Daily</title>
 <meta name="description" content="Тренирует больше 10 лет. Выступал в профессиональном туре: лучший рейтинг ATP: 1172-е место в 2012 году.">

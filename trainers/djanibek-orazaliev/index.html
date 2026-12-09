@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'},1500)},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Джанибек Оразалиев — тренер по теннису в Ташкенте · Tennis Daily</title>
 <meta name="description" content="Мастер спорта и абсолютный чемпион Узбекистана. Основатель школы Universal Tennis, готовит юных теннисистов к профессиональной карьере.">
