@@ -126,7 +126,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
-.note{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px}.grid+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
 .rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin-top:6px;color:var(--muted);font-size:14px}
 .rev li.pending>p:first-child,.rev li.pending .meta{opacity:.6}.rev li.pending .note{margin:6px 0 0}
 .rf{margin:16px 0}.rf summary{list-style:none;cursor:pointer;width:max-content}.rf summary::-webkit-details-marker{display:none}.rf[open] summary{display:none}
