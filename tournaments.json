@@ -320,7 +320,8 @@
     {
      "p": [
       {
-       "n": "Игорь Пак"
+       "n": "Игорь Пак",
+       "ph": "av/pak.webp"
       }
      ]
     }
@@ -543,7 +544,8 @@
     {
      "p": [
       {
-       "n": "Артём Кащей"
+       "n": "Артём Кащей",
+       "ph": "av/kashey.webp"
       }
      ]
     },
@@ -551,7 +553,8 @@
      "p": [
       {
        "n": "Абдукарим Мирзаев",
-       "av": "https://playon.uz/api/uploads/avatars/502f3aa595ed592bcdce586fa9d34a65.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/502f3aa595ed592bcdce586fa9d34a65.jpg",
+       "ph": "av/mirzaev.webp"
       }
      ]
     },
@@ -559,14 +562,16 @@
      "p": [
       {
        "n": "Мухтор Мухаммадалиев",
-       "av": "https://playon.uz/api/uploads/avatars/d8bea3e6b00c0c947afe28709402faae.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/d8bea3e6b00c0c947afe28709402faae.jpg",
+       "ph": "av/mukhammadaliev.webp"
       }
      ]
     },
     {
      "p": [
       {
-       "n": "Баходир Раимов"
+       "n": "Баходир Раимов",
+       "ph": "av/raimov.webp"
       }
      ]
     },
@@ -574,7 +579,8 @@
      "p": [
       {
        "n": "Артем Фетисов",
-       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg",
+       "ph": "av/fetisov.webp"
       }
      ]
     },
@@ -582,7 +588,8 @@
      "p": [
       {
        "n": "Тахир Хидоятов",
-       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
       }
      ]
     },
@@ -590,7 +597,8 @@
      "p": [
       {
        "n": "Бурхон Алиматов",
-       "av": "https://playon.uz/api/uploads/avatars/f5ae76b0373cb73f7dae913175a8822f.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/f5ae76b0373cb73f7dae913175a8822f.jpg",
+       "ph": "av/alimatov-burkhon.webp"
       }
      ]
     },
@@ -598,7 +606,8 @@
      "p": [
       {
        "n": "Азимжон Азизов",
-       "av": "https://playon.uz/api/uploads/avatars/6ad187c734ec7d084dad86017b9e66df.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/6ad187c734ec7d084dad86017b9e66df.jpg",
+       "ph": "av/azizov.webp"
       }
      ]
     },
@@ -606,7 +615,8 @@
      "p": [
       {
        "n": "Сарвар Исабоев",
-       "av": "https://playon.uz/api/uploads/avatars/5c4729033f67178f81ad36cee0953ea6.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/5c4729033f67178f81ad36cee0953ea6.jpg",
+       "ph": "av/isaboev.webp"
       }
      ]
     },
@@ -614,7 +624,8 @@
      "p": [
       {
        "n": "Владимир Ивко",
-       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
       }
      ]
     },
@@ -622,7 +633,8 @@
      "p": [
       {
        "n": "Миразим Жураев",
-       "av": "https://playon.uz/api/uploads/avatars/325d7d64bec07a1918df741491504794.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/325d7d64bec07a1918df741491504794.jpg",
+       "ph": "av/juraev-mirazim.webp"
       }
      ]
     },
@@ -630,14 +642,16 @@
      "p": [
       {
        "n": "Абдулазиз Каримходжаев",
-       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
       }
      ]
     },
     {
      "p": [
       {
-       "n": "Саидазиз Каримов"
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
       }
      ]
     },
@@ -645,7 +659,8 @@
      "p": [
       {
        "n": "Алишер Хакимов",
-       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
       }
      ]
     },
@@ -653,7 +668,8 @@
      "p": [
       {
        "n": "Рахматжон Закиров",
-       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
       }
      ]
     }
@@ -1297,7 +1313,8 @@
      "p": [
       {
        "n": "Егор Ходырев",
-       "av": "https://playon.uz/api/uploads/avatars/361cdf6c1c72e9df8f2bc0f831453d7a.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/361cdf6c1c72e9df8f2bc0f831453d7a.jpg",
+       "ph": "av/khodirev.webp"
       }
      ]
     },
@@ -4089,7 +4106,8 @@
     {
      "p": [
       {
-       "n": "Сардор Тураббев"
+       "n": "Сардор Тураббев",
+       "ph": "av/turabbev.webp"
       },
       {
        "n": "Нурсултан Ташматов"
