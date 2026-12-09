@@ -550,8 +550,21 @@ def landing_page(all_courts):
             pts.append({"id": c["id"], "n": c.get("ru"), "s": short, "ll": ll, "far": bool(c.get("far")),
                         "t": list(types.values()), "cnt": c.get("counts") or {},
                         "img": "/" + photos_of(c)[0] if photos_of(c) else ""})
+        # Per court type: phrase, hours and photo, so a filtered card names and shows only the matching types, as on the main page.
+        sub = {}
+        for t in c.get("t", []):
+            k = t[0] + (t[1] or "")
+            img = t[2] if len(t) > 2 and t[2] and (ROOT / t[2]).exists() else ""
+            if k in sub:
+                sub[k]["ph"] = sub[k]["ph"] or ("/" + img if img else "")
+                continue
+            one = {**c, "t": [x for x in c["t"] if x[0] + (x[1] or "") == k]}
+            if c.get("hT", {}).get(k):
+                one["h"] = c["hT"][k]
+            sub[k] = {"tx": types_text(one), "h": hours_text(one), "ph": "/" + img if img else ""}
         F.append({"id": c["id"], "t": sorted({t[0] + (t[1] or "") for t in c.get("t", [])}), "h": c.get("h") or "",
                   "hT": c.get("hT") or {}, "off": c.get("offDays") or [], "st": c.get("st") or "", "full": c.get("full") or [],
+                  "day": bool(c.get("day")), "ll": c.get("ll") or [], "sub": sub,
                   **{k: c[k] for k in ("ru", "uz", "en", "short", "dRu", "dUz", "dEn") if c.get(k)}})
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные корты Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}courts/{c['id']}/", "name": c.get("ru")}
@@ -598,23 +611,55 @@ def landing_page(all_courts):
     ['ho','Хард на улице'],['hr','Хард под навесом'],['co','Грунт на улице'],['ci','Грунт в зале'],['24h','24/7']];
   const SEASON_OFF = ['co'];
   const span = t => {{ const m = (t || '').match(/^(\\d\\d):(\\d\\d)–(\\d\\d):(\\d\\d)$/); return m && [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]; }};
-  const openNow = c => {{
-    if (c.st === 'off') return false;
-    const d = new Date(Date.now() + 5 * 3600e3), now = d.getUTCHours() * 60 + d.getUTCMinutes();
-    if (c.off.includes(d.getUTCDay())) return false;
-    return (c.t.length ? c.t : ['']).some(k => {{
-      if (SEASON_OFF.includes(k) || c.full.includes(k)) return false;
-      const s = span(c.hT[k] || c.h); if (!s) return false;
-      return s[1] > s[0] ? now >= s[0] && now < s[1] : now >= s[0] || now < s[1];
-    }});
+  // Same rules as «Открыто сейчас» on the main page: winter clay, booked types, days off, courts without floodlights
+  // (sunrise to sunset) and rain: outdoor courts are wet during rain, 3 hours after it and an hour before it (Open-Meteo).
+  let WET = false;
+  const sunHours = ([lat, lng]) => {{
+    const rad = Math.PI / 180, e = rad * 23.4397, J0 = 0.0009, lw = rad * -lng, phi = rad * lat;
+    const d = Date.now() / 864e5 - 0.5 + 2440588 - 2451545, n = Math.round(d - J0 - lw / (2 * Math.PI));
+    const ds = J0 + lw / (2 * Math.PI) + n, M = rad * (357.5291 + 0.98560028 * ds);
+    const L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+    const dec = Math.asin(Math.sin(e) * Math.sin(L)), transit = j => 2451545 + j + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    const noon = transit(ds), w = Math.acos((Math.sin(rad * -0.833) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+    const set = transit(J0 + (w + lw) / (2 * Math.PI) + n), rise = noon - (set - noon);
+    const hm = j => {{ const t = new Date((j + 0.5 - 2440588) * 864e5 + 5 * 3600e3); return String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); }};
+    return hm(rise) + '–' + hm(set);
   }};
+  const typeOpen = (c, k) => {{
+    const d = new Date(Date.now() + 5 * 3600e3), now = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (SEASON_OFF.includes(k) || c.full.includes(k) || (k[1] === 'o' && WET)) return false;
+    const s = span(c.hT[k] || c.h || (c.day && c.ll.length ? sunHours(c.ll) : '')); if (!s) return false;
+    return s[1] > s[0] ? now >= s[0] && now < s[1] : now >= s[0] || now < s[1];
+  }};
+  const openNow = c => {{
+    if (c.st === 'off' || c.off.includes(new Date(Date.now() + 5 * 3600e3).getUTCDay())) return false;
+    return (c.t.length ? c.t : ['']).some(k => typeOpen(c, k));
+  }};
+  const typeMatch = (k, f) => k === f || k[0] === f && f.length === 1;
   const match = (c, f) => f === 'all' ? true : f === 'now' ? openNow(c) : f === '24h' ? c.h === '00:00–24:00' && c.st !== 'off'
-    : c.t.some(k => k === f || k[0] === f && f.length === 1);
+    : c.t.some(k => typeMatch(k, f));
+  // A filtered card names and shows only the matching court types; with every type matching it keeps its full text and photo.
+  const cardTypes = li => {{
+    const c = F.find(x => x.id === li.dataset.id), meta = li.querySelector('.meta'), ph = li.querySelector('img.ph');
+    if (meta && !('full' in meta.dataset)) meta.dataset.full = meta.textContent;
+    if (ph && !ph.dataset.full) ph.dataset.full = ph.getAttribute('src');
+    const keys = CF === 'now' ? c.t.filter(k => typeOpen(c, k)) : CF === 'all' || CF === '24h' ? c.t : c.t.filter(k => typeMatch(k, CF));
+    const part = keys.length && keys.length < c.t.length;
+    if (meta) {{ const t = part ? [keys.map(k => c.sub[k].tx).join(', '), c.sub[keys[0]].h].filter(Boolean).join(' · ') : meta.dataset.full;
+      meta.textContent = t.charAt(0).toUpperCase() + t.slice(1); }}
+    if (ph) ph.src = (part && keys.map(k => c.sub[k].ph).find(Boolean)) || ph.dataset.full;
+  }};
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
+    .then(r => r.json()).then(d => {{
+      const wet = (p, w) => p > 0 || w >= 51, {{precipitation: p, weather_code: w}} = d.current || {{}}, h = d.hourly || {{}};
+      WET = wet(p, w) || (h.precipitation || []).some((x, i) => wet(x, h.weather_code[i]));
+      if (WET) apply();
+    }}).catch(() => {{}});
   const COURTS = F;
 {SEARCH_JS}
   let CF = 'all', groups = [], map = null;
   const apply = () => {{
-    let shown = 0; F.forEach(c => {{ const ok = match(c, CF) && qMatch(c); shown += ok; const li = document.querySelector(`.grid li[data-id="${{c.id}}"]`); if (li) li.hidden = !ok;
+    let shown = 0; F.forEach(c => {{ const ok = match(c, CF) && qMatch(c); shown += ok; const li = document.querySelector(`.grid li[data-id="${{c.id}}"]`); if (li) {{ li.hidden = !ok; if (ok) cardTypes(li); }}
  }}); groups.forEach(g => g.refresh()); document.getElementById('cempty').hidden = shown > 0;
     const el = document.getElementById('cfilt');
     el.innerHTML = TYPES.filter(([k]) => k !== 'all').map(([k, n]) => {{ const cnt = F.filter(c => match(c, k) && qMatch(c)).length;
