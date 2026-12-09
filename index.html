@@ -772,6 +772,7 @@ a.vplay{display:block}
 .court-suggestion:hover .court-suggestion-action{background:#D0E03A}
 .court-suggestion-dialog{width:min(480px,calc(100% - 24px))}
 .coach-add-row{margin-top:28px}
+#coach-add-dialog label:has([required])>span::after{content:" *";color:var(--clay)}
 .coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
 .coach-add:hover .court-suggestion-action{background:#D0E03A}
@@ -1886,9 +1887,10 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   </div>
   <form class="coach-form" action="https://t.me/dandesdet" method="get" target="_blank" rel="noopener">
     <label><span data-ru>Имя и фамилия</span><span data-uz>Ism va familiya</span><span data-en>Full name</span><input id="coach-add-name" type="text" required maxlength="80" autocomplete="name"></label>
-    <label><span data-ru>Где тренируете</span><span data-uz>Qayerda mashg‘ulot o‘tkazasiz</span><span data-en>Where you coach</span><input id="coach-add-where" type="text" maxlength="200"></label>
+    <label><span data-ru>Где тренируете</span><span data-uz>Qayerda mashg‘ulot o‘tkazasiz</span><span data-en>Where you coach</span><input id="coach-add-where" type="text" required maxlength="200"></label>
     <label><span data-ru>Цена за час</span><span data-uz>Bir soat narxi</span><span data-en>Price per hour</span><input id="coach-add-price" type="text" maxlength="60"></label>
     <label><span data-ru>Telegram или телефон</span><span data-uz>Telegram yoki telefon</span><span data-en>Telegram or phone</span><input id="coach-add-contact" type="text" required maxlength="80"></label>
+    <label><span data-ru>Соцсети</span><span data-uz>Ijtimoiy tarmoqlar</span><span data-en>Social media</span><input id="coach-add-social" type="text" maxlength="200" placeholder="Instagram, YouTube"></label>
     <label><span data-ru>О себе</span><span data-uz>O‘zingiz haqingizda</span><span data-en>About you</span><textarea id="coach-add-about" maxlength="900"></textarea></label>
     <input type="hidden" name="text">
     <p class="coach-timezone"><span data-ru>В Telegram откроется черновик. Нажмите «Отправить», чтобы он дошёл до редакции.</span><span data-uz>Telegram’da qoralama ochiladi. Tahririyatga yetib borishi uchun «Yuborish»ni bosing.</span><span data-en>A draft opens in Telegram. Tap “Send” so it reaches the editors.</span></p>
@@ -3849,16 +3851,16 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const form = dialog.querySelector('.coach-form');
   const f = id => document.getElementById('coach-add-' + id);
   const L = {
-    ru: ['Тренер для Tennis Daily', 'Имя', 'Где тренирует', 'Цена за час', 'Контакт', 'О себе'],
-    uz: ['Tennis Daily uchun murabbiy', 'Ism', 'Qayerda', 'Bir soat narxi', 'Aloqa', 'O‘zi haqida'],
-    en: ['Coach for Tennis Daily', 'Name', 'Where', 'Price per hour', 'Contact', 'About'],
+    ru: ['Тренер для Tennis Daily', 'Имя', 'Где тренирует', 'Цена за час', 'Контакт', 'Соцсети', 'О себе'],
+    uz: ['Tennis Daily uchun murabbiy', 'Ism', 'Qayerda', 'Bir soat narxi', 'Aloqa', 'Ijtimoiy tarmoqlar', 'O‘zi haqida'],
+    en: ['Coach for Tennis Daily', 'Name', 'Where', 'Price per hour', 'Contact', 'Social media', 'About'],
   };
-  document.getElementById('coach-add-open').addEventListener('click', () => dialog.showModal());
+  document.getElementById('coach-add-open').addEventListener('click', () => { dialog.showModal(); f('name').focus(); });
   form.addEventListener('submit', event => {
     if (!form.reportValidity()) { event.preventDefault(); return; }
     const l = L[document.documentElement.lang] || L.uz;
     const lines = [l[0]];
-    ['name', 'where', 'price', 'contact', 'about'].forEach((id, i) => { const v = f(id).value.trim(); if (v) lines.push(`${l[i + 1]}: ${v}`); });
+    ['name', 'where', 'price', 'contact', 'social', 'about'].forEach((id, i) => { const v = f(id).value.trim(); if (v) lines.push(`${l[i + 1]}: ${v}`); });
     form.elements.namedItem('text').value = lines.join('\n');
   });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
