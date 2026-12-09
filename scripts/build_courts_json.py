@@ -127,8 +127,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}.grid+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
-.rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin-top:6px;color:var(--muted);font-size:14px}
-.rev li.pending>p:first-child,.rev li.pending .meta{opacity:.6}.rev li.pending .note{margin:6px 0 0}
+.rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin:0;color:var(--muted);font-size:14px}.rev .rt{margin-top:8px}
+.rev li.pending>.rt,.rev li.pending .meta{opacity:.6}.rev li.pending .note{margin:6px 0 0}
 .rf{margin:16px 0}.rf summary{list-style:none;cursor:pointer;width:max-content}.rf summary::-webkit-details-marker{display:none}.rf[open] summary{display:none}
 .rf-form{display:grid;gap:14px;max-width:560px}.rf-form p{margin:0}.rf-form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .rf-form input:not([type=radio]),.rf-form textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-inner);background:#fff}
@@ -407,12 +407,11 @@ def head(title, desc, url, image):
 NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/tournaments/">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
 """
 TOP = """<div class="head">
-<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><span id="today"></span><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Поиск по сайту</span></button></span></div>
+<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Поиск по сайту</span></button></span></div>
 </div>
 <script src="/search.js" defer></script>
 <script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16)};addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
-<script>{const d=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*60000),D=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],S=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];document.getElementById('today').innerHTML=`<span class="dl">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}</span><span class="dm">${S[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0,3)}</span>`}</script>
-<script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>"""
+<script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(!t||getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>"""
 FOOT = """<footer>
 <div><h4>Главное за день — в Telegram</h4>
 <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>Подписывайтесь</a></p></div>
@@ -833,11 +832,11 @@ def landing_page(all_courts):
 REVIEW_URL = "https://delicate-cloud-ab08.danya2a01.workers.dev/"
 REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const K='rev:'+f.dataset.coach,day=864e5;
 const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
-const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p></p><p class="meta"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
-li.children[0].textContent=r.text;li.children[1].textContent=[r.name,r.when].filter(Boolean).join(' · ');
-if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);li.children[1].after(s)}
+const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p class="meta"></p><p class="rt"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
+li.children[1].textContent=r.text;const m=li.children[0];if(r.ig){const a=document.createElement('a');a.href='https://www.instagram.com/'+r.ig+'/';a.rel='noopener';a.textContent=r.name;m.append(a)}else m.append(r.name||'');if(r.when)m.append(' · '+r.when);
+if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);m.after(s)}
 if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='Фото к отзыву';g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
-const show=r=>list().prepend(mk(r,1));let mine=[];
+const show=r=>list().prepend(mk(r,1));const igh=v=>((String(v||'').trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/)||[])[1]||'');let mine=[];
 const shrink=(file,max,q)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');
 c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',q))};i.onerror=no;i.src=URL.createObjectURL(file)});
 const fi=f.querySelector('input[type=file]'),pv=f.querySelector('.rf-ph');let files=[];
@@ -849,8 +848,8 @@ const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect
 rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
 st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
 fetch('/reviews.json?'+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
-const nt=t=>t.replace(/\s+/g,' ').trim(),have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>nt(p.textContent)));
-all.filter(r=>r.coach===f.dataset.coach&&!have.has(nt(r.t))).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(nt(r.t))});
+const nt=t=>t.replace(/\s+/g,' ').trim(),have=new Set([...document.querySelectorAll('.rev li>.rt')].map(p=>nt(p.textContent)));
+all.filter(r=>r.coach===f.dataset.coach&&!have.has(nt(r.t))).forEach(r=>{list().append(mk({text:r.t,name:r.n,ig:r.ig,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(nt(r.t))});
 mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(nt(r.text))&&Date.now()-r.at<30*day);
 localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);heads(have.size||mine.length);mode()});
 const dt=f.closest('details'),sm=dt.querySelector('summary'),D='revd:'+f.dataset.coach,EDIT=15*6e4;let tm;
@@ -858,14 +857,14 @@ const heads=n=>{const h=document.querySelector('.rev-h');if(h&&n){h.textContent=
 const mode=()=>{const me=JSON.parse(localStorage.getItem(D)||'null');clearTimeout(tm);if(!me)return;const left=me.at+EDIT-Date.now();
 if(left<=0||!mine.some(r=>r.id===me.id)){dt.open=false;dt.hidden=true;return}sm.textContent='Отредактировать отзыв';tm=setTimeout(mode,left)};
 dt.addEventListener('toggle',()=>{const me=JSON.parse(localStorage.getItem(D)||'null'),x=me&&mine.find(r=>r.id===me.id);if(!dt.open||!x)return;
-f.name.value=x.name;f.when.value=x.when;f.rating.value=x.rating||0;paint(f.rating.value);f.text.value=x.text;hint.textContent=x.ph&&x.ph.length?'Прежние фото останутся, если не выбрать новые':'До трёх'});
+f.name.value=x.name;f.ig.value=x.ig||'';f.when.value=x.when;f.rating.value=x.rating||0;paint(f.rating.value);f.text.value=x.text;hint.textContent=x.ph&&x.ph.length?'Прежние фото останутся, если не выбрать новые':'До трёх'});
 f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');delete d.photos;
 d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;const me=JSON.parse(localStorage.getItem(D)||'null');if(me)d.edit=me.id;
 try{d.photos=await Promise.all(files.map(x=>shrink(x,1600,.82)));const th=await Promise.all(files.map(x=>shrink(x,320,.7)));
 const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
 if(r.status===409){err.textContent='Отзыв уже проверен редакцией, изменить его нельзя.';localStorage.setItem(D,JSON.stringify({...me,at:0}));mine=mine.filter(q=>q.id!==me.id);localStorage.setItem(K,JSON.stringify(mine));err.hidden=false;b.disabled=false;return}if(!r.ok)throw 0;const id=(await r.json()).id;
-const prev=me&&mine.find(q=>q.id===me.id);const x={id,name:d.name.trim(),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),ph:th.length?th:(prev?prev.ph:[]),at:prev?prev.at:Date.now()};
+const prev=me&&mine.find(q=>q.id===me.id);const x={id,name:d.name.trim(),ig:igh(d.ig),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),ph:th.length?th:(prev?prev.ph:[]),at:prev?prev.at:Date.now()};
 if(prev){mine=mine.filter(q=>q!==prev);document.querySelector('.rev li.pending')?.remove()}else localStorage.setItem(D,JSON.stringify({id,at:x.at}));mine.push(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch{x.ph=[];localStorage.setItem(K,JSON.stringify(mine))}
 show(x);heads(1);f.reset();paint(0);files=[];hint.textContent='До трёх';pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;mode();list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}b.disabled=false})})();"""
 
@@ -895,11 +894,19 @@ REV_LB = ('<dialog class="lb" id="rev-photo"><form method="dialog"><button aria-
           "im.src=i.closest('a')?.href||i.src;lb.showModal()})}</script>")
 
 
+def rev_who(r):
+    """Reviewer name, linked to their Instagram when they gave it, then when they trained."""
+    n = esc(r.get("n") or "")
+    if r.get("ig"):
+        n = f'<a href="https://www.instagram.com/{esc(r["ig"])}/" rel="noopener">{n}</a>'
+    return " · ".join(x for x in (n, esc(r.get("w") or "")) if x)
+
+
 def reviews_html(t):
     """Reviews block: approved reviews (COACHES[].reviews and reviews.json); the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
     revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
-    items = "".join(f'<li><p>{esc(r["t"])}</p><p class="meta">{esc(" · ".join(x for x in (r.get("n"), r.get("w")) if x))}</p>{stars_html(r.get("r"))}{rev_photos(r.get("ph"))}</li>' for r in revs)
+    items = "".join(f'<li><p class="meta">{rev_who(r)}</p>{stars_html(r.get("r"))}<p class="rt">{esc(r["t"])}</p>{rev_photos(r.get("ph"))}</li>' for r in revs)
     body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2 class="rev-h">Занимались у тренера?</h2><p class="rev-ask">Расскажите, как прошло.</p>'
     body += REV_LB
     if not REVIEW_URL:
@@ -909,6 +916,7 @@ def reviews_html(t):
     return (f'{body}<details class="rf"><summary class="btn">Оставить отзыв</summary>'
             f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
             '<label>Ваше имя<input name="name" required maxlength="80" autocomplete="name"></label>'
+            '<label>Instagram, по желанию<input name="ig" maxlength="80" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
             '<label>Когда занимались<input name="when" maxlength="80" placeholder="Например, осенью 2026"></label>'
             '<div class="rf-rate"><span>Оценка</span><span class="rate"><span class="stars"></span>'
             '<input type="range" name="rating" min="0" max="10" step="1" value="0" aria-label="Оценка, звёзды от половины до пяти"></span>'

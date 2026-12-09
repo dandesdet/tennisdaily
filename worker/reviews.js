@@ -57,6 +57,8 @@ export default {
     }
 
     const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
+    // Instagram автора — по желанию: принимаем @ник, ник или ссылку на профиль.
+    const ig = (s(d.ig, 120).match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/) || [])[1] || '';
     const rating = Math.min(10, Math.max(0, parseInt(d.rating) || 0));
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
     const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3)
@@ -83,7 +85,7 @@ export default {
       await tg(photos.length === 1 ? 'sendPhoto' : 'sendMediaGroup', fd);
     }
     const msg = `Отзыв о тренере: ${coachName || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
-                `Имя: ${name}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}` +
+                `Имя: ${name}${ig ? `\nInstagram: https://www.instagram.com/${ig}/` : ''}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}` +
                 `${(keep || photos).length ? `\nФото: ${(keep || photos).length}` : ''}${old ? '\nИсправлен автором' : ''}\n\n${text}`;
     const buttons = {inline_keyboard: [[{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]};
     const res = old
@@ -91,7 +93,7 @@ export default {
       : await tg('sendMessage', {chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true, reply_markup: buttons});
     if (res.ok) {
       const mid = old ? old.mid : (await res.json()).result.message_id;
-      await env.REVIEWS.put(id, JSON.stringify({coach, name, when, rating, text, photos: keep || photos, mid}), {expirationTtl: 60 * 60 * 24 * 30});
+      await env.REVIEWS.put(id, JSON.stringify({coach, name, ig, when, rating, text, photos: keep || photos, mid}), {expirationTtl: 60 * 60 * 24 * 30});
       return reply(200, true, undefined, id);
     }
     return reply(502, false, (await res.json().catch(() => ({}))).description);
@@ -114,7 +116,7 @@ async function publish(id, r, env) {
     if (!cur.ok) throw new Error(`reviews.json, GitHub ${cur.status}`);
     const j = await cur.json();
     const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
-    if (!list.some(x => x.id === id)) list.push({id, coach: r.coach, t: r.text, n: r.name, ...(r.when && {w: r.when}),
+    if (!list.some(x => x.id === id)) list.push({id, coach: r.coach, t: r.text, n: r.name, ...(r.ig && {ig: r.ig}), ...(r.when && {w: r.when}),
       ...(r.rating && {r: r.rating}), ...(ph.length && {ph}), d: new Date().toISOString().slice(0, 10)});
     const bytes = new TextEncoder().encode(JSON.stringify(list, null, 1) + '\n');
     const put = await gh('reviews.json', {method: 'PUT', body: JSON.stringify({message: `Review of ${r.coach} by ${r.name}`,
