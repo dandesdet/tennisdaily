@@ -492,6 +492,10 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
+   "contact": {
+    "url": "https://t.me/universaltennisuz",
+    "label": "У Малики в Telegram"
+   },
    "checked": "2026-12-08T21:27",
    "posts": [
     "post-rtshor-women-doubles-dec-13"

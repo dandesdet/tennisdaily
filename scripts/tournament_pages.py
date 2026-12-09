@@ -34,6 +34,7 @@ CSS = """
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
 .t-fill .bar2{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.t-cta .btn{min-height:56px;padding:0 28px;font-size:18px}
+.t-dm{font-weight:600;color:var(--court);text-decoration:none}.t-dm::after{content:' →'}
 .chk{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 .sec{margin:72px 0 0}.sec>h2{margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.sec>h2 small{font:400 16px 'Golos Text',sans-serif;color:var(--muted)}
 .about{max-width:760px;font-size:18px;margin:0 0 20px}
@@ -364,7 +365,13 @@ class Pages:
                         f'<div class="bar2" aria-hidden="true"><i style="width:{min(100, round(100 * n / lim))}%"></i></div></div>')
             reg = t.get("reg") or {}
             if t.get("status") == "open" and reg.get("url"):
-                cta += f'<div class="t-cta"><a class="btn" href="{e(reg["url"])}" rel="noopener">{"Записаться в резерв" if lim and n >= lim else "Записаться"}</a></div>'
+                # contact — запись лично у организатора (ручное поле: reg перезаписывает импорт)
+                ct = t.get("contact") or {}
+                label = "Записаться в резерв" if lim and n >= lim else "Записаться"
+                if ct.get("url") and t.get("src"):
+                    label += f' в {SRC[t["src"]["kind"]]}'
+                dm = f'<a class="t-dm" href="{e(ct["url"])}" target="_blank" rel="noopener">{e(ct.get("label") or "Организатор")}</a>' if ct.get("url") else ""
+                cta += f'<div class="t-cta"><a class="btn" href="{e(reg["url"])}" rel="noopener">{label}</a>{dm}</div>'
             chk = []
             u = dt(reg.get("until"))
             if t.get("status") == "open" and u and u > self.now:
