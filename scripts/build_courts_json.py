@@ -561,7 +561,9 @@ def landing_page(all_courts):
             one = {**c, "t": [x for x in c["t"] if x[0] + (x[1] or "") == k]}
             if c.get("hT", {}).get(k):
                 one["h"] = c["hT"][k]
-            sub[k] = {"tx": types_text(one), "h": hours_text(one), "ph": "/" + img if img else ""}
+            # Outdoor clay is closed for the winter (SEASON_OFF on the main page and below): say so instead of the hours.
+            sub[k] = {"tx": types_text(one), "h": "закрыт на зиму" if k == "co" and (c.get("st") != "off" or "зим" in (c.get("stRu") or "")) else hours_text(one),
+                      "ph": "/" + img if img else ""}
         F.append({"id": c["id"], "t": sorted({t[0] + (t[1] or "") for t in c.get("t", [])}), "h": c.get("h") or "",
                   "hT": c.get("hT") or {}, "off": c.get("offDays") or [], "st": c.get("st") or "", "full": c.get("full") or [],
                   "day": bool(c.get("day")), "ll": c.get("ll") or [], "sub": sub,
@@ -644,8 +646,11 @@ def landing_page(all_courts):
     if (meta && !('full' in meta.dataset)) meta.dataset.full = meta.textContent;
     if (ph && !ph.dataset.full) ph.dataset.full = ph.getAttribute('src');
     const keys = CF === 'now' ? c.t.filter(k => typeOpen(c, k)) : CF === 'all' || CF === '24h' ? c.t : c.t.filter(k => typeMatch(k, CF));
-    const part = keys.length && keys.length < c.t.length;
-    if (meta) {{ const t = part ? [keys.map(k => c.sub[k].tx).join(', '), c.sub[keys[0]].h].filter(Boolean).join(' · ') : meta.dataset.full;
+    const part = CF !== 'all' && keys.length;
+    const hs = new Set(keys.map(k => c.sub[k].h));
+    const sel = hs.size > 1 ? keys.map(k => [c.sub[k].tx, c.sub[k].h].filter(Boolean).join(' · ')).join('; ')
+      : [keys.map(k => c.sub[k].tx).join(', '), c.sub[keys[0]]?.h].filter(Boolean).join(' · ');
+    if (meta) {{ const t = part ? sel : meta.dataset.full;
       meta.textContent = t.charAt(0).toUpperCase() + t.slice(1); }}
     if (ph) ph.src = (part && keys.map(k => c.sub[k].ph).find(Boolean)) || ph.dataset.full;
   }};
