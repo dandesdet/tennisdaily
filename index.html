@@ -3457,7 +3457,12 @@ const COACHES = [
    d:['Тренирует больше 10 лет. Выступал в профессиональном туре: [лучший рейтинг ATP: 1172-е место в 2012 году](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).', 'Murabbiylik tajribasi 10 yildan ortiq. Professional turda o‘ynagan: [ATP reytingidagi eng yuqori o‘rni: 2012-yilda 1172](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).', 'Over 10 years of coaching. Played on the professional tour: [career-high ATP ranking of 1172 in 2012](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).'],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'],
    courts:['uchqun'], tel:['+998909005434', '+998901218931'],
-   links:[['https://www.instagram.com/batyr.sapaev/', 'ig', '@batyr.sapaev']]}
+   links:[['https://www.instagram.com/batyr.sapaev/', 'ig', '@batyr.sapaev']]},
+  {id:'akbarshokh-shukurov', photo:'img/coaches/akbarshokh-shukurov.webp', n:['Акбаршох Шукуров', 'Akbarshoh Shukurov', 'Akbarshokh Shukurov'],
+   d:['', '', ''],
+   f:['Американская система обучения', 'Amerika o‘qitish tizimi', 'American coaching system'],
+   club:'noir', courts:['yunusabad'],
+   links:[['https://t.me/Akbarshokh_shukurov', 'tg', '@Akbarshokh_shukurov']]}
 ];
 // Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
 const COACH_TAGS = [
@@ -3503,7 +3508,7 @@ function renderCoaches() {
     return `<article class="coach-card" id="coach-${c.id}">
       ${c.photo ? `<span class="coach-portrait"><img src="${c.photo}" alt="${L_(...c.n)}" style="object-position:center ${c.photo_top ? 'top' : '38%'};transform:scale(${c.photo_zoom || 1})" width="960" height="720" loading="lazy" decoding="async"></span>` : ''}
       <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
-        <div class="coach-meta">${meta.join('')}</div>
+        ${meta.length ? `<div class="coach-meta">${meta.join('')}</div>` : ''}
         ${courts.length ? `<p class="club-courts coach-where">${courts.map(x => `<button type="button" data-court="${x.id}">${x.short ? L_(...x.short) : x[lang] || x.ru}</button>`).join(', ')}</p>` : ''}</div></article>`;
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
