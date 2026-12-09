@@ -1300,10 +1300,15 @@ def fergana_page():
 # найденное самостоятельно — со ссылкой на источник и датой.
 CEMETERY = [
     ("Снесены в Ташкенте", [
+        {"id": "uchtepa", "n": "Корт у хокимията Учтепинского района", "meta": "Снесён в 2014 году · 1 корт",
+         "where": "Улица Фозилтепа, 21.",
+         "d": "Грунтовый корт снесли весной 2014 года под медицинский центр. Сейчас на его месте беседки с фонтанами.",
+         "ph": [("img/cemetery/uchtepa-2013.webp", "Апрель 2013 · Google Earth"), ("img/cemetery/uchtepa-2025.webp", "Сентябрь 2025 · Esri")]},
         {"id": "aviasozlar", "n": "Авиасозлар (стадион Лисунова)", "meta": "Снесён в 2024 году · 7 кортов",
          "where": "Яшнабадский район, напротив Дворца авиастроителей.",
          "d": "Пять открытых и два крытых корта. В мае 2023 года комплекс продали почти за 31 млрд сумов. В сентябре против сноса выступили Федерация тенниса, теннисистка Ирода Туляганова и жители района, но в январе 2024 года площадку обнесли забором под снос.",
-         "src": [("https://www.gazeta.uz/ru/2023/09/15/tennis/", "Gazeta.uz, 15 сентября 2023"), ("https://t.me/tennisaddicts/4021", "Tennis addicts, 2 января 2024")]},
+         "src": [("https://www.gazeta.uz/ru/2023/09/15/tennis/", "Gazeta.uz, 15 сентября 2023"), ("https://t.me/tennisaddicts/4021", "Tennis addicts, 2 января 2024")],
+         "ph": [("img/cemetery/aviasozlar-2023.webp", "До сноса · из статьи Gazeta.uz"), ("img/cemetery/aviasozlar-2025.webp", "Сентябрь 2025: стройка на месте кортов · Esri")]},
         {"id": "matonat", "n": "Матонат (Буревестник)", "meta": "Снесены в 2026 году · 4 корта",
          "where": "Юнусабад, массив Киёт, 88.",
          "d": "Корты с первого по четвёртый снесли под реконструкцию. Остались четыре грунта на улице и два корта в зале.",
@@ -1322,7 +1327,8 @@ CEMETERY = [
     ]),
     ("Не работают", [
         {"id": "krasnitsky", "n": "Стадион им. Красницкого (Водник)", "href": "/courts/krasnitsky/",
-         "where": "Бектемир.", "d": ""},
+         "where": "Бектемир.", "d": "",
+         "ph": [("img/courts/krasnitsky.webp", "Снимок со спутника · Google")]},
     ]),
 ]
 
@@ -1341,12 +1347,13 @@ def cemetery_page():
             cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
                          + (f'<p class="cm-meta">{esc(x["meta"])}</p>' if x.get("meta") else "")
                          + (f'<p>{esc(t)}</p>' if (t := " ".join(y for y in [x.get("where", ""), x["d"]] if y)) else "")
+                         + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}" alt="{esc(x["n"])}: {esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
                          + (f'<p class="note">Источник: {src}</p>' if src else "") + "</section>")
         secs.append(f"<h2>{esc(h)}</h2>" + "".join(cards))
     folder = ROOT / "courts" / "cemetery"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") + f"""
-<style>.cm{{margin:0 0 32px;max-width:680px}}.cm h3{{margin:0 0 4px}}.cm p{{margin:0}}.cm .cm-meta{{color:var(--ink);font-weight:600;margin-bottom:8px}}.cm .note{{margin-top:8px}}main h2{{margin:48px 0 20px}}</style>
+<style>.cm{{margin:0 0 32px;max-width:680px}}.cm h3{{margin:0 0 4px}}.cm p{{margin:0}}.cm .cm-meta{{color:var(--ink);font-weight:600;margin-bottom:8px}}.cm .note{{margin-top:8px}}.cm-ph{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}}@media(max-width:560px){{.cm-ph{{grid-template-columns:1fr}}}}.cm-ph figure{{margin:0}}.cm-ph img{{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img)}}.cm-ph figcaption{{font-size:13px;color:var(--muted);margin-top:4px}}main h2{{margin:48px 0 20px}}</style>
 </head>
 <body>
 <main class="narrow">
