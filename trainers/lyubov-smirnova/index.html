@@ -192,7 +192,7 @@ const paint=v=>{st.style.setProperty('--v',v);out.textContent=+v?String(v/2).rep
 const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect().left)/st.offsetWidth*10)));
 rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
 st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
-fetch('/reviews.json',{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
+fetch('/reviews.json?'+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{
 const nt=t=>t.replace(/\s+/g,' ').trim(),have=new Set([...document.querySelectorAll('.rev li>p:first-child')].map(p=>nt(p.textContent)));
 all.filter(r=>r.coach===f.dataset.coach&&!have.has(nt(r.t))).forEach(r=>{list().append(mk({text:r.t,name:r.n,when:r.w,rating:r.r,ph:(r.ph||[]).map(p=>'/'+p)},0));have.add(nt(r.t))});
 mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(nt(r.text))&&Date.now()-r.at<30*day);
