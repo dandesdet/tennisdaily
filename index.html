@@ -3392,7 +3392,7 @@ function drawClubMap(el, tries = 0) {
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
 const COACHES = [
-  {id:'timur-salikhov', photo:'img/coaches/timur-salikhov.webp', photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
+  {id:'timur-salikhov', lang:['ru', 'uz'], photo:'img/coaches/timur-salikhov.webp', photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
    d:['Кандидат в мастера спорта. В теннисе с 7 лет, тренерский опыт — 8 лет. Работает с детьми и взрослыми любого уровня.', 'Sport ustaligiga nomzod. 7 yoshidan tennis bilan shug‘ullanadi, murabbiylik tajribasi — 8 yil. Har qanday darajadagi bolalar va kattalar bilan ishlaydi.', 'Candidate for Master of Sport. Playing tennis since age 7, with 8 years of coaching experience. Works with children and adults of all levels.'],
    f:['КМС. Дети и взрослые любого уровня.', 'Sport ustaligiga nomzod. Har qanday darajadagi bolalar va kattalar.', 'Candidate for Master of Sport. Children and adults of all levels.'], for:['kids','women','men'], fmt:['private','group'], y:'8',
    club:'start-tennis', courts:[], tel:['+998949594742'], links:[]},
@@ -3448,7 +3448,7 @@ const COACHES = [
    videos:[{src:'video/coaches/kamila-erkhodzhaeva/1.mp4', poster:'video/coaches/kamila-erkhodzhaeva/1.webp', label:'Занятие в зале'}, {src:'video/coaches/kamila-erkhodzhaeva/2.mp4', poster:'video/coaches/kamila-erkhodzhaeva/2.webp', label:'На открытом корте'}],
    courts:['yunusabad'],
    links:[['https://www.instagram.com/esssik_k/', 'ig', '@esssik_k']]},
-  {id:'batyr-sapaev', lang:['ru'], photo:'img/coaches/batyr-sapaev.webp', n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
+  {id:'batyr-sapaev', lang:['ru', 'uz'], photo:'img/coaches/batyr-sapaev.webp', n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
    d:['Тренирует больше 10 лет. Выступал в профессиональном туре: [лучший рейтинг ATP: 1172-е место в 2012 году](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).', 'Murabbiylik tajribasi 10 yildan ortiq. Professional turda o‘ynagan: [ATP reytingidagi eng yuqori o‘rni: 2012-yilda 1172](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).', 'Over 10 years of coaching. Played on the professional tour: [career-high ATP ranking of 1172 in 2012](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview).'],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'],
    courts:['uchqun'], tel:['+998909005434', '+998901218931'],
