@@ -119,12 +119,13 @@
    "start": "2026-12-20T11:00",
    "end": "2026-12-20T17:00",
    "unit": "players",
-   "limit": null,
-   "count": 23,
+   "limit": 24,
+   "count": 24,
    "fee": "400 000 сум",
    "place": "РТШОР",
    "reg": {
-    "url": "https://playon.uz/tournaments/cmxd6nh4j00q001pld6zejmeo"
+    "url": "https://playon.uz/tournaments/cmxd6nh4j00q001pld6zejmeo",
+    "until": "2026-12-18T20:00"
    },
    "status": "open",
    "entries": [
@@ -315,6 +316,13 @@
        "ph": "av/zakirov.webp"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Игорь Пак"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -325,7 +333,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-08T21:27",
+   "checked": "2026-12-09T11:34",
    "posts": [
     "post-rtshor-singles-dec-20"
    ],
@@ -456,7 +464,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-08T21:27",
+   "checked": "2026-12-09T11:34",
    "posts": [
     "post-meridian-doubles-dec-13"
    ],
@@ -496,7 +504,7 @@
     "url": "https://t.me/universaltennisuz",
     "label": "У Малики в Telegram"
    },
-   "checked": "2026-12-08T21:27",
+   "checked": "2026-12-09T11:36",
    "posts": [
     "post-rtshor-women-doubles-dec-13"
    ],
