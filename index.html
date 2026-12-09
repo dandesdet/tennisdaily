@@ -540,7 +540,7 @@ html.standalone body{overscroll-behavior-y:contain}
 .cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--pill);corner-shape:squircle;background:var(--ball);color:var(--ink);font:600 16px/1 var(--body);text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset;transition:background .15s,transform .1s}
 .cta:hover{background:#D0E03A}.cta:active{transform:scale(.97)}
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
-.vids{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.vids{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .vids>.vid{flex:0 0 280px;scroll-snap-align:start}
 @media (max-width:600px){.vids>.vid{flex-basis:72vw}}
 .vid{display:flex;flex-direction:column;gap:12px}.vid h3{font:500 24px/1.2 var(--serif);margin:0}.vid p{margin:0}
@@ -577,32 +577,34 @@ html.standalone body{overscroll-behavior-y:contain}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 18px/1.2 var(--body);color:#C62828}
 .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#E53935;box-shadow:0 0 0 4px rgba(229,57,53,.18)}
 .live.done{color:var(--muted)}.live.done::before{background:var(--muted);box-shadow:none}
-.vids>.vid.wide{flex-basis:480px}.vid.wide .vplay{aspect-ratio:16/9}
-@media (max-width:600px){.vids>.vid.wide{flex-basis:78vw}}
+.vids:has(>.vid.wide){--ww:480px;margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}.vids:has(>.vid.wide)::-webkit-scrollbar{display:none}
+.vids>.vid.wide{position:relative;isolation:isolate;flex:0 0 var(--ww);height:calc(var(--ww) * 9 / 16);gap:4px;justify-content:flex-end;padding:18px 18px 16px;border-radius:var(--r-card);corner-shape:squircle;overflow:hidden;background:#111;color:#fff;cursor:pointer}
+@media (max-width:600px){.vids:has(>.vid.wide){--ww:78vw}}
 a.vplay{display:block}
 /* Короткие ролики: лента вертикальных карточек до краёв экрана; по нажатию ролик открывается в окне просмотра */
-.vids+.vids{margin-top:48px}
+.vids+.vids{margin-top:12px}
 .reel{--w:clamp(220px,21vw,300px);gap:16px;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
 .reel::-webkit-scrollbar{display:none}
 @media (max-width:600px){.reel{--w:64vw}}
 /* текст начинается на одной высоте во всех карточках, ссылка «На YouTube» — у нижнего края */
 .reel>.vid{position:relative;isolation:isolate;flex:0 0 var(--w);height:calc(var(--w) * 16 / 9);gap:4px;justify-content:flex-start;padding:calc(var(--w) * 16 / 9 - 156px) 18px 16px;border-radius:var(--r-card);corner-shape:squircle;overflow:hidden;background:#111;color:#fff;cursor:pointer}
-.reel>.vid>:is(.vplay,.post-media){position:absolute;inset:0;z-index:-1;margin:0}
-.reel .vplay{height:100%;aspect-ratio:auto;border-radius:0}
-.reel .vplay img{position:absolute;inset:0}
-.reel .vplay .pl{display:none}
-.reel>.vid::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
-.reel>.vid>:is(h3,p){position:relative;z-index:1;pointer-events:none}
-.reel>.vid>h3{font:600 18px/1.25 var(--body);color:#fff}
-.reel>.vid>p.muted{font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
+:is(.reel>.vid,.vids>.vid.wide)>:is(.vplay,.post-media){position:absolute;inset:0;z-index:-1;margin:0}
+:is(.reel,.vid.wide) .vplay{height:100%;aspect-ratio:auto;border-radius:0}
+:is(.reel,.vid.wide) .vplay img{position:absolute;inset:0}
+:is(.reel,.vid.wide) .vplay .pl{display:none}
+:is(.reel>.vid,.vids>.vid.wide)::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
+.vids>.vid.wide::before{height:75%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.85))}
+:is(.reel>.vid,.vids>.vid.wide)>:is(h3,p){position:relative;z-index:1;pointer-events:none}
+:is(.reel>.vid,.vids>.vid.wide)>h3{font:600 18px/1.25 var(--body);color:#fff}
+:is(.reel>.vid,.vids>.vid.wide)>p.muted{font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
 .reel>.vid>.ct{margin:auto 0 0 -8px;font:600 14px/1.3 var(--body)}
-.reel>.vid>p a,.reel>.vid>p a:visited{color:inherit;text-decoration-color:currentColor;pointer-events:auto}.reel>.vid>.ct a,.reel>.vid>.ct a:visited{color:#fff}.reel>.vid>p a:hover{color:#fff}.reel>.vid>.ct a:hover{color:rgba(255,255,255,.72)}
+:is(.reel>.vid,.vids>.vid.wide)>p a,:is(.reel>.vid,.vids>.vid.wide)>p a:visited{color:inherit;text-decoration-color:currentColor;pointer-events:auto}.reel>.vid>.ct a,.reel>.vid>.ct a:visited{color:#fff}:is(.reel>.vid,.vids>.vid.wide)>p a:hover{color:#fff}.reel>.vid>.ct a:hover{color:rgba(255,255,255,.72)}
 /* значок «смотреть» в углу — только когда нужен: при наведении, с клавиатуры и на сенсорных экранах */
-.reel .vplay::after{content:"";position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(17,17,17,.36) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/18px no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
-.reel>.vid:hover .vplay::after,.reel .vplay:focus-visible::after{opacity:1}
-@media (hover:none){.reel .vplay::after{opacity:1}}
-.reel .vplay:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.reel .post-share{top:60px;right:10px}
+:is(.reel,.vid.wide) .vplay::after{content:"";position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(17,17,17,.36) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/18px no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+:is(.reel>.vid,.vid.wide):hover .vplay::after,:is(.reel,.vid.wide) .vplay:focus-visible::after{opacity:1}
+@media (hover:none){:is(.reel,.vid.wide) .vplay::after{opacity:1}}
+:is(.reel,.vid.wide) .vplay:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+:is(.reel,.vid.wide) .post-share{top:60px;right:10px}
 /* Окно просмотра коротких роликов: листаются свайпом, стрелками и клавишами ←/→; грузится текущий ролик и следующий */
 .shv{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);color:#fff;overflow:hidden}
 .shv::backdrop{background:transparent}
@@ -1497,156 +1499,112 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   <div class="vids">
     <article class="vid wide" id="post-morning-battle-5-part-4" data-d="2026-12-08">
       <a class="vplay" href="https://www.youtube.com/watch?v=9cnH2TG7qsI" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/9cnH2TG7qsI/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" data-ru>Опубликовано 8 декабря</time><time class="post-date" data-uz>8-dekabrda e’lon qilingan</time><time class="post-date" data-en>Published 8 December</time>
       <h3 data-ru>Morning Battle 5 · часть 4</h3><h3 data-uz>Morning Battle 5 · 4-qism</h3><h3 data-en>Morning Battle 5 · Part 4</h3>
       <p class="muted" data-ru>2 мин 29 с</p><p class="muted" data-uz>2 daqiqa 29 soniya</p><p class="muted" data-en>2 min 29 sec</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=9cnH2TG7qsI" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-morning-battle-5-part-3" data-d="2026-12-07">
       <a class="vplay" href="https://www.youtube.com/watch?v=rGuHghh2X4g" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/rGuHghh2X4g/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" data-ru>Опубликовано 7 декабря</time><time class="post-date" data-uz>7-dekabrda e’lon qilingan</time><time class="post-date" data-en>Published 7 December</time>
       <h3 data-ru>Morning Battle 5 · часть 3</h3><h3 data-uz>Morning Battle 5 · 3-qism</h3><h3 data-en>Morning Battle 5 · Part 3</h3>
       <p class="muted" data-ru>5 мин 17 с</p><p class="muted" data-uz>5 daqiqa 17 soniya</p><p class="muted" data-en>5 min 17 sec</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=rGuHghh2X4g" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-morning-battle-5-part-2" data-d="2026-12-07">
       <a class="vplay" href="https://www.youtube.com/watch?v=RipUStP6mIo" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/RipUStP6mIo/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" data-ru>Опубликовано 7 декабря</time><time class="post-date" data-uz>7-dekabrda e’lon qilingan</time><time class="post-date" data-en>Published 7 December</time>
       <h3 data-ru>Morning Battle 5 · часть 2</h3><h3 data-uz>Morning Battle 5 · 2-qism</h3><h3 data-en>Morning Battle 5 · Part 2</h3>
       <p class="muted" data-ru>1 мин 52 с</p><p class="muted" data-uz>1 daqiqa 52 soniya</p><p class="muted" data-en>1 min 52 sec</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=RipUStP6mIo" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-mgu-bakhriddin-saidakhmad-highlights" data-d="2026-12-06">
       <a class="vplay" href="https://www.youtube.com/watch?v=vfiAWNwbwUw" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/vfiAWNwbwUw/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" data-ru>Опубликовано 6 декабря</time><time class="post-date" data-uz>6-dekabrda e’lon qilingan</time><time class="post-date" data-en>Published 6 December</time>
       <h3 data-ru>Бахриддин — Саидахмад · хайлайты</h3><h3 data-uz>Bahriddin — Saidahmad · eng yaxshi lahzalar</h3><h3 data-en>Bakhriddin vs Saidakhmad · highlights</h3>
       <p class="muted" data-ru><a href="/courts/msu/">МГУ</a> · матч 1 октября 2025 · 2 мин 43 с</p><p class="muted" data-uz><a href="/courts/msu/">MGU</a> · 2025-yil 1-oktabrdagi o‘yin · 2 daqiqa 43 soniya</p><p class="muted" data-en><a href="/courts/msu/">MSU</a> · played 1 October 2025 · 2 min 43 sec</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=vfiAWNwbwUw" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-morning-battle-5" data-d="2026-12-04">
       <a class="vplay" href="https://www.youtube.com/watch?v=Ew7gWVS4i9U" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/Ew7gWVS4i9U/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-12-04" data-ru>Опубликовано 4 декабря</time><time class="post-date" datetime="2026-12-04" data-uz>4-dekabrda e’lon qilingan</time><time class="post-date" datetime="2026-12-04" data-en>Published 4 December</time>
       <h3 data-ru>Morning Battle 5: Ивко, Шерзод и Башаров</h3><h3 data-uz>Morning Battle 5: Ivko, Sherzod va Basharov</h3><h3 data-en>Morning Battle 5: Ivko, Sherzod and Basharov</h3>
       <p class="muted" data-ru>Канал @dandesdet · 4 минуты</p><p class="muted" data-uz>@dandesdet kanali · 4 daqiqa</p><p class="muted" data-en>@dandesdet channel · 4 minutes</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=Ew7gWVS4i9U" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-karimkhodjaev-rallies-dec-2" data-d="2026-12-03">
       <a class="vplay" href="https://swing.vision/matches/sw2-SDWkUHA" target="_blank" rel="noopener" aria-label="Смотреть"><img src="img/sv_sbEO0uU.webp" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-12-03" data-ru>Опубликовано 3 декабря</time><time class="post-date" datetime="2026-12-03" data-uz>3-dekabrda e’lon qilingan</time><time class="post-date" datetime="2026-12-03" data-en>Published 3 December</time>
       <h3 data-ru>Абдулазиз Каримходжаев · 49 розыгрышей за вечер</h3><h3 data-uz>Abdulaziz Karimxo‘jayev · bir kechada 49 ta o‘yin</h3><h3 data-en>Abdulaziz Karimkhodjaev · 49 rallies in one evening</h3>
       <p class="muted" data-ru><a href="/courts/meridian/">Меридиан</a> · запись SwingVision · 1 ч 38 мин</p><p class="muted" data-uz><a href="/courts/meridian/">Meridian</a> · SwingVision yozuvi · 1 soat 38 daqiqa</p><p class="muted" data-en><a href="/courts/meridian/">Meridian</a> · recorded with SwingVision · 1 h 38 min</p>
-      <p class="ct"><a href="https://swing.vision/matches/sw2-SDWkUHA" target="_blank" rel="noopener"><span data-ru>Смотреть на SwingVision</span><span data-uz>SwingVision’da ko‘rish</span><span data-en>Watch on SwingVision</span></a></p>
     </article>
     <article class="vid wide" id="post-early-morning-four-sets" data-d="2026-11-26">
       <a class="vplay" href="https://www.youtube.com/watch?v=uLPUwVZwPNw" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/uLPUwVZwPNw/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-26" data-ru>Опубликовано 26 ноября</time><time class="post-date" datetime="2026-11-26" data-uz>26-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-26" data-en>Published 26 November</time>
       <h3 data-ru>Ранний утренний матч: битва в четыре сета</h3><h3 data-uz>Erta tongdagi o‘yin: to‘rt setlik jang</h3><h3 data-en>Early Morning Monsters: a four-set battle</h3>
       <p class="muted" data-ru>Канал @dandesdet · 17 минут</p><p class="muted" data-uz>@dandesdet kanali · 17 daqiqa</p><p class="muted" data-en>@dandesdet channel · 17 minutes</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=uLPUwVZwPNw" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-autumn-cup-net-save" data-d="2026-11-23">
       <a class="vplay" href="https://www.youtube.com/watch?v=Cu71nrwy9PM" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/Cu71nrwy9PM/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-23" data-ru>Опубликовано 23 ноября</time><time class="post-date" datetime="2026-11-23" data-uz>23-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-23" data-en>Published 23 November</time>
       <h3 data-ru>Autumn Cup ’26: спасение после сетки</h3><h3 data-uz>Autumn Cup ’26: to‘rdan keyin qutqarish</h3><h3 data-en>Autumn Cup ’26: a rare net-ball save</h3>
       <p class="muted" data-ru>Микст Tennis Family «Золотая осень», 21 ноября</p><p class="muted" data-uz>Tennis Family «Oltin kuz» miksti, 21-noyabr</p><p class="muted" data-en>Tennis Family “Golden Autumn” mixed, 21 November</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=Cu71nrwy9PM" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-autumn-cup-final-video" data-d="2026-11-23">
       <a class="vplay" href="https://www.youtube.com/watch?v=4TL_MNgYY5U" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/4TL_MNgYY5U/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-23" data-ru>Опубликовано 23 ноября</time><time class="post-date" datetime="2026-11-23" data-uz>23-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-23" data-en>Published 23 November</time>
       <h3 data-ru>Autumn Cup ’26, финал: Ткаченко / Ширко — Башаров / Хушвакова, 6:3</h3><h3 data-uz>Autumn Cup ’26, final: Tkachenko / Shirko — Basharov / Xushvaqova, 6:3</h3><h3 data-en>Autumn Cup ’26 final: Tkachenko / Shirko vs Basharov / Khushvakova, 6–3</h3>
       <p class="muted" data-ru>Микст Tennis Family «Золотая осень», 21 ноября, 5 мин</p><p class="muted" data-uz>Tennis Family «Oltin kuz» miksti, 21-noyabr, 5 daqiqa</p><p class="muted" data-en>Tennis Family “Golden Autumn” mixed, 21 November, 5 min</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=4TL_MNgYY5U" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-autumn-cup-semi-video" data-d="2026-11-23">
       <a class="vplay" href="https://www.youtube.com/watch?v=_Q4NnM-0Z18" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/_Q4NnM-0Z18/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-23" data-ru>Опубликовано 23 ноября</time><time class="post-date" datetime="2026-11-23" data-uz>23-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-23" data-en>Published 23 November</time>
       <h3 data-ru>Autumn Cup ’26, полуфинал: Ирина / Хандам — Вероника / Данияр, 3:6</h3><h3 data-uz>Autumn Cup ’26, yarim final: Irina / Xandam — Veronika / Daniyar, 3:6</h3><h3 data-en>Autumn Cup ’26 semi-final: Irina / Khandam vs Veronika / Daniyar, 3–6</h3>
       <p class="muted" data-ru>Микст Tennis Family «Золотая осень», 21 ноября, 7 мин</p><p class="muted" data-uz>Tennis Family «Oltin kuz» miksti, 21-noyabr, 7 daqiqa</p><p class="muted" data-en>Tennis Family “Golden Autumn” mixed, 21 November, 7 min</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=_Q4NnM-0Z18" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-autumn-cup-group-video" data-d="2026-11-23">
       <a class="vplay" href="https://www.youtube.com/watch?v=rdxF9wDriqA" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/rdxF9wDriqA/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-23" data-ru>Опубликовано 23 ноября</time><time class="post-date" datetime="2026-11-23" data-uz>23-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-23" data-en>Published 23 November</time>
       <h3 data-ru>Autumn Cup ’26: Мера / Фуркат — Вероника / Данияр, 6:2</h3><h3 data-uz>Autumn Cup ’26: Mera / Furqat — Veronika / Daniyar, 6:2</h3><h3 data-en>Autumn Cup ’26: Mera / Furkat vs Veronika / Daniyar, 6–2</h3>
       <p class="muted" data-ru>Микст Tennis Family «Золотая осень», 21 ноября, 5 мин</p><p class="muted" data-uz>Tennis Family «Oltin kuz» miksti, 21-noyabr, 5 daqiqa</p><p class="muted" data-en>Tennis Family “Golden Autumn” mixed, 21 November, 5 min</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=rdxF9wDriqA" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-ajou-nov-20-match-video" data-d="2026-11-22">
       <a class="vplay" href="https://www.youtube.com/watch?v=X5VtFbP7mFw" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/X5VtFbP7mFw/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-22" data-ru>Опубликовано 22 ноября</time><time class="post-date" datetime="2026-11-22" data-uz>22-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-22" data-en>Published 22 November</time>
       <h3 data-ru>Матч на AJOU, 20 ноября</h3><h3 data-uz>AJOUdagi o‘yin, 20-noyabr</h3><h3 data-en>Match at AJOU, 20 November</h3>
       <p class="muted" data-ru>Ravshan court (AJOU), 11 минут</p><p class="muted" data-uz>Ravshan court (AJOU), 11 daqiqa</p><p class="muted" data-en>Ravshan court (AJOU), 11 minutes</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=X5VtFbP7mFw" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-shans-mixed-match-video" data-d="2026-11-20">
       <a class="vplay" href="https://www.youtube.com/watch?v=a6K6_Ky37V8" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/a6K6_Ky37V8/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-20" data-ru>Опубликовано 20 ноября</time><time class="post-date" datetime="2026-11-20" data-uz>20-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-20" data-en>Published 20 November</time>
       <h3 data-ru>Микст Shans в РТШОР: Ивко / Грущак — Шамуратов / Хан</h3><h3 data-uz>RTSHORdagi Shans miksti: Ivko / Grushchak — Shamuratov / Xan</h3><h3 data-en>Shans mixed doubles at the Olympic Reserve School: Ivko / Grushchak vs Shamuratov / Khan</h3>
       <p class="muted" data-ru>Матч 16 ноября 2025, 4 минуты</p><p class="muted" data-uz>2025-yil 16-noyabr o‘yini, 4 daqiqa</p><p class="muted" data-en>Played 16 November 2025, 4 minutes</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=a6K6_Ky37V8" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-dream-cup-match-video" data-d="2026-11-17">
       <a class="vplay" href="https://www.youtube.com/watch?v=OGhBFoh88Bs" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/OGhBFoh88Bs/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-17" data-ru>Опубликовано 17 ноября</time><time class="post-date" datetime="2026-11-17" data-uz>17-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-17" data-en>Published 17 November</time>
       <h3 data-ru>Dream Cup: Бухаров, Ниязов, Захарченко, Муминов</h3><h3 data-uz>Dream Cup: Buxarov, Niyozov, Zaxarchenko, Mo‘minov</h3><h3 data-en>Dream Cup: Bukharov, Niyazov, Zakharchenko, Muminov</h3>
       <p class="muted" data-ru>Матч 30 ноября 2025, 10 минут</p><p class="muted" data-uz>2025-yil 30-noyabr o‘yini, 10 daqiqa</p><p class="muted" data-en>Played 30 November 2025, 10 minutes</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=OGhBFoh88Bs" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-kadyrov-nizaev-video" data-d="2026-11-17">
       <a class="vplay" href="https://www.youtube.com/watch?v=ZICVtW4D81U" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/ZICVtW4D81U/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-17" data-ru>Опубликовано 17 ноября</time><time class="post-date" datetime="2026-11-17" data-uz>17-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-17" data-en>Published 17 November</time>
       <h3 data-ru>Эрик Кадыров — Альберт Низаев</h3><h3 data-uz>Erik Qodirov — Albert Nizayev</h3><h3 data-en>Erik Kadyrov vs Albert Nizaev</h3>
       <p class="muted" data-ru>12 октября 2025 · корты МГУ</p><p class="muted" data-uz>2025-yil 12-oktabr · MGU kortlari</p><p class="muted" data-en>12 October 2025 · MSU courts</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=ZICVtW4D81U" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-wao-basharov-match-video" data-d="2026-11-17">
       <a class="vplay" href="https://www.youtube.com/watch?v=iU-EnNBp5Ho" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/iU-EnNBp5Ho/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-17" data-ru>Опубликовано 17 ноября</time><time class="post-date" datetime="2026-11-17" data-uz>17-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-17" data-en>Published 17 November</time>
       <h3 data-ru>Саша Вао — Данияр Башаров</h3><h3 data-uz>Sasha Vao — Doniyor Basharov</h3><h3 data-en>Sasha Wao vs Daniyar Basharov</h3>
       <p class="muted" data-ru>Ravshan court (AJOU) · три ролика</p><p class="muted" data-uz>Ravshan court (AJOU) · uchta video</p><p class="muted" data-en>Ravshan court (AJOU) · three videos</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=iU-EnNBp5Ho" target="_blank" rel="noopener"><span data-ru>Часть 1</span><span data-uz>1-qism</span><span data-en>Part 1</span></a><a href="https://www.youtube.com/watch?v=Rbg1gtv9hm4" target="_blank" rel="noopener"><span data-ru>Матч</span><span data-uz>O‘yin</span><span data-en>Match</span></a><a href="https://www.youtube.com/watch?v=q9hNFsqpPbQ" target="_blank" rel="noopener"><span data-ru>Часть 2</span><span data-uz>2-qism</span><span data-en>Part 2</span></a></p>
     </article>
     <article class="vid wide" id="post-morning-doubles-nov-11-more" data-d="2026-11-13">
       <a class="vplay" href="https://www.youtube.com/watch?v=JRhp6F6GKYA" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/JRhp6F6GKYA/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-13" data-ru>Опубликовано 13 ноября</time><time class="post-date" datetime="2026-11-13" data-uz>13-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-13" data-en>Published 13 November</time>
       <h3 data-ru>Утренние пары 11 ноября: продолжение</h3><h3 data-uz>11-noyabr ertalabki juftlik: davomi</h3><h3 data-en>Morning doubles, 11 November: the rest of the match</h3>
       <p class="muted" data-ru>Джамолиддин, Ивко, Шерзод, Башаров · Ravshan court (AJOU)</p><p class="muted" data-uz>Jamoliddin, Ivko, Sherzod, Basharov · Ravshan court (AJOU)</p><p class="muted" data-en>Jamoliddin, Ivko, Sherzod, Basharov · Ravshan court (AJOU)</p>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=JRhp6F6GKYA" target="_blank" rel="noopener"><span data-ru>Часть 2</span><span data-uz>2-qism</span><span data-en>Part 2</span></a><a href="https://www.youtube.com/watch?v=pahrzmwpVbs" target="_blank" rel="noopener"><span data-ru>Часть 3</span><span data-uz>3-qism</span><span data-en>Part 3</span></a><a href="https://www.youtube.com/watch?v=Bo8QaCuX0AY" target="_blank" rel="noopener"><span data-ru>Часть 4</span><span data-uz>4-qism</span><span data-en>Part 4</span></a></p>
     </article>
     <article class="vid wide" id="post-morning-doubles-nov-11" data-d="2026-11-11">
       <a class="vplay" href="https://www.youtube.com/watch?v=oC0_pcY2FXM" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://i.ytimg.com/vi/oC0_pcY2FXM/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-11" data-ru>Опубликовано 11 ноября</time><time class="post-date" datetime="2026-11-11" data-uz>11-noyabrda e’lon qilingan</time><time class="post-date" datetime="2026-11-11" data-en>Published 11 November</time>
       <h3 data-ru>Утренние пары: Джамолиддин и Шерзод против Ивко и Башарова</h3><h3 data-uz>Ertalabki juftlik: Jamoliddin va Sherzod Ivko va Basharovga qarshi</h3><h3 data-en>Morning doubles: Jamoliddin and Sherzod vs Ivko and Basharov</h3>
-      <p class="ct"><a href="https://www.youtube.com/watch?v=oC0_pcY2FXM" target="_blank" rel="noopener"><span data-ru>Смотреть на YouTube</span><span data-uz>YouTube’da ko‘rish</span><span data-en>Watch on YouTube</span></a></p>
     </article>
     <article class="vid wide" id="post-karimkhodjaev-hidoyatov-vs-rg-khakimov" data-d="2026-11-07">
       <a class="vplay" href="https://swing.vision/matches/sw2-yP7YidM" target="_blank" rel="noopener" aria-label="Смотреть"><img src="img/sv_RRQ2yfs.webp" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-07" data-ru>Опубликовано 7 ноября</time><time class="post-date" datetime="2026-11-07" data-uz>E’lon qilingan: 7-noyabr</time><time class="post-date" datetime="2026-11-07" data-en>Published 7 November</time>
       <h3 data-ru>Каримходжаев / Хидоятов — RG / Алишер Хакимов</h3><h3 data-uz>Karimxo‘jayev / Hidoyatov — RG / Alisher Hakimov</h3><h3 data-en>Karimkhodjaev / Khidoyatov vs RG / Alisher Khakimov</h3>
       <p class="muted" data-ru>Меридиан · запись SwingVision</p><p class="muted" data-uz>Meridian · SwingVision yozuvi</p><p class="muted" data-en>Meridian · recorded with SwingVision</p>
-      <p class="ct"><a href="https://swing.vision/matches/sw2-yP7YidM" target="_blank" rel="noopener"><span data-ru>Смотреть на SwingVision</span><span data-uz>SwingVision’da ko‘rish</span><span data-en>Watch on SwingVision</span></a></p>
     </article>
     <article class="vid wide" id="post-karimkhodjaev-hidoyatov-vs-nur" data-d="2026-11-07">
       <a class="vplay" href="https://swing.vision/matches/sw2-Dp_7Rf4" target="_blank" rel="noopener" aria-label="Смотреть"><img src="img/sv_UEGkZiA.webp" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-07" data-ru>Опубликовано 7 ноября</time><time class="post-date" datetime="2026-11-07" data-uz>E’lon qilingan: 7-noyabr</time><time class="post-date" datetime="2026-11-07" data-en>Published 7 November</time>
       <h3 data-ru>Каримходжаев / Хидоятов — Михаил Нур с партнёром</h3><h3 data-uz>Karimxo‘jayev / Hidoyatov — Mixail Nur va sherigi</h3><h3 data-en>Karimkhodjaev / Khidoyatov vs Mikhail Nur and partner</h3>
       <p class="muted" data-ru>Меридиан · запись SwingVision</p><p class="muted" data-uz>Meridian · SwingVision yozuvi</p><p class="muted" data-en>Meridian · recorded with SwingVision</p>
-      <p class="ct"><a href="https://swing.vision/matches/sw2-Dp_7Rf4" target="_blank" rel="noopener"><span data-ru>Смотреть на SwingVision</span><span data-uz>SwingVision’da ko‘rish</span><span data-en>Watch on SwingVision</span></a></p>
     </article>
     <article class="vid wide" id="post-karimkhodjaev-doubles" data-d="2026-11-07">
       <a class="vplay" href="https://swing.vision/matches/sw2-bkBmzmA" target="_blank" rel="noopener" aria-label="Смотреть"><img src="img/sv_JAFkvR0.webp" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-07" data-ru>Опубликовано 7 ноября</time><time class="post-date" datetime="2026-11-07" data-uz>E’lon qilingan: 7-noyabr</time><time class="post-date" datetime="2026-11-07" data-en>Published 7 November</time>
       <h3 data-ru>Абдулазиз Каримходжаев · мужские пары</h3><h3 data-uz>Abdulaziz Karimxo‘jayev · erkaklar juftligi</h3><h3 data-en>Abdulaziz Karimkhodjaev · men’s doubles</h3>
       <p class="muted" data-ru>Меридиан · запись SwingVision</p><p class="muted" data-uz>Meridian · SwingVision yozuvi</p><p class="muted" data-en>Meridian · recorded with SwingVision</p>
-      <p class="ct"><a href="https://swing.vision/matches/sw2-bkBmzmA" target="_blank" rel="noopener"><span data-ru>Смотреть на SwingVision</span><span data-uz>SwingVision’da ko‘rish</span><span data-en>Watch on SwingVision</span></a></p>
     </article>
     <article class="vid wide" id="post-karimkhodjaev-rallies" data-d="2026-11-07">
       <a class="vplay" href="https://swing.vision/matches/sw2-tMeEQ1k" target="_blank" rel="noopener" aria-label="Смотреть"><img src="img/sv_rEjR9Xo.webp" alt="" loading="lazy"><span class="pl"></span></a>
-      <time class="post-date" datetime="2026-11-07" data-ru>Опубликовано 7 ноября</time><time class="post-date" datetime="2026-11-07" data-uz>E’lon qilingan: 7-noyabr</time><time class="post-date" datetime="2026-11-07" data-en>Published 7 November</time>
       <h3 data-ru>Абдулазиз Каримходжаев · розыгрыши</h3><h3 data-uz>Abdulaziz Karimxo‘jayev · o‘yinlar</h3><h3 data-en>Abdulaziz Karimkhodjaev · rallies</h3>
       <p class="muted" data-ru>Меридиан · запись SwingVision</p><p class="muted" data-uz>Meridian · SwingVision yozuvi</p><p class="muted" data-en>Meridian · recorded with SwingVision</p>
-      <p class="ct"><a href="https://swing.vision/matches/sw2-tMeEQ1k" target="_blank" rel="noopener"><span data-ru>Смотреть на SwingVision</span><span data-uz>SwingVision’da ko‘rish</span><span data-en>Watch on SwingVision</span></a></p>
     </article>
   </div>
 </section>
