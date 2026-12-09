@@ -38,6 +38,24 @@ export default {
     try { d = await req.json(); } catch { return reply(400, false); }
     if (d.site) return reply(200, true);
     const s = (v, n) => String(v || '').trim().slice(0, n);
+    const blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
+
+    // Заявка «Добавить тренера» с главной: фото и анкета приходят редакции в Telegram, без кнопок модерации.
+    if (d.kind === 'coach') {
+      const v = k => s(d[k], k === 'about' ? 900 : 200);
+      const photo = typeof d.photo === 'string' && d.photo.startsWith('data:image/jpeg;base64,') && d.photo.length < 4e6 ? d.photo : '';
+      if (!v('name') || !v('where') || !v('contact') || !photo) return reply(400, false);
+      const fd = new FormData();
+      fd.append('chat_id', env.CHAT_ID);
+      fd.append('photo', blob(photo), 'coach.jpg');
+      const ph = await tg('sendPhoto', fd);
+      if (!ph.ok) return reply(502, false, (await ph.json().catch(() => ({}))).description);
+      const text = ['Новый тренер для Tennis Daily', `Имя: ${v('name')}`, `Где тренирует: ${v('where')}`, v('price') && `Цена за час: ${v('price')}`,
+                    `Контакт: ${v('contact')}`, v('social') && `Соцсети: ${v('social')}`, v('about') && `О себе: ${v('about')}`].filter(Boolean).join('\n');
+      const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text, disable_web_page_preview: true, reply_to_message_id: (await ph.json()).result.message_id});
+      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+    }
+
     const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
     const rating = Math.min(10, Math.max(0, parseInt(d.rating) || 0));
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
@@ -54,7 +72,7 @@ export default {
     const keep = edit && !photos.length ? old.photos : null;
 
     if (photos.length) {
-      const fd = new FormData(), blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
+      const fd = new FormData();
       fd.append('chat_id', env.CHAT_ID);
       if (old) fd.append('reply_to_message_id', old.mid);
       if (photos.length === 1) fd.append('photo', blob(photos[0]), 'p1.jpg');

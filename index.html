@@ -772,7 +772,8 @@ a.vplay{display:block}
 .court-suggestion:hover .court-suggestion-action{background:#D0E03A}
 .court-suggestion-dialog{width:min(480px,calc(100% - 24px))}
 .coach-add-row{margin-top:28px}
-#coach-add-dialog label:has([required])>span::after{content:" *";color:var(--clay)}
+#coach-add-dialog label:has([required])>span[data-ru]::after,#coach-add-dialog label:has([required])>span[data-uz]::after,#coach-add-dialog label:has([required])>span[data-en]::after{content:" *";color:var(--clay)}
+.ca-photo{position:relative}#coach-add-dialog .ca-photo input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;top:28px;left:20px}.ca-photo img[hidden]{display:none}.ca-photo img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner)}.ca-pick{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--pill);background:var(--soft);cursor:pointer;transition:background .15s}.ca-photo:hover .ca-pick{background:var(--line)}.ca-photo:has(input:focus-visible) .ca-pick{outline:2px solid var(--court);outline-offset:2px}.ca-err{color:var(--clay);margin:0}.ca-done{margin:0;padding:8px 24px 28px}
 .coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
 .coach-add:hover .court-suggestion-action{background:#D0E03A}
@@ -1885,17 +1886,19 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       </button>
     </form>
   </div>
-  <form class="coach-form" action="https://t.me/dandesdet" method="get" target="_blank" rel="noopener">
+  <form class="coach-form" action="https://delicate-cloud-ab08.danya2a01.workers.dev/" method="post" novalidate>
+    <label class="ca-photo"><span data-ru>Фото</span><span data-uz>Surat</span><span data-en>Photo</span><input id="coach-add-photo" type="file" accept="image/*" required><img alt="" hidden><b class="ca-pick"><span data-ru>Выбрать фото</span><span data-uz>Surat tanlash</span><span data-en>Choose a photo</span></b></label>
     <label><span data-ru>Имя и фамилия</span><span data-uz>Ism va familiya</span><span data-en>Full name</span><input id="coach-add-name" type="text" required maxlength="80" autocomplete="name"></label>
     <label><span data-ru>Где тренируете</span><span data-uz>Qayerda mashg‘ulot o‘tkazasiz</span><span data-en>Where you coach</span><input id="coach-add-where" type="text" required maxlength="200"></label>
     <label><span data-ru>Цена за час</span><span data-uz>Bir soat narxi</span><span data-en>Price per hour</span><input id="coach-add-price" type="text" maxlength="60"></label>
     <label><span data-ru>Telegram или телефон</span><span data-uz>Telegram yoki telefon</span><span data-en>Telegram or phone</span><input id="coach-add-contact" type="text" required maxlength="80"></label>
     <label><span data-ru>Соцсети</span><span data-uz>Ijtimoiy tarmoqlar</span><span data-en>Social media</span><input id="coach-add-social" type="text" maxlength="200" placeholder="Instagram, YouTube"></label>
     <label><span data-ru>О себе</span><span data-uz>O‘zingiz haqingizda</span><span data-en>About you</span><textarea id="coach-add-about" maxlength="900"></textarea></label>
-    <input type="hidden" name="text">
-    <p class="coach-timezone"><span data-ru>В Telegram откроется черновик. Нажмите «Отправить», чтобы он дошёл до редакции.</span><span data-uz>Telegram’da qoralama ochiladi. Tahririyatga yetib borishi uchun «Yuborish»ni bosing.</span><span data-en>A draft opens in Telegram. Tap “Send” so it reaches the editors.</span></p>
-    <button type="submit" class="coach-submit"><span data-ru>Открыть Telegram</span><span data-uz>Telegram’ni ochish</span><span data-en>Open Telegram</span></button>
+    <p class="coach-timezone"><span data-ru>Заявка придёт в редакцию, мы свяжемся с вами по указанному контакту.</span><span data-uz>Ariza tahririyatga keladi, ko‘rsatilgan aloqa orqali siz bilan bog‘lanamiz.</span><span data-en>Your application goes to the editors; we will reach you via the contact you gave.</span></p>
+    <p class="ca-err" hidden><span data-ru>Не получилось отправить. Попробуйте ещё раз или напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</span><span data-uz>Yuborib bo‘lmadi. Qayta urinib ko‘ring yoki <a href="https://t.me/dandesdet">@dandesdet</a> ga yozing.</span><span data-en>Couldn’t send. Try again or message <a href="https://t.me/dandesdet">@dandesdet</a>.</span></p>
+    <button type="submit" class="coach-submit"><span data-ru>Отправить заявку</span><span data-uz>Arizani yuborish</span><span data-en>Send application</span></button>
   </form>
+  <p class="ca-done" hidden><span data-ru>Спасибо! Заявка в редакции, скоро свяжемся.</span><span data-uz>Rahmat! Ariza tahririyatda, tez orada bog‘lanamiz.</span><span data-en>Thank you! The editors have your application and will be in touch soon.</span></p>
 </dialog>
 
 <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
@@ -3850,18 +3853,24 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const dialog = document.getElementById('coach-add-dialog');
   const form = dialog.querySelector('.coach-form');
   const f = id => document.getElementById('coach-add-' + id);
-  const L = {
-    ru: ['Тренер для Tennis Daily', 'Имя', 'Где тренирует', 'Цена за час', 'Контакт', 'Соцсети', 'О себе'],
-    uz: ['Tennis Daily uchun murabbiy', 'Ism', 'Qayerda', 'Bir soat narxi', 'Aloqa', 'Ijtimoiy tarmoqlar', 'O‘zi haqida'],
-    en: ['Coach for Tennis Daily', 'Name', 'Where', 'Price per hour', 'Contact', 'Social media', 'About'],
-  };
-  document.getElementById('coach-add-open').addEventListener('click', () => { dialog.showModal(); f('name').focus(); });
-  form.addEventListener('submit', event => {
-    if (!form.reportValidity()) { event.preventDefault(); return; }
-    const l = L[document.documentElement.lang] || L.uz;
-    const lines = [l[0]];
-    ['name', 'where', 'price', 'contact', 'social', 'about'].forEach((id, i) => { const v = f(id).value.trim(); if (v) lines.push(`${l[i + 1]}: ${v}`); });
-    form.elements.namedItem('text').value = lines.join('\n');
+  const photo = f('photo'), thumb = photo.parentElement.querySelector('img'), err = dialog.querySelector('.ca-err'), done = dialog.querySelector('.ca-done');
+  document.getElementById('coach-add-open').addEventListener('click', () => { form.hidden = false; done.hidden = true; dialog.showModal(); f('name').focus(); });
+  photo.addEventListener('change', () => { const x = photo.files[0]; thumb.hidden = !x; if (x) thumb.src = URL.createObjectURL(x); });
+  const shrink = file => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const k = Math.min(1, 1600 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+    c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .85)); }; i.onerror = no; i.src = URL.createObjectURL(file); });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const b = form.querySelector('.coach-submit'), d = {kind: 'coach'};
+    ['name', 'where', 'price', 'contact', 'social', 'about'].forEach(id => { d[id] = f(id).value.trim(); });
+    b.disabled = true; err.hidden = true;
+    try {
+      d.photo = await shrink(photo.files[0]);
+      const r = await fetch(form.action, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)});
+      if (!r.ok) throw 0;
+      form.reset(); thumb.hidden = true; form.hidden = true; done.hidden = false;
+    } catch { err.hidden = false; }
+    b.disabled = false;
   });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 })();
