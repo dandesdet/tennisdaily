@@ -764,7 +764,7 @@ a.vplay{display:block}
 .coach-form input{min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400}
 .coach-form input:focus-visible,.coach-slot:focus-visible,.coach-submit:focus-visible,.coach-back:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 .coach-back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--court);font:600 14px var(--body);cursor:pointer}
-.coach-submit{background:var(--ball);color:var(--ink)}
+.coach-submit{background:var(--ball);color:var(--ink)}.coach-submit:disabled{opacity:.5;cursor:default}
 .coach-status:not(:empty){margin:16px 0 0;color:var(--court)}
 .court-suggestion .cth{display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);color:#77766f;font:400 28px/1 var(--body);filter:none;outline:0}
 .court-suggestion-copy{display:grid;justify-items:start;gap:8px}
@@ -773,7 +773,7 @@ a.vplay{display:block}
 .court-suggestion-dialog{width:min(480px,calc(100% - 24px))}
 .coach-add-row{margin-top:28px}
 #coach-add-dialog label:has([required])>span[data-ru]::after,#coach-add-dialog label:has([required])>span[data-uz]::after,#coach-add-dialog label:has([required])>span[data-en]::after{content:" *";color:var(--clay)}
-.ca-photo{position:relative}#coach-add-dialog .ca-photo input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;top:28px;left:20px}.ca-photo img[hidden]{display:none}.ca-photo img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner)}.ca-pick{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--pill);background:var(--soft);cursor:pointer;transition:background .15s}.ca-photo:hover .ca-pick{background:var(--line)}.ca-photo:has(input:focus-visible) .ca-pick{outline:2px solid var(--court);outline-offset:2px}.ca-err{color:var(--clay);margin:0}.ca-done{margin:0;padding:8px 24px 28px}
+.ca-photo{position:relative}#coach-add-dialog .ca-photo input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;top:28px;left:20px}.ca-photo img[hidden]{display:none}.ca-photo img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner)}.ca-pick{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:var(--pill);background:var(--soft);cursor:pointer;transition:background .15s}.ca-photo:hover .ca-pick{background:var(--line)}.ca-photo:has(input:focus-visible) .ca-pick{outline:2px solid var(--court);outline-offset:2px}.ca-err{color:var(--clay);margin:0}.ca-done{margin:0;padding:8px 24px 28px}
 .coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
 .coach-add:hover .court-suggestion-action{background:#D0E03A}
@@ -1887,7 +1887,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
     </form>
   </div>
   <form class="coach-form" action="https://delicate-cloud-ab08.danya2a01.workers.dev/" method="post" novalidate>
-    <label class="ca-photo"><span data-ru>Фото</span><span data-uz>Surat</span><span data-en>Photo</span><input id="coach-add-photo" type="file" accept="image/*" required><img alt="" hidden><b class="ca-pick"><span data-ru>Выбрать фото</span><span data-uz>Surat tanlash</span><span data-en>Choose a photo</span></b></label>
+    <label class="ca-photo"><span data-ru>Фото</span><span data-uz>Surat</span><span data-en>Photo</span><input id="coach-add-photo" type="file" accept="image/*" required><img alt="" hidden><b class="ca-pick"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span data-ru>Выбрать фото</span><span data-uz>Surat tanlash</span><span data-en>Choose a photo</span></b></label>
     <label><span data-ru>Имя и фамилия</span><span data-uz>Ism va familiya</span><span data-en>Full name</span><input id="coach-add-name" type="text" required maxlength="80" autocomplete="name"></label>
     <label><span data-ru>Где тренируете</span><span data-uz>Qayerda mashg‘ulot o‘tkazasiz</span><span data-en>Where you coach</span><input id="coach-add-where" type="text" required maxlength="200"></label>
     <label><span data-ru>Цена за час</span><span data-uz>Bir soat narxi</span><span data-en>Price per hour</span><input id="coach-add-price" type="text" maxlength="60"></label>
@@ -3870,6 +3870,9 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const photo = f('photo'), thumb = photo.parentElement.querySelector('img'), err = dialog.querySelector('.ca-err'), done = dialog.querySelector('.ca-done');
   document.getElementById('coach-add-open').addEventListener('click', () => { form.hidden = false; done.hidden = true; dialog.showModal(); f('name').focus(); });
   photo.addEventListener('change', () => { const x = photo.files[0]; thumb.hidden = !x; if (x) thumb.src = URL.createObjectURL(x); });
+  // «Отправить заявку» недоступна, пока не заполнены фото, имя, место и контакт.
+  const sb = form.querySelector('.coach-submit'), chk = () => { sb.disabled = !(photo.files.length && ['name', 'where', 'contact'].every(id => f(id).value.trim())); };
+  form.addEventListener('input', chk); form.addEventListener('change', chk); chk();
   const shrink = file => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const k = Math.min(1, 1600 / Math.max(i.width, i.height)), c = document.createElement('canvas');
     c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .85)); }; i.onerror = no; i.src = URL.createObjectURL(file); });
   form.addEventListener('submit', async event => {
@@ -3882,9 +3885,8 @@ document.querySelectorAll('#video .vids').forEach(v => {
       d.photo = await shrink(photo.files[0]);
       const r = await fetch(form.action, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)});
       if (!r.ok) throw 0;
-      form.reset(); thumb.hidden = true; form.hidden = true; done.hidden = false;
-    } catch { err.hidden = false; }
-    b.disabled = false;
+      form.reset(); thumb.hidden = true; form.hidden = true; done.hidden = false; chk();
+    } catch { err.hidden = false; chk(); }
   });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 })();
