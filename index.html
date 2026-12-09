@@ -823,7 +823,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 @media (min-width:1600px){#soon .events{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:640px){#soon .ev h3{font-size:28px;line-height:1.15}}
 /* части карточек в ряду — по общим строкам сетки: шкала мест у всех на одной высоте */
-#soon .ev{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0}
+#soon .ev{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 8;grid-template-rows:subgrid;row-gap:0}
 #soon .ev>.bd{display:contents}
 #soon .ev>.ph{grid-row:1}
 #soon .ev .via{grid-row:2;margin-top:24px}
