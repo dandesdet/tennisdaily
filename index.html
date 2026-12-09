@@ -1930,7 +1930,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
 </dialog>
 
 <script>
-// Дейли: анонсы — с сегодняшнего дня, итоги и новости — за последние 7 дней (по времени Ташкента).
+// Дейли: анонсы — с сегодняшнего дня, итоги — в день турнира и на следующий, новости — за последние 7 дней (по времени Ташкента).
 // ?archive — наоборот: только то, что уже ушло из ленты
 (() => {
   const params = new URLSearchParams(location.search);
@@ -1938,7 +1938,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   const sharedPost = params.get('post');
   const day = d => Date.parse(d + 'T00:00:00+05:00');
   const today = day(new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10));
-  const keep = {soon: today, results: today - 7 * 864e5, video: today - 7 * 864e5, news: today - 7 * 864e5, gear: today - 7 * 864e5};
+  const keep = {soon: today, results: today - 864e5, video: today - 7 * 864e5, news: today - 7 * 864e5, gear: today - 7 * 864e5};
   for (const [id, from] of Object.entries(keep)) {
     const sec = document.getElementById(id); if (!sec) continue;
     const arts = [...sec.querySelectorAll('article[data-d]')];
@@ -1948,6 +1948,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
       else sec.remove();
     }
   }
+  // строка ленты, чья карточка ушла в архив, вела бы в никуда
+  if (!ARCH) document.querySelectorAll('.ticker a[href^="#post-"]').forEach(a => { if (!document.getElementById(a.hash.slice(1))) a.remove(); });
   // анонсы — по дате и времени начала, ближайшие первыми
   const evs = document.querySelector('#soon .events');
   if (evs) [...evs.querySelectorAll(':scope > article')].sort((x, y) => (x.dataset.start || x.dataset.d).localeCompare(y.dataset.start || y.dataset.d)).forEach(e => evs.append(e));
