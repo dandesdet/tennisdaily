@@ -12,18 +12,28 @@ export default {
       if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== secret) return new Response('', {status: 403});
       const q = (await req.json()).callback_query;
       if (!q || String(q.from.id) !== String(env.CHAT_ID)) return new Response('ok');
-      const [act, id] = String(q.data).split(':');
+      const [act, id, n] = String(q.data).split(':');
       const r = await env.REVIEWS.get(id, 'json');
       let note, done = false;
       if (!r) note = 'Этот отзыв уже обработан';
+      else if (act === 'ph') { // кнопка «Фото N»: публиковать это фото или нет; сам отзыв ждёт «Опубликовать»
+        const i = parseInt(n), skip = new Set(r.skip || []);
+        skip.has(i) ? skip.delete(i) : skip.add(i);
+        r.skip = [...skip];
+        await env.REVIEWS.put(id, JSON.stringify(r), {expirationTtl: 60 * 60 * 24 * 30});
+        await tg('editMessageReplyMarkup', {chat_id: q.message.chat.id, message_id: q.message.message_id, reply_markup: keyboard(id, r)});
+        note = skip.has(i) ? `Фото ${i + 1} не попадёт на сайт` : `Фото ${i + 1} будет на сайте`;
+      }
       else if (act === 'no') { await env.REVIEWS.delete(id); note = 'Отклонён'; done = true; }
       else {
         try { await publish(id, r, env); await env.REVIEWS.delete(id); note = 'Опубликован, на сайте через минуту'; done = true; }
         catch (e) { note = 'Не получилось опубликовать: ' + e.message; }
       }
       await tg('answerCallbackQuery', {callback_query_id: q.id, text: note});
+      const off = (r?.skip || []).length;
       if (done) await tg('editMessageText', {chat_id: q.message.chat.id, message_id: q.message.message_id,
-        text: `${q.message.text}\n\n${act === 'no' ? 'Отклонён' : 'Опубликован на сайте'}`, disable_web_page_preview: true});
+        text: `${q.message.text}\n\n${act === 'no' ? 'Отклонён' : 'Опубликован на сайте' + (off ? off === r.photos.length ? ' без фото' : ` без фото ${r.skip.map(i => i + 1).sort().join(', ')}` : '')}`,
+        disable_web_page_preview: true});
       return new Response('ok');
     }
 
@@ -87,25 +97,34 @@ export default {
     const msg = `Отзыв о тренере: ${coachName || coach}\nhttps://tennisdaily.uz/trainers/${coach}/\n\n` +
                 `Имя: ${name}${ig ? `\nInstagram: https://www.instagram.com/${ig}/` : ''}\nКогда занимались: ${when || '—'}\nОценка: ${rating ? String(rating / 2).replace('.', ',') + ' из 5' : '—'}` +
                 `${(keep || photos).length ? `\nФото: ${(keep || photos).length}` : ''}${old ? '\nИсправлен автором' : ''}\n\n${text}`;
-    const buttons = {inline_keyboard: [[{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]};
+    const rec = {coach, name, ig, when, rating, text, photos: keep || photos, skip: keep ? old.skip || [] : []};
+    const buttons = keyboard(id, rec);
     const res = old
       ? await tg('editMessageText', {chat_id: env.CHAT_ID, message_id: old.mid, text: msg, disable_web_page_preview: true, reply_markup: buttons})
       : await tg('sendMessage', {chat_id: env.CHAT_ID, text: msg, disable_web_page_preview: true, reply_markup: buttons});
     if (res.ok) {
       const mid = old ? old.mid : (await res.json()).result.message_id;
-      await env.REVIEWS.put(id, JSON.stringify({coach, name, ig, when, rating, text, photos: keep || photos, mid}), {expirationTtl: 60 * 60 * 24 * 30});
+      await env.REVIEWS.put(id, JSON.stringify({...rec, mid}), {expirationTtl: 60 * 60 * 24 * 30});
       return reply(200, true, undefined, id);
     }
     return reply(502, false, (await res.json().catch(() => ({}))).description);
   }
 };
 
-// Одобренный отзыв: фото в img/reviews/, запись в reviews.json — оба коммитом в main через GitHub API.
+// Кнопки модерации. У отзыва с фото — по кнопке на каждое: нажатие убирает фото из публикации или возвращает его.
+function keyboard(id, r) {
+  const skip = r.skip || [];
+  const photos = (r.photos || []).map((_, i) => ({text: `Фото ${i + 1}: ${skip.includes(i) ? 'не публиковать' : 'на сайт'}`, callback_data: `ph:${id}:${i}`}));
+  return {inline_keyboard: [...(photos.length ? [photos] : []),
+    [{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]};
+}
+
+// Одобренный отзыв: выбранные фото в img/reviews/, запись в reviews.json — оба коммитом в main через GitHub API.
 async function publish(id, r, env) {
   const gh = (path, init = {}) => fetch(`https://api.github.com/repos/dandesdet/tennisdaily/contents/${path}`, {...init,
     headers: {Authorization: `Bearer ${env.GH_TOKEN}`, 'User-Agent': 'tennisdaily-reviews', Accept: 'application/vnd.github+json'}});
   const ph = [];
-  for (const [i, p] of r.photos.entries()) {
+  for (const [i, p] of r.photos.filter((_, k) => !(r.skip || []).includes(k)).entries()) {
     const path = `img/reviews/${id}-${i + 1}.jpg`;
     const res = await gh(path, {method: 'PUT', body: JSON.stringify({message: `Review photo ${id}-${i + 1}`, content: p.split(',')[1]})});
     if (!res.ok && res.status !== 422) throw new Error(`фото, GitHub ${res.status}`);
