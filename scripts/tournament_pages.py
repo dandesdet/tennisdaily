@@ -9,6 +9,8 @@ from datetime import datetime, timedelta, timezone
 
 from PIL import Image, ImageOps
 
+from i18n import L, Le, Lt, name3
+
 MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MON_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
 MON3 = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
@@ -20,6 +22,74 @@ STATUS = {"open": ("Идёт запись", "live"), "closed": ("Запись з
 UNIT = {"pairs": ("пара", "пары", "пар"), "players": ("игрок", "игрока", "игроков"), "teams": ("команда", "команды", "команд")}
 SRC = {"playon": "PlayOn", "matchball": "MatchBall"}
 TZ = timezone(timedelta(hours=5))
+
+# ---------- Uzbek and English ----------
+MON_UZ = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"]
+MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MON3_UZ = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"]
+WD_UZ = ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba"]
+WD_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+WD2_UZ = ["du", "se", "cho", "pa", "ju", "sha", "ya"]
+STATUS3 = {"open": ("Идёт запись", "Ro‘yxatga olish davom etmoqda", "Registration open"), "closed": ("Запись закрыта", "Ro‘yxatga olish yopilgan", "Registration closed"),
+           "done": ("Завершён", "Yakunlangan", "Finished")}
+UNIT_UZ = {"pairs": "juftlik", "players": "o‘yinchi", "teams": "jamoa"}
+UNIT_EN = {"pairs": ("pair", "pairs"), "players": ("player", "players"), "teams": ("team", "teams")}
+# Title parts; the main page's own translations of post titles come first (ctx["post_t"]).
+PHRASE = {"Мастерс": ("Masters", "Masters"), "Мужская одиночка": ("Erkaklar yakkalik bahsi", "Men’s singles"),
+          "Мужские пары": ("Erkaklar juftligi", "Men’s doubles"), "Мужские пары, Мастерс": ("Erkaklar juftligi, Masters", "Men’s doubles, Masters"),
+          "Одиночка": ("Yakkalik bahsi", "Singles"), "Новогодние смешанные пары": ("Yangi yil aralash juftliklari", "New Year mixed doubles"),
+          "Предновогодние женские пары": ("Yangi yil oldidan ayollar juftligi", "Pre-New Year women’s doubles"),
+          "Микст Tennis Family «Золотая осень»": ("Tennis Family aralash juftliklari «Oltin kuz»", "Tennis Family mixed doubles “Golden Autumn”")}
+BRACKET3 = {"Плей-офф": ("Pley-off", "Playoffs"), "Утешительная сетка": ("Tasalli to‘ri", "Consolation draw"), "Мастерс": ("Masters", "Masters"), "Фьючерс": ("Fyuchers", "Futures")}
+ROUND3 = {"1/8 финала": ("1/8 final", "Round of 16"), "1/4 финала": ("Chorak final", "Quarterfinals"), "Полуфиналы": ("Yarim finallar", "Semifinals"),
+          "Финал": ("Final", "Final"), "Матч за третье место": ("Uchinchi o‘rin uchun o‘yin", "Third-place match")}
+CONTACT3 = {"У Малики в Telegram": ("Malikaga Telegramda", "Malika on Telegram"), "Организатор": ("Tashkilotchi", "Organizer")}
+
+
+def tr3(ru, table):
+    """(ru, uz, en) from a table, with patterns for «Финал · за 5–6 места» and «Группа A»."""
+    if ru in table:
+        return (ru, *table[ru])
+    m = re.fullmatch(r"Финал · за (\d+)–(\d+) места", ru)
+    if m:
+        a, b = m.groups()
+        return ru, f"Final · {a}–{b}-o‘rinlar uchun", f"Final · places {a}–{b}"
+    m = re.fullmatch(r"Группа (\w+)", ru)
+    if m:
+        return ru, f"{m.group(1)} guruh", f"Group {m.group(1)}"
+    return ru, ru, ru
+
+
+def level3(ru):
+    uz = re.sub(r"NTRP пары до ([\d.]+)", r"Juftlik NTRP \1 gacha", ru)
+    uz = re.sub(r"пара до ([\d.]+)", r"juftlik \1 gacha", re.sub(r"NTRP до ([\d.]+)", r"NTRP \1 gacha", uz))
+    en = re.sub(r"NTRP пары до ([\d.]+)", r"Pair NTRP up to \1", ru)
+    en = re.sub(r"пара до ([\d.]+)", r"pair up to \1", re.sub(r"NTRP до ([\d.]+)", r"NTRP up to \1", en))
+    return ru, uz, en
+
+
+def fee3(ru):
+    m = re.fullmatch(r"([\d ]+) сум(?: (с игрока|за пару))?", ru)
+    if not m:
+        return ru, ru, ru
+    n, per = m.group(1).strip(), m.group(2)
+    uz = {"с игрока": f"o‘yinchidan {n} so‘m", "за пару": f"juftlik uchun {n} so‘m"}.get(per, f"{n} so‘m")
+    en = f"{n.replace(' ', ',')} sum" + {"с игрока": " per player", "за пару": " per pair"}.get(per, "")
+    return ru, uz, en
+
+
+def day3(s):
+    return day(s), f"{s.year}-yil {s.day}-{MON_UZ[s.month - 1]}", f"{s.day} {MON_EN[s.month - 1]} {s.year}"
+
+
+def month3(m, y):
+    return f"{MON_NOM[m - 1]} {y}", f"{MON_UZ[m - 1].capitalize()} {y}", f"{MON_EN[m - 1]} {y}"
+
+
+def units3(n, unit):
+    """«5 пар», «5 ta juftlik», «5 pairs»."""
+    u = unit if unit in UNIT_EN else "players"
+    return f"{n} {plural(n, UNIT[u])}", f"{n} ta {UNIT_UZ[u]}", f"{n} {UNIT_EN[u][0 if n == 1 else 1]}"
 
 CSS = """
 .crumbs{margin:28px 0 0;font-size:15px;color:var(--muted)}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--clay)}
@@ -116,6 +186,10 @@ def initials(n):
     return "".join(w[0] for w in n.split()[:2]).upper()
 
 
+def wins3(w):
+    return L(f"{w} {plural(w, ('победа', 'победы', 'побед'))}", f"{w} g‘alaba", f"{w} win" + ("" if w == 1 else "s"))
+
+
 class Pages:
     def __init__(self, ctx):
         self.__dict__.update(ctx)  # ROOT, SITE, esc, head, TOP, NAV, FOOT, by_id, photos_of
@@ -129,17 +203,43 @@ class Pages:
             if m:
                 self.post_titles[page.parent.name] = re.sub(r"<[^>]+>", "", m.group(1)).strip()
         nav = self.NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace(
-            '<a href="/tournaments/">Турниры</a>', '<a aria-current="page" href="/tournaments/">Турниры</a>')
+            '<a href="/tournaments/">', '<a aria-current="page" href="/tournaments/">')
         self.top = self.TOP.replace("{NAV}", nav)
+
+    # ---------- три языка ----------
+    def court3(self, c):
+        return c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")
+
+    def h1_3(self, t):
+        """Heading in three languages: overrides title_uz/title_en, then the main page's post titles, then the phrase table."""
+        ru = h1(t)
+        if t.get("title_uz") and t.get("title_en"):
+            return ru, t["title_uz"], t["title_en"]
+        for p in t.get("posts", []):
+            pt = self.post_t.get(p)
+            if pt and pt[0] == t["title"] and pt[1] and pt[2]:
+                return ru, pt[1], pt[2]
+        m = re.fullmatch(r"(.+?)(?: · | в )(.+)", t["title"])
+        head, place = (m.group(1), m.group(2)) if m else (t["title"], "")
+        ph = PHRASE.get(head, (head, head))
+        c = self.by_id.get(t.get("court") or "")
+        if place and c:
+            pl = self.court3(c)
+            return ru, f"{ph[0]} · {pl[1]}", f"{ph[1]} · {pl[2]}"
+        return ru, ph[0], ph[1]
+
+    def n3(self, n):
+        return name3(n)
 
     # ---------- кусочки ----------
     def face(self, p, cls="face"):
         if p.get("ph") and (self.ROOT / p["ph"]).exists():
-            return f'<img class="{cls}" src="/{p["ph"]}" alt="{self.esc(p["n"])}" loading="lazy">'
-        return f'<b class="{cls}" title="{self.esc(p["n"])}">{initials(p["n"])}</b>'
+            return f'<img class="{cls}" src="/{p["ph"]}" alt="" loading="lazy">'
+        n = self.n3(p["n"])
+        return f'<b class="{cls}" aria-hidden="true">{L(*[initials(x) for x in n])}</b>'
 
     def who(self, t, i, sep=" / "):
-        return sep.join(self.esc(p["n"]) for p in t["entries"][i]["p"])
+        return sep.join(Le(*self.n3(p["n"])) for p in t["entries"][i]["p"])
 
     def fc(self, t, i):
         return "".join(self.face(p, "") for p in t["entries"][i]["p"])
@@ -165,12 +265,14 @@ class Pages:
             return ""
         w = m.get("w", 0)
         sets = [(x[0], x[1]) if w == 0 else (x[1], x[0]) for x in m["s"]]
-        txt = "Финал " + ", ".join(f"{a}:{b}" for a, b in sets)
+        sc = ", ".join(f"{a}:{b}" for a, b in sets)
         tb = [x for x in m["s"] if len(x) == 4]
+        tbs = ""
         if tb:
             a, b = (tb[-1][2], tb[-1][3]) if w == 0 else (tb[-1][3], tb[-1][2])
-            txt += f", тай-брейк {a}:{b}"
-        return txt
+            tbs = f"{a}:{b}"
+        return L(f"Финал {sc}" + (f", тай-брейк {tbs}" if tbs else ""), f"Final {sc}" + (f", tay-breyk {tbs}" if tbs else ""),
+                 f"Final {sc}" + (f", tiebreak {tbs}" if tbs else ""))
 
     # ---------- блоки ----------
     def podium(self, t):
@@ -180,7 +282,9 @@ class Pages:
         if 1 not in by:
             return ""
         pairs = t.get("unit") == "pairs"
-        lbl = {1: "Чемпионы" if pairs else "Чемпион", 2: "Финалисты" if pairs else "Финалист", 3: "Третье место"}
+        lbl = {1: L("Чемпионы", "Chempionlar", "Champions") if pairs else L("Чемпион", "Chempion", "Champion"),
+               2: L("Финалисты", "Finalchilar", "Finalists") if pairs else L("Финалист", "Finalchi", "Finalist"),
+               3: L("Третье место", "Uchinchi o‘rin", "Third place")}
         final = next((r["matches"][0] for b in t.get("brackets", [])[:1] for r in b["rounds"] if r["label"] == "Финал"), None)
         faces = lambda i: "".join(self.face(p) for p in t["entries"][i]["p"])
         card = lambda place, i, extra="": (f'<div class="pod-c p{place}"><div class="faces">{faces(i)}</div>'
@@ -195,19 +299,19 @@ class Pages:
         elif by.get(3):
             inner = "".join(f'<div class="pp"><div class="faces">{faces(i)}</div><h3>{self.who(t, i)}</h3></div>' for i in by[3])
             cells.append(f'<div class="pod-c p3 two"><span class="medal"><i>3</i>{lbl[3]}</span>{inner}</div>')
-        return f'<section class="sec"><h2>Победители</h2><div class="pod">{"".join(cells)}</div></section>'
+        return f'<section class="sec"><h2>{L("Победители", "G‘oliblar", "Winners")}</h2><div class="pod">{"".join(cells)}</div></section>'
 
     def bracket(self, t, b):
-        cols = "".join(f'<div><h3>{self.esc(r["label"])}</h3><div class="rnd">{"".join(self.match(t, m) for m in r["matches"])}</div></div>' for r in b["rounds"])
+        cols = "".join(f'<div><h3>{Le(*tr3(r["label"], ROUND3))}</h3><div class="rnd">{"".join(self.match(t, m) for m in r["matches"])}</div></div>' for r in b["rounds"])
         return f'<div class="brk">{cols}</div>'
 
     def brackets(self, t):
         bs = t.get("brackets") or []
         if not bs:
             return ""
-        out = f'<section class="sec"><h2>{self.esc(bs[0]["name"])}</h2>{self.bracket(t, bs[0])}'
+        out = f'<section class="sec"><h2>{Le(*tr3(bs[0]["name"], BRACKET3))}</h2>{self.bracket(t, bs[0])}'
         for b in bs[1:]:
-            out += f'<details class="sub"><summary>{self.esc(b["name"])}</summary>{self.bracket(t, b)}</details>'
+            out += f'<details class="sub"><summary>{Le(*tr3(b["name"], BRACKET3))}</summary>{self.bracket(t, b)}</details>'
         return out + "</section>"
 
     def groups(self, t):
@@ -217,9 +321,9 @@ class Pages:
         out = []
         for g in gs:
             rows = "".join(f'<tr><td class="n">{r.get("place") or k + 1}</td><td>{self.who(t, r["e"])}</td>'
-                           f'<td class="v">{r.get("w") or 0} {plural(r.get("w") or 0, ("победа", "победы", "побед"))}</td></tr>' for k, r in enumerate(g["rows"]))
-            out.append(f'<div class="grp"><h3>{self.esc(g["name"])}</h3><table>{rows}</table></div>')
-        return f'<section class="sec"><h2>Группы</h2><div class="grps">{"".join(out)}</div></section>'
+                           f'<td class="v">{wins3(r.get("w") or 0)}</td></tr>' for k, r in enumerate(g["rows"]))
+            out.append(f'<div class="grp"><h3>{Le(*tr3(g["name"], {}))}</h3><table>{rows}</table></div>')
+        return f'<section class="sec"><h2>{L("Группы", "Guruhlar", "Groups")}</h2><div class="grps">{"".join(out)}</div></section>'
 
     @staticmethod
     def entered(t, upcoming):
@@ -235,22 +339,25 @@ class Pages:
             return ""
         unit = UNIT.get(t.get("unit"), UNIT["players"])
         n, lim = len(idx), t.get("limit")
+        u3 = units3(lim or n, t.get("unit"))
         if upcoming:
-            head = f"Записались <small>{n} из {lim} {plural(lim, unit)}</small>" if lim else f"Записались <small>{n} {plural(n, unit)}</small>"
+            head = (L(f"Записались <small>{n} из {lim} {plural(lim, unit)}</small>", f"Yozilganlar <small>{n} / {u3[1]}</small>", f"Signed up <small>{n} of {u3[2]}</small>")
+                    if lim else L(f"Записались <small>{u3[0]}</small>", f"Yozilganlar <small>{u3[1]}</small>", f"Signed up <small>{u3[2]}</small>"))
         else:
-            head = f"Участники <small>{n} {plural(n, unit)}</small>"
+            head = L(f"Участники <small>{u3[0]}</small>", f"Ishtirokchilar <small>{u3[1]}</small>", f"Players <small>{u3[2]}</small>")
         items = "".join((f'<li><span class="n">{k + 1}</span>' if upcoming else "<li>") + f'<span class="fc">{self.fc(t, i)}</span><span>{self.who(t, i)}</span></li>'
                         for k, i in enumerate(idx))
         if upcoming and lim and lim > n and t.get("status") == "open" and (t.get("reg") or {}).get("url"):
             left = lim - n
-            items += f'<li class="free"><a href="{self.esc(t["reg"]["url"])}" rel="noopener">Ещё {left} {plural(left, ("место", "места", "мест"))} →</a></li>'
+            items += (f'<li class="free"><a href="{self.esc(t["reg"]["url"])}" rel="noopener">'
+                      f'{L(f"Ещё {left} {plural(left, ("место", "места", "мест"))} →", f"Yana {left} ta o‘rin →", f"{left} more spot{"" if left == 1 else "s"} →")}</a></li>')
         return f'<section class="sec"><h2>{head}</h2><ul class="ppl">{items}</ul></section>'
 
     def facts(self, t):
-        rows = [(a, self.esc(t[k])) for a, k in (("Уровень", "level"), ("Взнос", "fee")) if t.get(k)]
+        rows = [(L(*a), Le(*f(t[k]))) for a, k, f in ((("Уровень", "Daraja", "Level"), "level", level3), (("Взнос", "Badal", "Entry fee"), "fee", fee3)) if t.get(k)]
         if not rows:
             return ""
-        return '<section class="sec"><h2>Условия</h2><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl></section>"
+        return f'<section class="sec"><h2>{L("Условия", "Shartlar", "Terms")}</h2><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl></section>"
 
     def place(self, t):
         c = self.by_id.get(t.get("court") or "")
@@ -258,26 +365,26 @@ class Pages:
             return ""
         ph = self.photos_of(c)
         img = f'<img src="/{ph[0]}" alt="" loading="lazy">' if ph else ""
-        sub = re.split(r"(?<=[.!?])\s", c.get("dRu") or "")[0]
-        return (f'<section class="sec"><h2>Место</h2><a class="place" href="/courts/{c["id"]}/">{img}<div><h3>{self.esc(c.get("ru"))}</h3>'
-                + (f'<p class="note">{self.esc(sub)}</p>' if sub else "") + "</div></a></section>")
+        sub = [re.split(r"(?<=[.!?])\s", c.get(k) or c.get("dRu") or "")[0] for k in ("dRu", "dUz", "dEn")]
+        return (f'<section class="sec"><h2>{L("Место", "Joy", "Venue")}</h2><a class="place" href="/courts/{c["id"]}/">{img}<div><h3>{Le(*self.court3(c))}</h3>'
+                + (f'<p class="note">{Le(*sub)}</p>' if sub[0] else "") + "</div></a></section>")
 
     def posts(self, t):
-        items = [(p, self.post_titles[p]) for p in t.get("posts", []) if p in self.post_titles]
+        items = [(p, self.post_t.get(p) or [self.post_titles[p]] * 3) for p in t.get("posts", []) if p in self.post_titles]
         if not items:
             return ""
-        return '<section class="sec"><h2>Публикации</h2><ul class="t-posts">' + "".join(
-            f'<li><a href="/post/{p}/">{self.esc(n)}</a></li>' for p, n in items) + "</ul></section>"
+        return f'<section class="sec"><h2>{L("Публикации", "Nashrlar", "Posts")}</h2><ul class="t-posts">' + "".join(
+            f'<li><a href="/post/{p}/">{Le(*n)}</a></li>' for p, n in items) + "</ul></section>"
 
     def media(self, t):
         out = ""
         if t.get("videos"):
-            out += '<section class="sec"><h2>Видео</h2><div class="t-vid">' + "".join(
+            out += f'<section class="sec"><h2>{L("Видео", "Video", "Videos")}</h2><div class="t-vid">' + "".join(
                 f'<iframe src="https://www.youtube-nocookie.com/embed/{self.esc(v)}" title="Видео с турнира" loading="lazy" allowfullscreen></iframe>'
                 for v in t["videos"]) + "</div></section>"
         ph = [p for p in t.get("photos") or [] if (self.ROOT / p).exists()]
         if ph:
-            out += '<section class="sec"><h2>Фото</h2><div class="t-ph">' + "".join(
+            out += f'<section class="sec"><h2>{L("Фото", "Suratlar", "Photos")}</h2><div class="t-ph">' + "".join(
                 f'<img src="/{self.esc(p)}" alt="{self.esc(h1(t))}" loading="lazy">' for p in ph) + "</div></section>"
         return out
 
@@ -292,10 +399,12 @@ class Pages:
 
     def date_line(self, t):
         s, e = dt(t.get("start")), dt(t.get("end"))
-        txt = f"{WD[s.weekday()]}, {day(s)}"
+        d3 = day3(s)
+        txt = [f"{WD[s.weekday()]}, {d3[0]}", f"{d3[1]}, {WD_UZ[s.weekday()].lower()}", f"{WD_EN[s.weekday()]}, {d3[2]}"]
         if len(t["start"]) >= 16:
-            txt += f", {s:%H:%M}" + (f"–{e:%H:%M}" if e and e.date() == s.date() else "")
-        return txt
+            tm = f", {s:%H:%M}" + (f"–{e:%H:%M}" if e and e.date() == s.date() else "")
+            txt = [x + tm for x in txt]
+        return L(*txt)
 
     def ld(self, t, url, image, upcoming):
         tz = lambda s: (s + ":00+05:00") if s and len(s) == 16 else s
@@ -344,60 +453,75 @@ class Pages:
         upcoming = self.is_upcoming(t)
         image = self.og(t, folder)
         s = dt(t["start"])
-        title = f"{h1(t)}, {day(s)} — теннисный турнир · Tennis Daily"
+        hh, d3 = self.h1_3(t), day3(s)
+        title = (f"{hh[0]}, {d3[0]} — теннисный турнир · Tennis Daily", f"{hh[1]}, {d3[1]} — tennis turniri · Tennis Daily",
+                 f"{hh[2]}, {d3[2]} — tennis tournament · Tennis Daily")
         st, cls = STATUS.get(t.get("status"), ("", "")) if upcoming or t.get("status") == "done" else ("", "")
+        if st:
+            st = L(*STATUS3[t["status"]])
         c = self.by_id.get(t.get("court") or "")
         org = t.get("organizer") or {}
         meta = [f"<span>{self.date_line(t)}</span>"]
         if c:
-            meta.append(f'<a href="/courts/{c["id"]}/">{e(c.get("ru"))}</a>')
+            meta.append(f'<a href="/courts/{c["id"]}/">{Le(*self.court3(c))}</a>')
         if org.get("n"):
             img = f'<img src="/{org["ph"]}" alt="">' if org.get("ph") and (ROOT / org["ph"]).exists() else ""
-            name = f'<a href="/clubs/{t["club"]}/">{e(org["n"])}</a>' if t.get("club") else e(org["n"])
+            on = Le(*self.n3(org["n"]))
+            name = f'<a href="/clubs/{t["club"]}/">{on}</a>' if t.get("club") else on
             meta.append(f'<span class="t-org">{img}{name}</span>')
         cta = ""
         if upcoming:
             lim, n = t.get("limit"), len(t.get("entries") or [])
             unit = UNIT.get(t.get("unit"), UNIT["players"])
             if lim:
-                label = "Участники" if t.get("unit") == "players" else unit[1].capitalize()
-                cta += (f'<div class="t-fill"><div class="lbl"><span>{label}</span><span>{n} из {lim}</span></div>'
+                label = L("Участники", "Ishtirokchilar", "Players") if t.get("unit") == "players" else L(unit[1].capitalize(), UNIT_UZ.get(t.get("unit"), "").capitalize() + "lar", UNIT_EN.get(t.get("unit"), ("", ""))[1].capitalize())
+                cta += (f'<div class="t-fill"><div class="lbl"><span>{label}</span><span>{L(f"{n} из {lim}", f"{n} / {lim}", f"{n} of {lim}")}</span></div>'
                         f'<div class="bar2" aria-hidden="true"><i style="width:{min(100, round(100 * n / lim))}%"></i></div></div>')
             reg = t.get("reg") or {}
             if t.get("status") == "open" and reg.get("url"):
                 # contact — запись лично у организатора (ручное поле: reg перезаписывает импорт)
                 ct = t.get("contact") or {}
-                label = "Записаться в резерв" if lim and n >= lim else "Записаться"
+                reserve = lim and n >= lim
+                label = ["Записаться в резерв", "Zaxiraga yozilish", "Join the reserve list"] if reserve else ["Записаться", "Yozilish", "Sign up"]
                 if ct.get("url") and t.get("src"):
-                    label += f' в {SRC[t["src"]["kind"]]}'
-                dm = f'<a class="t-dm" href="{e(ct["url"])}" target="_blank" rel="noopener">{e(ct.get("label") or "Организатор")}</a>' if ct.get("url") else ""
+                    sn = SRC[t["src"]["kind"]]
+                    label = [label[0] + f" в {sn}", f"{sn} orqali " + label[1].lower(), label[2] + f" on {sn}"]
+                label = L(*label)
+                cl = ct.get("label") or "Организатор"
+                dm = f'<a class="t-dm" href="{e(ct["url"])}" target="_blank" rel="noopener">{Le(cl, *CONTACT3.get(cl, (cl, cl)))}</a>' if ct.get("url") else ""
                 cta += f'<div class="t-cta"><a class="btn" href="{e(reg["url"])}" rel="noopener">{label}</a>{dm}</div>'
             chk = []
             u = dt(reg.get("until"))
             if t.get("status") == "open" and u and u > self.now:
-                chk.append(f"Заявки до {u.day} {MON[u.month - 1]}, {u:%H:%M}")
+                chk.append((f"Заявки до {u.day} {MON[u.month - 1]}, {u:%H:%M}", f"Arizalar {u.day}-{MON_UZ[u.month - 1]}, {u:%H:%M} gacha",
+                            f"Entries until {u.day} {MON_EN[u.month - 1]}, {u:%H:%M}"))
             ck = dt(t.get("checked"))
             if ck and t.get("src"):
-                chk.append(f"сверено с {SRC[t['src']['kind']]} {ck.day} {MON[ck.month - 1]} в {ck:%H:%M}")
+                sn = SRC[t['src']['kind']]
+                chk.append((f"сверено с {sn} {ck.day} {MON[ck.month - 1]} в {ck:%H:%M}", f"{sn} bilan {ck.day}-{MON_UZ[ck.month - 1]}, {ck:%H:%M} da solishtirildi",
+                            f"checked against {sn} on {ck.day} {MON_EN[ck.month - 1]} at {ck:%H:%M}"))
             if chk:
-                cta += f'<span class="chk">{" · ".join(chk)}</span>'
+                cta += f'<span class="chk">{L(*[" · ".join(x[i] for x in chk) for i in range(3)])}</span>'
         cover = t.get("cover")
         cover_html = ""
         if cover and (ROOT / cover).exists():
-            cover_html = (f'<div class="t-cover"><img src="/{cover}" alt="{e(h1(t))}"><div class="t-date"><small>{WD2[s.weekday()]}</small>'
-                          f'<b>{s.day}</b><small>{MON3[s.month - 1]}</small></div></div>')
-        about = f'<p class="about">{t["about"]}</p>' if t.get("about") else ""
+            cover_html = (f'<div class="t-cover"><img src="/{cover}" alt="{e(h1(t))}"><div class="t-date"><small>{self.wd2(s)}</small>'
+                          f'<b>{s.day}</b><small>{self.mon3(s)}</small></div></div>')
+        about = f'<p class="about">{L(t["about"], t.get("about_uz") or t["about"], t.get("about_en") or t["about"])}</p>' if t.get("about") else ""
         src = ""
         if t.get("src") and (t.get("brackets") or t.get("entries")):
-            src = (f'<p class="src">{"Сетка и счёт" if t.get("brackets") else "Список участников"} — по '
-                   f'<a href="{e(t["src"]["url"])}" rel="noopener">{SRC[t["src"]["kind"]]}</a>.</p>')
+            a = f'<a href="{e(t["src"]["url"])}" rel="noopener">{SRC[t["src"]["kind"]]}</a>'
+            br = bool(t.get("brackets"))
+            src = '<p class="src">' + L(f'{"Сетка и счёт" if br else "Список участников"} — по {a}.',
+                                        f'{"To‘r va hisob" if br else "Ishtirokchilar ro‘yxati"} — {a} ma’lumotlari bo‘yicha.',
+                                        f'{"Draw and scores" if br else "Player list"} from {a}.') + "</p>"
         status = f'<span class="t-status {cls}">{st}</span>' if st else ""
         body = f"""
-<p class="crumbs"><a href="/tournaments/">Турниры</a> · {MON_NOM[s.month - 1]} {s.year}</p>
+<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a> · {L(*month3(s.month, s.year))}</p>
 <div class="t-hero">
 <div>
 {status}
-<h1>{e(h1(t))}</h1>
+<h1>{Le(*hh)}</h1>
 <p class="t-meta">{''.join(meta)}</p>
 {about}{cta}
 </div>
@@ -410,33 +534,43 @@ class Pages:
                                            encoding="utf-8")
         return url
 
+    @staticmethod
+    def wd2(s):
+        return L(WD2[s.weekday()], WD2_UZ[s.weekday()], WD_EN[s.weekday()][:3])
+
+    @staticmethod
+    def mon3(s):
+        return L(MON3[s.month - 1], MON3_UZ[s.month - 1], MON_EN[s.month - 1][:3])
+
     def card(self, t):
         s = dt(t["start"])
         img = t.get("cover") if t.get("cover") and (self.ROOT / t["cover"]).exists() else None
         c = self.by_id.get(t.get("court") or "", {})
-        meta = " · ".join(x for x in (c.get("ru") or t.get("place"), t.get("level")) if x)
+        place = self.court3(c) if c.get("ru") else (t.get("place"),) * 3 if t.get("place") else None
+        lv = level3(t["level"]) if t.get("level") else None
+        meta = [" · ".join(x[i] for x in (place, lv) if x) for i in range(3)]
         extra = ""
         if self.is_upcoming(t) and t.get("limit"):
             n, lim = len(t.get("entries") or []), t["limit"]
-            extra = (f'<div class="t-fill"><div class="lbl"><span>Записались</span><span>{n} из {lim}</span></div>'
+            extra = (f'<div class="t-fill"><div class="lbl"><span>{L("Записались", "Yozilganlar", "Signed up")}</span><span>{L(f"{n} из {lim}", f"{n} / {lim}", f"{n} of {lim}")}</span></div>'
                      f'<div class="bar2" aria-hidden="true"><i style="width:{min(100, round(100 * n / lim))}%"></i></div></div>')
         champ = next((p["e"] for p in t.get("podium", []) if p["place"] == 1), None)
         if champ is not None:
             extra = f'<p class="win"><span class="fc">{self.fc(t, champ)}</span>{self.who(t, champ)}</p>'
-        cover = (f'<div class="cv"><img class="ph" src="/{img}" alt="" loading="lazy"><div class="t-date"><small>{WD2[s.weekday()]}</small><b>{s.day}</b>'
-                 f'<small>{MON3[s.month - 1]}</small></div></div>') if img else ""
-        return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{self.esc(meta)}</p><h3>{self.esc(h1(t))}</h3>{extra}</a></li>'
+        cover = (f'<div class="cv"><img class="ph" src="/{img}" alt="" loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
+                 f'<small>{self.mon3(s)}</small></div></div>') if img else ""
+        return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
 
     def landing(self):
         up = sorted([t for t in self.T if self.is_upcoming(t)], key=lambda t: t["start"])
         past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") == "done"], key=lambda t: t["start"], reverse=True)
-        blocks = f'<h2 class="mon">Ближайшие</h2><ul class="t-list">{"".join(self.card(t) for t in up)}</ul>' if up else ""
+        blocks = f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list">{"".join(self.card(t) for t in up)}</ul>' if up else ""
         months = {}
         for t in past:
             s = dt(t["start"])
             months.setdefault((s.year, s.month), []).append(t)
         for (y, m), ts in months.items():
-            blocks += f'<h2 class="mon">{MON_NOM[m - 1]} {y}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>'
+            blocks += f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>'
         url = f"{self.SITE}tournaments/"
         folder = self.ROOT / "tournaments"
         folder.mkdir(exist_ok=True)
@@ -444,11 +578,12 @@ class Pages:
               "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{self.SITE}tournaments/{t['id']}/", "name": h1(t)}
                                   for i, t in enumerate(up + past, 1)]}
         (folder / "index.html").write_text(
-            self.head("Теннисные турниры в Ташкенте: запись, сетки и победители · Tennis Daily",
+            self.head(("Теннисные турниры в Ташкенте: запись, сетки и победители · Tennis Daily", "Toshkentdagi tennis turnirlari: ro‘yxatga olish, to‘rlar va g‘oliblar · Tennis Daily",
+                       "Tennis tournaments in Tashkent: sign-up, draws and winners · Tennis Daily"),
                       "Любительские теннисные турниры Ташкента: запись, участники, сетки, счёт и победители.", url, f"{self.SITE}img/og-site.jpg")
             + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
-            + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n<h1>Турниры</h1>\n"
-            + '<p class="lead">Любительские турниры Ташкента: запись, участники, сетки, счёт и победители.</p>\n'
+            + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>\n"
+            + f'<p class="lead">{L("Любительские турниры Ташкента: запись, участники, сетки, счёт и победители.", "Toshkentdagi havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar, to‘rlar, hisob va g‘oliblar.", "Amateur tournaments in Tashkent: sign-up, players, draws, scores and winners.")}</p>\n'
             + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
 
     def search(self):
@@ -457,8 +592,8 @@ class Pages:
             s = dt(t["start"])
             c = self.by_id.get(t.get("court") or "", {})
             names = " ".join(p["n"] for e in t.get("entries", []) for p in e["p"])
-            d = day(s) + (f" · {c['ru']}" if c.get("ru") else "")
-            out.append({"url": f"/tournaments/{t['id']}/", "n": [h1(t)] * 3, "s": [d] * 3, "img": "/" + t["cover"] if t.get("cover") else "",
+            d3, c3 = day3(s), self.court3(c) if c.get("ru") else None
+            out.append({"url": f"/tournaments/{t['id']}/", "n": list(self.h1_3(t)), "s": [d3[i] + (f" · {c3[i]}" if c3 else "") for i in range(3)], "img": "/" + t["cover"] if t.get("cover") else "",
                         "k": f"турнир турниры turnir tournament {t.get('level') or ''} {(t.get('organizer') or {}).get('n', '')} {names}"})
         return out
 
@@ -468,5 +603,6 @@ def build(ctx):
     p = Pages(ctx)
     urls = [f"{p.SITE}tournaments/"] + [p.page(t) for t in p.T]
     p.landing()
-    sm = [("/tournaments/", "Все турниры")] + [(f"/tournaments/{t['id']}/", f"{h1(t)}, {day(dt(t['start']))}") for t in p.T]
+    sm = [("/tournaments/", ("Все турниры", "Barcha turnirlar", "All tournaments"))] + [
+        (f"/tournaments/{t['id']}/", tuple(f"{h}, {d}" for h, d in zip(p.h1_3(t), day3(dt(t["start"]))))) for t in p.T]
     return urls, p.search(), sm

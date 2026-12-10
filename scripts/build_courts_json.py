@@ -14,6 +14,7 @@ from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
 from typo import nb
+from i18n import L, Le, Lt, attr, head_script, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import tournament_pages
 from pathlib import Path
 
@@ -36,9 +37,17 @@ MAP_STYLE = html[_ms + len("const MAP_STYLE = "):html.index("\n];", _ms) + 2]
 MAP_STYLE_POI = MAP_STYLE[:-1] + "".join(f"  {{featureType: '{f}', stylers: [{{visibility: 'on'}}]}},\n" for f in ("poi.attraction", "poi.park", "poi.place_of_worship", "poi.sports_complex")) + "]"
 # «Спутник / Карта» button on every map (hybrid: satellite with landmark labels), as satToggle() in index.html.
 SAT_JS = ("{ const b = document.createElement('button'); b.type = 'button'; b.className = 'map-sat';"
-          " const set = () => { b.textContent = map.getMapTypeId() === 'hybrid' ? 'Карта' : 'Спутник'; };"
+          " const set = () => { const i = Math.max(0, ['ru', 'uz', 'en'].indexOf(document.documentElement.lang));"
+          " b.textContent = (map.getMapTypeId() === 'hybrid' ? ['Карта', 'Xarita', 'Map'] : ['Спутник', 'Sputnik', 'Satellite'])[i]; };"
           " b.onclick = () => { map.setMapTypeId(map.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); set(); };"
-          " set(); map.controls[g.ControlPosition.TOP_LEFT].push(b); }")
+          " set(); document.addEventListener('langchange', set); map.controls[g.ControlPosition.TOP_LEFT].push(b); }")
+# Google Maps labels in the reader's language (the page sets html[lang] before this runs).
+GMAPS_LANG = "' + ({uz: 'uz', en: 'en'}[document.documentElement.lang] || 'ru') + '"
+_BK_LINKS = ('<a href="https://playon.uz/korty-tashkent" rel="noopener">PlayOn</a>', '<a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" rel="noopener">PlaySport</a>',
+             '<a href="https://t.me/tennis_plusbot" rel="noopener">@tennis_plusbot</a>', '<a href="https://t.me/ace_club_courts_bot" rel="noopener">@ace_club_courts_bot</a>')
+BOOK_HOW = ("Онлайн-бронь со свободным временем: {0} и {1} (Пахтакор), а также боты {2} и {3}. В остальных клубах бронь по телефону — номера в списке ниже.".format(*_BK_LINKS),
+            "Bo‘sh vaqtni ko‘rsatadigan onlayn bron: {0} va {1} (Paxtakor), shuningdek {2} va {3} botlari. Boshqa klublarda bron telefon orqali — raqamlar quyidagi ro‘yxatda.".format(*_BK_LINKS),
+            "Online booking with free slots: {0} and {1} (Pakhtakor), plus the bots {2} and {3}. Other clubs take bookings by phone; the numbers are in the list below.".format(*_BK_LINKS))
 _ls = html.index("const LANDMARKS = [")
 LANDMARKS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_ls + len("const LANDMARKS = "):html.index("\n];", _ls) + 2] + "))"],
                                       capture_output=True, text=True, check=True).stdout)
@@ -192,6 +201,10 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}"""
 
 
+# Языки: правило показа текста и кнопки UZ/RU/EN; блок «Состояния ссылок» остаётся последним.
+CSS = CSS.replace("/* Состояния ссылок", I18N_CSS + "\n/* Состояния ссылок", 1)
+
+
 def ru_plural(n, one, few, many):
     n = abs(n) % 100
     if 11 <= n <= 14:
@@ -208,12 +221,18 @@ def gallery_items(c):
     for t in c.get("t", []):
         if len(t) > 2 and t[2] and t[2] not in seen and (ROOT / t[2]).exists():
             seen.add(t[2])
-            label = (t[3][0] if len(t) > 3 and t[3] else "") or \
-                " ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x).capitalize()
+            ru = " ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x).capitalize()
+            label = type3(t[0] + (t[1] or ""), ru)
+            if len(t) > 3 and t[3]:  # own caption; a missing translation keeps the type name
+                own = list(t[3])
+                label = (own[0],) + tuple(own[i] if len(own) > i and own[i] else (label[i] if len(own) == 1 else own[0]) for i in (1, 2))
             out.append((t[2], label))
     if c.get("img") and c["img"] not in seen and (ROOT / c["img"]).exists():
-        out.append((c["img"], "Общий вид"))
+        out.append((c["img"], GENERAL_VIEW))
     return out
+
+
+GENERAL_VIEW = ("Общий вид", "Umumiy ko‘rinish", "General view")
 
 
 GALLERY_JS = """<script>
@@ -292,6 +311,40 @@ def types_text(c, photo=False):
     return ", ".join(out)
 
 
+# Uzbek and English for the same rows: «2 ta yopiq hard», «two indoor hard courts».
+NUM_EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+          "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+SURF_UZ, SURF_EN = {"c": "grunt", "h": "hard", "k": "gilam", "x": "kort"}, {"c": "clay", "h": "hard", "k": "carpet", "x": ""}
+KIND_UZ, KIND_EN = {"o": "ochiq", "r": "ayvonli", "i": "yopiq", "d": "gumbazli"}, {"o": "outdoor", "r": "covered", "i": "indoor", "d": "air-dome"}
+
+
+def types3(c, photo=False):
+    """types_text in three languages: (ru, uz, en)."""
+    ru = types_text(c, photo)
+    counts = c.get("counts") or {}
+    seen, keys = set(), []
+    for t in c.get("t", []):
+        k = t[0] + (t[1] or "")
+        if k not in seen:
+            seen.add(k)
+            keys.append(k)
+    say_kind = len({k[1:] for k in keys if k[1:]}) > 1 or not photo
+    uz, en = [], []
+    for k in keys:
+        n = counts.get(k)
+        kind = k[1:] if say_kind else ""
+        su = " ".join(x for x in (KIND_UZ.get(kind, ""), SURF_UZ.get(k[0], "kort")) if x)
+        se = " ".join(x for x in (KIND_EN.get(kind, ""), SURF_EN.get(k[0], ""), "court" + ("s" if n and n > 1 else "")) if x)
+        uz.append(f"{n} ta {su}" if n and n > 1 else su)
+        en.append(f"{NUM_EN[n] if n <= 20 else n} {se}" if n and n > 1 else se)
+    join = lambda xs, a: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {a} " + xs[-1] if xs else ""
+    return ru, join(uz, "va"), join(en, "and")
+
+
+DAYS_UZ = ["yak", "du", "se", "cho", "pa", "ju", "sha"]
+DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+
 def hours_text(c):
     if c.get("st") == "off":
         return c.get("stRu") or "закрыт"
@@ -308,25 +361,72 @@ def hours_text(c):
     return h + (f", выходной: {', '.join(DAYS[d] for d in off)}" if off else "")
 
 
+def hours3(c):
+    """hours_text in three languages: (ru, uz, en); empty strings when unknown."""
+    ru = hours_text(c)
+    if not ru:
+        return "", "", ""
+    if c.get("st") == "off":
+        return ru, c.get("stUz") or "yopiq", c.get("stEn") or "closed"
+    if c.get("day"):
+        return ru, "tongdan shomgacha, chiroqlar yo‘q", "sunrise to sunset, no floodlights"
+    h = c.get("h") or next(iter((c.get("hT") or {}).values()), "")
+    uz, en = ("kecha-kunduz", "open 24/7") if h == "00:00–24:00" else (h, h)
+    off = c.get("offDays") or []
+    if off:
+        uz += ", dam olish kuni: " + ", ".join(DAYS_UZ[d] for d in off)
+        en += ", closed on " + ", ".join(DAYS_EN[d] for d in off)
+    return ru, uz, en
+
+
+def _ctypes():
+    """Court type names from CTYPES on the main page: {'hi': ('Хард в зале', 'Zalda hard', 'Indoor hard'), …}."""
+    i = html.index("const CTYPES = ")
+    rows = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[i + len("const CTYPES = "):html.index("];", i) + 1] + "))"],
+                                     capture_output=True, text=True, check=True).stdout)
+    return {r[0]: tuple(r[1:4]) for r in rows}
+
+
+CTYPE3 = _ctypes()
+
+
+def type3(key, ru):
+    """Court type name (ru given) in three languages: from CTYPES on the main page, else built from surface and kind."""
+    if key in CTYPE3:
+        return (ru, *CTYPE3[key][1:])
+    sf, kd = key[:1], key[1:]
+    uz = " ".join(x for x in (KIND_UZ.get(kd, ""), SURF_UZ.get(sf, "")) if x)
+    en = " ".join(x for x in (KIND_EN.get(kd, ""), SURF_EN.get(sf, "")) if x)
+    return (ru, up1(uz) or ru, up1(en) or ru)
+
+
 def price_lines(c):
+    """Price rows and their source, each (ru, uz, en)."""
     pT = c.get("pT") or {}
-    src = pT.get("src", [""])[0]
+    src = tuple((pT.get("src") or ["", "", ""]) + ["", ""])[:3]
     out = []
     for k, v in pT.items():
         if k == "src":
             continue
+        v = list(v) + [v[0]] * (3 - len(v))
         label = " ".join(x for x in [SURF.get(k[0], ""), KIND.get(k[1:], "")] if x)
-        out.append(f"{label.capitalize()}: {v[0]}" if label else v[0])
+        lab3 = type3(k, label.capitalize()) if label else None
+        out.append(tuple(f"{lab3[i]}: {v[i]}" for i in range(3)) if lab3 else tuple(v[:3]))
     return out, src
 
 
+BK3 = {"site": ("Сайт", "Sayt", "Website"), "resort": ("Сайт санатория", "Sanatoriy sayti", "Resort website"),
+       "training": ("Запись на тренировки", "Mashg‘ulotga yozilish", "Sign up for training"), "photos": ("Фото кортов", "Kortlar surati", "Court photos")}
+
+
 def booking_links(c):
+    """[(url, name)], name a string or (ru, uz, en)."""
     out = []
     for b in c.get("bk", []):
         u = b.get("u", "")
         if not u.startswith("http"):
             continue
-        name = b.get("t") if b.get("t") and b.get("k") in ("tg", "ig") else BK.get(b.get("k")) or b.get("t") or \
+        name = b.get("t") if b.get("t") and b.get("k") in ("tg", "ig") else BK3.get(b.get("k")) or BK.get(b.get("k")) or b.get("t") or \
             ("@" + u.rsplit("/", 1)[-1] if "t.me/" in u else u.split("/")[2].removeprefix("www."))
         out.append((u, name))
     return out
@@ -355,9 +455,30 @@ def rich(s):
 
 
 def link_html(u, n):
-    """Ссылка брони; у Instagram — цветная иконка, как на главной."""
+    """Ссылка брони; у Instagram — цветная иконка, как на главной. n — строка или (ru, uz, en)."""
     cls = ' class="ig"' if "instagram.com/" in u else ""
-    return f'<a{cls} href="{esc(u)}" rel="noopener">{esc(n)}</a>'
+    return f'<a{cls} href="{esc(u)}" rel="noopener">{Lt(n) if isinstance(n, (tuple, list)) else esc(n)}</a>'
+
+
+def rows_dl(rows):
+    """<dl> from rows (label as (ru, uz, en), value as ready HTML)."""
+    return "".join(f"<dt>{Lt(k)}</dt><dd>{v}</dd>" for k, v in rows)
+
+
+TG_DM = '<a href="https://t.me/dandesdet" rel="noopener">@dandesdet</a>'
+R = {  # row labels, the same everywhere
+    "courts": ("Корты", "Kortlar", "Courts"), "hours": ("Часы работы", "Ish vaqti", "Opening hours"), "price": ("Цена", "Narx", "Price"),
+    "terms": ("Условия", "Shartlar", "Terms"), "amen": ("Удобства", "Qulayliklar", "Amenities"), "tel": ("Телефон", "Telefon", "Phone"),
+    "book": ("Бронь и связь", "Bron va aloqa", "Booking and contacts"), "school": ("Школа", "Maktab", "School"), "clubs": ("Клубы", "Klublar", "Clubs"),
+    "route": ("Как добраться", "Qanday borish", "Getting there"), "club": ("Клуб", "Klub", "Club"), "contact": ("Связь", "Aloqa", "Contact"),
+    "lessons": ("Занятия", "Mashg‘ulotlar", "Lessons"), "free": ("Свободное время", "Bo‘sh vaqt", "Free slots"), "src": ("Источник", "Manba", "Source"),
+    "addr": ("Адрес", "Manzil", "Address"), "where": ("Где", "Qayerda", "Where"), "hrs": ("Часы", "Ish vaqti", "Hours"),
+}
+def note_edit(ru, uz, en):
+    """«Данные о корте собирает редакция…»: ru — «корте», uz — «Kort», en — «court»."""
+    return L(f"Данные о {ru} собирает редакция Tennis Daily; если что-то изменилось, напишите ",
+             f"{uz} ma’lumotlarini Tennis Daily tahririyati to‘playdi; biror narsa o‘zgargan bo‘lsa, yozing: ",
+             f"Tennis Daily’s editors collect {en} data; if anything has changed, write to ") + TG_DM + "."
 
 
 def court_jsonld(c, url, image):
@@ -380,6 +501,9 @@ def court_jsonld(c, url, image):
 
 
 def head(title, desc, url, image):
+    """title: one string or (ru, uz, en); the Russian one is the static <title> and og:title, the script switches it with the language."""
+    titles = (title,) * 3 if isinstance(title, str) else tuple(title)
+    title = titles[0]
     img = (f'<meta property="og:image" content="{image}">\n<meta property="og:image:width" content="1200">\n'
            f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n') if image else ""
     return f"""<!doctype html>
@@ -389,6 +513,7 @@ def head(title, desc, url, image):
 <script>/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'}},1500)}},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
+{head_script(titles)}
 <meta name="description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tennis Daily">
@@ -404,20 +529,36 @@ def head(title, desc, url, image):
 """
 
 
-# Language switch is hidden: these pages exist in Russian only (a visible control must work).
-NAV = """<nav class="section-nav" aria-label="Tennis Daily"><a href="/tournaments/">Турниры</a><a href="/#results">Результаты</a><a href="/#news">Новости</a><a aria-current="page" href="/courts/">Корты</a><a href="/clubs/">Клубы</a><a href="/trainers/">Тренеры</a></nav>
-"""
+def _fresh(sec):
+    """Newest card date (data-d) in a section of the main page: the menu hides «Результаты»/«Новости» once the main page has archived them all."""
+    i = html.find(f'<section id="{sec}">')
+    if i < 0:
+        return ""
+    j = html.find("\n<section", i + 10)
+    ds = re.findall(r'<article\b[^>]*\bdata-d="(\d{4}-\d\d-\d\d)"', html[i:j if j > 0 else None])
+    return max(ds) if ds else ""
+
+
+# The same menu as on the main page. «Результаты» and «Новости» lead to sections of the main page, which keeps
+# results from yesterday on and news for 7 days (Tashkent time); after that the section is gone and the link goes too.
+NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a>'
+       f'<a href="/#results" data-fresh="{_fresh("results")}" data-keep="1">{L("Результаты", "Natijalar", "Results")}</a>'
+       f'<a href="/#news" data-fresh="{_fresh("news")}" data-keep="7">{L("Новости", "Yangiliklar", "News")}</a>'
+       f'<a aria-current="page" href="/courts/">{L("Корты", "Kortlar", "Courts")}</a><a href="/clubs/">{L("Клубы", "Klublar", "Clubs")}</a>'
+       f'<a href="/trainers/">{L("Тренеры", "Murabbiylar", "Coaches")}</a></nav>\n')
 TOP = """<div class="head">
-<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Поиск по сайту</span></button></span></div>
+<div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">""" + L("Поиск по сайту", "Saytdan qidirish", "Search the site") + """</span></button>""" + LANG_BUTTONS + """</span></div>
 </div>
+<script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today-a.dataset.keep*864e5)a.remove()})}</script>
+""" + SWITCH_JS + """
 <script src="/search.js" defer></script>
 <script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16)};addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
 <script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(!t||getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>"""
-FOOT = """<footer>
-<div><h4>Главное за день — в Telegram</h4>
-<p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>Подписывайтесь</a></p></div>
-<div><h4>Есть новость?</h4><p>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" rel="noopener">@dandesdet</a></p>
-<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a> · <a href="/?archive">Архив</a> · <a href="/courts/">Все корты Ташкента</a> · <a href="/sitemap/">Карта сайта</a> · © 2026 tennisdaily.uz</p></div>
+FOOT = f"""<footer>
+<div><h4>{L("Главное за день — в Telegram", "Kunning asosiysi — Telegramda", "The day’s highlights on Telegram")}</h4>
+<p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>{L("Подписывайтесь", "Obuna bo‘ling", "Subscribe")}</a></p></div>
+<div><h4>{L("Есть новость?", "Yangilik bormi?", "Got news?")}</h4><p>{L("Турнир, новый корт, итоги — пишите: ", "Turnir, yangi kort, natija — yozing: ", "A tournament, a new court, results — write to ")}{TG_DM}</p>
+<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a> · <a href="/?archive">{L("Архив", "Arxiv", "Archive")}</a> · <a href="/courts/">{L("Все корты Ташкента", "Toshkentning barcha kortlari", "All courts in Tashkent")}</a> · <a href="/sitemap/">{L("Карта сайта", "Sayt xaritasi", "Site map")}</a> · © 2026 tennisdaily.uz</p></div>
 </footer>"""
 
 
@@ -433,74 +574,80 @@ def court_page(c):
             ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}courts/{cid}/preview.jpg"
     name = c.get("ru", cid)
+    name3_ = (name, c.get("uz") or name, c.get("en") or name)
     desc = c.get("dRu") or "Теннисный корт в Ташкенте: часы работы, бронь, как добраться."
-    title = f"Теннисный корт «{name}» в Ташкенте — часы, цены, бронь · Tennis Daily"
+    desc3 = (desc, c.get("dUz") or desc, c.get("dEn") or desc)
+    title = (f"Теннисный корт «{name}» в Ташкенте — часы, цены, бронь · Tennis Daily",
+             f"«{name3_[1]}» tennis korti, Toshkent — ish vaqti, narxlar, bron · Tennis Daily",
+             f"{name3_[2]} tennis court, Tashkent — hours, prices, booking · Tennis Daily")
     url = f"{SITE}courts/{cid}/"
     rows = []
-    tt = types_text(c, photo=bool(photos))
-    if tt and tt != "корт":  # одно «Корт» ничего не добавляет
-        rows.append(("Корты", tt[0].upper() + tt[1:]))
+    tt = types3(c, photo=bool(photos))
+    if tt[0] and tt[0] != "корт":  # одно «Корт» ничего не добавляет
+        rows.append((R["courts"], Lt([x[:1].upper() + x[1:] for x in tt])))
     # Закрытый корт: статус сразу под названием, строка часов его бы повторила
     closed = c.get("st") == "off"
     if hours_text(c) and not closed:
-        rows.append(("Часы работы", hours_text(c)))
+        rows.append((R["hours"], Lt(hours3(c))))
     prices, src = price_lines(c)
     if prices:
-        rows.append(("Цена", "<br>".join(esc(x) for x in prices) + (f'<br><span class="note">{esc(src)}</span>' if src else "")))
+        rows.append((R["price"], "<br>".join(Lt(x) for x in prices) + (f'<br><span class="note">{Lt(src)}</span>' if src[0] else "")))
     if c.get("access"):
-        rows.append(("Условия", esc(c["access"][0])))
-    am = [AMENITY_RU[k] for k in c.get("am", []) if k in AMENITY_RU]
+        rows.append((R["terms"], Lt(c["access"])))
+    am = [AMENITY3[k] for k in c.get("am", []) if k in AMENITY3]
     if am:
-        rows.append(("Удобства", esc(", ".join(am)).capitalize()))
+        rows.append((R["amen"], Lt([", ".join(a[i] for a in am).capitalize() for i in range(3)])))
     if c.get("tel"):
-        rows.append(("Телефон", f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
+        rows.append((R["tel"], f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
     links = booking_links(c)
     if links:
-        rows.append(("Бронь и связь", " · ".join(link_html(u, n) for u, n in links)))
+        rows.append((R["book"], " · ".join(link_html(u, n) for u, n in links)))
     for sc in c.get("schools", []):
-        ls = " · ".join(f'<a href="{esc(b["u"])}" rel="noopener">{esc(b.get("t") or ("Пост в Instagram" if b.get("k") == "post" else b["u"]))}</a>'
+        ls = " · ".join(f'<a href="{esc(b["u"])}" rel="noopener">{esc(b["t"]) if b.get("t") else Le("Пост в Instagram", "Instagramdagi post", "Instagram post") if b.get("k") == "post" else esc(b["u"])}</a>'
                         for b in sc.get("l", []))
-        txt = esc(sc["n"]) + (f' — {esc(sc["d"][0])}' if sc.get("d") else "") + (f"<br>{ls}" if ls else "") + \
-            (f'<br><span class="note">{esc(sc["src"][0])}</span>' if sc.get("src") else "")
-        rows.append(("Школа", txt))
+        txt = esc(sc["n"]) + (f' — {Lt(sc["d"])}' if sc.get("d") else "") + (f"<br>{ls}" if ls else "") + \
+            (f'<br><span class="note">{Lt(sc["src"])}</span>' if sc.get("src") else "")
+        rows.append((R["school"], txt))
     tr = [t for t in TRAINERS if cid in t.get("courts", [])]
     cl = [k for k in CLUBS if cid in k.get("courts", [])]
     if cl:
-        rows.append(("Клубы", " · ".join(f'<a href="/clubs/{k["id"]}/">{esc(k["n"])}</a>' for k in cl)))
+        rows.append((R["clubs"], " · ".join(f'<a href="/clubs/{k["id"]}/">{club_n(k)}</a>' for k in cl)))
     ll = c.get("ll") or []
     if len(ll) == 2:
-        rows.append(("Как добраться", route_links(ll, cid)))
-    dl = "".join(f"<dt>{k}</dt><dd>{v if k in ('Цена', 'Телефон', 'Бронь и связь', 'Как добраться', 'Школа', 'Тренеры', 'Клубы') else esc(v)}</dd>" for k, v in rows)
+        rows.append((R["route"], route_links(ll, cid)))
+    dl = rows_dl(rows)
     items = gallery_items(c)
+    alt = f"Теннисный корт «{esc(name)}», Ташкент"
     if len(items) > 1:
-        figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}" alt="Теннисный корт «{esc(name)}», Ташкент: {esc(lab.lower())}"'
-                       f'{" loading=\"lazy\"" if i else ""}><figcaption>{esc(lab)} · {i + 1} из {len(items)}</figcaption></figure>'
+        figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}" alt="{alt}: {esc(lab[0].lower())}"'
+                       f'{" loading=\"lazy\"" if i else ""}><figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
                        for i, (src, lab) in enumerate(items))
-        thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab)}" aria-current="{str(i == 0).lower()}"><img src="/{src}" alt="" loading="lazy"></button></li>'
+        thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}" alt="" loading="lazy"></button></li>'
                          for i, (src, lab) in enumerate(items))
-        pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото">‹</button>'
-               f'<button type="button" class="nav next" aria-label="Следующее фото">›</button></div><ul class="thumbs">{thumbs}</ul>')
+        pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}>‹</button>'
+               f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}>›</button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
         # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
         one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
-        cap = "" if one_type and items[0][1] != "Общий вид" else f"<figcaption>{esc(items[0][1])}</figcaption>"
-        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="Теннисный корт «{esc(name)}», Ташкент">{cap}</figure>'
+        cap = "" if one_type and items[0][1] != GENERAL_VIEW else f"<figcaption>{Lt(items[0][1])}</figcaption>"
+        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="{alt}">{cap}</figure>'
     else:
         pic = ""
+    status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
     (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + f"""
 </head>
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV)}
-<h1>{esc(name)}</h1>
-{f'<p class="closed">{esc((c.get("stRu") or "закрыто").capitalize())}</p>' if closed else ""}
-<p class="lead">{esc(desc)}</p>
+<h1>{Lt(name3_)}</h1>
+{f'<p class="closed">{Lt([s.capitalize() for s in status])}</p>' if closed else ""}
+<p class="lead">{Lt(desc3)}</p>
 {pic}
 <dl>{dl}</dl>
-<p><a class="btn" href="/?court={cid}">Открыть на карте Tennis Daily</a></p>
+<p><a class="btn" href="/?court={cid}">{L("Открыть на карте Tennis Daily", "Tennis Daily xaritasida ochish", "Open on the Tennis Daily map")}</a></p>
 {club_trainers(tr)}
 {GALLERY_JS if len(items) > 1 else ""}
-<p class="note">Свободное время уточняйте по телефону или в онлайн-календаре брони. Данные о корте собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.")} {note_edit("корте", "Kort", "court")}</p>
 {FOOT}
 </main>
 </body>
@@ -517,9 +664,12 @@ def search_js():
 def landing_page(all_courts):
     url = f"{SITE}courts/"
     SEARCH_JS = search_js()
-    title = "Теннисные корты Ташкента — где поиграть и как забронировать · Tennis Daily"
+    title = ("Теннисные корты Ташкента — где поиграть и как забронировать · Tennis Daily",
+             "Toshkent tennis kortlari — qayerda o‘ynash va qanday bron qilish · Tennis Daily",
+             "Tennis courts in Tashkent — where to play and how to book · Tennis Daily")
     n = len(all_courts)
     places = f"{n} {ru_plural(n, 'теннисный клуб и площадка', 'теннисных клуба и площадки', 'теннисных клубов и площадок')}"
+    places3 = (places, f"{n} ta tennis klubi va maydoni", f"{n} tennis clubs and venues")
     desc = (f"{places} Ташкента на карте: грунт и хард, залы и улица. "
             "Часы работы, цены, телефоны и ссылки на онлайн-бронь.")
     items, pts, F = [], [], []
@@ -527,14 +677,14 @@ def landing_page(all_courts):
         photos = photos_of(c)
         img = (f'<img class="ph" src="/{photos[0]}" alt="Теннисный корт «{esc(c.get("ru"))}», Ташкент" loading="lazy">'
                if photos else '<span class="ph none"></span>')
-        meta = " · ".join(x for x in [types_text(c), hours_text(c)] if x)
-        meta = meta[:1].upper() + meta[1:]
+        meta = [" · ".join(x for x in xs if x) for xs in zip(types3(c), hours3(c))]
+        meta = [m[:1].upper() + m[1:] for m in meta]
         links = booking_links(c)
         bk = " · ".join(link_html(u, n) for u, n in links)
         tel = f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>' if c.get("tel") else ""
         contact = " · ".join(x for x in [tel, bk] if x)
-        items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3>{esc(c.get("ru"))}</h3></a>'
-                     f'<p>{esc(c.get("dRu"))}</p>' + (f'<p class="meta">{esc(meta)}</p>' if meta else "") +
+        items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3>{Lt([c.get("ru"), c.get("uz"), c.get("en")])}</h3></a>'
+                     f'<p>{Lt([c.get("dRu"), c.get("dUz"), c.get("dEn")])}</p>' + (f'<p class="meta">{Lt(meta)}</p>' if meta[0] else "") +
                      (f"<p>{contact}</p>" if contact else "") + "</li>")
         ll = c.get("ll") or []
         if len(ll) == 2:
@@ -547,7 +697,8 @@ def landing_page(all_courts):
                 if k not in types or (img and not types[k][2]):
                     types[k] = [t[0], t[1] or "", "/" + img if img else ""]
             short = (c.get("short") or [None])[0] or re.split(r"\s+(?:\(|·)", c.get("ru", ""), maxsplit=1)[0]
-            pts.append({"id": c["id"], "n": c.get("ru"), "s": short, "ll": ll, "far": bool(c.get("far")),
+            short3 = [s or short for s in (c.get("short") or [short, short, short])]
+            pts.append({"id": c["id"], "n": [c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")], "s": short3, "ll": ll, "far": bool(c.get("far")),
                         "t": list(types.values()), "cnt": c.get("counts") or {},
                         "img": "/" + photos_of(c)[0] if photos_of(c) else ""})
         # Per court type: phrase, hours and photo, so a filtered card names and shows only the matching types, as on the main page.
@@ -562,7 +713,8 @@ def landing_page(all_courts):
             if c.get("hT", {}).get(k):
                 one["h"] = c["hT"][k]
             # Outdoor clay is closed for the winter (SEASON_OFF on the main page and below): say so instead of the hours.
-            sub[k] = {"tx": types_text(one), "h": "закрыт на зиму" if k == "co" and (c.get("st") != "off" or "зим" in (c.get("stRu") or "")) else hours_text(one),
+            winter = k == "co" and (c.get("st") != "off" or "зим" in (c.get("stRu") or ""))
+            sub[k] = {"tx": list(types3(one)), "h": ["закрыт на зиму", "qishda yopiq", "closed for the winter"] if winter else list(hours3(one)),
                       "ph": "/" + img if img else ""}
         F.append({"id": c["id"], "t": sorted({t[0] + (t[1] or "") for t in c.get("t", [])}), "h": c.get("h") or "",
                   "hT": c.get("hT") or {}, "off": c.get("offDays") or [], "st": c.get("st") or "", "full": c.get("full") or [],
@@ -585,22 +737,24 @@ def landing_page(all_courts):
 <body>
 <main>
 {TOP.replace("{NAV}", NAV)}
-<h1>Корты Ташкента</h1>
-<p class="lead">Где поиграть в теннис в Ташкенте: {places} — часы работы, цены, телефоны и ссылки на бронь.</p>
+<h1>{L("Корты Ташкента", "Toshkent kortlari", "Courts of Tashkent")}</h1>
+<p class="lead">{L(f"Где поиграть в теннис в Ташкенте: {places} — часы работы, цены, телефоны и ссылки на бронь.",
+                   f"Toshkentda qayerda tennis o‘ynash mumkin: {places3[1]} — ish vaqti, narxlar, telefonlar va bron havolalari.",
+                   f"Where to play tennis in Tashkent: {places3[2]} with opening hours, prices, phones and booking links.")}</p>
 </div>
 <div class="cmap-wrap"><div class="map" id="map"></div><button type="button" class="me-btn" id="me-btn"></button></div>
-<dialog class="lb" id="lm-photo"><form method="dialog"><button aria-label="Закрыть">×</button></form><figure style="margin:0"><img alt=""><figcaption></figcaption></figure></dialog>
-<p class="legend"><span><i style="background:#2F6DB5"></i>хард</span><span><i style="background:#C2683A"></i>грунт</span><span><i style="background:#285A47"></i>хард и грунт</span></p>
+<dialog class="lb" id="lm-photo"><form method="dialog"><button aria-label="Закрыть"{attr(aria_label=["Закрыть", "Yopish", "Close"])}>×</button></form><figure style="margin:0"><img alt=""><figcaption></figcaption></figure></dialog>
+<p class="legend"><span><i style="background:#2F6DB5"></i>{L("хард", "hard", "hard")}</span><span><i style="background:#C2683A"></i>{L("грунт", "grunt", "clay")}</span><span><i style="background:#285A47"></i>{L("хард и грунт", "hard va grunt", "hard and clay")}</span></p>
 <div class="cfind" id="cfind">
-<div class="cfind-bar" id="cfindBar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="cfind-tok" id="cfindTok" hidden></button><input type="search" id="csearch" autocomplete="off" enterkeyhint="search" aria-label="Поиск корта" aria-controls="cfilt" aria-expanded="false" placeholder="Грунт в зале, Юнусабад, открыто сейчас…"><button type="button" class="cfind-x" id="cfindX" aria-label="Очистить" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="cfilt" id="cfilt" role="group" aria-label="Фильтры кортов" hidden></div>
-<p class="cempty" id="cempty" hidden>Ничего не нашлось. Попробуйте название клуба, район или покрытие.</p>
-<h2>Как забронировать корт в Ташкенте</h2>
-<p>Онлайн-бронь со свободным временем: <a href="https://playon.uz/korty-tashkent" rel="noopener">PlayOn</a> и <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" rel="noopener">PlaySport</a> (Пахтакор), а также боты <a href="https://t.me/tennis_plusbot" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" rel="noopener">@ace_club_courts_bot</a>. В остальных клубах бронь по телефону — номера в списке ниже.</p>
-<h2>Все корты</h2>
+<div class="cfind-bar" id="cfindBar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="cfind-tok" id="cfindTok" hidden></button><input type="search" id="csearch" autocomplete="off" enterkeyhint="search" aria-label="Поиск корта"{attr(aria_label=["Поиск корта", "Kort qidirish", "Search courts"])} aria-controls="cfilt" aria-expanded="false" placeholder="Грунт в зале, Юнусабад, открыто сейчас…"><button type="button" class="cfind-x" id="cfindX" aria-label="Очистить"{attr(aria_label=["Очистить", "Tozalash", "Clear"])} hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cfilt" id="cfilt" role="group" aria-label="Фильтры кортов"{attr(aria_label=["Фильтры кортов", "Kort filtrlari", "Court filters"])} hidden></div>
+<p class="cempty" id="cempty" hidden>{L("Ничего не нашлось. Попробуйте название клуба, район или покрытие.", "Hech narsa topilmadi. Klub nomi, tuman yoki qoplamani yozib ko‘ring.", "Nothing found. Try a club name, a district or a surface.")}</p>
+<h2>{L("Как забронировать корт в Ташкенте", "Toshkentda kortni qanday bron qilish mumkin", "How to book a court in Tashkent")}</h2>
+<p>{L(BOOK_HOW[0], BOOK_HOW[1], BOOK_HOW[2])}</p>
+<h2>{L("Все корты", "Barcha kortlar", "All courts")}</h2>
 <ul class="grid">{"".join(items)}</ul>
-<p><a href="/courts/cemetery/">Кладбище кортов</a>: какие корты снесли или закрыли</p>
-<p class="note">Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p>{L('<a href="/courts/cemetery/">Кладбище кортов</a>: какие корты снесли или закрыли', '<a href="/courts/cemetery/">Kortlar qabristoni</a>: qaysi kortlar buzilgan yoki yopilgan', '<a href="/courts/cemetery/">Court graveyard</a>: courts that were demolished or closed')}</p>
+<p class="note">{L("Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Yana kort bilsangiz yoki xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. Know another court or see a mistake? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
 <script>
@@ -608,9 +762,9 @@ def landing_page(all_courts):
   const P = {json.dumps(pts, ensure_ascii=False)};
   const F = {json.dumps(F, ensure_ascii=False)};
   const STYLE = {MAP_STYLE_POI};
-  // Same filters as the map on the main page.
-  const TYPES = [['all','Все'],['now','Открыто сейчас'],['h','Весь хард'],['c','Весь грунт'],['hi','Хард в зале'],['hd','Хард под куполом'],
-    ['ho','Хард на улице'],['hr','Хард под навесом'],['co','Грунт на улице'],['ci','Грунт в зале'],['24h','24/7']];
+  {JS_LANG}
+  // Same filters as the map on the main page, in three languages (CTYPES).
+  const TYPES = {json.dumps([[k, list(v)] for k, v in CTYPE3.items()], ensure_ascii=False)}.map(([k, n]) => [k, n]);
   const SEASON_OFF = ['co'];
   const span = t => {{ const m = (t || '').match(/^(\\d\\d):(\\d\\d)–(\\d\\d):(\\d\\d)$/); return m && [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]; }};
   // Same rules as «Открыто сейчас» on the main page: winter clay, booked types, days off, courts without floodlights
@@ -643,15 +797,15 @@ def landing_page(all_courts):
   // A filtered card names and shows only the matching court types; with every type matching it keeps its full text and photo.
   const cardTypes = li => {{
     const c = F.find(x => x.id === li.dataset.id), meta = li.querySelector('.meta'), ph = li.querySelector('img.ph');
-    if (meta && !('full' in meta.dataset)) meta.dataset.full = meta.textContent;
+    if (meta && !('full' in meta.dataset)) meta.dataset.full = meta.innerHTML;
     if (ph && !ph.dataset.full) ph.dataset.full = ph.getAttribute('src');
     const keys = CF === 'now' ? c.t.filter(k => typeOpen(c, k)) : CF === 'all' || CF === '24h' ? c.t : c.t.filter(k => typeMatch(k, CF));
     const part = CF !== 'all' && keys.length;
-    const hs = new Set(keys.map(k => c.sub[k].h));
-    const sel = hs.size > 1 ? keys.map(k => [c.sub[k].tx, c.sub[k].h].filter(Boolean).join(' · ')).join('; ')
-      : [keys.map(k => c.sub[k].tx).join(', '), c.sub[keys[0]]?.h].filter(Boolean).join(' · ');
-    if (meta) {{ const t = part ? sel : meta.dataset.full;
-      meta.textContent = t.charAt(0).toUpperCase() + t.slice(1); }}
+    const sel = i => {{ const hs = new Set(keys.map(k => c.sub[k].h[i]));
+      const t = hs.size > 1 ? keys.map(k => [c.sub[k].tx[i], c.sub[k].h[i]].filter(Boolean).join(' · ')).join('; ')
+        : [keys.map(k => c.sub[k].tx[i]).join(', '), c.sub[keys[0]]?.h[i]].filter(Boolean).join(' · ');
+      return t.charAt(0).toUpperCase() + t.slice(1); }};
+    if (meta) meta.innerHTML = part ? ['ru', 'uz', 'en'].map((l, i) => `<span data-${{l}}>${{esc(sel(i))}}</span>`).join('') : meta.dataset.full;
     if (ph) ph.src = (part && keys.map(k => c.sub[k].ph).find(Boolean)) || ph.dataset.full;
   }};
   fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
@@ -660,6 +814,7 @@ def landing_page(all_courts):
       WET = wet(p, w) || (h.precipitation || []).some((x, i) => wet(x, h.weather_code[i]));
       if (WET) apply();
     }}).catch(() => {{}});
+  const esc = v => String(v).replace(/[&<>"]/g, ch => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}})[ch]);
   const COURTS = F;
 {SEARCH_JS}
   let CF = 'all', groups = [], map = null;
@@ -668,7 +823,7 @@ def landing_page(all_courts):
  }}); groups.forEach(g => g.refresh()); document.getElementById('cempty').hidden = shown > 0;
     const el = document.getElementById('cfilt');
     el.innerHTML = TYPES.filter(([k]) => k !== 'all').map(([k, n]) => {{ const cnt = F.filter(c => match(c, k) && qMatch(c)).length;
-      return cnt || k === CF ? `<button type="button" data-k="${{k}}" aria-pressed="${{k === CF}}">${{cfIcon(k)}}${{n}} <small>${{cnt}}</small></button>` : ''; }}).join('');
+      return cnt || k === CF ? `<button type="button" data-k="${{k}}" aria-pressed="${{k === CF}}">${{cfIcon(k)}}${{TX(n)}} <small>${{cnt}}</small></button>` : ''; }}).join('');
     el.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {{ setCF(b.dataset.k === CF ? 'all' : b.dataset.k); cfindOpen(false); }});
     cfindSync();
   }};
@@ -689,8 +844,9 @@ def landing_page(all_courts):
   const cfindSync = () => {{
     const tok = document.getElementById('cfindTok'), t = TYPES.find(([k]) => k === CF);
     tok.hidden = CF === 'all';
-    if (CF !== 'all') {{ tok.innerHTML = `${{cfIcon(CF)}}<span class="l">${{t[1]}}</span><span class="x" aria-hidden="true">×</span>`; tok.setAttribute('aria-label', 'Снять фильтр: ' + t[1]); }}
-    input.placeholder = CF !== 'all' ? '' : innerWidth < 700 ? 'Грунт в зале, Юнусабад…' : 'Грунт в зале, Юнусабад, открыто сейчас…';
+    if (CF !== 'all') {{ tok.innerHTML = `${{cfIcon(CF)}}<span class="l">${{TX(t[1])}}</span><span class="x" aria-hidden="true">×</span>`; tok.setAttribute('aria-label', TX(['Снять фильтр: ', 'Filtrni olib tashlash: ', 'Remove filter: ']) + TX(t[1])); }}
+    input.placeholder = CF !== 'all' ? '' : TX(innerWidth < 700 ? ['Грунт в зале, Юнусабад…', 'Zalda grunt, Yunusobod…', 'Indoor clay, Yunusabad…']
+      : ['Грунт в зале, Юнусабад, открыто сейчас…', 'Zalda grunt, Yunusobod, hozir ochiq…', 'Indoor clay, Yunusabad, open now…']);
     document.getElementById('cfindX').hidden = CF === 'all' && !input.value;
   }};
   const setCF = k => {{ CF = k; apply(); }};
@@ -705,21 +861,21 @@ def landing_page(all_courts):
   document.addEventListener('pointerdown', e => {{ if (!cfind.contains(e.target)) cfindOpen(false); }});
   document.addEventListener('focusin', e => {{ if (!cfind.contains(e.target)) cfindOpen(false); }});
   apply();
+  document.addEventListener('langchange', apply);
   document.getElementById('csearch').oninput = e => {{ CQ = parseQ(e.target.value); apply(); }};
   setInterval(() => CF === 'now' && apply(), 60e3);
   // Map behaves like the one on the main page: one small dot per venue when zoomed out (mixed colour if hard + clay),
   // separate dots per court type with a short label from zoom 14, a popup with the type photo, landmark photos open large.
   const COL = {{h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', x: '#77746D'}}, DETAIL = 14;
-  const SURF = {{c: 'грунт', h: 'хард', k: 'ковер'}}, KIND = {{o: 'улица', r: 'навес', i: 'зал', d: 'надувной купол'}};
-  const typeLabel = (sf, k) => [SURF[sf], KIND[k]].filter(Boolean).join(' · ');
-  const esc = v => String(v).replace(/[&<>"]/g, ch => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}})[ch]);
-  const nCourts = n => n + ' ' + ({{one: 'корт', few: 'корта', many: 'кортов', other: 'корта'}})[new Intl.PluralRules('ru').select(n)];
+  const SURF = {json.dumps(js_obj("SURF"), ensure_ascii=False)}, KIND = {json.dumps(js_obj("KIND"), ensure_ascii=False)};
+  const typeLabel = (sf, k) => [SURF[sf]?.[LI()], KIND[k]?.[LI()]].filter(Boolean).join(' · ');
+  const nCourts = n => n + ' ' + [({{one: 'корт', few: 'корта', many: 'кортов', other: 'корта'}})[new Intl.PluralRules('ru').select(n)], 'ta kort', n === 1 ? 'court' : 'courts'][LI()];
   const popup = (p, types) => {{
     const pills = types.map(([sf, k]) => {{ const n = p.cnt[sf + k];
       return sf === 'x' ? '' : `<span class="tg ${{sf}}">${{typeLabel(sf, k)}}${{n ? ' · ' + nCourts(n) : ''}}</span>`; }}).join('');
     const img = types.map(t => t[2]).find(Boolean) || p.img;
-    return `<div class="court-preview"><b>${{esc(p.n)}}</b>${{pills ? `<div class="court-marker-type">${{pills}}</div>` : ''}}`
-      + (img ? `<img src="${{img}}" alt="${{esc(p.n)}}">` : '') + `<a class="more" href="/courts/${{p.id}}/">Подробнее о корте →</a></div>`;
+    return `<div class="court-preview"><b>${{esc(TX(p.n))}}</b>${{pills ? `<div class="court-marker-type">${{pills}}</div>` : ''}}`
+      + (img ? `<img src="${{img}}" alt="${{esc(TX(p.n))}}">` : '') + `<a class="more" href="/courts/${{p.id}}/">${{TX(['Подробнее о корте →', 'Kort haqida batafsil →', 'More about the court →'])}}</a></div>`;
   }};
   window.initMap = () => {{
     const g = google.maps;
@@ -747,8 +903,8 @@ def landing_page(all_courts):
           marker.setVisible(visible);
           if (!visible) {{ if (cur === marker) info.close(); return; }}
           offset = off; radius = compact ? 5 : 9; color = col; shownTypes = compact ? all : [type]; draw(radius);
-          marker.setTitle(compact ? p.n : `${{p.n}} · ${{typeLabel(type[0], type[1])}}`);
-          marker.setLabel(label ? {{text: p.s, className: 'court-map-label'}} : null);
+          marker.setTitle(compact ? TX(p.n) : `${{TX(p.n)}} · ${{typeLabel(type[0], type[1])}}`);
+          marker.setLabel(label ? {{text: TX(p.s), className: 'court-map-label'}} : null);
         }}}};
       }});
       if (!p.far) bounds.extend({{lat: p.ll[0], lng: p.ll[1]}});
@@ -764,15 +920,16 @@ def landing_page(all_courts):
         }});
       }}}};
     }});
-    const LM = {json.dumps([{"n": l["ru"], "ll": l["ll"], "img": "/" + l["img"], "z": l.get("minZoom", 0)} for l in LANDMARKS], ensure_ascii=False)};
+    const LM = {json.dumps([{"n": [l["ru"], l.get("uz") or l["ru"], l.get("en") or l["ru"]], "ll": l["ll"], "img": "/" + l["img"], "z": l.get("minZoom", 0)} for l in LANDMARKS], ensure_ascii=False)};
     const lb = document.getElementById('lm-photo');
     lb.addEventListener('click', e => {{ if (e.target === lb) lb.close(); }});
     const lms = LM.map(l => {{
       const el = document.createElement('div'); el.className = 'lm';
-      el.innerHTML = `<button type="button" aria-label="${{l.n}}" aria-haspopup="dialog"><img src="${{l.img}}" alt=""></button><span>${{l.n}}</span>`;
+      el.innerHTML = `<button type="button" aria-label="${{TX(l.n)}}" aria-haspopup="dialog"><img src="${{l.img}}" alt=""></button><span>${{TX(l.n)}}</span>`;
+      document.addEventListener('langchange', () => {{ el.querySelector('button').setAttribute('aria-label', TX(l.n)); el.querySelector('span').textContent = TX(l.n); }});
       el.querySelector('button').addEventListener('click', e => {{ e.stopPropagation();
-        lb.querySelector('img').src = l.img.replace('/img/landmarks/', '/img/landmarks/full/'); lb.querySelector('img').alt = l.n;
-        lb.querySelector('figcaption').textContent = l.n; lb.showModal(); }});
+        lb.querySelector('img').src = l.img.replace('/img/landmarks/', '/img/landmarks/full/'); lb.querySelector('img').alt = TX(l.n);
+        lb.querySelector('figcaption').textContent = TX(l.n); lb.showModal(); }});
       const pos = new g.LatLng(...l.ll), ov = new g.OverlayView();
       ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(el);
       ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ el.style.left = pt.x + 'px'; el.style.top = pt.y + 'px'; }} }};
@@ -788,7 +945,7 @@ def landing_page(all_courts):
   let meMark = null, meWatch = null, meLast = null, meTimer = 0;
   const meBtn = document.getElementById('me-btn');
   const meLabel = text => {{ clearTimeout(meTimer); if (text) meBtn.textContent = text;
-    else meBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.6l7.6 2.8L13.4 21z"/></svg>Где я'; }};
+    else meBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3 3 10.6l7.6 2.8L13.4 21z"/></svg>' + TX(['Где я', 'Men qayerda', 'My location']); }};
   const meSay = (text, ms) => {{ meLabel(text); if (text && ms) meTimer = setTimeout(() => meLabel(''), ms); }};
   const placeMe = (lat, lng, pan) => {{
     if (!map) return;
@@ -808,18 +965,19 @@ def landing_page(all_courts):
       () => {{ navigator.geolocation.clearWatch(meWatch); meWatch = null; }}, {{enableHighAccuracy: true, maximumAge: 60000}});
   }};
   const locateMe = pan => {{
-    if (!navigator.geolocation) {{ if (pan) meSay('Браузер не умеет определять место', 4000); return; }}
+    if (!navigator.geolocation) {{ if (pan) meSay(TX(['Браузер не умеет определять место', 'Brauzer joylashuvni aniqlay olmaydi', 'This browser can’t share location']), 4000); return; }}
     if (!pan) return startWatch();
     if (meLast) placeMe(meLast.latitude, meLast.longitude, true);
-    meSay('Ищу вас…');
+    meSay(TX(['Ищу вас…', 'Qidiryapman…', 'Locating…']));
     navigator.geolocation.getCurrentPosition(p => {{ meLast = p.coords; placeMe(p.coords.latitude, p.coords.longitude, true); meSay(''); startWatch(); }},
-      err => meSay(err.code === 1 ? 'Разрешите доступ к местоположению в настройках браузера' : 'Не удалось определить место', 5000),
+      err => meSay(TX(err.code === 1 ? ['Разрешите доступ к местоположению в настройках браузера', 'Brauzer sozlamalarida joylashuvga ruxsat bering', 'Allow location access in your browser settings']
+        : ['Не удалось определить место', 'Joylashuvni aniqlab bo‘lmadi', 'Couldn’t find your location']), 5000),
       {{enableHighAccuracy: false, timeout: 15000, maximumAge: 60000}});
   }};
-  meLabel(''); meBtn.onclick = () => locateMe(true);
+  meLabel(''); meBtn.onclick = () => locateMe(true); document.addEventListener('langchange', () => meLabel(''));
   window.meReady = () => navigator.permissions?.query({{name: 'geolocation'}}).then(r => {{ if (r.state === 'granted') locateMe(false); }}).catch(() => {{}});
   const sc = document.createElement('script');
-  sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async';
+  sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async';
   sc.async = true; document.head.append(sc);
 }})();
 </script>
@@ -831,20 +989,20 @@ def landing_page(all_courts):
 # Адрес Cloudflare Worker (worker/reviews.js), который пересылает отзыв редакции в Telegram.
 # Пока пусто — кнопка открывает черновик сообщения в Telegram, как раньше.
 REVIEW_URL = "https://delicate-cloud-ab08.danya2a01.workers.dev/"
-REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const K='rev:'+f.dataset.coach,day=864e5;
+REVIEW_JS = """(()=>{const f=document.querySelector('.rf-form');if(!f)return;const S=a=>a.map((x,i)=>'<span data-'+['ru','uz','en'][i]+'>'+x+'</span>').join('');const K='rev:'+f.dataset.coach,day=864e5;
 const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createElement('ul');u.className='rev';f.closest('details').before(u)}return u};
-const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p class="meta"></p><p class="rt"></p><p class="note">На модерации: отзыв будет опубликован на сайте, как только будет проверен.</p>';
+const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p class="meta"></p><p class="rt"></p><p class="note">'+S(['На модерации: отзыв будет опубликован на сайте, как только будет проверен.','Moderatsiyada: tekshirilgach, sharh saytda e’lon qilinadi.','Under review: the review will appear on the site once it is checked.'])+'</p>';
 li.children[1].textContent=r.text;const m=li.children[0];if(r.ig){const a=document.createElement('a');a.href='https://www.instagram.com/'+r.ig+'/';a.rel='noopener';a.textContent=r.name;m.append(a)}else m.append(r.name||'');if(r.when)m.append(' · '+r.when);
 if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);m.after(s)}
-if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='Фото к отзыву';g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
+if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='';g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
 const show=r=>list().prepend(mk(r,1));const igh=v=>((String(v||'').trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/)||[])[1]||'');let mine=[];
 const shrink=(file,max,q)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');
 c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',q))};i.onerror=no;i.src=URL.createObjectURL(file)});
 const sb=f.querySelector('button[type=submit]'),chk=()=>{sb.disabled=!(f.name.value.trim()&&f.text.value.trim().length>=10)};f.addEventListener('input',chk);chk();const fi=f.querySelector('input[type=file]'),pv=f.querySelector('.rf-ph');let files=[];
-const hint=f.querySelector('.rf-add span');
-fi.addEventListener('change',()=>{files=[...fi.files].slice(0,3);hint.textContent=fi.files.length>3?'Взяли первые три':'До трёх';pv.replaceChildren(...files.map(x=>{const i=new Image();i.src=URL.createObjectURL(x);i.alt='';return i}));pv.hidden=!files.length});
+const hint=f.querySelector('.rf-add>span'),UP3=['До трёх','Uchtagacha','Up to three'];
+fi.addEventListener('change',()=>{files=[...fi.files].slice(0,3);hint.innerHTML=fi.files.length>3?S(['Взяли первые три','Dastlabki uchtasi olindi','We took the first three']):S(UP3);pv.replaceChildren(...files.map(x=>{const i=new Image();i.src=URL.createObjectURL(x);i.alt='';return i}));pv.hidden=!files.length});
 const rt=f.querySelector('.rate'),st=rt.querySelector('.stars'),rg=rt.querySelector('input'),out=f.querySelector('.rf-val');
-const paint=v=>{st.style.setProperty('--v',v);out.textContent=+v?String(v/2).replace('.',',')+' из 5':''};
+const paint=v=>{st.style.setProperty('--v',v);{const x=String(v/2);out.innerHTML=+v?S([x.replace('.',',')+' из 5',x+' / 5',x+' of 5']):''}};
 const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect().left)/st.offsetWidth*10)));
 rg.addEventListener('input',()=>paint(rg.value));st.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')paint(at(e))});
 st.addEventListener('pointerleave',()=>paint(rg.value));st.addEventListener('click',e=>{rg.value=at(e);paint(rg.value)});
@@ -854,20 +1012,36 @@ all.filter(r=>r.coach===f.dataset.coach&&!have.has(nt(r.t))).forEach(r=>{list().
 mine=JSON.parse(localStorage.getItem(K)||'[]').filter(r=>!have.has(nt(r.text))&&Date.now()-r.at<30*day);
 localStorage.setItem(K,JSON.stringify(mine));mine.forEach(show);heads(have.size||mine.length);mode()});
 const dt=f.closest('details'),sm=dt.querySelector('summary'),D='revd:'+f.dataset.coach,EDIT=15*6e4;let tm;
-const heads=n=>{const h=document.querySelector('.rev-h');if(h&&n){h.textContent='Отзывы';document.querySelector('.rev-ask')?.remove()}};
+const heads=n=>{const h=document.querySelector('.rev-h');if(h&&n){h.innerHTML=S(['Отзывы','Sharhlar','Reviews']);document.querySelector('.rev-ask')?.remove()}};
 const mode=()=>{const me=JSON.parse(localStorage.getItem(D)||'null');clearTimeout(tm);if(!me)return;const left=me.at+EDIT-Date.now();
-if(left<=0||!mine.some(r=>r.id===me.id)){dt.open=false;dt.hidden=true;return}sm.textContent='Отредактировать отзыв';tm=setTimeout(mode,left)};
+if(left<=0||!mine.some(r=>r.id===me.id)){dt.open=false;dt.hidden=true;return}sm.innerHTML=S(['Отредактировать отзыв','Sharhni tahrirlash','Edit your review']);tm=setTimeout(mode,left)};
 dt.addEventListener('toggle',()=>{const me=JSON.parse(localStorage.getItem(D)||'null'),x=me&&mine.find(r=>r.id===me.id);if(!dt.open||!x)return;
-f.name.value=x.name;f.ig.value=x.ig||'';f.when.value=x.when;f.rating.value=x.rating||0;paint(f.rating.value);f.text.value=x.text;chk();hint.textContent=x.ph&&x.ph.length?'Прежние фото останутся, если не выбрать новые':'До трёх'});
+f.name.value=x.name;f.ig.value=x.ig||'';f.when.value=x.when;f.rating.value=x.rating||0;paint(f.rating.value);f.text.value=x.text;chk();hint.innerHTML=x.ph&&x.ph.length?S(['Прежние фото останутся, если не выбрать новые','Yangi surat tanlanmasa, avvalgilari qoladi','The earlier photos stay unless you pick new ones']):S(UP3)});
 f.closest('details').addEventListener('toggle',e=>{if(e.target.open)f.querySelector('input,textarea').focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=f.querySelector('button'),err=f.querySelector('.rf-err');delete d.photos;
 d.coach=f.dataset.coach;d.coachName=f.dataset.name;b.disabled=true;err.hidden=true;const me=JSON.parse(localStorage.getItem(D)||'null');if(me)d.edit=me.id;
 try{d.photos=await Promise.all(files.map(x=>shrink(x,1600,.82)));const th=await Promise.all(files.map(x=>shrink(x,320,.7)));
 const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-if(r.status===409){err.textContent='Отзыв уже проверен редакцией, изменить его нельзя.';localStorage.setItem(D,JSON.stringify({...me,at:0}));mine=mine.filter(q=>q.id!==me.id);localStorage.setItem(K,JSON.stringify(mine));err.hidden=false;chk();return}if(!r.ok)throw 0;const id=(await r.json()).id;
+if(r.status===409){err.innerHTML=S(['Отзыв уже проверен редакцией, изменить его нельзя.','Sharh tahririyat tomonidan tekshirilgan, uni o‘zgartirib bo‘lmaydi.','The editors have already checked this review; it can’t be changed.']);localStorage.setItem(D,JSON.stringify({...me,at:0}));mine=mine.filter(q=>q.id!==me.id);localStorage.setItem(K,JSON.stringify(mine));err.hidden=false;chk();return}if(!r.ok)throw 0;const id=(await r.json()).id;
 const prev=me&&mine.find(q=>q.id===me.id);const x={id,name:d.name.trim(),ig:igh(d.ig),when:d.when.trim(),rating:d.rating||'',text:d.text.trim(),ph:th.length?th:(prev?prev.ph:[]),at:prev?prev.at:Date.now()};
 if(prev){mine=mine.filter(q=>q!==prev);document.querySelector('.rev li.pending')?.remove()}else localStorage.setItem(D,JSON.stringify({id,at:x.at}));mine.push(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch{x.ph=[];localStorage.setItem(K,JSON.stringify(mine))}
-show(x);heads(1);f.reset();paint(0);files=[];hint.textContent='До трёх';pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;mode();list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}chk()})})();"""
+show(x);heads(1);f.reset();paint(0);files=[];hint.innerHTML=S(UP3);pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;mode();list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}chk()})})();"""
+
+
+def court_n(c):
+    """Court name in three languages, escaped."""
+    return Le(c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru"))
+
+
+CLUB_N3 = {"Спорткомплекс «Юнусабад»": ("Спорткомплекс «Юнусабад»", "Yunusobod sport majmuasi", "Yunusabad Sports Complex")}
+
+
+def club_n3(k):
+    return CLUB_N3.get(k["n"], (k["n"],) * 3)
+
+
+def club_n(k):
+    return Le(*club_n3(k))
 
 
 def stars_html(v):
@@ -875,12 +1049,12 @@ def stars_html(v):
     if not v:
         return ""
     s = f"{v / 2:g}".replace(".", ",")
-    return f'<span class="stars sm" style="--v:{v}" role="img" aria-label="Оценка {s} из 5"></span>'
+    return f'<span class="stars sm" style="--v:{v}" role="img" aria-label="Оценка {s} из 5"{attr(aria_label=[f"Оценка {s} из 5", f"Baho: {s} / 5", f"Rating {s} of 5"])}></span>'
 
 
 def rev_photos(ph):
     """До трёх фото к отзыву: img/reviews/<файл>."""
-    return f'<div class="rev-ph">{"".join(f"<a href=\"/{esc(p)}\"><img src=\"/{esc(p)}\" alt=\"Фото к отзыву\" loading=\"lazy\"></a>" for p in ph)}</div>' if ph else ""
+    return f'<div class="rev-ph">{"".join(f"<a href=\"/{esc(p)}\"><img src=\"/{esc(p)}\" alt=\"\" loading=\"lazy\"></a>" for p in ph)}</div>' if ph else ""
 
 
 # Одобренные отзывы: Worker дописывает их в reviews.json по кнопке «Опубликовать» в Telegram.
@@ -888,7 +1062,7 @@ REVIEWS = json.loads((ROOT / "reviews.json").read_text(encoding="utf-8")) if (RO
 
 
 # Фото к отзывам (опубликованным, на модерации и в форме) открываются крупно в том же окне, что и фото ориентиров на картах.
-REV_LB = ('<dialog class="lb" id="rev-photo"><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt="Фото к отзыву"></dialog>'
+REV_LB = ('<dialog class="lb" id="rev-photo"><form method="dialog"><button aria-label="Закрыть"' + attr(aria_label=["Закрыть", "Yopish", "Close"]) + '>×</button></form><img alt=""></dialog>'
           "<script>{const lb=document.getElementById('rev-photo'),im=lb.querySelector('img');"
           "lb.addEventListener('click',e=>{if(e.target===lb||e.target===im)lb.close()});"
           "document.addEventListener('click',e=>{const i=e.target.closest('.rev-ph img');if(!i)return;e.preventDefault();"
@@ -908,31 +1082,36 @@ def reviews_html(t):
     name = t["n"][0]
     revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
     items = "".join(f'<li><p class="meta">{rev_who(r)}</p>{stars_html(r.get("r"))}<p class="rt">{esc(r["t"])}</p>{rev_photos(r.get("ph"))}</li>' for r in revs)
-    body = f'<h2>Отзывы</h2><ul class="rev">{items}</ul>' if items else '<h2 class="rev-h">Занимались у тренера?</h2><p class="rev-ask">Расскажите, как прошло.</p>'
+    body = (f'<h2>{L("Отзывы", "Sharhlar", "Reviews")}</h2><ul class="rev">{items}</ul>' if items else
+            f'<h2 class="rev-h">{L("Занимались у тренера?", "Shu murabbiy bilan shug‘ullanganmisiz?", "Trained with this coach?")}</h2>'
+            f'<p class="rev-ask">{L("Расскажите, как прошло.", "Qanday o‘tganini aytib bering.", "Tell us how it went.")}</p>')
     body += REV_LB
     if not REVIEW_URL:
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
                 '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
-    return (f'{body}<details class="rf"><summary class="btn">Оставить отзыв</summary>'
+    return (f'{body}<details class="rf"><summary class="btn">{L("Оставить отзыв", "Sharh qoldirish", "Leave a review")}</summary>'
             f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
-            '<label>Ваше имя<input name="name" required maxlength="80" autocomplete="name"></label>'
-            '<label>Instagram, по желанию<input name="ig" maxlength="80" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
-            '<label>Когда занимались<input name="when" maxlength="80" placeholder="Например, осенью 2026"></label>'
-            '<div class="rf-rate"><span>Оценка</span><span class="rate"><span class="stars"></span>'
-            '<input type="range" name="rating" min="0" max="10" step="1" value="0" aria-label="Оценка, звёзды от половины до пяти"></span>'
+            f'<label><span>{L("Ваше имя", "Ismingiz", "Your name")}</span><input name="name" required maxlength="80" autocomplete="name"></label>'
+            f'<label><span>{L("Instagram, по желанию", "Instagram, xohishga ko‘ra", "Instagram, optional")}</span><input name="ig" maxlength="80" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
+            f'<label><span>{L("Когда занимались", "Qachon shug‘ullangansiz", "When you trained")}</span><input name="when" maxlength="80" placeholder="Например, осенью 2026"{attr(placeholder=["Например, осенью 2026", "Masalan, 2026-yil kuzida", "For example, autumn 2026"])}></label>'
+            f'<div class="rf-rate"><span>{L("Оценка", "Baho", "Rating")}</span><span class="rate"><span class="stars"></span>'
+            f'<input type="range" name="rating" min="0" max="10" step="1" value="0" aria-label="Оценка, звёзды от половины до пяти"{attr(aria_label=["Оценка, звёзды от половины до пяти", "Baho: yarimtadan beshtagacha yulduz", "Rating, from half a star to five"])}></span>'
             '<span class="rf-val"></span></div>'
-            '<label>Отзыв<textarea name="text" required minlength="10" maxlength="2000" rows="5"></textarea></label>'
-            '<div class="rf-add"><label class="rf-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Добавить фото<input type="file" name="photos" accept="image/*" multiple></label><span>До трёх</span></div><div class="rev-ph rf-ph" hidden></div>'
+            f'<label><span>{L("Отзыв", "Sharh", "Review")}</span><textarea name="text" required minlength="10" maxlength="2000" rows="5"></textarea></label>'
+            '<div class="rf-add"><label class="rf-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>' + L("Добавить фото", "Surat qo‘shish", "Add photos") + '<input type="file" name="photos" accept="image/*" multiple></label><span>' + L("До трёх", "Uchtagacha", "Up to three") + '</span></div><div class="rev-ph rf-ph" hidden></div>'
             '<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
-            '<p><button class="btn" type="submit">Отправить</button></p>'
-            '<p class="note rf-err" hidden>Не получилось отправить. Попробуйте ещё раз чуть позже.</p>'
-            '<p class="note">Отзыв появится на сайте после проверки редакцией.</p></form></details>'
+            f'<p><button class="btn" type="submit">{L("Отправить", "Yuborish", "Send")}</button></p>'
+            f'<p class="note rf-err" hidden>{L("Не получилось отправить. Попробуйте ещё раз чуть позже.", "Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", "Couldn’t send. Please try again a little later.")}</p>'
+            f'<p class="note">{L("Отзыв появится на сайте после проверки редакцией.", "Sharh tahririyat tekshiruvidan keyin saytda paydo bo‘ladi.", "The review will appear on the site after the editors check it.")}</p></form></details>'
             f'<script>{REVIEW_JS}</script>')
 
 
-LANG_RU = {"ru": "русский", "uz": "узбекский", "en": "английский"}
-KIND_RU = {"women": "для женщин", "men": "для мужчин", "kids": "для детей", "adults": "для взрослых", "group": "группы", "private": "индивидуально", "sparring": "спарринг"}
+LANG3 = {"ru": ("русский", "rus tili", "Russian"), "uz": ("узбекский", "o‘zbek tili", "Uzbek"), "en": ("английский", "ingliz tili", "English")}
+KIND3 = {"women": ("для женщин", "ayollar uchun", "for women"), "men": ("для мужчин", "erkaklar uchun", "for men"), "kids": ("для детей", "bolalar uchun", "for kids"),
+         "adults": ("для взрослых", "kattalar uchun", "for adults"), "group": ("группы", "guruhda", "group"), "private": ("индивидуально", "yakka tartibda", "private"),
+         "sparring": ("спарринг", "sparring", "sparring")}
+up1 = lambda x: x[:1].upper() + x[1:]
 
 
 def coach_media_url(path):
@@ -954,7 +1133,7 @@ def trainer_page(t, by_id):
             ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0 if t.get("photo_top") else 0.3)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
-    city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", "Все тренеры")
+    city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", ("Все тренеры", "Barcha murabbiylar", "All coaches"))
     if image:
         styles = (["max-width:412px"] if t.get("small_photo") else []) + (["object-position:center top"] if t.get("photo_top") else [])
         small = ' style="' + ";".join(styles) + '"' if styles else ""
@@ -962,9 +1141,9 @@ def trainer_page(t, by_id):
 
     videos = ""
     if t.get("videos"):
-        cards = "".join(f'<figure><a class="coach-video-open" href="{coach_media_url(v["src"])}" data-poster="{coach_media_url(v["poster"])}" aria-label="Смотреть видео: {esc(v["label"])}"><img src="{coach_media_url(v["poster"])}" alt="" width="140" height="249" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg></a></figure>' for v in t["videos"])
-        videos = ('<section aria-label="Видео занятий"><div class="coach-videos">' + cards + '</div></section>'
-                  '<dialog class="lb coach-player" aria-label="Видео занятия"><div class="coach-video-toolbar"><output class="coach-video-count" aria-live="polite" hidden></output><button type="button" class="coach-video-close" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="coach-video-stage"><button type="button" class="coach-video-nav coach-video-prev" aria-label="Предыдущее видео" hidden>‹</button><button type="button" class="coach-video-nav coach-video-next" aria-label="Следующее видео" hidden>›</button><video controls playsinline preload="none"></video></div></dialog>'
+        cards = "".join(f'<figure><a class="coach-video-open" href="{coach_media_url(v["src"])}" data-poster="{coach_media_url(v["poster"])}" aria-label="Смотреть видео: {esc(v["label"])}"{attr(aria_label=["Смотреть видео: " + v["label"], "Videoni ko‘rish: " + v["label"], "Watch the video: " + v["label"]])}><img src="{coach_media_url(v["poster"])}" alt="" width="140" height="249" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg></a></figure>' for v in t["videos"])
+        videos = ('<section aria-label="Видео занятий"' + attr(aria_label=["Видео занятий", "Mashg‘ulot videolari", "Lesson videos"]) + '><div class="coach-videos">' + cards + '</div></section>'
+                  '<dialog class="lb coach-player" aria-label="Видео занятия"' + attr(aria_label=["Видео занятия", "Mashg‘ulot videosi", "Lesson video"]) + '><div class="coach-video-toolbar"><output class="coach-video-count" aria-live="polite" hidden></output><button type="button" class="coach-video-close" aria-label="Закрыть видео"' + attr(aria_label=["Закрыть видео", "Videoni yopish", "Close the video"]) + ' autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="coach-video-stage"><button type="button" class="coach-video-nav coach-video-prev" aria-label="Предыдущее видео"' + attr(aria_label=["Предыдущее видео", "Oldingi video", "Previous video"]) + ' hidden>‹</button><button type="button" class="coach-video-nav coach-video-next" aria-label="Следующее видео"' + attr(aria_label=["Следующее видео", "Keyingi video", "Next video"]) + ' hidden>›</button><video controls playsinline preload="none"></video></div></dialog>'
                   '''<script>(()=>{const box=document.querySelector('.coach-videos'),d=document.querySelector('.coach-player'),v=d.querySelector('video'),links=[...box.querySelectorAll('.coach-video-open')],prev=d.querySelector('.coach-video-prev'),next=d.querySelector('.coach-video-next'),count=d.querySelector('.coach-video-count');let index=0;
 const show=i=>{index=(i+links.length)%links.length;const a=links[index];v.pause();v.poster=a.dataset.poster;v.src=a.href;v.setAttribute('aria-label',a.getAttribute('aria-label'));count.textContent=`${index+1} / ${links.length}`;prev.hidden=next.hidden=true;count.hidden=links.length<2;if(!d.open){v.muted=false;v.volume=1;d.showModal()}v.load();v.play().catch(()=>{})};
 box.addEventListener('click',e=>{const a=e.target.closest('.coach-video-open');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();show(links.indexOf(a))});
@@ -973,34 +1152,38 @@ d.addEventListener('keydown',e=>{if(!d.open||links.length<2||e.altKey||e.metaKey
 d.querySelector('.coach-video-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})();</script>''')
 
-    title = f"{name} — тренер по теннису в {city} · Tennis Daily"
+    n3 = [t["n"][i] if len(t["n"]) > i and t["n"][i] else name for i in range(3)]
+    title = (f"{name} — тренер по теннису в {city} · Tennis Daily",) + (
+        (f"{n3[1]} — Toshkentdagi tennis murabbiyi · Tennis Daily", f"{n3[2]}, tennis coach in Tashkent · Tennis Daily") if not t.get("city") else (f"{name} — тренер по теннису в {city} · Tennis Daily",) * 2)
     rows = []
     club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
     # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
     courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
     if courts:
-        rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+        rows.append((R["courts"], " · ".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
     if club:
-        rows.append(("Клуб", f'<a href="/clubs/{club["id"]}/">{esc(club["n"])}</a>'))
+        rows.append((R["club"], f'<a href="/clubs/{club["id"]}/">{club_n(club)}</a>'))
     if t.get("lang"):
-        rows.append(("Языки" if len(t["lang"]) > 1 else "Язык", ", ".join(LANG_RU[x] for x in t["lang"]).capitalize()))
+        many = len(t["lang"]) > 1
+        rows.append((("Языки", "Tillar", "Languages") if many else ("Язык", "Til", "Language"),
+                     Lt([up1(", ".join(LANG3[x][i] for x in t["lang"])) for i in range(3)])))
     who = t.get("for", [])
     if "women" in who and "men" in who:  # both: «для взрослых», not two separate words
         who = [x for x in who if x not in ("women", "men")] + ["adults"]
-    kinds = [KIND_RU[x] for x in who + t.get("fmt", [])]
+    kinds = [KIND3[x] for x in who + t.get("fmt", [])]
     if kinds:
-        rows.append(("Занятия", ", ".join(kinds).capitalize()))
+        rows.append((R["lessons"], Lt([up1(", ".join(k[i] for k in kinds)) for i in range(3)])))
     if t.get("free"):
-        rows.append(("Свободное время", esc(t["free"])))
+        rows.append((R["free"], Lt(t["free"]) if isinstance(t["free"], list) else esc(t["free"])))
     tels = t.get("tel") or []
     if tels:
-        rows.append(("Телефон", " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
+        rows.append((R["tel"], " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
     links = [(u, ("Telegram " if k == "tg" else "") + n) for u, k, n in t.get("links", [])]
     if links:
-        rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
+        rows.append((R["contact"], " · ".join(link_html(u, n) for u, n in links)))
     if t.get("src"):
-        rows.append(("Источник", esc(t["src"])))
-    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+        rows.append((R["src"], Lt(t["src"]) if isinstance(t["src"], list) else esc(t["src"])))
+    dl = rows_dl(rows)
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
@@ -1010,14 +1193,14 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
-<h1>{esc(name)}</h1>
+<h1>{Le(*n3)}</h1>
 {portrait}
 <dl>{dl}</dl>
-<p class="lead">{rich(t["d"][0])}</p>
+<p class="lead">{L(*[rich(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]) for i in range(3)])}</p>
 {videos}
 {reviews_html(t)}
-<p><a href="{back}">{back_t}</a></p>
-<p class="note">Данные о тренерах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p><a href="{back}">{Lt(back_t) if isinstance(back_t, tuple) else back_t}</a></p>
+<p class="note">{note_edit("тренерах", "Murabbiylar", "coach")}</p>
 {FOOT}
 </main>
 </body>
@@ -1027,23 +1210,26 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 
 # Каталоги показывают только главное — первую фразу описания; детали на странице тренера или клуба.
 # Где первая фраза слабая, задаём свою; пустая строка — описания в каталоге нет.
-CATALOG_SHORT = {
-    "timur-salikhov": "КМС, 8 лет тренерского опыта. Дети и взрослые любого уровня.",
-    "zaynab-djalilova": "Дети и взрослые: индивидуально и в группах.",
-    "djanibek-orazaliev": "Чемпион Узбекистана, готовит юниоров к профессиональной карьере.",
-    "alexander-beglaryan": "Дети и взрослые: с нуля до подготовки к соревнованиям.",
-    "abbos-sadykov": "Призёр республиканских и международных юниорских турниров, работает с игроками любого уровня.",
-    "sardor-madrakhimov": "Учит с нуля до уверенной игры, больше 7 лет опыта.",
-    "crown": "Тренирует Олег Ким, занятия на нескольких площадках города.",
-    "kamila-erkhodzhaeva": "Сертифицированный тренер, в теннисе с 7 лет.",
-    "smart-tennis": "Школа для юниоров и взрослых любителей, первое занятие бесплатно.",
-    "saida-urinbaeva": "Тренирует детей с 5 лет и женщин. Стаж 14 лет, высшая тренерская категория.",
+CATALOG_SHORT = {  # (ru, uz, en)
+    "timur-salikhov": ("КМС, 8 лет тренерского опыта. Дети и взрослые любого уровня.", "Sport ustaligiga nomzod, 8 yillik murabbiylik tajribasi. Har qanday darajadagi bolalar va kattalar.", "Candidate Master of Sport, 8 years of coaching. Kids and adults of any level."),
+    "zaynab-djalilova": ("Дети и взрослые: индивидуально и в группах.", "Bolalar va kattalar: yakka tartibda va guruhda.", "Kids and adults, private and group lessons."),
+    "djanibek-orazaliev": ("Чемпион Узбекистана, готовит юниоров к профессиональной карьере.", "O‘zbekiston chempioni, yoshlarni professional faoliyatga tayyorlaydi.", "Champion of Uzbekistan, prepares juniors for a professional career."),
+    "alexander-beglaryan": ("Дети и взрослые: с нуля до подготовки к соревнованиям.", "Bolalar va kattalar: noldan musobaqalarga tayyorgarlikkacha.", "Kids and adults, from scratch to competition prep."),
+    "abbos-sadykov": ("Призёр республиканских и международных юниорских турниров, работает с игроками любого уровня.", "Respublika va xalqaro yoshlar turnirlari sovrindori, har qanday darajadagi o‘yinchilar bilan ishlaydi.", "Medallist at national and international junior events, works with players of any level."),
+    "sardor-madrakhimov": ("Учит с нуля до уверенной игры, больше 7 лет опыта.", "Noldan ishonchli o‘yingacha o‘rgatadi, 7 yildan ortiq tajriba.", "Teaches from scratch to confident play, over 7 years of experience."),
+    "crown": ("Тренирует Олег Ким, занятия на нескольких площадках города.", "Murabbiy — Oleg Kim, mashg‘ulotlar shaharning bir nechta maydonida.", "Coached by Oleg Kim, lessons at several venues in the city."),
+    "kamila-erkhodzhaeva": ("Сертифицированный тренер, в теннисе с 7 лет.", "Sertifikatlangan murabbiy, 7 yoshidan tennisda.", "Certified coach, playing tennis since the age of 7."),
+    "smart-tennis": ("Школа для юниоров и взрослых любителей, первое занятие бесплатно.", "Yoshlar va havaskor kattalar uchun maktab, birinchi mashg‘ulot bepul.", "School for juniors and adult amateurs, the first lesson is free."),
+    "saida-urinbaeva": ("Тренирует детей с 5 лет и женщин. Стаж 14 лет, высшая тренерская категория.", "5 yoshdan bolalar va ayollarni o‘qitadi. 14 yillik tajriba, oliy toifali murabbiy.", "Coaches kids from 5 and women. 14 years of experience, top coaching grade."),
 }
 
 
 def catalog_text(i, d):
-    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«])", plain(d))[0]
-    return f"<p>{esc(t)}</p>" if t else ""
+    """d: (ru, uz, en) descriptions; the catalog shows the first sentence of each."""
+    d = list(d) + [d[0]] * (3 - len(d))
+    first = lambda x: re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«‘O‘G‘])", plain(x))[0]
+    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else [first(x or d[0]) for x in d]
+    return f"<p>{Le(*t)}</p>" if t and t[0] else ""
 
 
 def coach_thumb(t):
@@ -1051,22 +1237,22 @@ def coach_thumb(t):
         return ""
     if not t.get("photo_zoom"):
         style = ' style="object-position:center top"' if t.get("photo_top") else ""
-        return f'<img class="ph" src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy"{style}>'
+        return f'<img class="ph" src="/{esc(t["photo"])}" alt="" loading="lazy"{style}>'
     position = "top" if t.get("photo_top") else "50%"
     zoom = float(t.get("photo_zoom", 1))
-    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}" alt="{esc(t["n"][0])}" loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
+    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}" alt="" loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
 
 
 def trainers_landing(trainers, by_id):
     url = f"{SITE}trainers/"
-    title = "Тренеры по теннису в Ташкенте · Tennis Daily"
+    title = ("Тренеры по теннису в Ташкенте · Tennis Daily", "Toshkentdagi tennis murabbiylari · Tennis Daily", "Tennis coaches in Tashkent · Tennis Daily")
     desc = "Тренеры по теннису в Ташкенте: на каких кортах занимаются и как записаться."
     items = []
     for t in trainers:
-        courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in t.get("courts", []) if i in by_id)
+        courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in t.get("courts", []) if i in by_id)
         portrait = coach_thumb(t)
         items.append(f'<li><a class="card" href="/trainers/{t["id"]}/">{portrait}'
-                     f'<h3>{esc(t["n"][0])}</h3></a>{catalog_text(t["id"], t["d"][0])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
+                     f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
                               for i, t in enumerate(trainers)]}
@@ -1078,11 +1264,11 @@ def trainers_landing(trainers, by_id):
 <body>
 <main>
 {TOP.replace("{NAV}", NAV_T)}
-<h1>{esc("Тренеры в Ташкенте")}</h1>
-<p class="lead">На каких кортах занимаются и как записаться.</p>
+<h1>{L("Тренеры в Ташкенте", "Toshkentdagi murabbiylar", "Coaches in Tashkent")}</h1>
+<p class="lead">{L("На каких кортах занимаются и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they teach and how to sign up.")}</p>
 <ul class="grid">{"".join(items)}</ul>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
-<p class="note">Вы тренер? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим вас.</p>
+<p class="note">{L("Вы тренер? Напишите ", "Murabbiymisiz? Yozing: ", "Are you a coach? Write to ")}{TG_DM}{L(" — добавим вас.", " — sizni qo‘shamiz.", " and we’ll add you.")}</p>
 {FOOT}
 </main>
 </body>
@@ -1092,11 +1278,11 @@ def trainers_landing(trainers, by_id):
 
 NAV_T = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/trainers/">', '<a aria-current="page" href="/trainers/">')
 NAV_C = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/clubs/">', '<a aria-current="page" href="/clubs/">')
-CLUB_LINK = {"tg": "Telegram", "bot": "Бот", "playsport": "Бронь на PlaySport"}
+CLUB_LINK = {"tg": ("Telegram",) * 3, "bot": ("Бот", "Bot", "Bot"), "playsport": ("Бронь на PlaySport", "PlaySport orqali bron", "Book on PlaySport")}
 
 
 def club_logo(k, cls="club-logo"):
-    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}" alt="{esc(k["n"])}" loading="lazy"></div>'
+    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}" alt="" loading="lazy"></div>'
 
 
 def club_page(k, by_id):
@@ -1114,21 +1300,23 @@ def club_page(k, by_id):
         canvas.save(folder / "preview.jpg", quality=82)
         image = f"{SITE}clubs/{kid}/preview.jpg"
     url = f"{SITE}clubs/{kid}/"
-    title = f"{name} — теннисный клуб в Ташкенте · Tennis Daily"
+    n3 = club_n3(k)
+    title = (f"{name} — теннисный клуб в Ташкенте · Tennis Daily", f"{n3[1]} — Toshkentdagi tennis klubi · Tennis Daily", f"{n3[2]}, tennis club in Tashkent · Tennis Daily")
     rows = []
     courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
     if courts:
-        rows.append(("Корты", " · ".join(f'<a href="/courts/{c["id"]}/">{esc(c.get("ru"))}</a>' for c in courts)))
+        rows.append((R["courts"], " · ".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
     tr = club_coaches(k)
     if k.get("tel"):
-        rows.append(("Телефон", f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
-    links = [(u, n if kind == "ig" else " ".join(x for x in (CLUB_LINK.get(kind, ""), n) if x)) for u, kind, n in k.get("links", [])]
+        rows.append((R["tel"], f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
+    links = [(u, n if kind == "ig" or kind not in CLUB_LINK else tuple(" ".join(x for x in (lab, n) if x) for lab in CLUB_LINK[kind]))
+             for u, kind, n in k.get("links", [])]
     if links:
-        rows.append(("Связь", " · ".join(link_html(u, n) for u, n in links)))
+        rows.append((R["contact"], " · ".join(link_html(u, n) for u, n in links)))
     places = club_places(k, courts)
     if places:
-        rows.append(("Как добраться", "<br>".join((f"{esc(n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
-    dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
+        rows.append((R["route"], "<br>".join((f"{Le(*n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
+    dl = rows_dl(rows)
     ld = {"@context": "https://schema.org", "@type": "SportsClub", "name": name, "description": desc, "url": url,
           "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
           "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"},
@@ -1140,14 +1328,14 @@ def club_page(k, by_id):
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_C)}
-<h1>{esc(name)}</h1>
+<h1>{club_n(k)}</h1>
 {club_logo(k)}
 <dl>{dl}</dl>
-<p class="lead">{esc(desc)}</p>
+<p class="lead">{Le(*k["d"])}</p>
 {club_map(k, courts) if on_map else ""}
 {club_trainers(tr)}
-<p><a href="/clubs/">Все клубы</a></p>
-<p class="note">Данные о клубах собирает редакция Tennis Daily; если что-то изменилось, напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p><a href="/clubs/">{L("Все клубы", "Barcha klublar", "All clubs")}</a></p>
+<p class="note">{note_edit("клубах", "Klublar", "club")}</p>
 {FOOT}
 </main>
 </body>
@@ -1156,15 +1344,17 @@ def club_page(k, by_id):
 
 
 def route_links(ll, bot):
-    """«Как добраться»: route in Yandex Maps and the location sent by the Telegram bot (same as on court pages)."""
-    return (f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">Яндекс Карты</a>'
-            f' · <a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_ru" rel="noopener">Локация в Telegram</a>')
+    """«Как добраться»: route in Yandex Maps and the location sent by the Telegram bot in the reader's language (as on the main page)."""
+    bots = [f'<a href="https://t.me/tennisdaily_uz_bot?start=court_{bot}_{lg}" rel="noopener">{t}</a>'
+            for lg, t in zip(("ru", "uz", "en"), ("Локация в Telegram", "Telegramda joylashuv", "Location in Telegram"))]
+    return (f'<a href="https://yandex.uz/maps/?rtext=~{ll[0]},{ll[1]}&rtt=auto" rel="noopener">{L("Яндекс Карты", "Yandex Xarita", "Yandex Maps")}</a>'
+            f' · {L(*bots)}')
 
 
 def club_places(k, courts):
     """Places of a club on the map: its courts and its own points (pts); the bot knows points as club-<id>-<n> from courts.json."""
-    return ([(c.get("ru"), c["ll"], c["id"]) for c in courts if len(c.get("ll") or []) == 2]
-            + [(p["n"][0], p["ll"], f'club-{k["id"]}-{i + 1}') for i, p in enumerate(k.get("pts", []))])
+    return ([((c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")), c["ll"], c["id"]) for c in courts if len(c.get("ll") or []) == 2]
+            + [(tuple((list(p["n"]) + [p["n"][0]] * 3)[:3]), p["ll"], f'club-{k["id"]}-{i + 1}') for i, p in enumerate(k.get("pts", []))])
 
 
 def club_coaches(k):
@@ -1179,24 +1369,25 @@ def club_trainers(tr):
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
         + coach_thumb(t)
-        + f'<h3>{esc(t["n"][0])}</h3></a><p>{esc(plain(t["d"][0]))}</p></li>' for t in tr)
-    return f'<h2 class="club-coaches">Тренеры</h2>\n<ul class="grid">{items}</ul>'
+        + f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in tr)
+    return f'<h2 class="club-coaches">{L("Тренеры", "Murabbiylar", "Coaches")}</h2>\n<ul class="grid">{items}</ul>'
 
 
 def club_map(k, courts):
     """Map of the club's courts on its own page: club-logo pins, each opens the court page."""
-    pts = [{"id": c["id"], "n": c.get("ru"), "ll": c["ll"]} for c in courts if len(c.get("ll") or []) == 2]
-    pts += [{"id": "", "n": p["n"][0], "ll": p["ll"]} for p in k.get("pts", [])]
-    return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"></div>
+    pts = [{"id": c["id"], "n": [c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")], "ll": c["ll"]} for c in courts if len(c.get("ll") or []) == 2]
+    pts += [{"id": "", "n": list(p["n"]), "ll": p["ll"]} for p in k.get("pts", [])]
+    return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"{attr(aria_label=["Корты клуба на карте", "Klub kortlari xaritada", "The club’s courts on the map"])}></div>
 <style>.club-map{{height:360px;margin:24px 0}}.club-pin{{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:{k["bg"]};transition:transform .15s}}.club-pin:hover,.club-pin:focus-visible{{transform:scale(1.15)}}.club-pin img{{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}}</style>
 <script>
+{JS_LANG}
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: P[0].ll[0], lng: P[0].ll[1]}}, zoom: 14, gestureHandling: 'cooperative',
     disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
   {SAT_JS}
   P.forEach(p => {{
-    const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; a.title = p.n; a.setAttribute('aria-label', p.n);
+    const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
     a.innerHTML = '<img src="/{k["logo"]}" alt="">';
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
@@ -1206,18 +1397,18 @@ window.initMap = () => {{
   if (P.length > 1) {{ const b = new g.LatLngBounds(); P.forEach(p => b.extend({{lat: p.ll[0], lng: p.ll[1]}})); map.fitBounds(b, 48); }}
 }};
 const sc = document.createElement('script');
-sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>"""
 
 
 def clubs_landing(by_id):
     url = f"{SITE}clubs/"
-    title = "Теннисные клубы Ташкента · Tennis Daily"
+    title = ("Теннисные клубы Ташкента · Tennis Daily", "Toshkent tennis klublari · Tennis Daily", "Tennis clubs in Tashkent · Tennis Daily")
     desc = "Теннисные клубы и школы Ташкента: на каких кортах тренируют и как записаться."
     items = []
     for k in CLUBS:
-        courts = ", ".join(f'<a href="/courts/{i}/">{esc(by_id[i].get("ru"))}</a>' for i in k.get("courts", []) if i in by_id)
-        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{esc(k["n"])}</h3></a>{catalog_text(k["id"], k["d"][0])}'
+        courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in k.get("courts", []) if i in by_id)
+        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{club_n(k)}</h3></a>{catalog_text(k["id"], k["d"])}'
                      + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
@@ -1230,10 +1421,10 @@ def clubs_landing(by_id):
 <body>
 <main>
 {TOP.replace("{NAV}", NAV_C)}
-<h1>Клубы Ташкента</h1>
-<p class="lead">На каких кортах тренируют и как записаться.</p>
+<h1>{L("Клубы Ташкента", "Toshkent klublari", "Clubs of Tashkent")}</h1>
+<p class="lead">{L("На каких кортах тренируют и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they train and how to sign up.")}</p>
 <ul class="grid">{"".join(items)}</ul>
-<p class="note">Ваш клуб? Напишите <a href="https://t.me/dandesdet">@dandesdet</a> — добавим.</p>
+<p class="note">{L("Ваш клуб? Напишите ", "Klubingizmi? Yozing: ", "Your club? Write to ")}{TG_DM}{L(" — добавим.", " — qo‘shamiz.", " and we’ll add it.")}</p>
 {FOOT}
 </main>
 </body>
@@ -1247,8 +1438,9 @@ def js_array(name):
 
 CLUBS = js_array("CLUBS")
 # RU labels of court amenities, taken from AMENITY in index.html.
-AMENITY_RU = {k: v[0] for k, v in json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[html.index("const AMENITY = ") + len("const AMENITY = "):html.index("};", html.index("const AMENITY = ")) + 1] + "))"],
+AMENITY3 = {k: tuple(v) for k, v in json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[html.index("const AMENITY = ") + len("const AMENITY = "):html.index("};", html.index("const AMENITY = ")) + 1] + "))"],
                                                              capture_output=True, text=True, check=True).stdout).items()}
+AMENITY_RU = {k: v[0] for k, v in AMENITY3.items()}
 _cs = html.index("const COACHES = [")
 TRAINERS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[_cs + len("const COACHES = "):html.index("\n];", _cs) + 2] + "))"],
                                      capture_output=True, text=True, check=True).stdout)
@@ -1282,18 +1474,25 @@ def site_posts():
 def sitemap_page(by_id):
     """HTML site map /sitemap/: every page of the site on one page, for people and search engines."""
     url = f"{SITE}sitemap/"
-    title = "Карта сайта · Tennis Daily"
+    title = ("Карта сайта · Tennis Daily", "Sayt xaritasi · Tennis Daily", "Site map · Tennis Daily")
     desc = "Все страницы Tennis Daily: разделы, теннисные корты, клубы, тренеры и публикации."
-    link = lambda href, text: f'<li><a href="{href}">{esc(text)}</a></li>'
+    link = lambda href, text: f'<li><a href="{href}">{Le(*text) if isinstance(text, (tuple, list)) else esc(text)}</a></li>'
     groups = [
-        ("Разделы", [("/", "Главная"), ("/?archive", "Архив публикаций"), ("/stringing/", "Где натянуть струны"), ("/courts/cemetery/", "Кладбище кортов")]),
-        ("Корты", [("/courts/", "Все корты Ташкента")] + [(f"/courts/{c['id']}/", c.get("ru") or c["id"]) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
-        ("Клубы", [("/clubs/", "Все клубы")] + [(f"/clubs/{k['id']}/", k["n"]) for k in CLUBS]),
-        ("Турниры", T_SM),
-        ("Тренеры", [("/trainers/", "Все тренеры")] + [(f"/trainers/{t['id']}/", t["n"][0]) for t in TRAINERS] + [("/trainers/fergana/", "Тренеры в Фергане")] * bool(FERGANA) + [(f"/trainers/{t['id']}/", t["n"]) for t in FERGANA]),
+        (("Разделы", "Bo‘limlar", "Sections"), [("/", ("Главная", "Bosh sahifa", "Home")), ("/?archive", ("Архив публикаций", "Nashrlar arxivi", "Post archive")),
+                                                 ("/stringing/", ("Где натянуть струны", "Qayerda tor tortish mumkin", "Where to restring a racket")),
+                                                 ("/courts/cemetery/", ("Кладбище кортов", "Kortlar qabristoni", "Court graveyard"))]),
+        (R["courts"], [("/courts/", ("Все корты Ташкента", "Toshkentning barcha kortlari", "All courts in Tashkent"))]
+         + [(f"/courts/{c['id']}/", (c.get("ru") or c["id"], c.get("uz") or c.get("ru") or c["id"], c.get("en") or c.get("ru") or c["id"])) for c in sorted(by_id.values(), key=lambda c: c.get("ru", ""))]),
+        (R["clubs"], [("/clubs/", ("Все клубы", "Barcha klublar", "All clubs"))] + [(f"/clubs/{k['id']}/", club_n3(k)) for k in CLUBS]),
+        (("Турниры", "Turnirlar", "Tournaments"), T_SM),
+        (("Тренеры", "Murabbiylar", "Coaches"), [("/trainers/", ("Все тренеры", "Barcha murabbiylar", "All coaches"))] + [(f"/trainers/{t['id']}/", t["n"]) for t in TRAINERS]
+         + [("/trainers/fergana/", "Тренеры в Фергане")] * bool(FERGANA) + [(f"/trainers/{t['id']}/", t["n"]) for t in FERGANA]),
     ]
-    blocks = "".join(f'<section class="sm"><h2>{h}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
-    posts = "".join(f'<li><a href="/post/{pid}/">{esc(t)}</a> <span class="meta">{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}</span></li>'
+    blocks = "".join(f'<section class="sm"><h2>{Lt(h)}</h2><ul>{"".join(link(u, t) for u, t in items)}</ul></section>' for h, items in groups)
+    t3_ = {a[0]: a[2] for a in articles()}
+    date3 = lambda d: L(f"{int(d[8:])} {MONTHS_RU[int(d[5:7]) - 1]} {d[:4]}", f"{d[:4]}-yil {int(d[8:])}-{tournament_pages.MON_UZ[int(d[5:7]) - 1]}",
+                        f"{int(d[8:])} {tournament_pages.MON_EN[int(d[5:7]) - 1]} {d[:4]}")
+    posts = "".join(f'<li><a href="/post/{pid}/">{Le(*(t3_.get(pid) or [t] * 3))}</a> <span class="meta">{date3(d)}</span></li>'
                     for d, pid, t in site_posts())
     folder = ROOT / "sitemap"
     folder.mkdir(exist_ok=True)
@@ -1302,9 +1501,9 @@ def sitemap_page(by_id):
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"'))}
-<h1>Карта сайта</h1>
+<h1>{L("Карта сайта", "Sayt xaritasi", "Site map")}</h1>
 {blocks}
-<section class="sm"><h2>Публикации</h2><ul class="sm-posts">{posts}</ul></section>
+<section class="sm"><h2>{L("Публикации", "Nashrlar", "Posts")}</h2><ul class="sm-posts">{posts}</ul></section>
 {FOOT}
 </main>
 </body>
@@ -1393,23 +1592,116 @@ CEMETERY = [
 ]
 
 
+TR3 = {
+    # cemetery
+    "Снесены в Ташкенте": ("Toshkentda buzilganlar", "Demolished in Tashkent"),
+    "Снесены в регионах": ("Viloyatlarda buzilganlar", "Demolished in the regions"),
+    "Не работают": ("Ishlamaydi", "Not in use"),
+    "Корты у хокимията Учтепинского района": ("Uchtepa tumani hokimligi yonidagi kortlar", "Courts by the Uchtepa district administration"),
+    "Снесены в 2014 году · 3 корта": ("2014-yilda buzilgan · 3 ta kort", "Demolished in 2014 · 3 courts"),
+    "Улица Фозилтепа, 21.": ("Foziltepa ko‘chasi, 21.", "21 Foziltepa Street."),
+    "Три грунтовых корта снесли весной 2014 года под медицинский центр. Сейчас на их месте беседки с фонтанами.":
+        ("Uchta grunt kort 2014-yil bahorida tibbiyot markazi uchun buzildi. Hozir ularning o‘rnida favvorali shiyponlar.",
+         "Three clay courts were demolished in spring 2014 to make way for a medical centre. Gazebos with fountains stand there now."),
+    "Апрель 2013 · Google Earth": ("2013-yil aprel · Google Earth", "April 2013 · Google Earth"),
+    "Сентябрь 2025 · Esri": ("2025-yil sentyabr · Esri", "September 2025 · Esri"),
+    "Авиасозлар (стадион Лисунова)": ("Aviasozlar (Lisunov stadioni)", "Aviasozlar (Lisunov Stadium)"),
+    "Снесён в 2024 году · 7 кортов": ("2024-yilda buzilgan · 7 ta kort", "Demolished in 2024 · 7 courts"),
+    "Яшнабадский район, напротив Дворца авиастроителей.": ("Yashnobod tumani, Aviasozlar saroyi qarshisida.", "Yashnabad district, opposite the Aircraft Builders’ Palace."),
+    "Пять открытых и два крытых корта. В мае 2023 года комплекс продали почти за 31 млрд сумов. В сентябре против сноса выступили Федерация тенниса, теннисистка Ирода Туляганова и жители района, но в январе 2024 года площадку обнесли забором под снос.":
+        ("Beshta ochiq va ikkita yopiq kort. 2023-yil mayida majmua qariyb 31 mlrd so‘mga sotildi. Sentyabrda Tennis federatsiyasi, tennischi Iroda To‘lyaganova va tuman aholisi buzishga qarshi chiqdi, ammo 2024-yil yanvarida maydon buzish uchun to‘siq bilan o‘raldi.",
+         "Five outdoor and two indoor courts. In May 2023 the complex was sold for almost 31 billion sum. In September the Tennis Federation, player Iroda Tulyaganova and local residents spoke out against the demolition, but in January 2024 the site was fenced off for demolition."),
+    "Gazeta.uz, 15 сентября 2023": ("Gazeta.uz, 2023-yil 15-sentyabr", "Gazeta.uz, 15 September 2023"),
+    "Tennis addicts, 2 января 2024": ("Tennis addicts, 2024-yil 2-yanvar", "Tennis addicts, 2 January 2024"),
+    "До сноса · из статьи Gazeta.uz": ("Buzilishdan oldin · Gazeta.uz maqolasidan", "Before the demolition · from the Gazeta.uz article"),
+    "Сентябрь 2025: стройка на месте кортов · Esri": ("2025-yil sentyabr: kortlar o‘rnida qurilish · Esri", "September 2025: construction where the courts were · Esri"),
+    "Матонат (Буревестник)": ("Matonat (Burevestnik)", "Matonat (Burevestnik)"),
+    "Снесены в 2026 году · 4 корта": ("2026-yilda buzilgan · 4 ta kort", "Demolished in 2026 · 4 courts"),
+    "Юнусабад, массив Киёт, 88.": ("Yunusobod, Qiyot mavzesi, 88.", "Yunusabad, Kiyot neighbourhood, 88."),
+    "Корты с первого по четвёртый снесли под реконструкцию. Остались четыре грунта на улице и два корта в зале.":
+        ("Birinchidan to‘rtinchigacha kortlar rekonstruksiya uchun buzildi. To‘rtta ochiq grunt va zaldagi ikkita kort qoldi.",
+         "Courts one to four were demolished for reconstruction. Four outdoor clay courts and two indoor courts remain."),
+    "Корты 1–4 отмечены крестами · Google Maps": ("1–4-kortlar xoch bilan belgilangan · Google Maps", "Courts 1–4 marked with crosses · Google Maps"),
+    "Tashkent Masters League, 3 февраля 2026": ("Tashkent Masters League, 2026-yil 3-fevral", "Tashkent Masters League, 3 February 2026"),
+    "JAR (Жар)": ("JAR (Jar)", "JAR (Zhar)"),
+    "Снесён в 2026 году · 1 корт": ("2026-yilda buzilgan · 1 ta kort", "Demolished in 2026 · 1 court"),
+    "Проспект Беруни, 3, рядом с Чорсу.": ("Beruniy shoh ko‘chasi, 3, Chorsu yonida.", "3 Beruni Avenue, near Chorsu."),
+    "Снесли летний корт на улице, остался крытый зал.": ("Ochiq yozgi kort buzildi, yopiq zal qoldi.", "The outdoor summer court was demolished; the indoor hall remains."),
+    "Джизак": ("Jizzax", "Jizzakh"),
+    "Снесены до 2023 года · 2 стадиона": ("2023-yilgacha buzilgan · 2 ta stadion", "Demolished before 2023 · 2 stadiums"),
+    "обращение Федерации тенниса, сентябрь 2023": ("Tennis federatsiyasining murojaati, 2023-yil sentyabr", "Tennis Federation appeal, September 2023"),
+    "Термез": ("Termiz", "Termez"),
+    "Снесён до 2023 года · 1 стадион": ("2023-yilgacha buzilgan · 1 ta stadion", "Demolished before 2023 · 1 stadium"),
+    "Стадион международного уровня: на нём проходили международные турниры.": ("Xalqaro darajadagi stadion: unda xalqaro turnirlar o‘tkazilgan.", "An international-standard stadium that hosted international tournaments."),
+    "Стадион им. Красницкого (Водник)": ("Krasnitskiy nomidagi stadion (Vodnik)", "Krasnitsky Stadium (Vodnik)"),
+    "Бектемир.": ("Bektemir.", "Bektemir."),
+    "Снимок со спутника · Google": ("Sun’iy yo‘ldosh surati · Google", "Satellite image · Google"),
+    # stringing
+    "Di Sport, сервисный центр": ("Di Sport, servis markazi", "Di Sport service centre"),
+    "Натяжка на станке, можно со своими струнами. Здесь же меняют намотку, ручку и защитную ленту на ободе.":
+        ("Dastgohda tor tortish, o‘z toringiz bilan ham bo‘ladi. Shu yerda o‘ram, dasta va gardishdagi himoya lentasini ham almashtirishadi.",
+         "Machine stringing, your own strings are fine. They also replace grips, handles and frame protection tape."),
+    "65 000 сум за натяжку теннисной ракетки": ("tennis raketkasiga tor tortish 65 000 so‘m", "65,000 sum to string a tennis racket"),
+    "по сайту di-sport.uz на 3 декабря 2026": ("di-sport.uz sayti bo‘yicha, 2026-yil 3-dekabr holatiga", "per di-sport.uz as of 3 December 2026"),
+    "Проспект Амира Темура, 60, рядом с метро «Абдулла Кадыри»": ("Amir Temur shoh ko‘chasi, 60, «Abdulla Qodiriy» metrosi yonida", "60 Amir Temur Avenue, near Abdulla Kadyri metro"),
+    "10:00–22:00 ежедневно": ("10:00–22:00 har kuni", "10:00–22:00 daily"),
+    "Запись в Telegram · @DIservise_bot": ("Telegramda yozilish · @DIservise_bot", "Book on Telegram · @DIservise_bot"),
+    "Онлайн-запись на сайте": ("Saytda onlayn yozilish", "Book online"),
+    "Шоурум товаров для тенниса и падела со своим станком для натяжки. Струны можно выбрать на месте.":
+        ("Tennis va padel mahsulotlari shou-rumi, o‘z tor tortish dastgohi bor. Torni joyida tanlash mumkin.",
+         "A tennis and padel showroom with its own stringing machine. You can choose strings on the spot."),
+    "Ялангач, Мирзо-Улугбекский район": ("Yalang‘och, Mirzo Ulug‘bek tumani", "Yalangach, Mirzo-Ulugbek district"),
+    "10:00–19:00, позвоните за 30 минут до приезда": ("10:00–19:00, kelishdan 30 daqiqa oldin qo‘ng‘iroq qiling", "10:00–19:00, call 30 minutes before you come"),
+    "Канал · @Multisportuz": ("Kanal · @Multisportuz", "Channel · @Multisportuz"),
+    "Tennis for all на «Учкуне»": ("«Uchqun»dagi Tennis for all", "Tennis for all at Uchkun"),
+    "Теннисный клуб: кроме тренировок, натягивает ракетки.": ("Tennis klubi: mashg‘ulotlardan tashqari raketkalarga tor tortadi.", "A tennis club that also strings rackets."),
+    "Теннисный клуб на стадионе «Ёшлик»: кроме тренировок, перетягивает ракетки.": ("«Yoshlik» stadionidagi tennis klubi: mashg‘ulotlardan tashqari raketkalarga tor tortadi.", "A tennis club at Yoshlik Stadium that also restrings rackets."),
+    "Оккургон, 16, стадион «Ёшлик»": ("Oqqo‘rg‘on, 16, «Yoshlik» stadioni", "16 Okkurgan, Yoshlik Stadium"),
+    "06:00–22:00 ежедневно": ("06:00–22:00 har kuni", "06:00–22:00 daily"),
+    "Сайт · itek.uz": ("Sayt · itek.uz", "Website · itek.uz"),
+    "Amazing Store на Фидокоре": ("Fidokordagi Amazing Store", "Amazing Store on Fidokor"),
+    'Магазин Tecnifibre: натяжка на станке Tecnifibre X-Cord, струны Tecnifibre на выбор. Стрингер Александр в 2024 году натягивал ракетки игрокам ATP 250 в Алматы. После обеда он работает в <a href="#amazing-osiyo">филиале на Осиё</a>.':
+        ('Tecnifibre do‘koni: Tecnifibre X-Cord dastgohida tor tortish, Tecnifibre torlari tanlov bilan. Stringer Aleksandr 2024-yilda Olmaotadagi ATP 250 turnirida o‘yinchilarning raketkalariga tor tortgan. Tushdan keyin u <a href="#amazing-osiyo">Osiyo filialida</a> ishlaydi.',
+         'A Tecnifibre shop: stringing on a Tecnifibre X-Cord machine, a choice of Tecnifibre strings. Stringer Alexander strung rackets for players at the ATP 250 in Almaty in 2024. In the afternoon he works at the <a href="#amazing-osiyo">Osiyo branch</a>.'),
+    "70 000 сум за перетяжку": ("tor tortish 70 000 so‘m", "70,000 sum per restring"),
+    "по каналу Amazing Store на 20 июня 2026": ("Amazing Store kanali bo‘yicha, 2026-yil 20-iyun holatiga", "per the Amazing Store channel as of 20 June 2026"),
+    "стрингер 11:00–13:30": ("stringer 11:00–13:30", "stringer 11:00–13:30"),
+    "Заказ в Telegram · @AmazingTennis_bot": ("Telegramda buyurtma · @AmazingTennis_bot", "Order on Telegram · @AmazingTennis_bot"),
+    "Канал · @amazingtennisuz": ("Kanal · @amazingtennisuz", "Channel · @amazingtennisuz"),
+    "Amazing Store на Осиё": ("Osiyodagi Amazing Store", "Amazing Store on Osiyo"),
+    'Второй филиал Amazing Store с тем же стрингером: до обеда он работает <a href="#amazing-fidokor">на Фидокоре</a>.':
+        ('Amazing Store’ning shu stringer ishlaydigan ikkinchi filiali: tushgacha u <a href="#amazing-fidokor">Fidokorda</a> ishlaydi.',
+         'The second Amazing Store branch, with the same stringer: before lunch he works <a href="#amazing-fidokor">on Fidokor</a>.'),
+    "Осиё, 1А, Юнусабад": ("Osiyo, 1A, Yunusobod", "1A Osiyo, Yunusabad"),
+    "стрингер 14:00–19:00": ("stringer 14:00–19:00", "stringer 14:00–19:00"),
+}
+ADDR_HTML3 = {'Фидокор, 1/1, напротив <a href="/courts/msu/">МГУ</a>': ('Fidokor, 1/1, <a href="/courts/msu/">MDU</a> qarshisida', '1/1 Fidokor, opposite <a href="/courts/msu/">Moscow State University</a>')}
+
+
+def t3(ru):
+    """(ru, uz, en) for a Russian string of the data above; unknown strings stay Russian."""
+    return (ru, *TR3.get(ru, ADDR_HTML3.get(ru, (ru, ru))))
+
+
 def cemetery_page():
     """Static page /courts/cemetery/ (RU): demolished and closed courts."""
     url = f"{SITE}courts/cemetery/"
-    title = "Снесённые и закрытые теннисные корты Узбекистана · Tennis Daily"
+    title = ("Снесённые и закрытые теннисные корты Узбекистана · Tennis Daily", "O‘zbekistonning buzilgan va yopilgan tennis kortlari · Tennis Daily",
+             "Demolished and closed tennis courts of Uzbekistan · Tennis Daily")
     desc = "Кладбище кортов: какие теннисные корты в Ташкенте и регионах снесли или закрыли и когда."
     secs = []
     for h, items in CEMETERY:
         cards = []
         for x in items:
-            name = f'<a href="{x["href"]}">{esc(x["n"])}</a>' if x.get("href") else esc(x["n"])
-            src = " · ".join(f'<a href="{esc(u)}" rel="noopener">{esc(t)}</a>' for u, t in x.get("src", []))
+            name = f'<a href="{x["href"]}">{Le(*t3(x["n"]))}</a>' if x.get("href") else Le(*t3(x["n"]))
+            src = " · ".join(f'<a href="{esc(u)}" rel="noopener">{Le(*t3(t))}</a>' for u, t in x.get("src", []))
+            text = [" ".join(t3(y)[i] for y in [x.get("where", ""), x["d"]] if y) for i in range(3)]
             cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
-                         + (f'<p class="cm-meta">{esc(x["meta"])}</p>' if x.get("meta") else "")
-                         + (f'<p>{esc(t)}</p>' if (t := " ".join(y for y in [x.get("where", ""), x["d"]] if y)) else "")
-                         + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}" alt="{esc(x["n"])}: {esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
-                         + (f'<p class="note">Источник: {src}</p>' if src else "") + "</section>")
-        secs.append(f"<h2>{esc(h)}</h2>" + "".join(cards))
+                         + (f'<p class="cm-meta">{Le(*t3(x["meta"]))}</p>' if x.get("meta") else "")
+                         + (f'<p>{Le(*text)}</p>' if text[0] else "")
+                         + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}" alt="{esc(x["n"])}: {esc(c)}" loading="lazy"><figcaption>{Le(*t3(c))}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
+                         + (f'<p class="note">{L("Источник", "Manba", "Source")}: {src}</p>' if src else "") + "</section>")
+        secs.append(f"<h2>{Le(*t3(h))}</h2>" + "".join(cards))
     folder = ROOT / "courts" / "cemetery"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") + f"""
@@ -1418,11 +1710,13 @@ def cemetery_page():
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV)}
-<h1>{esc("Кладбище кортов Узбекистана")}</h1>
-<p class="lead">{esc("С 2024 года в Ташкенте снесли 12 кортов, о которых мы знаем. В сентябре 2023 года Федерация тенниса насчитала больше 20 снесённых кортов в столице за несколько лет.")}</p>
+<h1>{L("Кладбище кортов Узбекистана", "O‘zbekiston kortlari qabristoni", "Uzbekistan’s court graveyard")}</h1>
+<p class="lead">{Le("С 2024 года в Ташкенте снесли 12 кортов, о которых мы знаем. В сентябре 2023 года Федерация тенниса насчитала больше 20 снесённых кортов в столице за несколько лет.",
+                   "2024-yildan beri Toshkentda biz bilgan 12 ta kort buzildi. 2023-yil sentyabrida Tennis federatsiyasi poytaxtda bir necha yil ichida 20 dan ortiq kort buzilganini hisoblagan.",
+                   "Since 2024, 12 courts that we know of have been demolished in Tashkent. In September 2023 the Tennis Federation counted more than 20 courts demolished in the capital over a few years.")}</p>
 {"".join(secs)}
-<p class="note">Знаете о снесённом или закрытом корте? Напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
-<p><a href="/courts/">Корты, где можно играть</a></p>
+<p class="note">{L("Знаете о снесённом или закрытом корте? Напишите ", "Buzilgan yoki yopilgan kort haqida bilasizmi? Yozing: ", "Know of a demolished or closed court? Write to ")}{TG_DM}.</p>
+<p><a href="/courts/">{L("Корты, где можно играть", "O‘ynash mumkin bo‘lgan kortlar", "Courts where you can play")}</a></p>
 {FOOT}
 </main>
 </body>
@@ -1474,38 +1768,42 @@ STRINGING = [
 def stringing_page(by_id):
     """Static page /stringing/ (RU): where to restring a racket in Tashkent, with contacts, prices and a map."""
     url = f"{SITE}stringing/"
-    title = "Где натянуть струны на теннисную ракетку в Ташкенте · Tennis Daily"
+    title = ("Где натянуть струны на теннисную ракетку в Ташкенте · Tennis Daily", "Toshkentda tennis raketkasiga qayerda tor tortish mumkin · Tennis Daily",
+             "Where to string a tennis racket in Tashkent · Tennis Daily")
     desc = "Натяжка струн в Ташкенте: адреса, телефоны, часы работы и цены. Мастерские, магазины и клубы на карте."
     pts, cards = [], []
     for i, p in enumerate(STRINGING, 1):
         ll = p.get("ll") or (by_id.get(p.get("court"), {}).get("ll"))
         rows = []
         if p.get("price"):
-            rows.append(("Цена", f'{esc(p["price"])} <span class="meta">({esc(p["price_src"])})</span>'))
+            pr, ps = t3(p["price"]), t3(p["price_src"])
+            rows.append((R["price"], L(*[f'{esc(up1(pr[i]))} <span class="meta">({esc(ps[i])})</span>' for i in range(3)])))
         if p.get("court") in by_id:
-            rows.append(("Где", f'<a href="/courts/{p["court"]}/">Корты «{esc(by_id[p["court"]]["ru"])}»</a>'))
+            c = by_id[p["court"]]
+            rows.append((R["where"], f'<a href="/courts/{p["court"]}/">{L(f"Корты «{esc(c["ru"])}»", f"«{esc(c.get("uz") or c["ru"])}» kortlari", f"{esc(c.get("en") or c["ru"])} courts")}</a>'))
         elif p.get("addr_html"):
-            rows.append(("Адрес", p["addr_html"]))
+            rows.append((R["addr"], L(*t3(p["addr_html"]))))
         elif p.get("addr"):
-            rows.append(("Адрес", esc(p["addr"])))
+            rows.append((R["addr"], Le(*t3(p["addr"]))))
         if p.get("hours"):
-            rows.append(("Часы", esc(p["hours"])))
+            rows.append((R["hrs"], Le(*t3(p["hours"]))))
         tels = " · ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
         tr = next((t for t in TRAINERS if t["id"] == p.get("trainer")), None)
         if tels:
-            rows.append(("Телефон", tels + (f' (тренер <a href="/trainers/{tr["id"]}/">{esc(tr["n"][0])}</a>)' if tr else "")))
+            rows.append((R["tel"], tels + (f' ({L("тренер", "murabbiy", "coach")} <a href="/trainers/{tr["id"]}/">{Le(*tr["n"])}</a>)' if tr else "")))
         if p.get("links"):
-            rows.append(("Связь", " · ".join(link_html(u, n) for u, n in p["links"])))
+            rows.append((R["contact"], " · ".join(link_html(u, t3(n)) for u, n in p["links"])))
         if ll:
             bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
-            rows.append(("Как добраться", route_links(ll, bot)))
+            rows.append((R["route"], route_links(ll, bot)))
         club = next((k for k in CLUBS if k["id"] == p.get("club")), None)
         logo, bg = (club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
         if ll:
-            pts.append({"id": p["id"], "n": p["n"], "ll": ll, "logo": "/" + logo, "bg": bg})
-        name = f'<a href="/clubs/{p["club"]}/">{esc(p["n"])}</a>' if p.get("club") else esc(p["n"])
-        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows)
-        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"></span><h2>{name}</h2></header><p>{p["d"] if "<a " in p["d"] else esc(p["d"])}</p><dl>{dl}</dl></section>')
+            pts.append({"id": p["id"], "n": list(t3(p["n"])), "ll": ll, "logo": "/" + logo, "bg": bg})
+        name = f'<a href="/clubs/{p["club"]}/">{Le(*t3(p["n"]))}</a>' if p.get("club") else Le(*t3(p["n"]))
+        dl = rows_dl(rows)
+        d3 = t3(p["d"])
+        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"></span><h2>{name}</h2></header><p>{L(*d3) if "<a " in p["d"] else Le(*d3)}</p><dl>{dl}</dl></section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Где натянуть струны в Ташкенте", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "name": p["n"]} for i, p in enumerate(STRINGING, 1)]}
     folder = ROOT / "stringing"
@@ -1517,14 +1815,15 @@ def stringing_page(by_id):
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"'))}
-<h1>Где натянуть струны</h1>
-<p class="lead">Мастерские, магазины и клубы Ташкента, где перетягивают теннисные ракетки.</p>
-<div class="map st-map" id="map" role="img" aria-label="Где натянуть струны: места на карте"></div>
+<h1>{L("Где натянуть струны", "Qayerda tor tortish mumkin", "Where to restring a racket")}</h1>
+<p class="lead">{L("Мастерские, магазины и клубы Ташкента, где перетягивают теннисные ракетки.", "Toshkentda tennis raketkalariga tor tortadigan ustaxonalar, do‘konlar va klublar.", "Workshops, shops and clubs in Tashkent that restring tennis rackets.")}</p>
+<div class="map st-map" id="map" role="img" aria-label="Где натянуть струны: места на карте"{attr(aria_label=["Где натянуть струны: места на карте", "Tor tortish joylari xaritada", "Stringing places on the map"])}></div>
 {"".join(cards)}
-<p class="note">Знаете ещё мастера или изменилась цена? Напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</p>
+<p class="note">{L("Знаете ещё мастера или изменилась цена? Напишите ", "Yana usta bilasizmi yoki narx o‘zgardimi? Yozing: ", "Know another stringer or has a price changed? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
 <script>
+{JS_LANG}
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.31, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
@@ -1532,7 +1831,7 @@ window.initMap = () => {{
   {SAT_JS}
   const b = new g.LatLngBounds();
   P.forEach(p => {{
-    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); a.title = p.n; a.setAttribute('aria-label', p.n);
+    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView(); b.extend(pos);
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
     ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
@@ -1541,7 +1840,7 @@ window.initMap = () => {{
   if (P.length > 1) map.fitBounds(b, 56);
 }};
 const sc = document.createElement('script');
-sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language=ru&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
+sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>
 </body>
 </html>
@@ -1552,6 +1851,24 @@ def js_obj(name):
     i = html.index(f"const {name} = ") + len(f"const {name} = ")
     return json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + html[i:html.index("};", i) + 1] + "))"],
                                      capture_output=True, text=True, check=True).stdout)
+
+
+def articles():
+    """Posts of the main page, archive included: (id, date, [title ru, uz, en], image)."""
+    out = []
+    for m in re.finditer(r'<article\b([^>]*\bid="(post-[a-z0-9-]+)"[^>]*)>(.*?)</article>', html, re.S):
+        attrs, pid, body = m.groups()
+        d = re.search(r'\bdata-d="(\d{4}-\d\d-\d\d)"', attrs)
+        if not d:
+            continue
+        h3 = re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S)
+        # The title is either three <h3 data-ru/uz/en> or one <h3> with <span data-ru/uz/en> inside
+        h = lambda l: (re.search(rf'<h3 data-{l}>(.*?)</h3>', body, re.S) or (h3 and re.search(rf'<span data-{l}>(.*?)</span>', h3.group(1), re.S)) or h3)
+        t = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h(l).group(1))).strip() if h(l) else "" for l in ("ru", "uz", "en")]
+        img = re.search(r'<img\b(?![^>]*class="a")[^>]*\bsrc="((?!av/)[^"]+)"', body)
+        if t[0]:
+            out.append((pid, d.group(1), t, img.group(1) if img else ""))
+    return out
 
 
 def search_index(all_courts):
@@ -1571,17 +1888,7 @@ def search_index(all_courts):
                        "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn")]))})
     clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": plain(" ".join(t["d"]))} for t in TRAINERS]
-    posts = []
-    for m in re.finditer(r'<article\b([^>]*\bid="(post-[a-z0-9-]+)"[^>]*)>(.*?)</article>', html, re.S):
-        attrs, pid, body = m.groups()
-        d = re.search(r'\bdata-d="(\d{4}-\d\d-\d\d)"', attrs)
-        if not d:
-            continue
-        h = lambda l: (re.search(rf'<h3 data-{l}>(.*?)</h3>', body, re.S) or re.search(r'<h3[^>]*>(.*?)</h3>', body, re.S))
-        t = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h(l).group(1))).strip() if h(l) else "" for l in ("ru", "uz", "en")]
-        img = re.search(r'<img\b(?![^>]*class="a")[^>]*\bsrc="((?!av/)[^"]+)"', body)
-        if t[0]:
-            posts.append({"id": pid, "d": d.group(1), "n": t, "img": absu(img.group(1)) if img else ""})
+    posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
               "k": "струны струна натяжка натянуть перетянуть перетяжка ракетка ракетки стрингинг намотка tor tortish raketka string strings restring stringing racket "
@@ -1637,7 +1944,7 @@ for k in CLUBS:
 clubs_landing(by_id)
 # Турниры: /tournaments/ и /tournaments/<id>/ из tournaments.json (scripts/tournament_pages.py)
 T_URLS, T_SEARCH, T_SM = tournament_pages.build({"ROOT": ROOT, "SITE": SITE, "esc": esc, "head": head, "TOP": TOP, "NAV": NAV, "FOOT": FOOT,
-                                                  "by_id": by_id, "photos_of": photos_of})
+                                                  "by_id": by_id, "photos_of": photos_of, "post_t": {a[0]: a[2] for a in articles()}})
 sitemap_page(by_id)
 stringing_page(by_id)
 if FERGANA:
