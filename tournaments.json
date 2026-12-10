@@ -334,7 +334,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-09T11:34",
+   "checked": "2026-12-10T11:33",
    "posts": [
     "post-rtshor-singles-dec-20"
    ],
@@ -353,7 +353,7 @@
    "end": "2026-12-13T16:00",
    "unit": "pairs",
    "limit": 12,
-   "count": 8,
+   "count": 9,
    "fee": "700 000 сум за пару",
    "place": "Меридиан",
    "reg": {
@@ -455,6 +455,16 @@
        "ph": "av/mirzaev.webp"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулхафиз Турсунов"
+      },
+      {
+       "n": "Салохитдин Кучкаров"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -465,7 +475,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-09T11:34",
+   "checked": "2026-12-10T11:33",
    "posts": [
     "post-meridian-doubles-dec-13"
    ],
@@ -505,7 +515,7 @@
     "url": "https://t.me/universaltennisuz",
     "label": "У Малики в Telegram"
    },
-   "checked": "2026-12-09T11:36",
+   "checked": "2026-12-10T11:34",
    "posts": [
     "post-rtshor-women-doubles-dec-13"
    ],
