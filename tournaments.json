@@ -344,6 +344,38 @@
    "about": "Три крытых харда <a href=\"/courts/olympic-reserve/\">РТШОР</a>, без надувных куполов. 8 групп по 3, по двое выходят в основную сетку; для третьих мест — дополнительный турнир. Сет до 6, тай-брейк при 5:5. Фуршет и лёгкий обед для участников. Заявки подтверждает организатор."
   },
   {
+   "id": "rtshor-mixed-doubles-2026-12-20",
+   "start": "2026-12-20T10:00",
+   "end": null,
+   "count": 0,
+   "unit": "pairs",
+   "limit": 8,
+   "fee": "350 000 сум с игрока",
+   "place": "РТШОР",
+   "reg": {
+    "url": "https://t.me/universaltennisuz"
+   },
+   "status": "open",
+   "entries": [],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Новогодние смешанные пары · РТШОР",
+   "organizer": {
+    "n": "Universal Tennis",
+    "ph": "img/groups/universal-tennis.webp"
+   },
+   "checked": "2026-12-10T12:53",
+   "posts": [
+    "post-rtshor-mixed-doubles-dec-20"
+   ],
+   "level": "NTRP пары до 8.5",
+   "court": "olympic-reserve",
+   "club": "universal-tennis",
+   "cover": "img/rtshor-mixed-doubles-dec-20.webp",
+   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит новогодний турнир смешанных пар под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Можно записаться без пары — она поможет найти партнёра."
+  },
+  {
    "id": "meridian-doubles-2026-12-13",
    "src": {
     "kind": "playon",
