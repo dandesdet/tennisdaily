@@ -191,6 +191,16 @@
    "lon": 69.279512
   },
   {
+   "id": "mezhvuz",
+   "name": {
+    "ru": "Межвузовский спорткомплекс",
+    "uz": "Oliygohlararo sport majmuasi",
+    "en": "Inter-University Sports Complex"
+   },
+   "lat": 41.323318,
+   "lon": 69.291599
+  },
+  {
    "id": "lokomotiv",
    "name": {
     "ru": "Локомотив",
