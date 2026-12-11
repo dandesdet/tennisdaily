@@ -144,9 +144,8 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .rf-form input:focus-visible,.rf-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:-1px}.rf-form button{border:0;font:inherit;font-weight:600;cursor:pointer}.rf-form button:disabled{opacity:.5}
 .stars{--v:0;display:inline-block;width:160px;height:32px;vertical-align:middle;background:linear-gradient(90deg,var(--court) calc(var(--v)*10%),var(--line) 0);-webkit-mask:var(--star) 0 0/32px 32px repeat-x;mask:var(--star) 0 0/32px 32px repeat-x;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z'/%3E%3C/svg%3E")}
 .stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin:6px 0 0}
-.stars.xs{width:75px;height:15px;-webkit-mask-size:15px 15px;mask-size:15px 15px;cursor:default}
 .coach-rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.coach-rate b{color:var(--ink);font-weight:600}
-.coach-where::before{content:"";display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.coach-where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.coach-where::before{content:"";display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-6.5-7-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14 12 21 12 21z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='9.5' r='2.3' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-6.5-7-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14 12 21 12 21z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='9.5' r='2.3' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .coach-rate .coach-n{color:var(--muted);font-weight:400;text-decoration:none}.coach-rate .coach-n:hover{color:var(--clay)}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
@@ -1032,6 +1031,12 @@ if(prev){mine=mine.filter(q=>q!==prev);document.querySelector('.rev li.pending')
 show(x);heads(1);f.reset();paint(0);files=[];hint.innerHTML=S(UP3);pv.replaceChildren();pv.hidden=true;f.closest('details').open=false;mode();list().scrollIntoView({behavior:'smooth',block:'nearest'})}catch{err.hidden=false}chk()})})();"""
 
 
+def court_tiny(c):
+    """Coach catalog: the court in a word — short name without the part after «·» and the brackets; the full name is on the court card."""
+    sh = c.get("short") or [c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")]
+    return Le(*[re.sub(r"\s*\(.*\)$", "", x.split(" · ")[0]) for x in sh])
+
+
 def court_n(c):
     """Court name in three languages, escaped."""
     return Le(c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru"))
@@ -1093,7 +1098,7 @@ def coach_rate(t):
     if rated:
         avg = sum(rated) / len(rated)
         s = f"{avg / 2:.1f}"
-        out += f'<span class="stars xs" style="--v:{avg:g}" aria-hidden="true"></span><b>{L(s.replace(".", ","), s.replace(".", ","), s)}</b>'
+        out += f'<b>{L(s.replace(".", ","), s.replace(".", ","), s)}</b>'
     word = ru_plural(n, "отзыв", "отзыва", "отзывов")
     en = "review" if n == 1 else "reviews"
     out += f'<a class="coach-n" href="/trainers/{esc(t["id"])}/#reviews" aria-label="{n} {word}"{attr(aria_label=[f"{n} {word}", f"{n} ta sharh", f"{n} {en}"])}>({n})</a>'
@@ -1272,7 +1277,7 @@ def trainers_landing(trainers, by_id):
     desc = "Тренеры по теннису в Ташкенте: на каких кортах занимаются и как записаться."
     items = []
     for t in trainers:
-        courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in t.get("courts", []) if i in by_id)
+        courts = ", ".join(f'<a href="/courts/{i}/">{court_tiny(by_id[i])}</a>' for i in t.get("courts", []) if i in by_id)
         portrait = coach_thumb(t)
         items.append(f'<li data-coach="{esc(t["id"])}"><a class="card" href="/trainers/{t["id"]}/">{portrait}'
                      f'<h3>{Le(*t["n"])}</h3></a>{coach_rate(t)}{catalog_text(t["id"], t["d"])}' + (f'<p class="meta coach-where">{courts}</p>' if courts else "") + "</li>")
@@ -1296,7 +1301,7 @@ fetch('/reviews.json?'+Date.now(),{{cache:'no-store'}}).then(x=>x.ok?x.json():[]
 const pl=n=>n%10==1&&n%100!=11?'отзыв':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'отзыва':'отзывов';
 document.querySelectorAll('li[data-coach]').forEach(li=>{{const rs=all.filter(r=>r.coach===li.dataset.coach);if(!rs.length)return;
 const rt=rs.filter(r=>+r.r),n=rs.length;let h='';
-if(rt.length){{const a=rt.reduce((s,r)=>s+ +r.r,0)/rt.length,v=(a/2).toFixed(1);h+=`<span class="stars xs" style="--v:${{a}}" aria-hidden="true"></span><b><span data-ru>${{v.replace('.',',')}}</span><span data-uz>${{v.replace('.',',')}}</span><span data-en>${{v}}</span></b>`}}
+if(rt.length){{const a=rt.reduce((s,r)=>s+ +r.r,0)/rt.length,v=(a/2).toFixed(1);h+=`<b><span data-ru>${{v.replace('.',',')}}</span><span data-uz>${{v.replace('.',',')}}</span><span data-en>${{v}}</span></b>`}}
 h+=`<a class="coach-n" href="/trainers/${{li.dataset.coach}}/#reviews" aria-label="${{n}} ${{pl(n)}}">(${{n}})</a>`;
 let p=li.querySelector('.coach-rate');if(!p){{p=document.createElement('p');p.className='meta coach-rate';li.querySelector('.card').after(p)}}p.innerHTML=h}})}});
 </script>
