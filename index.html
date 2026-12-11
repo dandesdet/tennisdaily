@@ -3894,6 +3894,8 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const f = id => document.getElementById('coach-add-' + id);
   const photo = f('photo'), thumb = photo.parentElement.querySelector('img'), err = dialog.querySelector('.ca-err'), done = dialog.querySelector('.ca-done');
   document.getElementById('coach-add-open').addEventListener('click', () => { form.hidden = false; done.hidden = true; dialog.showModal(); f('name').focus(); });
+  // /trainers/ ведёт на /#add-coach: форма открывается сразу.
+  if (location.hash === '#add-coach') { document.getElementById('coaches').scrollIntoView(); document.getElementById('coach-add-open').click(); history.replaceState(null, '', location.pathname + location.search); }
   photo.addEventListener('change', () => { const x = photo.files[0]; thumb.hidden = !x; if (x) thumb.src = URL.createObjectURL(x); });
   // «Отправить заявку» недоступна, пока не заполнены фото, имя, место и контакт.
   const sb = form.querySelector('.coach-submit'), chk = () => { sb.disabled = !(photo.files.length && ['name', 'where', 'contact'].every(id => f(id).value.trim())); };

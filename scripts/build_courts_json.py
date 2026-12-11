@@ -133,7 +133,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}.grid .club-logo{margin-bottom:8px}
 .map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
-.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}
+.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}.coach-add-ph{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:#77766f;font-size:32px;line-height:1}.coach-add-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:6px 16px;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}.grid a.coach-add:hover h3{color:inherit}.grid a.coach-add:hover .coach-add-btn{background:#D0E03A}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}.grid+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
 .rev{list-style:none;padding:0;margin:0}.rev li{border-top:1px solid var(--line);padding:16px 0}.rev li p{margin:0}.rev .meta{margin:0;color:var(--muted);font-size:14px}.rev .rt{margin-top:8px}
@@ -1294,7 +1294,7 @@ def trainers_landing(trainers, by_id):
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{L("Тренеры в Ташкенте", "Toshkentdagi murabbiylar", "Coaches in Tashkent")}</h1>
 <p class="lead">{L("На каких кортах занимаются и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they teach and how to sign up.")}</p>
-<ul class="grid">{"".join(items)}</ul>
+<ul class="grid">{"".join(items)}<li><a class="card coach-add" href="/#add-coach"><span class="ph coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
 <script>
 // Звёзды и число отзывов в каталоге обновляются из reviews.json: Worker публикует отзывы без пересборки страниц.
 fetch('/reviews.json?'+Date.now(),{{cache:'no-store'}}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{{if(!all.length)return;
@@ -1306,7 +1306,6 @@ h+=`<a class="coach-n" href="/trainers/${{li.dataset.coach}}/#reviews" aria-labe
 let p=li.querySelector('.coach-rate');if(!p){{p=document.createElement('p');p.className='meta coach-rate';li.querySelector('.card').after(p)}}p.innerHTML=h}})}});
 </script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
-<p class="note">{L("Вы тренер? Напишите ", "Murabbiymisiz? Yozing: ", "Are you a coach? Write to ")}{TG_DM}{L(" — добавим вас.", " — sizni qo‘shamiz.", " and we’ll add you.")}</p>
 {FOOT}
 </main>
 </body>
