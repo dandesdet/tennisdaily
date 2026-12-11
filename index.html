@@ -777,13 +777,48 @@ a.vplay{display:block}
 .court-suggestion-action{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:var(--pill);corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}
 .court-suggestion:hover .court-suggestion-action{background:#D0E03A}
 .court-suggestion-dialog{width:min(480px,calc(100% - 24px))}
-.coach-add-row{margin-top:28px}
 #coach-add-dialog label:has([required])>span[data-ru]::after,#coach-add-dialog label:has([required])>span[data-uz]::after,#coach-add-dialog label:has([required])>span[data-en]::after{content:" *";color:var(--clay)}
 .ca-photo{position:relative}#coach-add-dialog .ca-photo input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;top:28px;left:20px}.ca-photo img[hidden]{display:none}.ca-photo img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner)}.ca-pick{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:var(--pill);background:var(--soft);cursor:pointer;transition:background .15s}.ca-photo:hover .ca-pick{background:var(--line)}.ca-photo:has(input:focus-visible) .ca-pick{outline:2px solid var(--court);outline-offset:2px}.ca-err{color:var(--clay);margin:0}.ca-done{margin:0;padding:8px 24px 28px}
 .coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
 .coach-add:hover .court-suggestion-action{background:#D0E03A}
 .coach-add:focus-visible{outline:2px solid var(--court);outline-offset:4px}
+/* Каталог тренеров на главной: высокие карточки со стеклянной панелью, 2 / 3 / 4 столбца */
+.coach-grid.coach-real{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.coach-grid.coach-real{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:1180px){.coach-grid.coach-real{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.coach-glass{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;aspect-ratio:2/3;padding:12px;overflow:hidden;border-radius:var(--r-card);corner-shape:squircle;background:var(--court);isolation:isolate}
+.coach-glass .coach-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.coach-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 33%,rgba(0,0,0,.03) 50%,rgba(0,0,0,.27) 100%)}
+.coach-panel{display:grid;gap:4px;padding:14px;color:#fff;background:rgba(22,27,30,.6);-webkit-backdrop-filter:blur(23px) saturate(120%);backdrop-filter:blur(23px) saturate(120%);border:1px solid rgba(255,255,255,.27);border-radius:18px;corner-shape:squircle}
+.coach-glass .coach-panel h3{margin:0;font:500 clamp(20px,1.8vw,26px)/1.1 var(--serif);color:#fff}
+.coach-glass .coach-open,.coach-glass:hover .coach-open{color:#fff}
+.coach-glass .coach-open::after{border-radius:var(--r-card)}
+.coach-glass .coach-meta,.coach-glass .coach-rating{font-size:13px;color:#fff}
+.coach-glass .coach-n{color:rgba(255,255,255,.72)}.coach-glass .coach-n:hover{color:#fff}
+.coach-sub{margin:0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.coach-glass .coach-where{font-size:13px;color:#fff}.coach-glass .coach-where::before{background:#fff}
+.coach-glass .club-courts button{color:#fff;font-weight:500;text-decoration-color:rgba(255,255,255,.4)}.coach-glass .club-courts button:hover{color:#fff;text-decoration-color:#fff}
+.coach-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.82)}
+.coach-pill{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:var(--pill);corner-shape:squircle;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:transform .2s}
+.coach-glass:hover .coach-pill{transform:translateY(-2px)}
+/* Панели одной высоты: у каждой строки своя фиксированная высота, пустые строки держат место */
+.coach-glass .coach-meta{height:18px;line-height:18px;overflow:hidden}
+.coach-glass .coach-panel h3{height:2.4em;line-height:1.2;display:flex;align-items:flex-end;overflow:hidden}
+.coach-sub{height:2.8em}
+.coach-glass .coach-where{height:20px;line-height:20px}.coach-glass .coach-where.none::before{display:none}
+.coach-bottom{min-height:52px}
+.coach-real .coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);text-align:center}
+.coach-real .coach-add .cth{width:auto;height:auto;aspect-ratio:auto;border:0;background:none;outline:0;filter:none;font-size:36px}
+.coach-real .coach-add .court-suggestion-copy{justify-items:center}.coach-real .coach-add .court-suggestion-action{white-space:nowrap}
+@media (max-width:759px){
+  .coach-glass{padding:8px}
+  .coach-panel{gap:4px;padding:10px;border-radius:14px}
+  .coach-glass .coach-panel h3{font-size:17px}
+  .coach-glass .coach-meta,.coach-glass .coach-where{font-size:12px}
+  .coach-sub,.coach-bottom{display:none}
+  .coach-real .coach-add .court-suggestion-action{padding:6px 12px;font-size:14px}
+}
 .coach-form textarea{min-height:96px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400;resize:vertical}
 .coach-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 @media (max-width:820px){.coach-grid{grid-template-columns:1fr}}
@@ -1781,8 +1816,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;border-radius:var(--r
   <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
   <div class="csort coach-filt" id="coach-filt" role="group" aria-label="Фильтры тренеров"></div>
   <p class="cnote" id="coach-empty" hidden></p>
-  <div class="coach-grid coach-real" id="coach-real"></div>
-  <div class="coach-grid coach-add-row">
+  <div class="coach-grid coach-real" id="coach-real">
     <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
       <span class="cth" aria-hidden="true">+</span>
       <span class="court-suggestion-copy">
@@ -3528,6 +3562,7 @@ function renderCoaches() {
   empty.hidden = shown.length > 0;
   empty.textContent = L_('Таких тренеров пока нет. Снимите один из фильтров.', 'Hozircha bunday murabbiylar yo‘q. Filtrlardan birini olib tashlang.', 'No coaches like that yet. Remove one of the filters.');
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
+  const add = document.getElementById('coach-add-open');
   grid.innerHTML = shown.map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     // Отзывы: из записи тренера и одобренные в reviews.json; оценка из 10 = звёзды с половинками, как на странице тренера.
@@ -3535,16 +3570,19 @@ function renderCoaches() {
     const meta = [];
     if (n) {
       const avg = rated.length ? rated.reduce((a, r) => a + +r.r, 0) / rated.length : 0;
-      meta.push(`<span class="coach-rating">${avg ? (avg / 2).toFixed(1).replace('.', lang === 'en' ? '.' : ',') : ''} <a class="coach-n" href="trainers/${c.id}/#reviews" aria-label="${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta sharh`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}">(${n})</a></span>`);
+      meta.push(`<span class="coach-rating">${avg ? '★ ' + (avg / 2).toFixed(1).replace('.', lang === 'en' ? '.' : ',') : ''} <a class="coach-n" href="trainers/${c.id}/#reviews" aria-label="${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta sharh`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}">(${n})</a></span>`);
     }
-    if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
-    if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }
-    return `<article class="coach-card" id="coach-${c.id}">
-      ${c.photo ? `<span class="coach-portrait"><img src="${c.photo}" alt="${L_(...c.n)}" style="object-position:center ${c.photo_top ? 'top' : '38%'};transform:scale(${c.photo_zoom || 1})" width="960" height="720" loading="lazy" decoding="async"></span>` : ''}
-      <div class="coach-card-copy"><h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p>${L_(...c.f)}</p>
-        ${meta.length ? `<div class="coach-meta">${meta.join('')}</div>` : ''}
-        ${courts.length ? `<p class="club-courts coach-where">${courts.map(x => `<button type="button" data-court="${x.id}">${courtTiny(x)}</button>`).join(', ')}</p>` : ''}</div></article>`;
+    const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
+    // Карточка как в макете: фото на всю карточку, сверху стеклянная панель; вся карточка — ссылка на страницу тренера.
+    return `<article class="coach-card coach-glass" id="coach-${c.id}">
+      ${c.photo ? `<img class="coach-bg" src="${c.photo}" alt="" style="object-position:center ${c.photo_top ? 'top' : '30%'};transform:scale(${c.photo_zoom || 1})" loading="lazy" decoding="async">` : ''}
+      <div class="coach-panel">
+        <div class="coach-meta">${meta.join('')}</div>
+        <h3><a class="coach-open" href="trainers/${c.id}/">${L_(...c.n)}</a></h3><p class="coach-sub">${L_(...c.f)}</p>
+        <p class="club-courts coach-where${courts.length ? '' : ' none'}">${courts.map(x => `<button type="button" data-court="${x.id}">${courtTiny(x)}</button>`).join(', ')}</p>
+        <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;↗</span></div></div></article>`;
   }).join('');
+  grid.append(add);
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }
 function renderSources() {
