@@ -717,7 +717,7 @@ a.vplay{display:block}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
-.club-card .club-copy{display:grid;align-content:start;gap:8px}
+.club-card .club-copy{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;gap:8px;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4}
 .club-d{color:var(--muted)}
 .club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
 .club-map.club-map-all{height:440px;margin-bottom:40px}
