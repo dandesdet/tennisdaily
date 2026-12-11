@@ -12,4 +12,10 @@ RE = re.compile(r"(?<![\w'’‘`-])(" + "|".join(WORDS) + r") +(?=[\w«„\"(])
 
 
 def nb(text):
-    return RE.sub("\\1\u00a0", text)
+    # тире не уходит в начало строки: привязано к предыдущему слову
+    return re.sub(r" +—", "\u00a0—", RE.sub("\\1\u00a0", text))
+
+
+def nb_html(html):
+    """nb() только для текста между тегами: атрибуты и имена тегов не трогаются."""
+    return "".join(p if p.startswith("<") else nb(p) for p in re.split(r"(<[^>]+>)", html))

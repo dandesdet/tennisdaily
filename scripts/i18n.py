@@ -8,7 +8,7 @@ import re
 from html import escape, unescape
 from pathlib import Path
 
-from typo import nb
+from typo import nb, nb_html
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("ru", "uz", "en")
@@ -27,6 +27,7 @@ def L(ru, uz=None, en=None):
     """Ready HTML in three languages; a missing translation falls back to Russian."""
     uz = ru if uz is None else uz
     en = ru if en is None else en
+    ru, uz, en = (nb_html(str(x)) for x in (ru, uz, en))
     if ru == uz == en:
         return ru
     return f"<span data-ru>{ru}</span><span data-uz>{uz}</span><span data-en>{en}</span>"

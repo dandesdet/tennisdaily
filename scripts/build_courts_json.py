@@ -97,7 +97,7 @@ footer{margin-top:120px;padding:40px 0 64px;border-top:1px solid var(--ink);disp
 footer h4{font:500 24px 'Literata',Georgia,serif;margin:0 0 10px}footer p{margin:0 0 8px;color:var(--muted)}footer a{font-weight:600;text-decoration:none;color:var(--court)}
 .tg-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 24px;margin:8px 0 0;border-radius:999px;background:var(--ball);color:var(--ink)!important;font:600 18px/1 'Golos Text',sans-serif;text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset,0 6px 16px rgba(169,184,44,.35)}
 .tg-btn svg{width:22px;height:22px}
-@media(max-width:760px){footer{grid-template-columns:1fr;gap:24px}.section-nav a{padding:0 14px}}
+@media(max-width:760px){footer{grid-template-columns:1fr;gap:24px}.section-nav a{padding:0 14px}}@media(max-width:520px){.section-nav{gap:0;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav a{flex:1 0 auto;padding:0 4px;font-size:14px}}
 h1{font:500 clamp(36px,6vw,64px)/1.05 'Literata',Georgia,serif;margin:32px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4}
 h2{font:500 clamp(26px,3vw,36px)/1.15 'Literata',Georgia,serif;margin:48px 0 12px}
 h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--ink);text-decoration:none}
@@ -408,11 +408,13 @@ def price_lines(c):
     pT = c.get("pT") or {}
     src = tuple((pT.get("src") or ["", "", ""]) + ["", ""])[:3]
     out = []
+    # Тип корта перед ценой нужен, только когда цен несколько: при одной он повторяет строку «Корты».
+    multi = sum(k != "src" for k in pT) > 1
     for k, v in pT.items():
         if k == "src":
             continue
         v = list(v) + [v[0]] * (3 - len(v))
-        label = " ".join(x for x in [SURF.get(k[0], ""), KIND.get(k[1:], "")] if x)
+        label = " ".join(x for x in [SURF.get(k[0], ""), KIND.get(k[1:], "")] if x) if multi else ""
         lab3 = type3(k, label.capitalize()) if label else None
         out.append(tuple(f"{lab3[i]}: {v[i]}" for i in range(3)) if lab3 else tuple(v[:3]))
     return out, src

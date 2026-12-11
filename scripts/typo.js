@@ -16,7 +16,7 @@
   const fix = node => {
     const t = node.nodeValue;
     if (!t || t.indexOf(' ') < 0) return;
-    const n = t.replace(RE, '$1 ');
+    const n = t.replace(RE, '$1 ').replace(/ +—/g, ' —');
     if (n !== t) node.nodeValue = n;
   };
   const walk = root => {
