@@ -743,10 +743,12 @@ a.vplay{display:block}
 .coach-open:focus-visible::after{outline:2px solid var(--court);outline-offset:-3px}
 .coach-card:hover .coach-open{color:var(--court)}
 .coach-real{margin-bottom:28px}.coach-real .coach-open{text-decoration:none}.coach-where{position:relative;z-index:1;justify-self:start}
+.coach-where::before{content:"";display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.coach-n{position:relative;z-index:1;color:var(--muted);font-weight:400;text-decoration:none}.coach-n:hover{color:var(--clay)}
 .coach-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--muted)}
 .coach-rating{color:var(--ink);font-weight:600}
 .coach-rating{display:inline-flex;align-items:center;gap:6px}
-.coach-dots{display:inline-flex;gap:3px}.coach-dots i{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--ball) var(--f),var(--line) var(--f));box-shadow:inset 0 0 0 1px #0000001a}
+.coach-stars{--v:0;display:inline-block;width:75px;height:15px;background:linear-gradient(90deg,var(--court) calc(var(--v)*10%),var(--line) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z'/%3E%3C/svg%3E") 0 0/15px 15px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z'/%3E%3C/svg%3E") 0 0/15px 15px repeat-x}
 .coach-level,.coach-timezone{color:var(--muted);font-size:14px}
 .coach-days{border-top:1px solid var(--line);padding-top:12px}
 .coach-days h4{margin:0 0 2px;font-size:16px}
@@ -3515,6 +3517,8 @@ function renderCoachFilt() {
   }).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => { coachF.has(b.dataset.k) ? coachF.delete(b.dataset.k) : coachF.add(b.dataset.k); renderCoaches(); });
 }
+let COACH_REVIEWS = [];
+fetch('/reviews.json?' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : []).catch(() => []).then(all => { COACH_REVIEWS = all; renderCoaches(); });
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
   renderCoachFilt();
@@ -3523,15 +3527,14 @@ function renderCoaches() {
   empty.hidden = shown.length > 0;
   empty.textContent = L_('Таких тренеров пока нет. Снимите один из фильтров.', 'Hozircha bunday murabbiylar yo‘q. Filtrlardan birini olib tashlang.', 'No coaches like that yet. Remove one of the filters.');
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  const dots = r => `<span class="coach-dots" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i style="--f:${Math.round(Math.max(0, Math.min(1, r - i)) * 100)}%"></i>`).join('')}</span>`;
   grid.innerHTML = shown.map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
-    const rated = (c.reviews || []).filter(r => r.r);
+    // Отзывы: из записи тренера и одобренные в reviews.json; оценка из 10 = звёзды с половинками, как на странице тренера.
+    const revs = [...(c.reviews || []), ...COACH_REVIEWS.filter(r => r.coach === c.id)], rated = revs.filter(r => +r.r), n = revs.length;
     const meta = [];
-    if (rated.length) {
-      const avg = rated.reduce((a, r) => a + r.r, 0) / rated.length, n = rated.length;
-      meta.push(`<span class="coach-rating">${dots(avg)} ${avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',')}</span>`,
-        `<span>${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta fikr`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}</span>`);
+    if (n) {
+      const avg = rated.length ? rated.reduce((a, r) => a + +r.r, 0) / rated.length : 0;
+      meta.push(`<span class="coach-rating">${avg ? `<span class="coach-stars" style="--v:${avg}" aria-hidden="true"></span> ${(avg / 2).toFixed(1).replace('.', lang === 'en' ? '.' : ',')}` : ''} <a class="coach-n" href="trainers/${c.id}/#reviews" aria-label="${L_(`${n} ${plural(n, ['отзыв', 'отзыва', 'отзывов'])}`, `${n} ta sharh`, `${n} ${n === 1 ? 'review' : 'reviews'}`)}">(${n})</a></span>`);
     }
     if (c.lang?.length) meta.push(`<span>${c.lang.length > 1 ? L_('Языки', 'Tillar', 'Languages') : L_('Язык', 'Til', 'Language')}: ${c.lang.map(l => L_(...COACH_LANG[l])).join(', ')}</span>`);
     if (c.y) { const y = parseInt(c.y); meta.push(`<span>${L_(`${c.y} ${plural(y, ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`)}</span>`); }

@@ -144,6 +144,10 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .rf-form input:focus-visible,.rf-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:-1px}.rf-form button{border:0;font:inherit;font-weight:600;cursor:pointer}.rf-form button:disabled{opacity:.5}
 .stars{--v:0;display:inline-block;width:160px;height:32px;vertical-align:middle;background:linear-gradient(90deg,var(--court) calc(var(--v)*10%),var(--line) 0);-webkit-mask:var(--star) 0 0/32px 32px repeat-x;mask:var(--star) 0 0/32px 32px repeat-x;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.4 6.9.6-5.2 4.6 1.6 6.8L12 17.3l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z'/%3E%3C/svg%3E")}
 .stars.sm{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;display:block;margin:6px 0 0}
+.stars.xs{width:75px;height:15px;-webkit-mask-size:15px 15px;mask-size:15px 15px;cursor:default}
+.coach-rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.coach-rate b{color:var(--ink);font-weight:600}
+.coach-where::before{content:"";display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.coach-rate .coach-n{color:var(--muted);font-weight:400;text-decoration:none}.coach-rate .coach-n:hover{color:var(--clay)}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
 .coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(140px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-video-open{position:relative;display:block;border-radius:var(--r-img);overflow:hidden;background:#111}.coach-video-open img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}.coach-video-open svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;padding:12px;box-sizing:border-box;pointer-events:none}.coach-video-open:focus-visible{outline:3px solid var(--court);outline-offset:3px}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}dialog.coach-player{width:min(94vw,calc((92vh - 52px)*.5625));width:min(94vw,calc((92dvh - 52px)*.5625));max-width:94vw;max-height:94dvh;overflow:visible}.coach-video-toolbar{display:flex;align-items:center;height:44px;margin-bottom:8px;color:#fff}.coach-video-count{color:#fff;font:600 14px/1.4 var(--body,sans-serif)}dialog.coach-player .coach-video-close{display:grid;place-items:center;position:static;margin-left:auto;width:44px;height:44px;border:0;border-radius:0;padding:0;background:none;color:#fff;cursor:pointer}.coach-video-close svg{width:24px;height:24px;pointer-events:none}.coach-video-close:focus-visible{outline:2px solid #fff;outline-offset:-4px}.coach-video-stage{position:relative}dialog.coach-player video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:contain;background:#111;border-radius:12px}dialog.coach-player .coach-video-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;z-index:1;border:0;border-radius:50%;background:#fffd;color:#111;font-size:32px;line-height:1;cursor:pointer}.coach-video-prev{left:8px}.coach-video-next{right:8px}body:has(dialog.coach-player[open]){overflow:hidden}
@@ -1078,12 +1082,30 @@ def rev_who(r):
     return " · ".join(x for x in (n, esc(r.get("w") or "")) if x)
 
 
+def coach_rate(t):
+    """Catalog line: stars, average and number of reviews (COACHES[].reviews and reviews.json). The page script refreshes it from reviews.json."""
+    revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
+    rated = [float(r["r"]) for r in revs if r.get("r")]
+    n = len(revs)
+    if not n:
+        return ""
+    out = ""
+    if rated:
+        avg = sum(rated) / len(rated)
+        s = f"{avg / 2:.1f}"
+        out += f'<span class="stars xs" style="--v:{avg:g}" aria-hidden="true"></span><b>{L(s.replace(".", ","), s.replace(".", ","), s)}</b>'
+    word = ru_plural(n, "отзыв", "отзыва", "отзывов")
+    en = "review" if n == 1 else "reviews"
+    out += f'<a class="coach-n" href="/trainers/{esc(t["id"])}/#reviews" aria-label="{n} {word}"{attr(aria_label=[f"{n} {word}", f"{n} ta sharh", f"{n} {en}"])}>({n})</a>'
+    return f'<p class="meta coach-rate">{out}</p>'
+
+
 def reviews_html(t):
     """Reviews block: approved reviews (COACHES[].reviews and reviews.json); the form sends a new one to the editors via REVIEW_URL."""
     name = t["n"][0]
     revs = t.get("reviews", []) + [r for r in REVIEWS if r.get("coach") == t["id"]]
     items = "".join(f'<li><p class="meta">{rev_who(r)}</p>{stars_html(r.get("r"))}<p class="rt">{esc(r["t"])}</p>{rev_photos(r.get("ph"))}</li>' for r in revs)
-    body = (f'<h2>{L("Отзывы", "Sharhlar", "Reviews")}</h2><ul class="rev">{items}</ul>' if items else
+    body = (f'<h2 id="reviews">{L("Отзывы", "Sharhlar", "Reviews")}</h2><ul class="rev">{items}</ul>' if items else
             f'<h2 class="rev-h">{L("Занимались у тренера?", "Shu murabbiy bilan shug‘ullanganmisiz?", "Trained with this coach?")}</h2>'
             f'<p class="rev-ask">{L("Расскажите, как прошло.", "Qanday o‘tganini aytib bering.", "Tell us how it went.")}</p>')
     body += REV_LB
@@ -1252,8 +1274,8 @@ def trainers_landing(trainers, by_id):
     for t in trainers:
         courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in t.get("courts", []) if i in by_id)
         portrait = coach_thumb(t)
-        items.append(f'<li><a class="card" href="/trainers/{t["id"]}/">{portrait}'
-                     f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}' + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
+        items.append(f'<li data-coach="{esc(t["id"])}"><a class="card" href="/trainers/{t["id"]}/">{portrait}'
+                     f'<h3>{Le(*t["n"])}</h3></a>{coach_rate(t)}{catalog_text(t["id"], t["d"])}' + (f'<p class="meta coach-where">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
                               for i, t in enumerate(trainers)]}
@@ -1268,6 +1290,16 @@ def trainers_landing(trainers, by_id):
 <h1>{L("Тренеры в Ташкенте", "Toshkentdagi murabbiylar", "Coaches in Tashkent")}</h1>
 <p class="lead">{L("На каких кортах занимаются и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they teach and how to sign up.")}</p>
 <ul class="grid">{"".join(items)}</ul>
+<script>
+// Звёзды и число отзывов в каталоге обновляются из reviews.json: Worker публикует отзывы без пересборки страниц.
+fetch('/reviews.json?'+Date.now(),{{cache:'no-store'}}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(all=>{{if(!all.length)return;
+const pl=n=>n%10==1&&n%100!=11?'отзыв':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'отзыва':'отзывов';
+document.querySelectorAll('li[data-coach]').forEach(li=>{{const rs=all.filter(r=>r.coach===li.dataset.coach);if(!rs.length)return;
+const rt=rs.filter(r=>+r.r),n=rs.length;let h='';
+if(rt.length){{const a=rt.reduce((s,r)=>s+ +r.r,0)/rt.length,v=(a/2).toFixed(1);h+=`<span class="stars xs" style="--v:${{a}}" aria-hidden="true"></span><b><span data-ru>${{v.replace('.',',')}}</span><span data-uz>${{v.replace('.',',')}}</span><span data-en>${{v}}</span></b>`}}
+h+=`<a class="coach-n" href="/trainers/${{li.dataset.coach}}/#reviews" aria-label="${{n}} ${{pl(n)}}">(${{n}})</a>`;
+let p=li.querySelector('.coach-rate');if(!p){{p=document.createElement('p');p.className='meta coach-rate';li.querySelector('.card').after(p)}}p.innerHTML=h}})}});
+</script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 <p class="note">{L("Вы тренер? Напишите ", "Murabbiymisiz? Yozing: ", "Are you a coach? Write to ")}{TG_DM}{L(" — добавим вас.", " — sizni qo‘shamiz.", " and we’ll add you.")}</p>
 {FOOT}
