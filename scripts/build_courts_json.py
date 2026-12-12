@@ -1163,8 +1163,9 @@ def trainer_page(t, by_id):
     name, desc = t["n"][0], plain(t["d"][0])
     image = ""
     portrait = ""
-    if t.get("photo") and (ROOT / t["photo"]).is_file():
-        with Image.open(ROOT / t["photo"]) as im:
+    page_photo = t.get("photo_page") or t.get("photo")  # широкое фото для страницы тренера, если вертикальное не влезает
+    if page_photo and (ROOT / page_photo).is_file():
+        with Image.open(ROOT / page_photo) as im:
             ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0 if t.get("photo_top") else 0.3)).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
@@ -1172,7 +1173,7 @@ def trainer_page(t, by_id):
     if image:
         styles = (["max-width:412px"] if t.get("small_photo") else []) + (["object-position:center top"] if t.get("photo_top") else [])
         small = ' style="' + ";".join(styles) + '"' if styles else ""
-        portrait = f'<img class="ph" src="/{t["photo"]}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
+        portrait = f'<img class="ph" src="/{page_photo}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
 
     videos = ""
     if t.get("videos"):
