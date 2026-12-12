@@ -1160,7 +1160,7 @@ def trainer_page(t, by_id):
     tid = t["id"]
     folder = ROOT / "trainers" / tid
     folder.mkdir(parents=True, exist_ok=True)
-    name, desc = t["n"][0], plain(t["d"][0])
+    name, desc = t["n"][0], plain(t["d"][0]).replace("\n\n", " ")
     image = ""
     portrait = ""
     page_photo = t.get("photo_page") or t.get("photo")  # широкое фото для страницы тренера, если вертикальное не влезает
@@ -1211,6 +1211,8 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
         rows.append((R["lessons"], Lt([up1(", ".join(k[i] for k in kinds)) for i in range(3)])))
     if t.get("free"):
         rows.append((R["free"], Lt(t["free"]) if isinstance(t["free"], list) else esc(t["free"])))
+    for lab, val in t.get("facts", []):  # факты тренера строками таблицы: ([ru, uz, en], [ru, uz, en]), ссылки как в d
+        rows.append((tuple(lab), L(*[rich(v) for v in val])))
     tels = t.get("tel") or []
     if tels:
         rows.append((R["tel"], " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
@@ -1220,6 +1222,8 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
     if t.get("src"):
         rows.append((R["src"], Lt(t["src"]) if isinstance(t["src"], list) else esc(t["src"])))
     dl = rows_dl(rows)
+    d3 = [(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]).split("\n\n") for i in range(3)]  # пустая строка в d — новый абзац
+    lead = "\n".join(f'<p class="lead">{L(*[rich(d3[i][k] if k < len(d3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, d3))))
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
@@ -1232,7 +1236,7 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <h1>{Le(*n3)}</h1>
 {portrait}
 <dl>{dl}</dl>
-<p class="lead">{L(*[rich(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]) for i in range(3)])}</p>
+{lead}
 {videos}
 {reviews_html(t)}
 <p><a href="{back}">{Lt(back_t) if isinstance(back_t, tuple) else back_t}</a></p>
@@ -1252,6 +1256,7 @@ CATALOG_SHORT = {  # (ru, uz, en)
     "djanibek-orazaliev": ("Чемпион Узбекистана, готовит юниоров к профессиональной карьере.", "O‘zbekiston chempioni, yoshlarni professional faoliyatga tayyorlaydi.", "Champion of Uzbekistan, prepares juniors for a professional career."),
     "alexander-beglaryan": ("Дети и взрослые: с нуля до подготовки к соревнованиям.", "Bolalar va kattalar: noldan musobaqalarga tayyorgarlikkacha.", "Kids and adults, from scratch to competition prep."),
     "abbos-sadykov": ("Призёр республиканских и международных юниорских турниров, работает с игроками любого уровня.", "Respublika va xalqaro yoshlar turnirlari sovrindori, har qanday darajadagi o‘yinchilar bilan ishlaydi.", "Medallist at national and international junior events, works with players of any level."),
+    "farkhod-gulyamov": ("Играл за сборную Узбекистана на Кубке Дэвиса 1994, тренирует больше 35 лет.", "1994-yilgi Devis kubogida O‘zbekiston terma jamoasida o‘ynagan, 35 yildan ortiq murabbiylik qiladi.", "Played for Uzbekistan at the 1994 Davis Cup, coaching for over 35 years."),
     "sardor-madrakhimov": ("Учит с нуля до уверенной игры, больше 7 лет опыта.", "Noldan ishonchli o‘yingacha o‘rgatadi, 7 yildan ortiq tajriba.", "Teaches from scratch to confident play, over 7 years of experience."),
     "crown": ("Тренирует Олег Ким, занятия на нескольких площадках города.", "Murabbiy — Oleg Kim, mashg‘ulotlar shaharning bir nechta maydonida.", "Coached by Oleg Kim, lessons at several venues in the city."),
     "kamila-erkhodzhaeva": ("Сертифицированный тренер, в теннисе с 7 лет.", "Sertifikatlangan murabbiy, 7 yoshidan tennisda.", "Certified coach, playing tennis since the age of 7."),
@@ -1937,7 +1942,7 @@ def search_index(all_courts):
                        "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
                        "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn")]))})
     clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
-    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": plain(" ".join(t["d"]))} for t in TRAINERS]
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": plain(" ".join(t["d"])).replace("\n\n", " ")} for t in TRAINERS]
     posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
