@@ -1,7 +1,9 @@
 window.tennisDailyPostPreviews = new Set([
   "post-ace-night-dec-1",
   "post-ajou-badge-nov-6",
+  "post-ajou-doubles-rally-dec-12",
   "post-ajou-nov-20-match-video",
+  "post-ajou-serve-volley-dec-11",
   "post-autumn-cup-final-video",
   "post-autumn-cup-group-video",
   "post-autumn-cup-net-save",
@@ -63,6 +65,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-morning-battle-5-part-3",
   "post-morning-battle-5-part-4",
   "post-morning-battle-6",
+  "post-morning-battle-6-highlights",
   "post-morning-doubles-nov-11",
   "post-morning-doubles-nov-11-more",
   "post-net-play-dec-9",
