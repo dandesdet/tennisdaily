@@ -145,14 +145,14 @@ CSS = """
 .t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
 .src{margin:40px 0 0;font-size:14px;color:var(--muted)}
 .t-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
-.t-list a{display:block;color:inherit;text-decoration:none}.t-list a:hover h3{color:var(--court)}
+.t-list a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}.t-list a:hover h3{color:var(--court)}
 .t-list .cv{position:relative}
 .t-list .t-date{min-width:56px;padding:6px 8px}.t-list .t-date b{font-size:24px}
 .t-list .meta{margin:12px 0 4px;color:var(--muted);font-size:15px}
-.t-list .win{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:15px}
+.t-list .win{display:flex;align-items:center;gap:10px;font-size:15px}
 .t-list .win .fc>*{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--soft);display:grid;place-items:center;font:600 11px 'Golos Text',sans-serif;color:var(--muted);box-shadow:0 0 0 1.5px #B89B5E}
 .t-list .win .fc>*+*{margin-left:-8px}
-.t-list .t-fill{margin:10px 0 0}
+.t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
 @media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}.t-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{grid-template-columns:1fr}.place{grid-template-columns:1fr}.t-list{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
