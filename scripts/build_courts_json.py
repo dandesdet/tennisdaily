@@ -107,6 +107,7 @@ h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--in
 dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px;margin:20px 0}dt{color:var(--muted)}dd{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--ball);color:var(--ink);font-weight:600;text-decoration:none}
 .btn:hover{background:#D0E03A}
+.btn-alt{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.btn-alt:hover{background:var(--soft)}
 .map{height:560px;border-radius:var(--r-img);background:var(--soft);z-index:0}
 .lm{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px}.lm button{display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:none;cursor:zoom-in}
 .lm img{width:100%;height:100%;object-fit:cover;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0004;transition:transform .15s}
@@ -1125,7 +1126,8 @@ def reviews_html(t):
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
                 '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
-    return (f'{body}<details class="rf"><summary class="btn">{L("Оставить отзыв", "Sharh qoldirish", "Leave a review")}</summary>'
+    alt = " btn-alt" if t.get("book") else ""  # кнопка записи главная, отзыв вторичен
+    return (f'{body}<details class="rf"><summary class="btn{alt}">{L("Оставить отзыв", "Sharh qoldirish", "Leave a review")}</summary>'
             f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
             f'<label><span>{L("Ваше имя", "Ismingiz", "Your name")}</span><input name="name" required maxlength="80" autocomplete="name"></label>'
             f'<label><span>{L("Instagram, по желанию", "Instagram, xohishga ko‘ra", "Instagram, optional")}</span><input name="ig" maxlength="80" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
@@ -1223,7 +1225,16 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
         rows.append((R["src"], Lt(t["src"]) if isinstance(t["src"], list) else esc(t["src"])))
     dl = rows_dl(rows)
     d3 = [(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]).split("\n\n") for i in range(3)]  # пустая строка в d — новый абзац
-    lead = "\n".join(f'<p class="lead">{L(*[rich(d3[i][k] if k < len(d3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, d3))))
+    def paras(x3, cls=""):  # x3 — три языка; пустая строка внутри — новый абзац
+        p3 = [x.split("\n\n") for x in x3]
+        return "\n".join(f'<p{cls}>{L(*[rich(p3[i][k] if k < len(p3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, p3))))
+    secs = t.get("sections", [])  # [{h: [ru, uz, en], t: [ru, uz, en]}]: с разделами описание идёт под заголовком «О тренере»
+    lead = (f'<h2>{L("О тренере", "Murabbiy haqida", "About the coach")}</h2>\n' + paras(["\n\n".join(x) for x in d3]) if secs
+            else paras(["\n\n".join(x) for x in d3], ' class="lead"'))
+    lead += "".join(f'\n<h2>{L(*x["h"])}</h2>\n' + paras(x["t"]) for x in secs)
+    sub = f'<p class="lead">{L(*t["sub"])}</p>\n' if t.get("sub") else ""
+    book = (f'<p class="coach-book"><a class="btn" href="{esc(t["book"])}" rel="noopener">{L("Записаться на тренировку", "Mashg‘ulotga yozilish", "Book a lesson")}</a></p>'
+            if t.get("book") else "")
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
@@ -1234,8 +1245,9 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{Le(*n3)}</h1>
-{portrait}
+{sub}{portrait}
 <dl>{dl}</dl>
+{book}
 {lead}
 {videos}
 {reviews_html(t)}
