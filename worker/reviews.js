@@ -66,6 +66,24 @@ export default {
       return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
     }
 
+    // «Предложить новость» с главной: текст, по желанию ссылка, контакт и фото приходят редакции в Telegram.
+    if (d.kind === 'news') {
+      const text = s(d.text, 2000), link = s(d.link, 300), contact = s(d.contact, 120);
+      const photo = typeof d.photo === 'string' && d.photo.startsWith('data:image/jpeg;base64,') && d.photo.length < 4e6 ? d.photo : '';
+      if (text.length < 10) return reply(400, false);
+      let reply_to_message_id;
+      if (photo) {
+        const fd = new FormData();
+        fd.append('chat_id', env.CHAT_ID);
+        fd.append('photo', blob(photo), 'news.jpg');
+        const ph = await tg('sendPhoto', fd);
+        if (ph.ok) reply_to_message_id = (await ph.json()).result.message_id;
+      }
+      const extra = [link && `Источник: ${link}`, contact && `Контакт: ${contact}`].filter(Boolean).join('\n');
+      const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text: `Новость для Tennis Daily\n\n${text}${extra ? '\n\n' + extra : ''}`, disable_web_page_preview: true, reply_to_message_id});
+      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+    }
+
     const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
     // Instagram автора — по желанию: принимаем @ник, ник или ссылку на профиль.
     const ig = (s(d.ig, 120).match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/) || [])[1] || '';
