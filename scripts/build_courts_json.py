@@ -1162,7 +1162,7 @@ def trainer_page(t, by_id):
     tid = t["id"]
     folder = ROOT / "trainers" / tid
     folder.mkdir(parents=True, exist_ok=True)
-    name, desc = t["n"][0], plain(t["d"][0]).replace("\n\n", " ")
+    name, desc = t["n"][0], plain(t["d"][0] or (t.get("sub") or [""])[0]).replace("\n\n", " ")
     image = ""
     portrait = ""
     page_photo = t.get("photo_page") or t.get("photo")  # широкое фото для страницы тренера, если вертикальное не влезает
@@ -1227,12 +1227,12 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
     d3 = [(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]).split("\n\n") for i in range(3)]  # пустая строка в d — новый абзац
     def paras(x3, cls=""):  # x3 — три языка; пустая строка внутри — новый абзац
         p3 = [x.split("\n\n") for x in x3]
-        return "\n".join(f'<p{cls}>{L(*[rich(p3[i][k] if k < len(p3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, p3))))
+        return "\n".join(f'<p{cls}>{L(*[rich(p3[i][k] if k < len(p3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, p3))) if p3[0][k:k + 1] != [""])
     secs = t.get("sections", [])  # [{h: [ru, uz, en], t: [ru, uz, en]}]: с разделами описание идёт под заголовком «О тренере»
-    lead = (f'<h2>{L("О тренере", "Murabbiy haqida", "About the coach")}</h2>\n' + paras(["\n\n".join(x) for x in d3]) if secs
+    lead = (f'<h2>{L("О тренере", "Murabbiy haqida", "About the coach")}</h2>\n' + paras(["\n\n".join(x) for x in d3]) if secs and t["d"][0]
             else paras(["\n\n".join(x) for x in d3], ' class="lead"'))
     lead += "".join(f'\n<h2>{L(*x["h"])}</h2>\n' + paras(x["t"]) for x in secs)
-    sub = f'<p class="lead">{L(*t["sub"])}</p>\n' if t.get("sub") else ""
+    sub = f'<p class="lead">{L(*[rich(x) for x in t["sub"]])}</p>\n' if t.get("sub") else ""
     book = (f'<p class="coach-book"><a class="btn" href="{esc(t["book"])}" rel="noopener">{L("Записаться на тренировку", "Mashg‘ulotga yozilish", "Book a lesson")}</a></p>'
             if t.get("book") else "")
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
@@ -1436,7 +1436,7 @@ def club_trainers(tr):
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
         + coach_thumb(t)
-        + f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in tr)
+        + f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"] if t["d"][0] else t.get("sub", t["d"]))}</li>' for t in tr)
     return f'<h2 class="club-coaches">{L("Тренеры", "Murabbiylar", "Coaches")}</h2>\n<ul class="grid">{items}</ul>'
 
 
