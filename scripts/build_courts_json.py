@@ -215,6 +215,11 @@ def ru_plural(n, one, few, many):
     return {1: one, 2: few, 3: few, 4: few}.get(n % 10, many)
 
 
+def upfirst(s):
+    """Upper-case the first letter only; str.capitalize() would lower the rest («December», «Wi-Fi»)."""
+    return s[:1].upper() + s[1:]
+
+
 def esc(x):
     return escape(nb(str(x or "")), quote=True)
 
@@ -224,7 +229,7 @@ def gallery_items(c):
     for t in c.get("t", []):
         if len(t) > 2 and t[2] and t[2] not in seen and (ROOT / t[2]).exists():
             seen.add(t[2])
-            ru = " ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x).capitalize()
+            ru = upfirst(" ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x))
             label = type3(t[0] + (t[1] or ""), ru)
             if len(t) > 3 and t[3]:  # own caption; a missing translation keeps the type name
                 own = list(t[3])
@@ -415,7 +420,7 @@ def price_lines(c):
             continue
         v = list(v) + [v[0]] * (3 - len(v))
         label = " ".join(x for x in [SURF.get(k[0], ""), KIND.get(k[1:], "")] if x) if multi else ""
-        lab3 = type3(k, label.capitalize()) if label else None
+        lab3 = type3(k, upfirst(label)) if label else None
         out.append(tuple(f"{lab3[i]}: {v[i]}" for i in range(3)) if lab3 else tuple(v[:3]))
     return out, src
 
@@ -601,7 +606,7 @@ def court_page(c):
         rows.append((R["terms"], Lt(c["access"])))
     am = [AMENITY3[k] for k in c.get("am", []) if k in AMENITY3]
     if am:
-        rows.append((R["amen"], Lt([", ".join(a[i] for a in am).capitalize() for i in range(3)])))
+        rows.append((R["amen"], Lt([upfirst(", ".join(a[i] for a in am)) for i in range(3)])))
     if c.get("tel"):
         rows.append((R["tel"], f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
     links = booking_links(c)
@@ -645,7 +650,7 @@ def court_page(c):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV)}
 <h1>{Lt(name3_)}</h1>
-{f'<p class="closed">{Lt([s.capitalize() for s in status])}</p>' if closed else ""}
+{f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>' if closed else ""}
 <p class="lead">{Lt(desc3)}</p>
 {pic}
 <dl>{dl}</dl>
