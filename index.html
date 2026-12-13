@@ -722,6 +722,7 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);corner-shape:squircle;overflow:hidden;isolation:isolate}
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
+.club-logo.logo-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
 .club-card .club-copy{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;gap:8px;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4}
@@ -3498,7 +3499,7 @@ const CLUBS = [
    courts:['dinamo'], tel:'+998974033883',
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']],
    src:'Instagram @universaltennisuz'},
-  {id:'smart-tennis', n:'Smart Tennis School', logo:'img/clubs/smart-tennis.webp', bg:'#02966f',
+  {id:'smart-tennis', n:'Smart Tennis School', logo:'img/clubs/smart-tennis-wide.webp', logo_fit:'cover', bg:'#02966f',
    d:['Школа для юниоров и взрослых любителей. Учат по методике Международной федерации тенниса (Play and Stay): технику подбирают под игрока, а не под эталон. Первое занятие бесплатно.', 'Yoshlar va havaskor kattalar uchun maktab. Xalqaro tennis federatsiyasi uslubi (Play and Stay) bo‘yicha o‘qitishadi: texnika andozaga emas, o‘yinchiga moslanadi. Birinchi mashg‘ulot bepul.', 'A school for juniors and adult amateurs. Teaches by the International Tennis Federation method (Play and Stay): technique is fitted to the player, not to a template. The first session is free.'],
    courts:['yunusabad', 'olympic-reserve'],
    links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]},
@@ -3529,7 +3530,7 @@ function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
   grid.innerHTML = CLUBS.map(c => `<article class="club-card" id="club-${c.id}">
-      <a class="club-logo club-logo-link" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${clubName(c)}" loading="lazy" width="320" height="320"></a>
+      <a class="club-logo club-logo-link${c.logo_fit === 'cover' ? ' logo-cover' : ''}" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${clubName(c)}" loading="lazy" width="320" height="320"></a>
       <div class="club-copy"><h3><a href="clubs/${c.id}/">${clubName(c)}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
   const all = document.getElementById('club-map-all');
   if (all) { all.setAttribute('aria-label', L_('Карта клубов', 'Klublar xaritasi', 'Map of clubs')); clubMapObserver.observe(all); }
