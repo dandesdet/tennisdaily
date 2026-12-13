@@ -3,7 +3,8 @@
   const head=document.querySelector('.head');
   const row=head?.querySelector('.top,.bar'), nav=head?.querySelector('.section-nav');
   if(!row||!nav)return;
-  const actions=row.querySelector('.top-r,.bar-r'), langs=actions?.querySelector('.langs');
+  const actions=row.querySelector('.top-r,.bar-r'), langs=actions?.querySelector('.langs'), date=row.querySelector('.date');
+  if(date&&actions)actions.prepend(date);
   const brand=document.createElement('div');brand.className='header-brand';
   let logo=row.querySelector('a.logo');
   if(!logo){logo=document.createElement('a');logo.className='logo';logo.href='/';logo.setAttribute('aria-label','Tennis Daily');logo.innerHTML='Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly';}
@@ -19,8 +20,16 @@
   document.addEventListener('click',e=>{if(!head.contains(e.target))close();});
   head.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close(true);}});
   head.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(!head.contains(document.activeElement))close();}));
-  const mobile=matchMedia('(max-width:600px)');
-  const layout=()=>{if(langs)(mobile.matches?panel:actions).append(langs);};layout();mobile.addEventListener('change',()=>{layout();close();});
+  const mobile=matchMedia('(max-width:759px)');
+  const layout=()=>{
+    const active=document.activeElement, restore=mobile.matches&&(nav.contains(active)||langs?.contains(active));
+    close();toggle.hidden=!mobile.matches;
+    if(mobile.matches){panel.prepend(nav);if(langs)panel.append(langs);}
+    else{row.insertBefore(nav,actions);if(langs)actions.append(langs);}
+    if(restore)toggle.focus({preventScroll:true});
+    else if(!mobile.matches&&active===toggle)logo.focus({preventScroll:true});
+  };
+  layout();mobile.addEventListener('change',layout);
   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   label();head.classList.add('nav-ready');
 })();
