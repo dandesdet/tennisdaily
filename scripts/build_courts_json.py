@@ -523,7 +523,7 @@ def head(title, desc, url, image):
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'}},1500)}},true)</script>
+<script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'}},1500)}},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {head_script(titles)}
@@ -537,6 +537,8 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=3">
+<link rel="stylesheet" href="/styles/editorial.css?v=1">
+<script src="/scripts/coach-cards.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <script src="/scripts/site-header.js?v=2" defer></script>
@@ -1247,7 +1249,7 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <body>
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_T)}
-<h1>{Le(*n3)}</h1>
+<h1 class="coach-name">{Le(*n3)}</h1>
 {sub}{portrait}
 <dl>{dl}</dl>
 {book}

@@ -1,0 +1,58 @@
+/* Editorial polish: preserve the established brand and keep narrow layouts intrinsic-size safe. */
+.mast{padding-bottom:32px;gap:32px}
+.mast p{max-width:58ch;margin-top:20px;font-size:19px;line-height:1.6}
+.mast .issue .tg-btn{margin-top:0;box-shadow:inset 0 0 0 1px #A9B82C}
+.sh h2,.courts .ch h2{font-size:clamp(32px,4.5vw,64px);line-height:1.1;hyphens:none;overflow-wrap:normal;text-wrap:balance}
+.sh,.courts .ch{margin-bottom:clamp(24px,3vw,40px)}
+/* Grid items must be allowed to shrink before their text wraps. */
+.events,.results,.news,.world,.club-grid,footer{min-width:0}
+.events>*,.results>*,.news>*,.world>*,.club-grid>*,footer>*,.sh>*,.courts .ch>*{min-width:0;max-width:100%}
+.nw>div,.club-copy,.coach-panel{min-width:0}
+.nw h3{hyphens:none;overflow-wrap:normal;text-wrap:balance}
+:is(.nw,.cfoot,.note,footer) :is(p,a){overflow-wrap:anywhere}
+.spots{width:fit-content;max-width:100%}
+.spots::before{flex:none}
+.via{max-width:100%;white-space:normal}
+.via img{flex:none}
+:is(.cta,.tg-btn,.court-suggestion-action,.coach-submit){max-width:100%}
+/* One legible surface across all photographs. Secondary white text also meets AA on a white photo. */
+.coach-glass .coach-panel{background:rgba(22,27,30,.8);border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.coach-glass .coach-panel h3{display:block;line-height:1.25;hyphens:none;word-break:normal;overflow-wrap:normal}
+.coach-glass .coach-where{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.coach-glass .coach-where :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:2px}
+@media(min-width:760px){
+ .coach-glass .coach-panel{grid-template-rows:calc(var(--coach-name-size,20px) * 1.25) 3.2em 20px 52px}
+ .coach-glass .coach-panel h3{height:1.25em;max-height:1.25em;font-size:var(--coach-name-size,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+}
+@media(max-width:759px){
+ .coach-glass .coach-panel h3{height:2.5em;max-height:2.5em;font-size:17px;white-space:normal;text-wrap:balance}
+}
+@media(prefers-reduced-transparency:reduce){.coach-glass .coach-panel{background:#1b2328;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* People's names may wrap between words, never by automatic hyphenation inside a surname. */
+h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance;font-size:clamp(32px,6vw,64px);line-height:1.12}
+@media(max-width:900px){
+ .events,.results,.news,.world,footer{grid-template-columns:minmax(0,1fr)}
+ .mast{gap:16px;padding-block:20px 28px}
+ .mast p{font-size:18px;margin-top:16px}
+ .mast .issue .tg-btn{width:auto;margin:0;padding-inline:24px}
+ section{padding-top:64px}
+ .issue{min-width:0}
+}
+@media(max-width:520px){
+ .nw h3{font-size:clamp(22px,6vw,28px);line-height:1.25}
+ .nw{padding-top:24px}
+ .news-add{margin-top:24px}
+ .ev h3,.ev.big h3{font-size:clamp(26px,7vw,32px);overflow-wrap:normal;hyphens:none;text-wrap:balance}
+ .sh h2,.courts .ch h2{font-size:clamp(32px,9vw,40px)}
+ footer{gap:32px;margin-top:80px}
+ .spots-row,.bk{min-width:0;max-width:100%}
+ .court-suggestion-action{padding-inline:12px}
+}
+
+/* Keep the first paint the same height as the enhanced mobile header. */
+@media(max-width:759px){
+ html.js .head:not(.nav-ready) :is(.top,.bar){display:flex;align-items:center;min-height:60px;height:60px;gap:4px;padding-block:8px;border:0}
+ html.js .head:not(.nav-ready) :is(.section-nav,.date,.langs){display:none}
+ html.js .head:not(.nav-ready) :is(.top-r,.bar-r){margin-left:auto}
+ html.js .head:not(.nav-ready) .logo{font-size:23px}
+}
