@@ -917,9 +917,10 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
 :root{--visited:#6E8379}
 </style>
-<link rel="stylesheet" href="/styles/site-header.css?v=1">
+<link rel="stylesheet" href="/styles/site-header.css?v=2">
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
+<script src="/scripts/site-header.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -947,20 +948,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
   const day = String(n).padStart(2, '0'), month = String(m + 1).padStart(2, '0');
   document.getElementById('today').innerHTML = `<time datetime="${y}-${month}-${day}"><span class="date-long"><span data-ru>${ruD[w]}, ${n} ${ruM[m]} ${y}</span><span data-uz>${uzD[w]}, ${n}-${uzM[m]} ${y}</span><span data-en>${enD[w]}, ${n} ${enM[m]} ${y}</span></span><span class="date-mid"><span data-ru>${ruS[w]}, ${n} ${ruM[m].slice(0, 3)}</span><span data-uz>${uzS[w]}, ${n}-${uzSM[m]}</span><span data-en>${enD[w].slice(0, 3)}, ${enM[m].slice(0, 3)} ${n}</span></span></time>`;
 })();
-// Меню всегда в одну строку: дата полная, короче или скрыта — что первым помещается; иначе меню уходит на вторую строку
-(() => {
-  const top = document.querySelector('#head .top'), nav = top.querySelector('.section-nav'), date = top.querySelector('.date');
-  const fits = two => (two || nav.scrollWidth <= nav.clientWidth + 1) && top.scrollWidth <= top.clientWidth + 1 && (getComputedStyle(date).display === 'none' || date.scrollWidth <= date.clientWidth + 1);
-  const fit = () => {
-    for (const two of [false, true]) for (const d of ['long', 'mid', 'none']) {
-      top.classList.toggle('two', two); top.dataset.date = d;
-      if (fits(two)) return;
-    }
-  };
-  let w = 0;
-  fit(); new ResizeObserver(() => { if (top.clientWidth !== w) { w = top.clientWidth; fit(); } }).observe(top); document.fonts?.ready.then(fit);
-  new MutationObserver(fit).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-})();
+
 </script>
 </div>
 

@@ -534,9 +534,10 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=1">
+<link rel="stylesheet" href="/styles/site-header.css?v=2">
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
+<script src="/scripts/site-header.js?v=1" defer></script>
 """
 
 
@@ -564,7 +565,7 @@ TOP = """<div class="head">
 """ + SWITCH_JS + """
 <script src="/search.js" defer></script>
 <script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16)};addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
-<script>{const b=document.querySelector(".bar"),n=b.querySelector(".section-nav"),t=document.getElementById("today");let w=0;const ok=two=>b.querySelector(".logo").getBoundingClientRect().right+12<=b.querySelector(".bar-r").getBoundingClientRect().left&&(two||!n||n.scrollWidth<=n.clientWidth+1)&&b.scrollWidth<=b.clientWidth+1&&(!t||getComputedStyle(t).display==="none"||t.scrollWidth<=t.clientWidth+1),fit=()=>{for(const two of[!1,!0])for(const d of["long","mid","none"]){b.classList.toggle("two",two);b.dataset.date=d;if(ok(two))return}};fit();new ResizeObserver(()=>{if(b.clientWidth!==w){w=b.clientWidth;fit()}}).observe(b);document.fonts&&document.fonts.ready.then(fit)}</script>"""
+"""
 FOOT = f"""<footer>
 <div><h4>{L("Главное за день — в Telegram", "Kunning asosiysi — Telegramda", "The day’s highlights on Telegram")}</h4>
 <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>{L("Подписывайтесь", "Obuna bo‘ling", "Subscribe")}</a></p></div>

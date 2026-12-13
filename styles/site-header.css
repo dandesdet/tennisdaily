@@ -4,3 +4,35 @@
 .head .section-nav a{flex-shrink:0}
 @media(min-width:1000px){.head .section-nav a{padding-inline:clamp(10px,1.25vw,20px)}}
 @media(max-width:520px){.head,main .head{width:calc(100vw - 16px);margin-inline:calc((100% - (100vw - 16px))/2);padding-inline:12px}.bar .logo{font-size:23px}}
+
+/* Общее раскрывающееся меню на главной и внутренних страницах. */
+.head.nav-ready :is(.top,.bar){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand date actions";gap:8px 16px;min-height:60px;padding-block:8px;border:0}
+.header-brand{grid-area:brand;display:flex;align-items:center;gap:8px;min-width:0}
+.head .header-brand .logo{font:500 26px/1 'Literata',Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.head .logo .i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.head .logo .b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--ball);vertical-align:.02em;margin:0 .02em;position:relative}
+.head .logo .b::before,.head .logo .b::after{content:"";position:absolute;top:10%;bottom:10%;width:46%;border:.045em solid #fff;border-radius:50%}
+.head .logo .b::before{left:-26%;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.head .logo .b::after{right:-26%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.nav-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:0;border-radius:8px;corner-shape:squircle;background:none;color:var(--ink);cursor:pointer}
+.nav-toggle svg{width:24px;height:24px;pointer-events:none}
+.nav-toggle .nav-cross,.nav-toggle[aria-expanded="true"] .nav-bars{display:none}.nav-toggle[aria-expanded="true"] .nav-cross{display:block}
+.nav-toggle:hover{background:var(--court-soft,#E1ECE4)}.nav-toggle:active{opacity:.6}
+.nav-toggle:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
+.head.nav-ready :is(.top-r,.bar-r){grid-area:actions;display:flex;align-items:center;gap:4px;justify-self:end}
+.head.nav-ready .date{grid-area:date;justify-self:end;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.head.nav-ready .date-mid{display:none}.head.nav-ready .date-long{display:inline}
+.head.menu-open{transform:none!important}
+.head-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:21;width:min(320px,100%);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:24px;corner-shape:squircle;background:var(--paper,#fff);box-shadow:0 8px 28px #0003}
+.head-menu[hidden]{display:none}
+.head .head-menu .section-nav{display:flex;flex-direction:column;gap:4px;justify-self:stretch;max-width:none;padding:0;border:0;overflow:visible}
+.head .head-menu .section-nav a{flex:none;justify-content:flex-start;min-height:44px;padding:10px 12px;font-size:16px;border-radius:8px;corner-shape:squircle}
+.head-menu .langs{justify-content:flex-start;gap:8px;margin-top:8px;padding:12px 0 0;border-top:1px solid var(--line)}
+@media(min-width:601px) and (max-width:900px){.head.nav-ready .date-long{display:none}.head.nav-ready .date-mid{display:inline}}
+@media(max-width:600px){
+ .head.nav-ready :is(.top,.bar){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions";gap:4px;min-height:60px}
+ .head.nav-ready .date{display:none}
+ .head .header-brand .logo{font-size:23px}
+ .header-brand{gap:4px}
+ .head-menu{width:100%}
+}
