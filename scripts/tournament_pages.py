@@ -341,7 +341,7 @@ class Pages:
         n, lim = len(idx), t.get("limit")
         u3 = units3(lim or n, t.get("unit"))
         if upcoming:
-            head = (L(f"Записались <small>{n} из {lim} {plural(lim, unit)}</small>", f"Yozilganlar <small>{n} / {u3[1]}</small>", f"Signed up <small>{n} of {u3[2]}</small>")
+            head = (L(f"Записались <small>{n} из {lim} {plural(lim, (unit[1], unit[2], unit[2]))}</small>", f"Yozilganlar <small>{n} / {u3[1]}</small>", f"Signed up <small>{n} of {u3[2]}</small>")
                     if lim else L(f"Записались <small>{u3[0]}</small>", f"Yozilganlar <small>{u3[1]}</small>", f"Signed up <small>{u3[2]}</small>"))
         else:
             head = L(f"Участники <small>{u3[0]}</small>", f"Ishtirokchilar <small>{u3[1]}</small>", f"Players <small>{u3[2]}</small>")
@@ -467,7 +467,9 @@ class Pages:
         if org.get("n"):
             img = f'<img src="/{org["ph"]}" alt="">' if org.get("ph") and (ROOT / org["ph"]).exists() else ""
             on = Le(*self.n3(org["n"]))
-            name = f'<a href="/clubs/{t["club"]}/">{on}</a>' if t.get("club") else on
+            tg = (t.get("contact") or {}).get("url")  # организатор-человек: ссылка на его Telegram стоит на имени
+            name = (f'<a href="/clubs/{t["club"]}/">{on}</a>' if t.get("club") else
+                    f'<a href="{e(tg)}" target="_blank" rel="noopener">{on}</a>' if tg else on)
             meta.append(f'<span class="t-org">{img}{name}</span>')
         cta = ""
         if upcoming:
@@ -480,7 +482,8 @@ class Pages:
             reg = t.get("reg") or {}
             if t.get("status") == "open" and reg.get("url"):
                 # contact — запись лично у организатора (ручное поле: reg перезаписывает импорт)
-                ct = t.get("contact") or {}
+                # отдельная ссылка у кнопки — только когда имя организатора уже ведет на страницу клуба
+                ct = (t.get("contact") or {}) if t.get("club") else {}
                 reserve = lim and n >= lim
                 label = ["Записаться в резерв", "Zaxiraga yozilish", "Join the reserve list"] if reserve else ["Записаться", "Yozilish", "Sign up"]
                 if ct.get("url") and t.get("src"):
