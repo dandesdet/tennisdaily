@@ -83,6 +83,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-razors-edge",
   "post-reel-05-indoor-hard",
   "post-reel-06-ravshan-doubles",
+  "post-rtshor-americano-dec-20",
   "post-rtshor-mixed-doubles-dec-20",
   "post-rtshor-singles-dec-20",
   "post-rtshor-women-doubles-dec-13",
