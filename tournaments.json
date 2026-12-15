@@ -6,6 +6,64 @@
  },
  "tournaments": [
   {
+   "id": "ajou-secret-santa-2026-12-27",
+   "start": "2026-12-27",
+   "end": null,
+   "count": 3,
+   "unit": "pairs",
+   "limit": 12,
+   "fee": "400 000 сум",
+   "place": "AJOU",
+   "reg": {
+    "url": "https://t.me/tennisplusss"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Данияр"
+      },
+      {
+       "n": "Юлия"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Миразиз"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Микст Secret Santa · AJOU",
+   "organizer": {
+    "n": "Tennis Plus",
+    "ph": "img/groups/tp.webp"
+   },
+   "checked": "2026-12-15T20:19",
+   "posts": [
+    "post-ajou-secret-santa-dec-27"
+   ],
+   "court": "ajou",
+   "club": "tennis-plus",
+   "cover": "img/courts/ajou-indoor-hard.webp",
+   "about": "Праздничный турнир смешанных пар на двух крытых хардах <a href=\"/courts/ajou/\">AJOU</a>. Играют в «Тайного Санту»: каждый готовит подарок другому участнику, кому именно — решает жребий. Во взнос входят корты, мячи и обед. Награждают первые три места. Двое мужчин из списка пока без напарниц.",
+   "about_uz": "<a href=\"/courts/ajou/\">AJOU</a>’ning ikkita yopiq hard kortida aralash juftliklar bayram turniri. «Sirli Santa» o‘ynaladi: har kim boshqa ishtirokchiga sovg‘a tayyorlaydi, kimga ekanini qur’a hal qiladi. Badalga kortlar, to‘plar va tushlik kiradi. Birinchi uch o‘rin taqdirlanadi. Ro‘yxatdagi ikki erkakka hali sherik topilmagan.",
+   "about_en": "A festive mixed doubles tournament on two indoor hard courts at <a href=\"/courts/ajou/\">AJOU</a>. Everyone plays Secret Santa: you prepare a gift for another player, drawn at random. The fee covers courts, balls and lunch. Prizes for the top three places. Two men on the list still need partners."
+  },
+  {
    "id": "meridian-masters-2026-12-27",
    "src": {
     "kind": "playon",

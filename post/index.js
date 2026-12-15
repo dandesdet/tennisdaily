@@ -3,6 +3,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-ajou-badge-nov-6",
   "post-ajou-doubles-rally-dec-12",
   "post-ajou-nov-20-match-video",
+  "post-ajou-secret-santa-dec-27",
   "post-ajou-serve-volley-dec-11",
   "post-autumn-cup-final-video",
   "post-autumn-cup-group-video",
