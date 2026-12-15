@@ -3624,8 +3624,8 @@ function drawClubMap(el, tries = 0) {
   if (courts.length > 1) m.fitBounds(courts.map(c => c.ll), {padding: [36, 36]});
 }
 // Тренеры: вся карточка ведёт на trainers/<id>/; оценка — среднее из reviews[].r.
-// m — вес регалий и заслуг (0–10): 9–10 — ITF Level 3 или игры за сборную с титулами и работа со сборными; 5–6 — Кубок Дэвиса, рейтинг ATP, мастер спорта;
-// 3–4 — КМС, ITF Level 1, ученики-призеры; 1–2 — спортивный вуз, работа за рубежом, семинары. Только по тому, что написано в карточке.
+// m — вес регалий и заслуг (0–10): 9–10 — ITF Level 3 или игры за сборную с титулами и работа со сборными; 5–7 — чемпион страны, Кубок Дэвиса, рейтинг ATP, мастер спорта;
+// 3–4 — КМС, ITF Level 1, победы на юниорских турнирах, ученики-призеры; 1–2 — спортивный вуз, работа за рубежом, семинары. Только по тому, что написано в карточке.
 const COACHES = [
   {id:'timur-salikhov', m:3, lang:['ru', 'uz'], photo:'img/coaches/timur-salikhov.webp', photo_card:[240.8, -71.4, -16.6], photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
    sub:['Кандидат в мастера спорта · 8 лет тренерского опыта', 'Sport ustaligiga nomzod · 8 yillik murabbiylik tajribasi', 'Candidate for Master of Sport · 8 years of coaching'],
@@ -3638,13 +3638,13 @@ const COACHES = [
    f:['Дети и взрослые: индивидуально и в группах.', 'Bolalar va kattalar: yakka va guruh mashg‘ulotlari.', 'Private and group lessons for children and adults.'], for:['kids','women','men'], fmt:['private','group'],
    club:'start-tennis', courts:['yoshlik', 'tennisplus-yunusabad'], tel:['+998931712333'],
    links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/zaynab_djalilova', 'tg', '@zaynab_djalilova']]},
-  {id:'djanibek-orazaliev', m:5, photo:'img/coaches/djanibek-orazaliev.webp', photo_card:[122.4, -9.6, -1.9], photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
+  {id:'djanibek-orazaliev', m:7, photo:'img/coaches/djanibek-orazaliev.webp', photo_card:[122.4, -9.6, -1.9], photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
    sub:['Мастер спорта, абсолютный чемпион Узбекистана · Подготовка юниоров', 'Sport ustasi, O‘zbekistonning mutlaq chempioni · Yoshlarni tayyorlash', 'Master of Sport, overall champion of Uzbekistan · Junior development'],
    d:['Основатель [школы Universal Tennis](https://tennisdaily.uz/clubs/universal-tennis/), готовит юных теннисистов к профессиональной карьере.', '[Universal Tennis maktabi](https://tennisdaily.uz/clubs/universal-tennis/) asoschisi, yosh tennischilarni professional faoliyatga tayyorlaydi.', 'Founder of [Universal Tennis school](https://tennisdaily.uz/clubs/universal-tennis/), preparing young tennis players for a professional career.'],
    f:['Мастер спорта. Подготовка юниоров к профессиональному теннису.', 'Sport ustasi. Yoshlarni professional tennisga tayyorlaydi.', 'Master of Sport. Prepares juniors for professional tennis.'], for:['kids'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998974201141'],
    links:[['https://wa.me/998974201141', 'wa', 'WhatsApp'], ['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
-  {id:'alexander-beglaryan', photo:'img/coaches/alexander-beglaryan.webp', photo_card:[166.2, -27.9, 0.0], photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
+  {id:'alexander-beglaryan', m:2, photo:'img/coaches/alexander-beglaryan.webp', photo_card:[166.2, -27.9, 0.0], photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
    sub:['Выступал в [Российском теннисном туре](https://www.rustennistur.com/players/5227) · От техники с нуля до соревнований', '[Rossiya tennis turida](https://www.rustennistur.com/players/5227) o‘ynagan · Noldan musobaqalargacha', 'Played on the [Russian Tennis Tour](https://www.rustennistur.com/players/5227) · From scratch to competitions'],
    d:['', '', ''],
    f:['Дети и взрослые любого уровня', 'Har qanday darajadagi bolalar va kattalar', 'Children and adults of all levels'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
@@ -3657,7 +3657,7 @@ const COACHES = [
    f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'], fmt:['private'],
    courts:['yunusabad'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']]},
-  {id:'abbos-sadykov', lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', photo_card:[120.8, -13.1, 0.0, 1], n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
+  {id:'abbos-sadykov', m:3, lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', photo_card:[120.8, -13.1, 0.0, 1], n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    sub:['Победитель республиканских и международных юниорских турниров · Высшее профильное образование', 'Respublika va xalqaro yoshlar turnirlari g‘olibi · Oliy mutaxassislik ma’lumoti', 'Winner of national and international junior tournaments · Degree in the field'],
    d:['Работает с игроками любого уровня.', 'Har qanday darajadagi o‘yinchilar bilan ishlaydi.', 'Works with players of any level.'],
    for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'], fmt:['private', 'sparring'],
@@ -3696,14 +3696,14 @@ const COACHES = [
    videos:[{src:'video/coaches/kamila-erkhodzhaeva/1.mp4', poster:'video/coaches/kamila-erkhodzhaeva/1.webp', label:'Занятие в зале'}, {src:'video/coaches/kamila-erkhodzhaeva/2.mp4', poster:'video/coaches/kamila-erkhodzhaeva/2.webp', label:'На открытом корте'}],
    courts:['yunusabad'],
    links:[['https://www.instagram.com/esssik_k/', 'ig', '@esssik_k']]},
-  {id:'batyr-sapaev', m:5, lang:['ru', 'uz'], photo:'img/coaches/batyr-sapaev-hayot.webp', photo_card:[165.9, -49.4, -10.3, 1], n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
+  {id:'batyr-sapaev', m:5, y:'10+', lang:['ru', 'uz'], photo:'img/coaches/batyr-sapaev-hayot.webp', photo_card:[165.9, -49.4, -10.3, 1], n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
    sub:['Бывший игрок тура ATP · Тренирует больше 10 лет', 'ATP turining sobiq o‘yinchisi · 10 yildan ortiq murabbiylik', 'Former ATP tour player · Over 10 years of coaching'],
    d:['Лучший [рейтинг ATP](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview): 1172-е место в 2012 году.', '[ATP reytingidagi](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview) eng yuqori o‘rni: 2012-yilda 1172.', 'Career-high [ATP ranking](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview): 1172 in 2012.'],
    dh:[{k:'career', nums:[['1172', ['лучшее место в [рейтинге ATP](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview), 2012', '[ATP reytingidagi](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview) eng yuqori o‘rni, 2012', 'career-high [ATP ranking](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview), 2012']]]}],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'],
    club:'tennis-eagle', courts:['uchqun'], tel:['+998909005434'],
    links:[['https://www.instagram.com/batyr.sapaev/', 'ig', '@batyr.sapaev']]},
-  {id:'akmal-abduraimov', m:4, lang:['ru','uz'], photo:'img/coaches/akmal-abduraimov.webp', photo_card:[142.4, -19.6, -1.7, 1], n:['Акмаль Абдураимов', 'Akmal Abduraimov', 'Akmal Abduraimov'],
+  {id:'akmal-abduraimov', m:4, y:'10', lang:['ru','uz'], photo:'img/coaches/akmal-abduraimov.webp', photo_card:[142.4, -19.6, -1.7, 1], n:['Акмаль Абдураимов', 'Akmal Abduraimov', 'Akmal Abduraimov'],
    sub:['Выступал на международных турнирах ITF · Тренирует с 2016 года', 'ITF xalqaro turnirlarida o‘ynagan · 2016-yildan murabbiy', 'Played international ITF events · Coaching since 2016'],
    d:['Окончил Узбекский государственный университет физической культуры и спорта, финалист республиканских соревнований.\n\nЕго ученики — призёры городских и республиканских турниров до 12 лет и республиканских соревнований среди юниоров от 16 до 18 лет.', 'O‘zbekiston davlat jismoniy tarbiya va sport universitetini tamomlagan, respublika musobaqalari finalisti.\n\nShogirdlari — 12 yoshgacha shahar va respublika turnirlari hamda 16 yoshdan 18 yoshgacha bo‘lganlar o‘rtasidagi respublika musobaqalari sovrindorlari.', 'Graduated from the Uzbek State University of Physical Education and Sport, finalist of national championships.\n\nHis students have won medals at city and national under-12 events and at national competitions for ages 16 to 18.'],
    dh:['edu', 'students'],
@@ -3758,7 +3758,13 @@ const COACHES = [
      {h:['Работа в ITF', 'ITFdagi faoliyati', 'Work with the ITF'], t:['[Региональный преподаватель ITF](https://tennis.uz/en/news/itf-seminar-on-developing-young-tennis-players-held-in-tashkent/) для тренеров Центральной и Западной Азии. Ведет курсы Level 1 — для тех, кто работает с игроками начального и среднего уровня, и Level 2 — с продвинутыми. В ноябре 2025 года провел семинар в Ташкенте, в декабре участвовал в [конференции тренеров в Алматы](https://tennis.uz/en/news/utf-specialists-took-part-in-an-international-program-in-almaty/).\n\nМеждународный эксперт в проектах Международного олимпийского комитета и ITF по развитию национальных спортивных систем, в 2017–2019 годах работал в Таиланде. Турнирный тренер ITF в проекте Grand Slam Development Fund. Координатор развития Федерации тенниса Узбекистана.', 'Markaziy va G‘arbiy Osiyo murabbiylari uchun [ITF mintaqaviy o‘qituvchisi](https://tennis.uz/en/news/itf-seminar-on-developing-young-tennis-players-held-in-tashkent/). Level 1 kurslarini boshlovchi va o‘rta darajadagi, Level 2 kurslarini yuqori darajadagi o‘yinchilar murabbiylari uchun o‘tkazadi. 2025-yil noyabrida Toshkentda seminar o‘tkazgan, dekabrda [Olmaotadagi murabbiylar konferensiyasida](https://tennis.uz/en/news/utf-specialists-took-part-in-an-international-program-in-almaty/) qatnashgan.\n\nXalqaro olimpiya qo‘mitasi va ITFning milliy sport tizimlarini rivojlantirish loyihalarida xalqaro ekspert, 2017–2019-yillarda Tailandda ishlagan. Grand Slam Development Fund loyihasida ITF turnir murabbiyi. O‘zbekiston tennis federatsiyasining rivojlantirish koordinatori.', '[ITF regional tutor](https://tennis.uz/en/news/itf-seminar-on-developing-young-tennis-players-held-in-tashkent/) for coaches in Central and West Asia. Runs Level 1 courses for coaches of beginner and intermediate players and Level 2 courses for coaches of advanced players. In November 2025 he taught a seminar in Tashkent, and in December he attended a [coaches’ conference in Almaty](https://tennis.uz/en/news/utf-specialists-took-part-in-an-international-program-in-almaty/).\n\nInternational expert in International Olympic Committee and ITF projects to develop national sports systems; worked in Thailand in 2017–2019. ITF touring coach in the Grand Slam Development Fund project. Development coordinator of the Uzbekistan Tennis Federation.']}],
    f:['ITF Level 3, Smart Tennis School', 'ITF Level 3, Smart Tennis School', 'ITF Level 3, Smart Tennis School'], for:['kids'], club:'smart-tennis',
    courts:[],
-   links:[['https://www.instagram.com/igorshelyakin/', 'ig', '@igorshelyakin']]}
+   links:[['https://www.instagram.com/igorshelyakin/', 'ig', '@igorshelyakin']]},
+  {id:'alidiyor-abduraimov', photo:'img/coaches/alidiyor-abduraimov.webp', photo_page:'img/coaches/alidiyor-abduraimov-wide.webp', photo_top:true, n:['Алидиёр Абдураимов', 'Alidiyor Abduraimov', 'Alidiyor Abduraimov'],
+   sub:['Тренирует в [Туринском политехническом университете](https://turin.uz/) в Ташкенте', 'Toshkentdagi [Turin politexnika universitetida](https://turin.uz/) mashg‘ulot o‘tkazadi', 'Coaches at [Turin Polytechnic University](https://turin.uz/) in Tashkent'],
+   d:['', '', ''],
+   f:['Туринский политех, Tennis Plus', 'Turin politexnika universiteti, Tennis Plus', 'Turin Polytechnic, Tennis Plus'], club:'tennis-plus',
+   courts:[],
+   links:[['https://t.me/alidiyor', 'tg', '@alidiyor']]}
 ];
 // Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
 const COACH_TAGS = [
