@@ -55,6 +55,12 @@ def teaser_bad_mentions():
     return bad
 
 
+def coach_social_proof(site):
+    """Пост или хайлайт в соцсети не доказывает регалию тренера: [текст](instagram…) в COACHES запрещен. Контакты лежат в links."""
+    i = site.index('COACHES = [')
+    return sorted(set(re.findall(r'\[[^\[\]]+\]\(https?://(?:www\.)?(?:instagram\.com|facebook\.com|t\.me|tiktok\.com)/[^)]*\)', site[i:site.index('\n];', i)])))
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -62,6 +68,7 @@ def main():
     errors += [f'VIA without logo\t{v}' for v in via_without_logo(site)]
     errors += [f'TEASER mention\t{m}: Telegram сделает из этого ссылку на чужой или несуществующий ник, оберните в <a href>' for m in teaser_bad_mentions()]
     errors += [f'SEARCH stale\t{x}: запустите scripts/build_courts_json.py' for x in search_stale(site)]
+    errors += [f'COACH social proof\t{x}: соцсеть не доказательство, уберите ссылку или найдите официальный источник' for x in coach_social_proof(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:
