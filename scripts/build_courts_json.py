@@ -536,7 +536,7 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=4">
+<link rel="stylesheet" href="/styles/site-header.css?v=5">
 <link rel="stylesheet" href="/styles/editorial.css?v=1">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">

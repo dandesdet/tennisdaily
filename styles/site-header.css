@@ -6,7 +6,7 @@
 @media(max-width:520px){.head,main .head{width:calc(100vw - 16px);margin-inline:calc((100% - (100vw - 16px))/2);padding-inline:12px}.bar .logo{font-size:23px}}
 
 /* Общее раскрывающееся меню на главной и внутренних страницах. */
-.head.nav-ready :is(.top,.bar){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav actions";gap:8px 16px;min-height:60px;padding-block:8px;border:0}
+.head.nav-ready :is(.top,.bar){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"brand nav actions";gap:8px 16px;min-height:60px;padding-block:8px;border:0}
 .header-brand{grid-area:brand;display:flex;align-items:center;gap:8px;min-width:0}
 .head .header-brand .logo{font:500 26px/1 'Literata',Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .head .logo .i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -24,21 +24,25 @@
 .head.nav-ready .date{display:block;font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .head.at-mast .header-mark .date{opacity:1;visibility:visible}
 .head.nav-ready .date-mid{display:none}.head.nav-ready .date-long{display:inline}
+/* Меню не дергается при смене языка: в каждом пункте лежат все три слова, место — по самому длинному. */
+.head .section-nav a{display:grid;justify-content:center;justify-items:center;align-items:center}
+.head .section-nav a>span{display:block!important;grid-area:1/1;visibility:hidden}
+html[lang="ru"] .head .section-nav a>[data-ru],html[lang="uz"] .head .section-nav a>[data-uz],html[lang="en"] .head .section-nav a>[data-en]{visibility:visible}
 /* Переключатель языка: темная плашка одна и переезжает к выбранному. */
 .head .langs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:48px;gap:4px}
 .head .langs button{position:relative;min-width:0;height:44px;padding:0;transition:color .25s}
 .head .langs button:hover{background:none}
 .head .langs button[aria-pressed="true"]{background:none;color:#fff}
 .head .langs::before{content:"";position:absolute;left:0;bottom:0;width:48px;height:44px;border-radius:999px;corner-shape:squircle;background:var(--ink)}
-.head.nav-ready .langs::before{transition:transform .3s cubic-bezier(.3,.8,.3,1)}
-.head .langs:has(button:nth-of-type(2)[aria-pressed="true"])::before{transform:translateX(52px)}
-.head .langs:has(button:nth-of-type(3)[aria-pressed="true"])::before{transform:translateX(104px)}
+.head.nav-ready .langs::before{transition:left .3s cubic-bezier(.3,.8,.3,1)}
+.head .langs:has(button:nth-of-type(2)[aria-pressed="true"])::before{left:52px}
+.head .langs:has(button:nth-of-type(3)[aria-pressed="true"])::before{left:104px}
 @media(prefers-reduced-motion:reduce){.head.nav-ready .langs::before,.head .langs button{transition:none}}
 .head.menu-open{transform:none!important}
 .head-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:21;width:min(320px,100%);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:24px;corner-shape:squircle;background:var(--paper,#fff);box-shadow:0 8px 28px #0003}
 .head-menu[hidden]{display:none}
 .head .head-menu .section-nav{display:flex;flex-direction:column;gap:4px;justify-self:stretch;max-width:none;padding:0;border:0;overflow:visible}
-.head .head-menu .section-nav a{flex:none;justify-content:flex-start;min-height:44px;padding:10px 12px;font-size:16px;border-radius:8px;corner-shape:squircle}
+.head .head-menu .section-nav a{flex:none;justify-content:flex-start;justify-items:start;min-height:44px;padding:10px 12px;font-size:16px;border-radius:8px;corner-shape:squircle}
 .head-menu .langs{justify-content:flex-start;margin-top:8px;padding:12px 0 0;border-top:1px solid var(--line)}
 /* На планшете и компьютере разделы видны постоянно. */
 @media(min-width:760px){
