@@ -1131,7 +1131,7 @@ def reviews_html(t):
         draft = quote(f"Отзыв о тренере: {name}\nМоё имя:\nКогда занимались:\nОценка от 1 до 5:\nОтзыв:")
         return (f'{body}<p><a class="btn" href="https://t.me/dandesdet?text={draft}" rel="noopener">Оставить отзыв</a></p>'
                 '<p class="note">В Telegram откроется черновик. Нажмите «Отправить». Отзыв появится здесь после проверки редакцией.</p>')
-    alt = " btn-alt" if t.get("book") else ""  # кнопка записи главная, отзыв вторичен
+    alt = " btn-alt" if t.get("book") or t.get("tel") or t.get("links") else ""  # главная кнопка — «Связаться с тренером», отзыв вторичен
     return (f'{body}<details class="rf"><summary class="btn{alt}">{L("Оставить отзыв", "Sharh qoldirish", "Leave a review")}</summary>'
             f'<form class="rf-form" action="{esc(REVIEW_URL)}" method="post" data-coach="{esc(t["id"])}" data-name="{esc(name)}">'
             f'<label><span>{L("Ваше имя", "Ismingiz", "Your name")}</span><input name="name" required maxlength="80" autocomplete="name"></label>'
@@ -1160,6 +1160,116 @@ def coach_media_url(path):
     """Version replaced videos and posters so browser caches cannot keep the old edit."""
     digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
     return "/" + esc(path) + "?v=" + digest
+
+
+COACH_CSS = """/* Профиль тренера: сетка коротких фактов, разделы с заголовками, крупные цифры, кнопка связи */
+.coach-page h2{font-size:22px;font-weight:600;line-height:1.25;margin:0 0 10px}.coach-page #reviews,.coach-page .rev-h{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.coach-prof{margin-top:28px;display:grid;gap:36px}.coach-prof>*{margin:0;min-width:0}.coach-prof :is(p,li){max-width:66ch;line-height:1.55;text-wrap:pretty}.coach-prof section{padding:0}.coach-prof section p{margin:0 0 12px}.coach-prof section>:last-child{margin-bottom:0}
+.coach-facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}.coach-facts dt{font-size:14px;line-height:1.4;margin-bottom:4px}.coach-facts dd{margin:0;line-height:1.5;text-wrap:pretty}
+.coach-nums{list-style:none;display:flex;flex-wrap:wrap;gap:16px 40px;margin:0 0 16px;padding:0}.coach-nums li{flex:0 1 180px}.coach-nums b{display:block;font:500 44px/1.1 'Literata',Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}.coach-nums li>span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
+.coach-contact ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0}.coach-prof .coach-videos{margin:0}.coach-prof .coach-contact{margin-bottom:-16px}.coach-cta .btn{min-height:48px;padding-inline:24px}
+@media(max-width:600px){.coach-prof{gap:32px}.coach-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:24px}.coach-contact ul{display:grid;gap:10px}.coach-cta{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.coach-cta .btn{width:100%;justify-content:center}}@media(max-width:360px){.coach-facts dd{hyphens:auto}}
+"""
+
+# Разделы профиля в порядке показа. Ключ задают t["dh"] (по одному на абзац d) и sections[].k; у раздела со своим h порядок — как в данных, после этих.
+COACH_H = {
+    "about": ("О тренере", "Murabbiy haqida", "About the coach"),
+    "edu": ("Квалификация", "Malakasi", "Qualifications"),
+    "career": ("Достижения", "Yutuqlari", "Achievements"),
+    "students": ("Результаты учеников", "Shogirdlari natijalari", "Students’ results"),
+    "work": ("Тренерская работа", "Murabbiylik faoliyati", "Coaching work"),
+    "approach": ("Подход к тренировкам", "Mashg‘ulotlarga yondashuv", "Coaching approach"),
+    "where": ("Где тренирует", "Qayerda mashq qildiradi", "Location"),
+}
+
+
+def coach_paras(x3):
+    """Three languages; an empty line inside starts a new paragraph."""
+    p3 = [(x or x3[0]).split("\n\n") for x in x3]
+    return "".join(f'<p>{L(*[rich(p3[i][k] if k < len(p3[i]) else "") for i in range(3)])}</p>\n' for k in range(max(map(len, p3)))) if x3[0] else ""
+
+
+def coach_facts(t, by_id):
+    """Short facts under the photo (<dl> grid), the subtitle with the club linked, and contact links. Skips what the subtitle already says."""
+    sub = t.get("sub") or []
+    said = plain(sub[0]).lower() if sub else ""
+    items = []
+    if t.get("y") and re.match(r"\d+", str(t["y"])).group() not in re.findall(r"\d+", said):
+        yv = str(t["y"])
+        items.append((("Стаж", "Tajriba", "Experience"), L(yv + " " + ru_plural(int(re.match(r"\d+", yv).group()), "год", "года", "лет"), yv + " yil", yv + " years")))
+    club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
+    head3 = [rich(x) for x in sub]
+    if club:
+        link = lambda n: f'<a href="/clubs/{club["id"]}/">{esc(n)}</a>'
+        if sub and all(esc(n) in x for n, x in zip(club_n3(club), head3)):  # клуб назван в подзаголовке — ссылка там же
+            head3 = [x.replace(esc(n), link(n), 1) for n, x in zip(club_n3(club), head3)]
+        elif f'/clubs/{club["id"]}/' not in t["d"][0]:
+            items.append((R["club"], f'<a href="/clubs/{club["id"]}/">{club_n(club)}</a>'))
+    # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
+    courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
+    if courts:
+        items.append((R["courts"] if len(courts) > 1 else ("Корт", "Kort", "Court"), "<br>".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
+    who = t.get("for", [])
+    if "women" in who and "men" in who:  # both: «взрослые», not two separate words
+        who = [x for x in who if x not in ("women", "men")] + ["adults"]
+    stems = {"kids": ("дет", "юниор"), "adults": ("взросл",), "women": ("женщин",), "men": ("мужчин",)}
+    if who and not all(any(w in said + " " + plain(t["d"][0]).lower() for w in stems[x]) for x in who):  # сказано в подзаголовке или описании
+        names = {"kids": ("дети", "bolalar", "children"), "adults": ("взрослые", "kattalar", "adults"), "women": ("женщины", "ayollar", "women"), "men": ("мужчины", "erkaklar", "men")}
+        items.append((("Ученики", "O‘quvchilar", "Students"), Lt([up1(j.join(names[x][i] for x in who)) for i, j in enumerate((" и ", " va ", " and "))])))
+    if t.get("fmt"):
+        items.append((("Формат", "Format", "Format"), Lt([up1(", ".join(KIND3[x][i] for x in t["fmt"])) for i in range(3)])))
+    if t.get("lang"):
+        items.append((("Языки", "Tillar", "Languages") if len(t["lang"]) > 1 else ("Язык", "Til", "Language"), Lt([up1(", ".join(LANG3[x][i] for x in t["lang"])) for i in range(3)])))
+    if t.get("free"):
+        items.append((R["free"], Lt(t["free"]) if isinstance(t["free"], list) else esc(t["free"])))
+    items += [(tuple(lab), L(*[rich(v) for v in val])) for lab, val in t.get("facts", [])]  # ([ru, uz, en], [ru, uz, en]), ссылки как в d
+    if t.get("src"):
+        items.append((R["src"], Lt(t["src"]) if isinstance(t["src"], list) else esc(t["src"])))
+    grid = '<dl class="coach-facts">' + "".join(f"<div><dt>{Lt(k)}</dt><dd>{v}</dd></div>" for k, v in items) + "</dl>\n" if items else ""
+    return grid, L(*head3) if head3 else "", [(u, ("Telegram " if k == "tg" else "") + n) for u, k, n in t.get("links", [])]
+
+
+def coach_story(t):
+    """Long texts as titled sections; figures (nums) are set large. d paragraphs take their section from dh; without dh and sections d stays a plain lead."""
+    d3 = [(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]).split("\n\n") for i in range(3)]
+    dh, secs = t.get("dh", []), t.get("sections", [])
+    if not dh and not secs:
+        return coach_paras(["\n\n".join(x) for x in d3])
+    groups = {}  # ключ раздела -> [заголовок, цифры, абзацы]
+    for k in range(len(d3[0]) if d3[0][0] else 0):
+        h = dh[k] if k < len(dh) else "about"
+        key, nums = (h["k"], h.get("nums", [])) if isinstance(h, dict) else (h, [])
+        if key == "contact":  # показывает coach_contact
+            continue
+        g = groups.setdefault(key, [COACH_H[key], [], ""])
+        g[1] += nums
+        g[2] += "" if nums else coach_paras([x[k] for x in d3])  # цифры заменяют свой абзац
+    for n, x in enumerate(secs):
+        g = groups.setdefault(x.get("k") or f"own{n}", [COACH_H[x["k"]] if x.get("k") else x["h"], [], ""])
+        g[1] += x.get("nums", [])
+        g[2] += coach_paras(x["t"]) if x.get("t") else ""
+    order = list(COACH_H)
+    out = ""
+    for key, (h, nums, text) in sorted(groups.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else len(order)):
+        figs = '<ul class="coach-nums">' + "".join(f'<li><b>{esc(v)}</b> <span>{L(*[rich(c) for c in cap])}</span></li>' for v, cap in nums) + "</ul>\n" if nums else ""
+        out += f"<section>\n<h2>{L(*h)}</h2>\n{figs}{text}</section>\n"
+    return out
+
+
+def coach_contact(t, links):
+    """Contacts and the main action. On phones the button stays at the bottom of the screen while the profile is read."""
+    tels = t.get("tel") or []
+    by = {k: u for u, k, _ in reversed(t.get("links", []))}
+    main = t.get("book") or by.get("tg") or by.get("wa") or (f"tel:{tels[0]}" if tels else "") or by.get("ig")
+    if not main:
+        return ""
+    ways = [f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels] + [link_html(u, n) for u, n in links]
+    dh = t.get("dh", [])
+    d3 = [x.split("\n\n") for x in t["d"]]
+    note = "".join(coach_paras([x[k] for x in d3]) for k, h in enumerate(dh) if h == "contact")
+    return (f'<section class="coach-contact">\n<h2>{L("Контакты", "Aloqa", "Contacts")}</h2>\n{note}'
+            + '<ul>' + "".join(f"<li>{w}</li>" for w in ways) + "</ul>\n</section>\n"
+            + f'<p class="coach-cta"><a class="btn" href="{esc(main)}" rel="noopener">{L("Связаться с тренером", "Murabbiy bilan bog‘lanish", "Contact the coach")}</a></p>\n')
 
 
 def trainer_page(t, by_id):
@@ -1198,63 +1308,22 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
     n3 = [t["n"][i] if len(t["n"]) > i and t["n"][i] else name for i in range(3)]
     title = (f"{name} — тренер по теннису в {city} · Tennis Daily",) + (
         (f"{n3[1]} — Toshkentdagi tennis murabbiyi · Tennis Daily", f"{n3[2]}, tennis coach in Tashkent · Tennis Daily") if not t.get("city") else (f"{name} — тренер по теннису в {city} · Tennis Daily",) * 2)
-    rows = []
-    club = next((k for k in CLUBS if k["id"] == t.get("club")), None)
-    # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
-    courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
-    if courts:
-        rows.append((R["courts"], " · ".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
-    if club:
-        rows.append((R["club"], f'<a href="/clubs/{club["id"]}/">{club_n(club)}</a>'))
-    if t.get("lang"):
-        many = len(t["lang"]) > 1
-        rows.append((("Языки", "Tillar", "Languages") if many else ("Язык", "Til", "Language"),
-                     Lt([up1(", ".join(LANG3[x][i] for x in t["lang"])) for i in range(3)])))
-    who = t.get("for", [])
-    if "women" in who and "men" in who:  # both: «для взрослых», not two separate words
-        who = [x for x in who if x not in ("women", "men")] + ["adults"]
-    kinds = [KIND3[x] for x in who + t.get("fmt", [])]
-    if kinds:
-        rows.append((R["lessons"], Lt([up1(", ".join(k[i] for k in kinds)) for i in range(3)])))
-    if t.get("free"):
-        rows.append((R["free"], Lt(t["free"]) if isinstance(t["free"], list) else esc(t["free"])))
-    for lab, val in t.get("facts", []):  # факты тренера строками таблицы: ([ru, uz, en], [ru, uz, en]), ссылки как в d
-        rows.append((tuple(lab), L(*[rich(v) for v in val])))
-    tels = t.get("tel") or []
-    if tels:
-        rows.append((R["tel"], " · ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels)))
-    links = [(u, ("Telegram " if k == "tg" else "") + n) for u, k, n in t.get("links", [])]
-    if links:
-        rows.append((R["contact"], " · ".join(link_html(u, n) for u, n in links)))
-    if t.get("src"):
-        rows.append((R["src"], Lt(t["src"]) if isinstance(t["src"], list) else esc(t["src"])))
-    dl = rows_dl(rows)
-    d3 = [(t["d"][i] if len(t["d"]) > i and t["d"][i] else t["d"][0]).split("\n\n") for i in range(3)]  # пустая строка в d — новый абзац
-    def paras(x3, cls=""):  # x3 — три языка; пустая строка внутри — новый абзац
-        p3 = [x.split("\n\n") for x in x3]
-        return "\n".join(f'<p{cls}>{L(*[rich(p3[i][k] if k < len(p3[i]) else "") for i in range(3)])}</p>' for k in range(max(map(len, p3))) if p3[0][k:k + 1] != [""])
-    secs = t.get("sections", [])  # [{h: [ru, uz, en], t: [ru, uz, en]}]: с разделами описание идёт под заголовком «О тренере»
-    lead = (f'<h2>{L("О тренере", "Murabbiy haqida", "About the coach")}</h2>\n' + paras(["\n\n".join(x) for x in d3]) if secs and t["d"][0]
-            else paras(["\n\n".join(x) for x in d3], ' class="lead"'))
-    lead += "".join(f'\n<h2>{L(*x["h"])}</h2>\n' + paras(x["t"]) for x in secs)
-    sub = f'<p class="lead">{L(*[rich(x) for x in t["sub"]])}</p>\n' if t.get("sub") else ""
-    book = (f'<p class="coach-book"><a class="btn" href="{esc(t["book"])}" rel="noopener">{L("Записаться на тренировку", "Mashg‘ulotga yozilish", "Book a lesson")}</a></p>'
-            if t.get("book") else "")
+    facts, after, links = coach_facts(t, by_id)
+    sub = f'<p class="lead">{after}</p>\n' if after else ""
+    profile = f'<div class="coach-prof">\n{facts}{coach_story(t)}{videos}{coach_contact(t, links)}</div>'
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
     (folder / "index.html").write_text(head(title, desc, url, image) +
         '<script type="application/ld+json">' + json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False) + "</script>" + f"""
+<style>{COACH_CSS}</style>
 </head>
 <body>
-<main class="narrow">
+<main class="narrow coach-page">
 {TOP.replace("{NAV}", NAV_T)}
 <h1 class="coach-name">{Le(*n3)}</h1>
 {sub}{portrait}
-<dl>{dl}</dl>
-{book}
-{lead}
-{videos}
+{profile}
 {reviews_html(t)}
 <p><a href="{back}">{Lt(back_t) if isinstance(back_t, tuple) else back_t}</a></p>
 <p class="note">{note_edit("тренерах", "Murabbiylar", "coach")}</p>
