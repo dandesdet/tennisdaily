@@ -20,14 +20,26 @@
 .nav-toggle:hover{background:var(--court-soft,#E1ECE4)}.nav-toggle:active{opacity:.6}
 .nav-toggle:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
 .head.nav-ready :is(.top-r,.bar-r){grid-area:actions;display:flex;align-items:center;gap:4px;justify-self:end}
-.head.nav-ready .date{grid-area:auto;flex:none;display:none;font-weight:500;color:var(--muted);white-space:nowrap;font-size:14px}
+.header-mark{display:grid;align-items:center;justify-items:start;min-width:0}.header-mark>*{grid-area:1/1}
+.head.nav-ready .date{display:block;font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.head.at-mast .header-mark .date{opacity:1;visibility:visible}
 .head.nav-ready .date-mid{display:none}.head.nav-ready .date-long{display:inline}
+/* Переключатель языка: темная плашка одна и переезжает к выбранному. */
+.head .langs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:48px;gap:4px}
+.head .langs button{position:relative;min-width:0;height:44px;padding:0;transition:color .25s}
+.head .langs button:hover{background:none}
+.head .langs button[aria-pressed="true"]{background:none;color:#fff}
+.head .langs::before{content:"";position:absolute;left:0;bottom:0;width:48px;height:44px;border-radius:999px;corner-shape:squircle;background:var(--ink)}
+.head.nav-ready .langs::before{transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.head .langs:has(button:nth-of-type(2)[aria-pressed="true"])::before{transform:translateX(52px)}
+.head .langs:has(button:nth-of-type(3)[aria-pressed="true"])::before{transform:translateX(104px)}
+@media(prefers-reduced-motion:reduce){.head.nav-ready .langs::before,.head .langs button{transition:none}}
 .head.menu-open{transform:none!important}
 .head-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:21;width:min(320px,100%);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:24px;corner-shape:squircle;background:var(--paper,#fff);box-shadow:0 8px 28px #0003}
 .head-menu[hidden]{display:none}
 .head .head-menu .section-nav{display:flex;flex-direction:column;gap:4px;justify-self:stretch;max-width:none;padding:0;border:0;overflow:visible}
 .head .head-menu .section-nav a{flex:none;justify-content:flex-start;min-height:44px;padding:10px 12px;font-size:16px;border-radius:8px;corner-shape:squircle}
-.head-menu .langs{justify-content:flex-start;gap:8px;margin-top:8px;padding:12px 0 0;border-top:1px solid var(--line)}
+.head-menu .langs{justify-content:flex-start;margin-top:8px;padding:12px 0 0;border-top:1px solid var(--line)}
 /* На планшете и компьютере разделы видны постоянно. */
 @media(min-width:760px){
  .head.nav-ready :is(.top,.bar)>.section-nav{grid-area:nav;display:flex;flex-direction:row;justify-self:center;gap:2px;max-width:100%;padding:0;border:0;overflow-x:auto;scrollbar-width:none}
@@ -38,11 +50,9 @@
  .head.nav-ready :is(.top,.bar){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "nav nav";gap:4px 12px}
  .head.nav-ready :is(.top,.bar)>.section-nav{justify-self:stretch;justify-content:center;padding-top:4px;border-top:1px solid var(--line)}
 }
-@media(min-width:1300px){.head.nav-ready .date{display:block;margin-right:8px}.head.nav-ready .date-long{display:none}.head.nav-ready .date-mid{display:inline}}
-@media(min-width:1700px){.head.nav-ready .date-long{display:inline}.head.nav-ready .date-mid{display:none}}
+@media(max-width:374px){.head.nav-ready .date-long{display:none}.head.nav-ready .date-mid{display:inline}}
 @media(max-width:759px){
  .head.nav-ready :is(.top,.bar){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions";gap:4px;min-height:60px}
- .head.nav-ready .date{display:none}
  .head .header-brand .logo{font-size:23px}
  .header-brand{gap:4px}
  .nav-toggle:not([hidden]){display:grid}
