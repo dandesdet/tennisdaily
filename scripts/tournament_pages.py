@@ -589,6 +589,21 @@ class Pages:
             + f'<p class="lead">{L("Любительские турниры Ташкента: запись, участники, сетки, счёт и победители.", "Toshkentdagi havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar, to‘rlar, hisob va g‘oliblar.", "Amateur tournaments in Tashkent: sign-up, players, draws, scores and winners.")}</p>\n'
             + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
 
+    @staticmethod
+    def who_plays(t):
+        """Слова для поиска: «турниры для мужчин», «микст», «парный турнир»."""
+        n = t["title"].lower()
+        out = []
+        if "мужск" in n:
+            out.append("мужчин мужчины мужской men erkaklar")
+        if "женск" in n:
+            out.append("женщин женщины женский women ayollar")
+        if "микст" in n or "смешан" in n:
+            out.append("микст смешанный смешанные mixed aralash miksti")
+        if t.get("unit") == "pairs":
+            out.append("парный пары doubles juftlik")
+        return " ".join(out)
+
     def search(self):
         out = []
         for t in self.T:
@@ -597,7 +612,8 @@ class Pages:
             names = " ".join(p["n"] for e in t.get("entries", []) for p in e["p"])
             d3, c3 = day3(s), self.court3(c) if c.get("ru") else None
             out.append({"url": f"/tournaments/{t['id']}/", "n": list(self.h1_3(t)), "s": [d3[i] + (f" · {c3[i]}" if c3 else "") for i in range(3)], "img": "/" + t["cover"] if t.get("cover") else "",
-                        "k": f"турнир турниры turnir tournament {t.get('level') or ''} {(t.get('organizer') or {}).get('n', '')} {names}"})
+                        "t": t["start"][:10],
+                        "k": f"турнир турниры turnir tournament {self.who_plays(t)} {t.get('level') or ''} {(t.get('organizer') or {}).get('n', '')} {names}"})
         return out
 
 

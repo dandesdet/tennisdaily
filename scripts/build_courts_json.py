@@ -2019,6 +2019,12 @@ def search_index(all_courts):
     """search.json for the site search (search.js) on every page: courts, clubs, coaches and every post, archive included."""
     surf, kind, alias, dist, court_dist = js_obj("SURF"), js_obj("KIND"), js_obj("Q_ALIAS"), js_obj("Q_DIST"), js_obj("COURT_DIST")
     absu = lambda u: u if not u or u.startswith(("/", "http")) else "/" + u
+    # связь для запросов «телефон Учкуна», «бронь на AJOU»: [адрес, подпись]; соцсети и тренировки сюда не входят
+    book = lambda xs: [[u, n if isinstance(n, str) else ""] for u, k, n in xs if k in ("bot", "tg", "playon", "playsport")]
+    tels = lambda t: [["tel:" + x, fmt_tel(x)] for x in ([t] if isinstance(t, str) else t or [])]
+    roof = {"i": "крытый крытые зал indoor yopiq", "d": "крытый крытые купол indoor yopiq gumbaz", "r": "крытый крытые навес covered ayvon", "o": "открытый открытые outdoor ochiq"}
+    who = {"kids": "детский дети детей ребенок kids children bolalar", "women": "женский женщин женщины women ayollar", "men": "мужской мужчин мужчины men erkaklar", "adults": "взрослый взрослые adults kattalar"}
+    names = {c["id"]: " ".join(filter(None, [c.get("ru"), c.get("uz"), c.get("en"), dist.get(court_dist.get(c["id"], ""))])) for c in all_courts}
     courts = []
     for c in all_courts:
         types = []
@@ -2029,9 +2035,11 @@ def search_index(all_courts):
         img = next((t[2] for t in c.get("t", []) if len(t) > 2 and t[2]), c.get("img", ""))
         courts.append({"id": c["id"], "n": [c.get("ru", ""), c.get("uz") or c.get("ru", ""), c.get("en") or c.get("ru", "")],
                        "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
-                       "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn")]))})
+                       "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn"), *sorted({roof[t[1]] for t in c.get("t", []) if len(t) > 1 and t[1] in roof})])),
+                       "c": tels(c.get("tel")) + book([(b["u"], b["k"], b.get("t")) for b in c.get("bk", [])]), "off": int(c.get("st") == "off")})
     clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
-    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": plain(" ".join(t["d"])).replace("\n\n", " ")} for t in TRAINERS]
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
+                "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
     posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
