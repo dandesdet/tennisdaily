@@ -70,7 +70,7 @@ h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:bala
 .seg.on button[aria-pressed="true"]{background:none}
 .seg.on::before{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:var(--w);border-radius:999px;corner-shape:squircle;background:var(--ink)}
 .coach-tools.ready .seg::before{transition:left .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1)}
-@media(max-width:480px){.coach-tools{gap:12px}.seg-field{flex-basis:100%}.seg{width:100%}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}.seg-sort .seg{flex:1;width:auto}}
+@media(max-width:480px){.coach-tools{gap:12px}.seg-field{flex-basis:100%}.seg{width:100%}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}.seg-sort .seg{flex:1 0 auto;width:auto}}
 @media(max-width:350px){.seg button{padding:0 2px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.coach-tools.ready .seg::before,.seg button{transition:none}}
 /* Переносов по слогам нет: длинное слово в заголовке не рвется, размер подбирает scripts/fit-words.js. */

@@ -339,7 +339,7 @@ class Pages:
             return ""
         unit = UNIT.get(t.get("unit"), UNIT["players"])
         n, lim = len(idx), t.get("limit")
-        u3 = units3(lim or n, t.get("unit"))
+        u3 = units3((lim or n) if upcoming else n, t.get("unit"))  # после турнира — сколько сыграло, а не лимит
         if upcoming:
             head = (L(f"Записались <small>{n} из {lim} {plural(lim, (unit[1], unit[2], unit[2]))}</small>", f"Yozilganlar <small>{n} / {u3[1]}</small>", f"Signed up <small>{n} of {u3[2]}</small>")
                     if lim else L(f"Записались <small>{u3[0]}</small>", f"Yozilganlar <small>{u3[1]}</small>", f"Signed up <small>{u3[2]}</small>"))

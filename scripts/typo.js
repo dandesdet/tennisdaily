@@ -22,7 +22,7 @@
   const fix = node => {
     const t = node.nodeValue;
     if (!t || t.indexOf(' ') < 0) return;
-    const n = glue(t.replace(RE, '$1 ')).replace(/ +—/g, ' —');
+    const n = glue(t.replace(RE, '$1\u00a0')).replace(/ +([—·])/g, '\u00a0$1');
     if (n !== t) node.nodeValue = n;
   };
   const walk = root => {
