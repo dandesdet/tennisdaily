@@ -129,7 +129,6 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .grid{list-style:none;padding:0;margin:0;display:grid}
 .grid li{display:grid;align-content:start;gap:8px}.grid .ph{margin-bottom:8px}.grid p{margin:0;color:var(--muted)}.grid .meta{color:var(--ink)}
 .grid .ph.none{display:block;background:var(--soft) url(/img/ball.png) center/40px no-repeat}
-.coach-thumb{display:block;overflow:hidden}.coach-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .club-logo{position:relative;aspect-ratio:16/9;border-radius:var(--r-img);overflow:hidden;isolation:isolate}
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
@@ -1296,12 +1295,12 @@ def trainer_page(t, by_id):
     page_photo = t.get("photo_page") or t.get("photo")  # широкое фото для страницы тренера, если вертикальное не влезает
     if page_photo and (ROOT / page_photo).is_file():
         with Image.open(ROOT / page_photo) as im:
-            ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, 0 if t.get("photo_top") else 0.3)).save(folder / "preview.jpg", quality=82)
+            ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), centering=(0.5, face_y(page_photo, 1200 / 630))).save(folder / "preview.jpg", quality=82)
         image = f"{SITE}trainers/{tid}/preview.jpg"
     url = f"{SITE}trainers/{tid}/"
     city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", ("Все тренеры", "Barcha murabbiylar", "All coaches"))
     if image:
-        styles = (["max-width:412px"] if t.get("small_photo") else []) + (["object-position:center top"] if t.get("photo_top") else [])
+        styles = (["max-width:412px"] if t.get("small_photo") else []) + [f"object-position:50% {face_y(page_photo):.0%}"]
         small = ' style="' + ";".join(styles) + '"' if styles else ""
         portrait = f'<img class="ph" src="/{page_photo}"{coach_alt(t["n"], city_n)}{small}>'
 
@@ -1381,15 +1380,30 @@ def coach_alt(n, city):
     return alt3(f"{n[0]}, тренер по теннису, {c[0]}", f"{n[1]}, tennis murabbiyi, {c[1]}", f"{n[2]}, tennis coach, {c[2]}")
 
 
+FACES = json.loads((ROOT / "scripts" / "faces.json").read_text(encoding="utf-8"))
+
+
+def face_y(photo, ratio=16 / 9):
+    """Доля object-position по вертикали, при которой лицо в блоке ratio видно целиком, с волосами и подбородком."""
+    if photo not in FACES:
+        raise SystemExit(f"{photo}: нет рамки лица, запустите scripts/faces.py")
+    with Image.open(ROOT / photo) as im:
+        view = im.width / ratio / im.height  # какая часть высоты фото видна
+    if view >= 1:
+        return 0.5
+    _, y, _, h = FACES[photo]
+    top, bottom = max(0, y - 0.25 * h), min(1, y + 1.08 * h)
+    if bottom - top > view:
+        raise SystemExit(f"{photo}: лицо не помещается в блок целиком, нужно более широкое фото (photo_page)")
+    start = min(max(y + h / 2 - 0.45 * view, bottom - view, 0), top, 1 - view)
+    return start / (1 - view)
+
+
 def coach_thumb(t):
-    if not t.get("photo") or not (ROOT / t["photo"]).is_file():
+    photo = t.get("photo_page") or t.get("photo")
+    if not photo or not (ROOT / photo).is_file():
         return ""
-    if not t.get("photo_zoom"):
-        style = ' style="object-position:center top"' if t.get("photo_top") else ""
-        return f'<img class="ph" src="/{esc(t["photo"])}"{alt3(*t["n"])} loading="lazy"{style}>'
-    position = "top" if t.get("photo_top") else "50%"
-    zoom = float(t.get("photo_zoom", 1))
-    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}"{alt3(*t["n"])} loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
+    return f'<img class="ph" src="/{esc(photo)}"{alt3(*t["n"])} loading="lazy" style="object-position:50% {face_y(photo):.0%}">'
 
 
 # Фильтры и сортировка тренеров — тот же блок, что на главной.
