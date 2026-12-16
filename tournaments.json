@@ -426,7 +426,7 @@
    "end": "2026-12-20T17:00",
    "unit": "players",
    "limit": 24,
-   "count": 22,
+   "count": 24,
    "fee": "350 000 сум с игрока",
    "place": "РТШОР",
    "reg": {
@@ -512,8 +512,7 @@
     {
      "p": [
       {
-       "n": "Медведчума Медведев",
-       "av": "https://playon.uz/api/uploads/avatars/1de3e8638911006dd5eecec6968cfdc9.jpg"
+       "n": "Владимир Медведев"
       }
      ]
     },
@@ -540,6 +539,21 @@
        "n": "Валентина Камалова",
        "av": "https://playon.uz/api/uploads/avatars/283c4e6d81ffa40d26d80c5067b559da.jpg",
        "ph": "av/kamalova.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Татьяна Ли"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Наталья Майорова",
+       "ph": "av/mayorova.webp"
       }
      ]
     },
@@ -619,7 +633,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-16T11:35",
+   "checked": "2026-12-16T14:33",
    "keep": [
     "limit",
     "fee"
