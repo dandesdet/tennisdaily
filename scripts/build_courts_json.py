@@ -1224,7 +1224,7 @@ def coach_facts(t, by_id):
     who = t.get("for", [])
     if "women" in who and "men" in who:  # both: «взрослые», not two separate words
         who = [x for x in who if x not in ("women", "men")] + ["adults"]
-    stems = {"kids": ("дет", "юниор"), "adults": ("взросл",), "women": ("женщин",), "men": ("мужчин",)}
+    stems = {"kids": ("дет", "юниор", "подрост"), "adults": ("взросл",), "women": ("женщин",), "men": ("мужчин",)}
     if who and not all(any(w in said + " " + plain(t["d"][0]).lower() for w in stems[x]) for x in who):  # сказано в подзаголовке или описании
         names = {"kids": ("дети", "bolalar", "children"), "adults": ("взрослые", "kattalar", "adults"), "women": ("женщины", "ayollar", "women"), "men": ("мужчины", "erkaklar", "men")}
         items.append((("Ученики", "O‘quvchilar", "Students"), Lt([up1(j.join(names[x][i] for x in who)) for i, j in enumerate((" и ", " va ", " and "))])))
@@ -1350,6 +1350,7 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 # Где первая фраза слабая, задаём свою; пустая строка — описания в каталоге нет.
 CATALOG_SHORT = {  # (ru, uz, en)
     "timur-salikhov": ("КМС, 8 лет тренерского опыта. Дети и взрослые любого уровня.", "Sport ustaligiga nomzod, 8 yillik murabbiylik tajribasi. Har qanday darajadagi bolalar va kattalar.", "Candidate Master of Sport, 8 years of coaching. Kids and adults of any level."),
+    "samandar": ("КМС, тренирует подростков и взрослых любого уровня.", "Sport ustaligiga nomzod, har qanday darajadagi o‘smirlar va kattalarni o‘qitadi.", "Candidate Master of Sport, coaches teenagers and adults of any level."),
     "zaynab-djalilova": ("Дети и взрослые: индивидуально и в группах.", "Bolalar va kattalar: yakka tartibda va guruhda.", "Kids and adults, private and group lessons."),
     "djanibek-orazaliev": ("Чемпион Узбекистана, готовит юниоров к профессиональной карьере.", "O‘zbekiston chempioni, yoshlarni professional faoliyatga tayyorlaydi.", "Champion of Uzbekistan, prepares juniors for a professional career."),
     "alexander-beglaryan": ("Дети и взрослые: с нуля до подготовки к соревнованиям.", "Bolalar va kattalar: noldan musobaqalarga tayyorgarlikkacha.", "Kids and adults, from scratch to competition prep."),
