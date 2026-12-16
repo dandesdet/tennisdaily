@@ -2145,6 +2145,9 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
   // анонсы — по дате и времени начала, ближайшие первыми
   const evs = document.querySelector('#soon .events');
   if (evs) [...evs.querySelectorAll(':scope > article')].sort((x, y) => (x.dataset.start || x.dataset.d).localeCompare(y.dataset.start || y.dataset.d)).forEach(e => evs.append(e));
+  // месяц на плашке даты — только если турнир не в текущем месяце (по Ташкенту)
+  const month = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 7);
+  if (evs && !ARCH) evs.querySelectorAll(':scope > article').forEach(e => { if ((e.dataset.start || e.dataset.d).slice(0, 7) === month) e.querySelectorAll('.when b ~ small').forEach(m => m.remove()); });
   if (ARCH) {
     document.documentElement.classList.add('arch');
     ['world', 'courts', 'coaches'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; });
