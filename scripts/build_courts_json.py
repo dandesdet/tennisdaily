@@ -540,14 +540,13 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=7">
-<link rel="stylesheet" href="/styles/editorial.css?v=6">
+<link rel="stylesheet" href="/styles/site-header.css?v=8">
+<link rel="stylesheet" href="/styles/editorial.css?v=7">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <script src="/scripts/site-header.js?v=3" defer></script>
-<script src="/scripts/glass.js?v=2" defer></script>
 """
 
 
