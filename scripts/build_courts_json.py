@@ -14,7 +14,7 @@ from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
 from typo import nb
-from i18n import L, Le, Lt, attr, head_script, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
+from i18n import L, Le, Lt, alt3, attr, head_script, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import tournament_pages
 from pathlib import Path
 
@@ -103,7 +103,7 @@ h2{font:500 clamp(26px,3vw,36px)/1.15 'Literata',Georgia,serif;margin:48px 0 12p
 h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--ink);text-decoration:none}
 .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:760px}
 .closed{display:inline-block;margin:0 0 16px;padding:8px 16px;border-radius:999px;corner-shape:squircle;background:var(--ink);color:#fff;font-weight:600;font-size:18px}
-.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-img);background:var(--soft)}
+.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-img)}
 dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px;margin:20px 0}dt{color:var(--muted)}dd{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--ball);color:var(--ink);font-weight:600;text-decoration:none}
 .btn:hover{background:#D0E03A}
@@ -135,7 +135,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
 .club-logo.logo-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.grid .club-logo{margin-bottom:8px}
 .map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
-.grid li.coach-glass{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;aspect-ratio:2/3;--panel-inset:12px;padding:var(--panel-inset);overflow:hidden;border-radius:24px;corner-shape:squircle;background:var(--court);isolation:isolate}.coach-glass .coach-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.coach-glass .coach-fill{z-index:-3;filter:blur(18px) saturate(110%);transform:scale(1.2)}.coach-glass .coach-fade{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.coach-glass::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 33%,rgba(0,0,0,.03) 50%,rgba(0,0,0,.27) 100%)}.coach-panel{display:grid;gap:4px;padding:14px;color:#fff;background:rgba(22,27,30,.6);-webkit-backdrop-filter:blur(23px) saturate(120%);backdrop-filter:blur(23px) saturate(120%);border:1px solid rgba(255,255,255,.27);border-radius:calc(24px - var(--panel-inset));corner-shape:squircle}.grid .coach-glass p,.grid .coach-glass .meta{margin:0;color:#fff}.coach-glass .coach-rate{display:block;height:18px;line-height:18px;overflow:hidden;font-size:13px}.coach-glass .coach-rate b{color:#fff}.coach-glass .coach-rate .coach-n{position:relative;z-index:1;margin-left:4px;color:rgba(255,255,255,.72)}.coach-glass .coach-rate .coach-n:hover{color:#fff}.coach-glass h3{height:2.4em;margin:0;display:flex;align-items:flex-end;overflow:hidden;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:#fff}.coach-open,.coach-open:hover,.coach-open:visited{color:#fff;text-decoration:none}.coach-hit{position:absolute;inset:0;z-index:0;border-radius:24px;corner-shape:squircle}.coach-hit:focus-visible{outline:2px solid var(--ball);outline-offset:-3px}.coach-glass .coach-panel{position:relative;z-index:1;pointer-events:none}.coach-glass .coach-where{pointer-events:auto}.grid .coach-glass .coach-sub{height:3.2em;font:400 16px/1.6 'Golos Text',-apple-system,sans-serif;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.coach-glass .coach-where{height:20px;line-height:20px;font-size:13px}.coach-glass .coach-where::before{background:#fff}.coach-glass .coach-where.none::before{display:none}.coach-glass .coach-where a{position:relative;z-index:1;color:#fff;text-decoration-color:rgba(255,255,255,.4)}.coach-glass .coach-where a:hover,.coach-glass .coach-where a:visited{color:#fff}.coach-glass .coach-where a:hover{text-decoration-color:#fff}.coach-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.82)}.coach-pill{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:transform .2s}.coach-glass:hover .coach-pill{transform:translateY(-2px)}.grid .coach-add-li a.coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:24px;corner-shape:squircle;background:var(--soft);text-align:center}.coach-add-li .coach-add-ph{display:block;border:0;background:none;font-size:36px;line-height:1;color:#77766f}.coach-add-li .coach-add h3{margin:0}.coach-add-li .coach-add-btn{margin:0;white-space:nowrap}@media(max-width:759px){.grid li.coach-glass{--panel-inset:8px}.coach-panel{padding:10px}.coach-glass h3{font-size:17px}.coach-glass .coach-rate,.coach-glass .coach-where{font-size:12px}.grid .coach-glass .coach-sub,.coach-bottom{display:none}.coach-add-li .coach-add-btn{padding:6px 12px;font-size:14px;white-space:normal}.grid .coach-add-li a.coach-add{min-width:0;padding:12px 6px}.coach-add-li .coach-add h3{font-size:18px}}.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}.coach-add-ph{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:#77766f;font-size:32px;line-height:1}.coach-add-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:6px 16px;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}.grid a.coach-add:hover h3{color:inherit}.grid a.coach-add:hover .coach-add-btn{background:#D0E03A}
+.grid li.coach-glass{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;aspect-ratio:2/3;--panel-inset:12px;padding:var(--panel-inset);overflow:hidden;border-radius:24px;corner-shape:squircle;isolation:isolate}.coach-glass .coach-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.coach-glass .coach-fill{z-index:-3;filter:blur(18px) saturate(110%);transform:scale(1.2)}.coach-glass .coach-fade{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.coach-glass::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 33%,rgba(0,0,0,.03) 50%,rgba(0,0,0,.27) 100%)}.coach-panel{display:grid;gap:4px;padding:14px;color:#fff;background:rgba(22,27,30,.6);-webkit-backdrop-filter:blur(23px) saturate(120%);backdrop-filter:blur(23px) saturate(120%);border:1px solid rgba(255,255,255,.27);border-radius:calc(24px - var(--panel-inset));corner-shape:squircle}.grid .coach-glass p,.grid .coach-glass .meta{margin:0;color:#fff}.coach-glass .coach-rate{display:block;height:18px;line-height:18px;overflow:hidden;font-size:13px}.coach-glass .coach-rate b{color:#fff}.coach-glass .coach-rate .coach-n{position:relative;z-index:1;margin-left:4px;color:rgba(255,255,255,.72)}.coach-glass .coach-rate .coach-n:hover{color:#fff}.coach-glass h3{height:2.4em;margin:0;display:flex;align-items:flex-end;overflow:hidden;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:#fff}.coach-open,.coach-open:hover,.coach-open:visited{color:#fff;text-decoration:none}.coach-hit{position:absolute;inset:0;z-index:0;border-radius:24px;corner-shape:squircle}.coach-hit:focus-visible{outline:2px solid var(--ball);outline-offset:-3px}.coach-glass .coach-panel{position:relative;z-index:1;pointer-events:none}.coach-glass .coach-where{pointer-events:auto}.grid .coach-glass .coach-sub{height:3.2em;font:400 16px/1.6 'Golos Text',-apple-system,sans-serif;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.coach-glass .coach-where{height:20px;line-height:20px;font-size:13px}.coach-glass .coach-where::before{background:#fff}.coach-glass .coach-where.none::before{display:none}.coach-glass .coach-where a{position:relative;z-index:1;color:#fff;text-decoration-color:rgba(255,255,255,.4)}.coach-glass .coach-where a:hover,.coach-glass .coach-where a:visited{color:#fff}.coach-glass .coach-where a:hover{text-decoration-color:#fff}.coach-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.82)}.coach-pill{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:transform .2s}.coach-glass:hover .coach-pill{transform:translateY(-2px)}.grid .coach-add-li a.coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:24px;corner-shape:squircle;background:var(--soft);text-align:center}.coach-add-li .coach-add-ph{display:block;border:0;background:none;font-size:36px;line-height:1;color:#77766f}.coach-add-li .coach-add h3{margin:0}.coach-add-li .coach-add-btn{margin:0;white-space:nowrap}@media(max-width:759px){.grid li.coach-glass{--panel-inset:8px}.coach-panel{padding:10px}.coach-glass h3{font-size:17px}.coach-glass .coach-rate,.coach-glass .coach-where{font-size:12px}.grid .coach-glass .coach-sub,.coach-bottom{display:none}.coach-add-li .coach-add-btn{padding:6px 12px;font-size:14px;white-space:normal}.grid .coach-add-li a.coach-add{min-width:0;padding:12px 6px}.coach-add-li .coach-add h3{font-size:18px}}.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}.coach-add-ph{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:#77766f;font-size:32px;line-height:1}.coach-add-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:6px 16px;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}.grid a.coach-add:hover h3{color:inherit}.grid a.coach-add:hover .coach-add-btn{background:#D0E03A}
 @media(min-width:1100px){.coach-glass .coach-panel h3{height:auto;max-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
 .note{color:var(--muted);font-size:14px}.grid+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
@@ -152,7 +152,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .coach-rate .coach-n{color:var(--muted);font-weight:400;text-decoration:none}.coach-rate .coach-n:hover{color:var(--clay)}
 .rf-rate{display:grid;gap:6px;font-size:14px;color:var(--muted)}.rf-rate .rf-val{min-height:1.4em}.rate{position:relative;width:max-content;border-radius:4px}.rate .stars{cursor:pointer;touch-action:manipulation}
 .rate input{position:absolute;inset:0;width:100%;margin:0;opacity:0;pointer-events:none}.rate:has(input:focus-visible){outline:2px solid var(--court);outline-offset:4px}
-.coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(140px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-video-open{position:relative;display:block;border-radius:var(--r-img);overflow:hidden;background:#111}.coach-video-open img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}.coach-video-open svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;padding:12px;box-sizing:border-box;pointer-events:none}.coach-video-open:focus-visible{outline:3px solid var(--court);outline-offset:3px}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}dialog.coach-player{width:min(94vw,calc((92vh - 52px)*.5625));width:min(94vw,calc((92dvh - 52px)*.5625));max-width:94vw;max-height:94dvh;overflow:visible}.coach-video-toolbar{display:flex;align-items:center;height:44px;margin-bottom:8px;color:#fff}.coach-video-count{color:#fff;font:600 14px/1.4 var(--body,sans-serif)}dialog.coach-player .coach-video-close{display:grid;place-items:center;position:static;margin-left:auto;width:44px;height:44px;border:0;border-radius:0;padding:0;background:none;color:#fff;cursor:pointer}.coach-video-close svg{width:24px;height:24px;pointer-events:none}.coach-video-close:focus-visible{outline:2px solid #fff;outline-offset:-4px}.coach-video-stage{position:relative}dialog.coach-player video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:contain;background:#111;border-radius:12px}dialog.coach-player .coach-video-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;z-index:1;border:0;border-radius:50%;background:#fffd;color:#111;font-size:32px;line-height:1;cursor:pointer}.coach-video-prev{left:8px}.coach-video-next{right:8px}body:has(dialog.coach-player[open]){overflow:hidden}
+.coach-videos{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:20px 0}.coach-videos figure{flex:0 0 min(140px,85%);min-width:0;margin:0;scroll-snap-align:start}.coach-video-open{position:relative;display:block;border-radius:var(--r-img);overflow:hidden}.coach-video-open img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}.coach-video-open svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;padding:12px;box-sizing:border-box;pointer-events:none}.coach-video-open:focus-visible{outline:3px solid var(--court);outline-offset:3px}.coach-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}dialog.coach-player{width:min(94vw,calc((92vh - 52px)*.5625));width:min(94vw,calc((92dvh - 52px)*.5625));max-width:94vw;max-height:94dvh;overflow:visible}.coach-video-toolbar{display:flex;align-items:center;height:44px;margin-bottom:8px;color:#fff}.coach-video-count{color:#fff;font:600 14px/1.4 var(--body,sans-serif)}dialog.coach-player .coach-video-close{display:grid;place-items:center;position:static;margin-left:auto;width:44px;height:44px;border:0;border-radius:0;padding:0;background:none;color:#fff;cursor:pointer}.coach-video-close svg{width:24px;height:24px;pointer-events:none}.coach-video-close:focus-visible{outline:2px solid #fff;outline-offset:-4px}.coach-video-stage{position:relative}dialog.coach-player video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:contain;background:#111;border-radius:12px}dialog.coach-player .coach-video-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;z-index:1;border:0;border-radius:50%;background:#fffd;color:#111;font-size:32px;line-height:1;cursor:pointer}.coach-video-prev{left:8px}.coach-video-next{right:8px}body:has(dialog.coach-player[open]){overflow:hidden}
 .rev-ph{display:flex;gap:8px;margin-top:10px}.rev-ph img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-inner);display:block;cursor:zoom-in}.rf-ph{margin-top:-6px}
 .rf-add{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.rf-btn{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--soft);color:var(--ink)!important;font-size:16px!important;font-weight:600;cursor:pointer;transition:background .15s}.rf-btn:hover{background:var(--line)}.rf-btn:has(input:focus-visible){outline:2px solid var(--court);outline-offset:2px}
 .rf-btn input{position:absolute;width:1px;height:1px;opacity:0}
@@ -224,6 +224,12 @@ def upfirst(s):
 
 def esc(x):
     return escape(nb(str(x or "")), quote=True)
+
+
+def court_alt(c, lab=None):
+    ru, uz, en = c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru")
+    tail = [": " + (x[:1].lower() + x[1:]) for x in lab] if lab else [""] * 3
+    return alt3(f"Теннисный корт «{ru}», Ташкент{tail[0]}", f"«{uz}» tennis korti, Toshkent{tail[1]}", f"{en} tennis court, Tashkent{tail[2]}")
 
 
 def gallery_items(c):
@@ -536,7 +542,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=6">
-<link rel="stylesheet" href="/styles/editorial.css?v=3">
+<link rel="stylesheet" href="/styles/editorial.css?v=4">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -634,12 +640,11 @@ def court_page(c):
         rows.append((R["route"], route_links(ll, cid)))
     dl = rows_dl(rows)
     items = gallery_items(c)
-    alt = f"Теннисный корт «{esc(name)}», Ташкент"
     if len(items) > 1:
-        figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}" alt="{alt}: {esc(lab[0].lower())}"'
+        figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}"{court_alt(c, lab)}'
                        f'{" loading=\"lazy\"" if i else ""}><figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
                        for i, (src, lab) in enumerate(items))
-        thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}" alt="" loading="lazy"></button></li>'
+        thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}"{alt3(*lab)} loading="lazy"></button></li>'
                          for i, (src, lab) in enumerate(items))
         pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}>‹</button>'
                f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}>›</button></div><ul class="thumbs">{thumbs}</ul>')
@@ -647,7 +652,7 @@ def court_page(c):
         # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
         one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
         cap = "" if one_type and items[0][1] != GENERAL_VIEW else f"<figcaption>{Lt(items[0][1])}</figcaption>"
-        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}" alt="{alt}">{cap}</figure>'
+        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}"{court_alt(c)}>{cap}</figure>'
     else:
         pic = ""
     status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
@@ -692,7 +697,7 @@ def landing_page(all_courts):
     items, pts, F = [], [], []
     for c in all_courts:
         photos = photos_of(c)
-        img = (f'<img class="ph" src="/{photos[0]}" alt="Теннисный корт «{esc(c.get("ru"))}», Ташкент" loading="lazy">'
+        img = (f'<img class="ph" src="/{photos[0]}"{court_alt(c)} loading="lazy">'
                if photos else '<span class="ph none"></span>')
         meta = [" · ".join(x for x in xs if x) for xs in zip(types3(c), hours3(c))]
         meta = [m[:1].upper() + m[1:] for m in meta]
@@ -942,8 +947,8 @@ def landing_page(all_courts):
     lb.addEventListener('click', e => {{ if (e.target === lb) lb.close(); }});
     const lms = LM.map(l => {{
       const el = document.createElement('div'); el.className = 'lm';
-      el.innerHTML = `<button type="button" aria-label="${{TX(l.n)}}" aria-haspopup="dialog"><img src="${{l.img}}" alt=""></button><span>${{TX(l.n)}}</span>`;
-      document.addEventListener('langchange', () => {{ el.querySelector('button').setAttribute('aria-label', TX(l.n)); el.querySelector('span').textContent = TX(l.n); }});
+      el.innerHTML = `<button type="button" aria-label="${{TX(l.n)}}" aria-haspopup="dialog"><img src="${{l.img}}" alt="${{TX(l.n)}}"></button><span>${{TX(l.n)}}</span>`;
+      document.addEventListener('langchange', () => {{ el.querySelector('button').setAttribute('aria-label', TX(l.n)); el.querySelector('span').textContent = TX(l.n); el.querySelector('img').alt = TX(l.n); }});
       el.querySelector('button').addEventListener('click', e => {{ e.stopPropagation();
         lb.querySelector('img').src = l.img.replace('/img/landmarks/', '/img/landmarks/full/'); lb.querySelector('img').alt = TX(l.n);
         lb.querySelector('figcaption').textContent = TX(l.n); lb.showModal(); }});
@@ -1011,13 +1016,13 @@ const list=()=>{let u=document.querySelector('.rev');if(!u){u=document.createEle
 const mk=(r,pend)=>{const li=document.createElement('li');li.innerHTML='<p class="meta"></p><p class="rt"></p><p class="note">'+S(['На модерации: отзыв будет опубликован на сайте, как только будет проверен.','Moderatsiyada: tekshirilgach, sharh saytda e’lon qilinadi.','Under review: the review will appear on the site once it is checked.'])+'</p>';
 li.children[1].textContent=r.text;const m=li.children[0];if(r.ig){const a=document.createElement('a');a.href='https://www.instagram.com/'+r.ig+'/';a.rel='noopener';a.textContent=r.name;m.append(a)}else m.append(r.name||'');if(r.when)m.append(' · '+r.when);
 if(+r.rating){const s=document.createElement('span');s.className='stars sm';s.style.setProperty('--v',r.rating);m.after(s)}
-if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt='';g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
-const show=r=>list().prepend(mk(r,1));const igh=v=>((String(v||'').trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/)||[])[1]||'');let mine=[];
+if(r.ph&&r.ph.length){const g=document.createElement('div');g.className='rev-ph';r.ph.forEach(u=>{const i=new Image();i.src=u;i.alt=RA();g.append(i)});li.querySelector('.note').before(g)}if(pend)li.className='pending';else li.querySelector('.note').remove();return li};
+const RA=()=>({uz:'Sharhga surat',en:'Review photo'})[document.documentElement.lang]||'Фото к отзыву';const show=r=>list().prepend(mk(r,1));const igh=v=>((String(v||'').trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/)||[])[1]||'');let mine=[];
 const shrink=(file,max,q)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');
 c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',q))};i.onerror=no;i.src=URL.createObjectURL(file)});
 const sb=f.querySelector('button[type=submit]'),chk=()=>{sb.disabled=!(f.name.value.trim()&&f.text.value.trim().length>=10)};f.addEventListener('input',chk);chk();const fi=f.querySelector('input[type=file]'),pv=f.querySelector('.rf-ph');let files=[];
 const hint=f.querySelector('.rf-add>span'),UP3=['С тренером на тренировке, до трёх','Mashg‘ulotda murabbiy bilan, uchtagacha','With the coach at practice, up to three'];
-fi.addEventListener('change',()=>{files=[...fi.files].slice(0,3);hint.innerHTML=fi.files.length>3?S(['Взяли первые три','Dastlabki uchtasi olindi','We took the first three']):S(UP3);pv.replaceChildren(...files.map(x=>{const i=new Image();i.src=URL.createObjectURL(x);i.alt='';return i}));pv.hidden=!files.length});
+fi.addEventListener('change',()=>{files=[...fi.files].slice(0,3);hint.innerHTML=fi.files.length>3?S(['Взяли первые три','Dastlabki uchtasi olindi','We took the first three']):S(UP3);pv.replaceChildren(...files.map(x=>{const i=new Image();i.src=URL.createObjectURL(x);i.alt=RA();return i}));pv.hidden=!files.length});
 const rt=f.querySelector('.rate'),st=rt.querySelector('.stars'),rg=rt.querySelector('input'),out=f.querySelector('.rf-val');
 const paint=v=>{st.style.setProperty('--v',v);{const x=String(v/2);out.innerHTML=+v?S([x.replace('.',',')+' из 5',x+' / 5',x+' of 5']):''}};
 const at=e=>Math.max(1,Math.min(10,Math.ceil((e.clientX-st.getBoundingClientRect().left)/st.offsetWidth*10)));
@@ -1076,9 +1081,15 @@ def stars_html(v):
     return f'<span class="stars sm" style="--v:{v}" role="img" aria-label="Оценка {s} из 5"{attr(aria_label=[f"Оценка {s} из 5", f"Baho: {s} / 5", f"Rating {s} of 5"])}></span>'
 
 
+VIDEO_LABEL = {"Занятие в зале": ("Занятие в зале", "Zaldagi mashg‘ulot", "Indoor lesson"), "Занятие на открытом корте": ("Занятие на открытом корте", "Ochiq kortdagi mashg‘ulot", "Lesson on an outdoor court"),
+               "Тренировка в зале": ("Тренировка в зале", "Zaldagi trenirovka", "Indoor practice"), "Занятие на корте": ("Занятие на корте", "Kortdagi mashg‘ulot", "Lesson on court"),
+               "На открытом корте": ("На открытом корте", "Ochiq kortda", "On an outdoor court")}
+REV_ALT = ("Фото к отзыву", "Sharhga surat", "Review photo")
+
+
 def rev_photos(ph):
     """До трёх фото к отзыву: img/reviews/<файл>."""
-    return f'<div class="rev-ph">{"".join(f"<a href=\"/{esc(p)}\"><img src=\"/{esc(p)}\" alt=\"\" loading=\"lazy\"></a>" for p in ph)}</div>' if ph else ""
+    return f'<div class="rev-ph">{"".join(f"<a href=\"/{esc(p)}\"><img src=\"/{esc(p)}\"{alt3(*REV_ALT)} loading=\"lazy\"></a>" for p in ph)}</div>' if ph else ""
 
 
 # Одобренные отзывы: Worker дописывает их в reviews.json по кнопке «Опубликовать» в Telegram.
@@ -1090,7 +1101,7 @@ REV_LB = ('<dialog class="lb" id="rev-photo"><form method="dialog"><button aria-
           "<script>{const lb=document.getElementById('rev-photo'),im=lb.querySelector('img');"
           "lb.addEventListener('click',e=>{if(e.target===lb||e.target===im)lb.close()});"
           "document.addEventListener('click',e=>{const i=e.target.closest('.rev-ph img');if(!i)return;e.preventDefault();"
-          "im.src=i.closest('a')?.href||i.src;lb.showModal()})}</script>")
+          "im.src=i.closest('a')?.href||i.src;im.alt=i.alt;lb.showModal()})}</script>")
 
 
 def rev_who(r):
@@ -1291,11 +1302,11 @@ def trainer_page(t, by_id):
     if image:
         styles = (["max-width:412px"] if t.get("small_photo") else []) + (["object-position:center top"] if t.get("photo_top") else [])
         small = ' style="' + ";".join(styles) + '"' if styles else ""
-        portrait = f'<img class="ph" src="/{page_photo}" alt="{esc(name)}, тренер по теннису, {city_n}"{small}>'
+        portrait = f'<img class="ph" src="/{page_photo}"{coach_alt(t["n"], city_n)}{small}>'
 
     videos = ""
     if t.get("videos"):
-        cards = "".join(f'<figure><a class="coach-video-open" href="{coach_media_url(v["src"])}" data-poster="{coach_media_url(v["poster"])}" aria-label="Смотреть видео: {esc(v["label"])}"{attr(aria_label=["Смотреть видео: " + v["label"], "Videoni ko‘rish: " + v["label"], "Watch the video: " + v["label"]])}><img src="{coach_media_url(v["poster"])}" alt="" width="140" height="249" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg></a></figure>' for v in t["videos"])
+        cards = "".join(f'<figure><a class="coach-video-open" href="{coach_media_url(v["src"])}" data-poster="{coach_media_url(v["poster"])}" aria-label="Смотреть видео: {esc(v["label"])}"{attr(aria_label=["Смотреть видео: " + v["label"], "Videoni ko‘rish: " + VIDEO_LABEL.get(v["label"], (v["label"],) * 3)[1], "Watch the video: " + VIDEO_LABEL.get(v["label"], (v["label"],) * 3)[2]])}><img src="{coach_media_url(v["poster"])}"{alt3(*VIDEO_LABEL.get(v["label"], (v["label"],) * 3))} width="140" height="249" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l15-9z"/></svg></a></figure>' for v in t["videos"])
         videos = ('<section aria-label="Видео занятий"' + attr(aria_label=["Видео занятий", "Mashg‘ulot videolari", "Lesson videos"]) + '><div class="coach-videos">' + cards + '</div></section>'
                   '<dialog class="lb coach-player" aria-label="Видео занятия"' + attr(aria_label=["Видео занятия", "Mashg‘ulot videosi", "Lesson video"]) + '><div class="coach-video-toolbar"><output class="coach-video-count" aria-live="polite" hidden></output><button type="button" class="coach-video-close" aria-label="Закрыть видео"' + attr(aria_label=["Закрыть видео", "Videoni yopish", "Close the video"]) + ' autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="coach-video-stage"><button type="button" class="coach-video-nav coach-video-prev" aria-label="Предыдущее видео"' + attr(aria_label=["Предыдущее видео", "Oldingi video", "Previous video"]) + ' hidden>‹</button><button type="button" class="coach-video-nav coach-video-next" aria-label="Следующее видео"' + attr(aria_label=["Следующее видео", "Keyingi video", "Next video"]) + ' hidden>›</button><video controls playsinline preload="none"></video></div></dialog>'
                   '''<script>(()=>{const box=document.querySelector('.coach-videos'),d=document.querySelector('.coach-player'),v=d.querySelector('video'),links=[...box.querySelectorAll('.coach-video-open')],prev=d.querySelector('.coach-video-prev'),next=d.querySelector('.coach-video-next'),count=d.querySelector('.coach-video-count');let index=0;
@@ -1361,15 +1372,23 @@ def catalog_text(i, d):
     return f"<p>{Le(*t)}</p>" if t and t[0] else ""
 
 
+CITY3 = {"Ташкент": ("Ташкент", "Toshkent", "Tashkent"), "Фергана": ("Фергана", "Farg‘ona", "Fergana")}
+
+
+def coach_alt(n, city):
+    n, c = (n if isinstance(n, (list, tuple)) else t3(n)), CITY3[city]
+    return alt3(f"{n[0]}, тренер по теннису, {c[0]}", f"{n[1]}, tennis murabbiyi, {c[1]}", f"{n[2]}, tennis coach, {c[2]}")
+
+
 def coach_thumb(t):
     if not t.get("photo") or not (ROOT / t["photo"]).is_file():
         return ""
     if not t.get("photo_zoom"):
         style = ' style="object-position:center top"' if t.get("photo_top") else ""
-        return f'<img class="ph" src="/{esc(t["photo"])}" alt="" loading="lazy"{style}>'
+        return f'<img class="ph" src="/{esc(t["photo"])}"{alt3(*t["n"])} loading="lazy"{style}>'
     position = "top" if t.get("photo_top") else "50%"
     zoom = float(t.get("photo_zoom", 1))
-    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}" alt="" loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
+    return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}"{alt3(*t["n"])} loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
 
 
 # Фильтры и сортировка тренеров — тот же блок, что на главной.
@@ -1391,7 +1410,7 @@ def trainers_landing(trainers, by_id):
                      else f'object-position:center {pos};transform:scale({float(t.get("photo_zoom") or 1)})')
             fill = t.get("photo_card") and len(t["photo_card"]) > 3
             photo = ((f'<img class="coach-bg coach-fill" src="/{esc(t["photo"])}" alt="" loading="lazy">' if fill else '')
-                     + f'<img class="coach-bg{" coach-fade" if fill else ""}" src="/{esc(t["photo"])}" alt="" loading="lazy" style="{frame}">')
+                     + f'<img class="coach-bg{" coach-fade" if fill else ""}" src="/{esc(t["photo"])}"{alt3(*t["n"])} loading="lazy" style="{frame}">')
         years = ""
         if t.get("y"):
             yv = str(t["y"])
@@ -1433,10 +1452,14 @@ NAV_C = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').
 CLUB_LINK = {"tg": ("Telegram",) * 3, "bot": ("Бот", "Bot", "Bot"), "playsport": ("Бронь на PlaySport", "PlaySport orqali bron", "Book on PlaySport")}
 
 
+def logo_alt(n3):
+    return alt3("Логотип " + n3[0], n3[1] + " logotipi", n3[2] + " logo")
+
+
 def club_logo(k, cls="club-logo"):
     if k.get("logo_fit") == "cover":
         cls += " logo-cover"
-    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}" alt="" loading="lazy"></div>'
+    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}"{logo_alt(club_n3(k))} loading="lazy"></div>'
 
 
 def club_page(k, by_id):
@@ -1542,7 +1565,7 @@ window.initMap = () => {{
   {SAT_JS}
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
-    a.innerHTML = '<img src="/{k["logo"]}" alt="">';
+    a.innerHTML = '<img src="/{k["logo"]}">'; a.firstChild.alt = TX({json.dumps(list(club_n3(k)), ensure_ascii=False)});
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
     ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
@@ -1695,7 +1718,7 @@ def fergana_page():
     url = f"{SITE}trainers/fergana/"
     title = "Тренеры по теннису в Фергане · Tennis Daily"
     desc = "Тренеры по теннису в Фергане: кого тренируют и как записаться."
-    cards = [f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}" alt="{esc(t["n"])}, тренер по теннису, Фергана" loading="lazy">'
+    cards = [f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}"{coach_alt(t["n"], "Фергана")} loading="lazy">'
              f'<h3>{esc(t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in FERGANA]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Фергане", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Person", "name": t["n"], "jobTitle": "Тренер по теннису",
@@ -1866,7 +1889,7 @@ def cemetery_page():
             cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
                          + (f'<p class="cm-meta">{Le(*t3(x["meta"]))}</p>' if x.get("meta") else "")
                          + (f'<p>{Le(*text)}</p>' if text[0] else "")
-                         + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}" alt="{esc(x["n"])}: {esc(c)}" loading="lazy"><figcaption>{Le(*t3(c))}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
+                         + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}"{alt3(*[f"{a}: {b}" for a, b in zip(t3(x["n"]), t3(c))])} loading="lazy"><figcaption>{Le(*t3(c))}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
                          + (f'<p class="note">{L("Источник", "Manba", "Source")}: {src}</p>' if src else "") + "</section>")
         secs.append(f"<h2>{Le(*t3(h))}</h2>" + "".join(cards))
     folder = ROOT / "courts" / "cemetery"
@@ -1970,7 +1993,7 @@ def stringing_page(by_id):
         name = f'<a href="/clubs/{p["club"]}/">{Le(*t3(p["n"]))}</a>' if p.get("club") else Le(*t3(p["n"]))
         dl = rows_dl(rows)
         d3 = t3(p["d"])
-        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}" alt="" width="64" height="64"></span><h2>{name}</h2></header><p>{L(*d3) if "<a " in p["d"] else Le(*d3)}</p><dl>{dl}</dl></section>')
+        cards.append(f'<section class="st" id="{p["id"]}"><header><span class="st-logo" style="background:{bg}"><img src="/{logo}"{logo_alt(t3(p["n"]))} width="64" height="64"></span><h2>{name}</h2></header><p>{L(*d3) if "<a " in p["d"] else Le(*d3)}</p><dl>{dl}</dl></section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Где натянуть струны в Ташкенте", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "name": p["n"]} for i, p in enumerate(STRINGING, 1)]}
     folder = ROOT / "stringing"
@@ -1998,7 +2021,7 @@ window.initMap = () => {{
   {SAT_JS}
   const b = new g.LatLngBounds();
   P.forEach(p => {{
-    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; im.alt = ''; a.append(im); const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
+    const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; a.append(im); const nm = () => {{ im.alt = TX(p.n); a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView(); b.extend(pos);
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
     ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};

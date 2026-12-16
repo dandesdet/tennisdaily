@@ -411,7 +411,7 @@ def photos(db):
     from PIL import Image
     manual = json.loads((ROOT / "av/people.json").read_text(encoding="utf-8")) if (ROOT / "av/people.json").exists() else {}
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    have = {k: s for s, k in re.findall(r'<img class="a" src="(av/[^"]+)" alt="" title="([^"]+)"', html)}
+    have = {k: s for s, k in re.findall(r'<img class="a" src="(av/[^"]+)" alt="[^"]*"[^>]*? title="([^"]+)"', html)}
     for t in db["tournaments"]:
         for e in t.get("entries", []):
             for p in e["p"]:

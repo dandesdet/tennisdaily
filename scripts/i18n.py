@@ -54,6 +54,12 @@ def attr(**langs):
     return " data-l='" + escape(data, quote=False).replace("'", "&#39;") + "'"
 
 
+def alt3(ru, uz=None, en=None):
+    """alt of a picture in three languages."""
+    uz, en = uz or ru, en or ru
+    return f' alt="{escape(str(ru), quote=True)}"' + ("" if ru == uz == en else attr(alt=[ru, uz, en]))
+
+
 def head_script(titles):
     """In <head> right after <title>: the language is set before the page is drawn, so nothing flickers; the title follows it."""
     t = json.dumps(dict(zip(LANGS, titles)), ensure_ascii=False).replace("</", "<\\/")

@@ -61,6 +61,12 @@ def coach_social_proof(site):
     return sorted(set(re.findall(r'\[[^\[\]]+\]\(https?://(?:www\.)?(?:instagram\.com|facebook\.com|t\.me|tiktok\.com)/[^)]*\)', site[i:site.index('\n];', i)])))
 
 
+def empty_alts(site):
+    """Картинка без alt. Исключения: окно просмотра (alt ставит скрипт) и размытая копия фото под карточкой тренера."""
+    bad = [m for m in re.findall(r'<img\b[^>]*>', site) if not re.search(r'\balt="[^"]', m) and 'src=' in m and 'coach-fill' not in m]
+    return [m[:110] for m in bad]
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -69,6 +75,7 @@ def main():
     errors += [f'TEASER mention\t{m}: Telegram сделает из этого ссылку на чужой или несуществующий ник, оберните в <a href>' for m in teaser_bad_mentions()]
     errors += [f'SEARCH stale\t{x}: запустите scripts/build_courts_json.py' for x in search_stale(site)]
     errors += [f'COACH social proof\t{x}: соцсеть не доказательство, уберите ссылку или найдите официальный источник' for x in coach_social_proof(site)]
+    errors += [f'EMPTY alt\t{x}: опишите картинку на трех языках (alt + data-l)' for x in empty_alts(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:

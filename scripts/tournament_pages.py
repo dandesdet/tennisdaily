@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 from PIL import Image, ImageOps
 
-from i18n import L, Le, Lt, name3
+from i18n import L, Le, Lt, alt3, name3
 
 MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MON_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
@@ -98,7 +98,7 @@ CSS = """
 .t-meta a{color:var(--ink)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .t-status{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .t-status.live{background:#E1ECE4;color:var(--court)}
-.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);background:var(--soft)}
+.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img)}
 .t-date{position:absolute;left:8px;top:8px;display:grid;place-items:center;min-width:72px;padding:8px 10px;border-radius:calc(var(--r-img) - 8px);background:#fff;box-shadow:0 2px 10px #0002;line-height:1.1;color:var(--ink)}
 .t-date b{font:500 34px/1 'Literata',Georgia,serif}.t-date small{color:var(--muted);font-size:13px}
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
@@ -139,7 +139,7 @@ CSS = """
 .ppl li.free a{font-weight:600;color:var(--court);text-decoration:none}.ppl li.free a:hover{color:var(--clay)}
 .ppl .n{flex:none;width:18px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .place{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;color:inherit;text-decoration:none}
-.place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner);background:var(--soft)}.place:hover h3{color:var(--court)}.place p{margin:0}
+.place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner)}.place:hover h3{color:var(--court)}.place p{margin:0}
 .t-posts{list-style:none;padding:0;margin:0}.t-posts li{padding:10px 0;border-top:1px solid var(--line)}
 .t-vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)}.t-vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-inner)}
 .t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap)}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
@@ -235,7 +235,7 @@ class Pages:
     # ---------- кусочки ----------
     def face(self, p, cls="face"):
         if p.get("ph") and (self.ROOT / p["ph"]).exists():
-            return f'<img class="{cls}" src="/{p["ph"]}" alt="" loading="lazy">'
+            return f'<img class="{cls}" src="/{p["ph"]}"{alt3(*self.n3(p["n"]))} loading="lazy">'
         n = self.n3(p["n"])
         return f'<b class="{cls}" aria-hidden="true">{L(*[initials(x) for x in n])}</b>'
 
@@ -365,7 +365,7 @@ class Pages:
         if not c:
             return ""
         ph = self.photos_of(c)
-        img = f'<img src="/{ph[0]}" alt="" loading="lazy">' if ph else ""
+        img = f'<img src="/{ph[0]}"{alt3(*self.court3(c))} loading="lazy">' if ph else ""
         sub = [re.split(r"(?<=[.!?])\s", c.get(k) or c.get("dRu") or "")[0] for k in ("dRu", "dUz", "dEn")]
         return (f'<section class="sec"><h2>{L("Место", "Joy", "Venue")}</h2><a class="place" href="/courts/{c["id"]}/">{img}<div><h3>{Le(*self.court3(c))}</h3>'
                 + (f'<p class="note">{Le(*sub)}</p>' if sub[0] else "") + "</div></a></section>")
@@ -386,7 +386,7 @@ class Pages:
         ph = [p for p in t.get("photos") or [] if (self.ROOT / p).exists()]
         if ph:
             out += f'<section class="sec"><h2>{L("Фото", "Suratlar", "Photos")}</h2><div class="t-ph">' + "".join(
-                f'<img src="/{self.esc(p)}" alt="{self.esc(h1(t))}" loading="lazy">' for p in ph) + "</div></section>"
+                f'<img src="/{self.esc(p)}"{alt3(*self.h1_3(t))} loading="lazy">' for p in ph) + "</div></section>"
         return out
 
     # ---------- страницы ----------
@@ -466,7 +466,7 @@ class Pages:
         if c:
             meta.append(f'<a href="/courts/{c["id"]}/">{Le(*self.court3(c))}</a>')
         if org.get("n"):
-            img = f'<img src="/{org["ph"]}" alt="">' if org.get("ph") and (ROOT / org["ph"]).exists() else ""
+            img = f'<img src="/{org["ph"]}"{alt3(*self.n3(org["n"]))}>' if org.get("ph") and (ROOT / org["ph"]).exists() else ""
             on = Le(*self.n3(org["n"]))
             tg = (t.get("contact") or {}).get("url")  # организатор-человек: ссылка на его Telegram стоит на имени
             name = (f'<a href="/clubs/{t["club"]}/">{on}</a>' if t.get("club") else
@@ -509,7 +509,7 @@ class Pages:
         cover = t.get("cover")
         cover_html = ""
         if cover and (ROOT / cover).exists():
-            cover_html = (f'<div class="t-cover"><img src="/{cover}" alt="{e(h1(t))}"><div class="t-date"><small>{self.wd2(s)}</small>'
+            cover_html = (f'<div class="t-cover"><img src="/{cover}"{alt3(*self.h1_3(t))}><div class="t-date"><small>{self.wd2(s)}</small>'
                           f'<b>{s.day}</b><small>{self.mon3(s)}</small></div></div>')
         about = f'<p class="about">{L(t["about"], t.get("about_uz") or t["about"], t.get("about_en") or t["about"])}</p>' if t.get("about") else ""
         src = ""
@@ -561,7 +561,7 @@ class Pages:
         champ = next((p["e"] for p in t.get("podium", []) if p["place"] == 1), None)
         if champ is not None:
             extra = f'<p class="win"><span class="fc">{self.fc(t, champ)}</span><span class="nm">{self.who(t, champ)}</span></p>'
-        cover = (f'<div class="cv"><img class="ph" src="/{img}" alt="" loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
+        cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
 

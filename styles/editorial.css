@@ -122,3 +122,6 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 @media(max-width:350px){ul.t-list{grid-template-columns:minmax(0,1fr)}}
 ul.t-list .nm{overflow-wrap:anywhere}
 .grid a.ig{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* Под фотографией нет заливки: на скруглениях она просвечивает ореолом. */
+img:is(.gav,.cav,.face),.res .pod-av img.a{background:none}
+.t-list .win .fc>img{background:none}

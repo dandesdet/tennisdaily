@@ -160,7 +160,7 @@ def main():
     manual = json.loads(manual_f.read_text(encoding='utf-8')) if manual_f.exists() else {}
     by_id, edits, names, picks, own, covers = load_base()
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
-    have = {t: s for s, t in re.findall(r'<img class="a" src="(av/[^"]+)" alt="" title="([^"]+)"', html)}
+    have = {t: s for s, t in re.findall(r'<img class="a" src="(av/[^"]+)" alt="[^"]*"[^>]*? title="([^"]+)"', html)}
     done, review = {}, []
     for name in sorted(set(re.findall(r'<b class="a" title="([^"]+)">', html))):
         if name in have:
@@ -212,7 +212,7 @@ def main():
         return
     for name, path in done.items():
         html = re.sub(rf'<b class="a" title="{re.escape(name)}">[^<]*</b>',
-                      f'<img class="a" src="{path}" alt="" title="{name}">', html)
+                      f'<img class="a" src="{path}" alt="{name}" title="{name}">', html)
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
     if review:
         sheet = Image.new('RGB', (SIZE * len(review), SIZE), 'white')

@@ -56,15 +56,15 @@
   const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts'], ['Страницы', 'Sahifalar', 'Pages'], ['Турниры', 'Turnirlar', 'Tournaments']];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const date = d => { const n = +d.slice(8), m = +d.slice(5, 7) - 1, y = d.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + d.slice(0, 4); return T(`${n} ${MON[0][m]}`, `${n}-${MON[1][m]}`, `${n} ${MON[2][m]}`) + y; };
-  const pic = src => src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<i></i>';
+  const pic = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : '<i></i>';
   const name = n => Array.isArray(n) ? T(...n) || n[0] : n;
   function row({g, x}) {
     if (g === 3) {
       const here = document.getElementById(x.id) && location.pathname === '/';
-      return `<a href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}>${pic(x.img)}<span><b>${esc(name(x.n))}</b><small>${date(x.d)}</small></span></a>`;
+      return `<a href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}>${pic(x.img, name(x.n))}<span><b>${esc(name(x.n))}</b><small>${date(x.d)}</small></span></a>`;
     }
     const href = g === 4 ? x.url : ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
-    return `<a href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}>${pic(x.img)}<span><b>${esc(name(x.n))}</b><small>${esc(name(x.s))}</small></span></a>`;
+    return `<a href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}>${pic(x.img, name(x.n))}<span><b>${esc(name(x.n))}</b><small>${esc(name(x.s))}</small></span></a>`;
   }
   // Плашки: готовые запросы, на каждый из которых есть ответ
   const TIPS = [['Корты на Чиланзаре', 'Тренер на Учкуне', 'Бронь на AJOU', 'Телефон Учкуна', 'Турниры для мужчин', 'Микст-турниры', 'Детский тренер', 'Крытые корты', 'Где натянуть струны'],
