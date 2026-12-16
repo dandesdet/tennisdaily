@@ -1406,15 +1406,14 @@ def face_y(photo, ratio=16 / 9):
 
 
 def coach_n(t, page=False):
-    """Coach name (HTML); a verified profile (ver) gets the badge after the last word, on the coach page with a tooltip on hover and tap."""
+    """Coach name (HTML); on the coach page the verified badge follows the last word, with a tooltip on hover and tap. Cards have no badge."""
     n3 = [t["n"][i] if len(t["n"]) > i and t["n"][i] else t["n"][0] for i in range(3)]
-    if not t.get("ver"):
+    if not page:
         return Le(*n3)
-    extra = (lambda v: ' tabindex="0"') if page else (lambda v: f' title="{v}"')
     out = []
     for n, v in zip(n3, ("Проверенный профиль", "Tasdiqlangan profil", "Verified profile")):
         first, _, last = esc(n).rpartition(" ")
-        out.append(f'{first} <span class="ver-w">{last}<span class="ver" role="img" aria-label="{v}"{extra(v)}></span></span>')
+        out.append(f'{first} <span class="ver-w">{last}<span class="ver" role="img" aria-label="{v}" tabindex="0"></span></span>')
     return L(*out)
 
 

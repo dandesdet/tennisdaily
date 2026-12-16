@@ -137,7 +137,7 @@ img:is(.gav,.cav,.face),.res .pod-av img.a{background:none}
  #soon .when b,.t-list .t-date b{font-size:25px}
  :is(#soon .when,.t-list .t-date) small{font-size:10px}:is(#soon .when,.t-list .t-date) small:has(~b){font-size:11px}
 }
-/* Проверенный профиль тренера (COACHES[].ver): звездочка с галочкой после имени, не отрывается от последнего слова. */
+/* Проверенный профиль тренера, только на его странице: звездочка с галочкой после имени, не отрывается от последнего слова. */
 .ver-w{white-space:nowrap}
 .ver{display:inline-block;width:.78em;height:.78em;margin-left:.26em;vertical-align:-.06em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230095f6' stroke='%230095f6' stroke-width='1.6' stroke-linejoin='round' d='M12.0 1.0L14.4 3.0L17.5 2.5L18.6 5.4L21.5 6.5L21.0 9.6L23.0 12.0L21.0 14.4L21.5 17.5L18.6 18.6L17.5 21.5L14.4 21.0L12.0 23.0L9.6 21.0L6.5 21.5L5.4 18.6L2.5 17.5L3.0 14.4L1.0 12.0L3.0 9.6L2.5 6.5L5.4 5.4L6.5 2.5L9.6 3.0Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M7.4 12.4l3.1 3.1 6.2-6.6'/%3E%3C/svg%3E") center/contain no-repeat}
 .coach-name .ver{position:relative;width:.62em;height:.62em;vertical-align:.02em;cursor:help}
