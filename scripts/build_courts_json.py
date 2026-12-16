@@ -1061,7 +1061,8 @@ def court_n(c):
     return Le(c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru"))
 
 
-CLUB_N3 = {"Спорткомплекс «Юнусабад»": ("Спорткомплекс «Юнусабад»", "Yunusobod sport majmuasi", "Yunusabad Sports Complex"),
+CLUB_N3 = {"Теннисный клуб Карши": ("Теннисный клуб Карши", "Qarshi tennis klubi", "Karshi Tennis Club"),
+           "Спорткомплекс «Юнусабад»": ("Спорткомплекс «Юнусабад»", "Yunusobod sport majmuasi", "Yunusabad Sports Complex"),
            "Клуб социального предпринимательства": ("Клуб социального предпринимательства", "Ijtimoiy tadbirkorlik klubi", "Social Entrepreneurship Club")}
 
 
@@ -1459,7 +1460,7 @@ def logo_alt(n3):
 def club_logo(k, cls="club-logo"):
     if k.get("logo_fit") == "cover":
         cls += " logo-cover"
-    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}"{logo_alt(club_n3(k))} loading="lazy"></div>'
+    return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}"{alt3(*k["alt"]) if k.get("alt") else logo_alt(club_n3(k))} loading="lazy"></div>'
 
 
 def club_page(k, by_id):
@@ -1478,7 +1479,9 @@ def club_page(k, by_id):
         image = f"{SITE}clubs/{kid}/preview.jpg"
     url = f"{SITE}clubs/{kid}/"
     n3 = club_n3(k)
-    title = (f"{name} — теннисный клуб в Ташкенте · Tennis Daily", f"{n3[1]} — Toshkentdagi tennis klubi · Tennis Daily", f"{n3[2]}, tennis club in Tashkent · Tennis Daily")
+    place, city = k.get("city") or (("в Ташкенте", "Toshkentdagi", "in Tashkent"), ("Ташкент",))
+    title = ((f"{name} · Tennis Daily", f"{n3[1]} · Tennis Daily", f"{n3[2]} · Tennis Daily") if city[0] in name else
+             (f"{name} — теннисный клуб {place[0]} · Tennis Daily", f"{n3[1]} — {place[1]} tennis klubi · Tennis Daily", f"{n3[2]}, tennis club {place[2]} · Tennis Daily"))
     rows = []
     courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
     if courts:
@@ -1496,7 +1499,7 @@ def club_page(k, by_id):
     dl = rows_dl(rows)
     ld = {"@context": "https://schema.org", "@type": "SportsClub", "name": name, "description": desc, "url": url,
           "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
-          "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"},
+          "address": {"@type": "PostalAddress", "addressLocality": city[0], "addressCountry": "UZ"},
           "sameAs": [u for u, _, _ in k.get("links", [])]}
     on_map = any(len(c.get("ll") or []) == 2 for c in courts) or bool(k.get("pts"))
     (folder / "index.html").write_text(head(title, desc, url, image) +
@@ -1582,14 +1585,14 @@ def clubs_landing(by_id):
     url = f"{SITE}clubs/"
     title = ("Теннисные клубы Ташкента · Tennis Daily", "Toshkent tennis klublari · Tennis Daily", "Tennis clubs in Tashkent · Tennis Daily")
     desc = "Теннисные клубы и школы Ташкента: на каких кортах тренируют и как записаться."
-    items = []
+    items, others = [], []
     for k in CLUBS:
         courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in k.get("courts", []) if i in by_id)
-        items.append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{club_n(k)}</h3></a>{catalog_text(k["id"], k["d"])}'
+        (others if k.get("city") else items).append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{club_n(k)}</h3></a>{catalog_text(k["id"], k["d"])}'
                      + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
-                              for i, k in enumerate(CLUBS)]}
+                              for i, k in enumerate(k for k in CLUBS if not k.get("city"))]}
     folder = ROOT / "clubs"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
@@ -1601,6 +1604,8 @@ def clubs_landing(by_id):
 <h1>{L("Клубы Ташкента", "Toshkent klublari", "Clubs of Tashkent")}</h1>
 <p class="lead">{L("На каких кортах тренируют и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they train and how to sign up.")}</p>
 <ul class="grid">{"".join(items)}</ul>
+<h2>{L("Другие города", "Boshqa shaharlar", "Other cities")}</h2>
+<ul class="grid">{"".join(others)}</ul>
 <p class="note">{L("Ваш клуб? Напишите ", "Klubingizmi? Yozing: ", "Your club? Write to ")}{TG_DM}{L(" — добавим.", " — qo‘shamiz.", " and we’ll add it.")}</p>
 {FOOT}
 </main>

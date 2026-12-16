@@ -3555,14 +3555,25 @@ const CLUBS = [
   {id:'prestige', n:'Prestige International', logo:'img/clubs/prestige.webp', bg:'#1c99eb',
    d:['Теннисный клуб: тренировки для детей и взрослых, индивидуально и в группах, аренда кортов.', 'Tennis klubi: bolalar va kattalar uchun yakka va guruh mashg‘ulotlari, kort ijarasi.', 'A tennis club: private and group training for children and adults, court rental.'],
    courts:['lokomotiv'],
-   links:[['https://t.me/tennisclub_prestige', 'tg', '@tennisclub_prestige'], ['https://www.instagram.com/tennis.prestige/', 'ig', '@tennis.prestige']]}
+   links:[['https://t.me/tennisclub_prestige', 'tg', '@tennisclub_prestige'], ['https://www.instagram.com/tennis.prestige/', 'ig', '@tennis.prestige']]},
+  // city: клуб не в Ташкенте — [в каком городе], [город]; в /clubs/ такие идут отдельным списком «Другие города»
+  {id:'ziyatov-tennis', n:'Ziyatov Tennis', logo:'img/clubs/ziyatov-tennis.webp', logo_fit:'cover', bg:'#12302b', city:[['в Намангане', 'Namangandagi', 'in Namangan'], ['Наманган', 'Namangan', 'Namangan']],
+   alt:['Тренер Ziyatov Tennis на корте в Намангане', 'Ziyatov Tennis murabbiyi Namangandagi kortda', 'Ziyatov Tennis coach on court in Namangan'],
+   d:['Теннисная школа в Намангане для детей, юниоров и взрослых. Детские группы занимаются три раза в неделю: по понедельникам, средам и пятницам или по вторникам, четвергам и субботам. Начало в 08:00, 09:30, 14:00 и 15:30 — расписание на сентябрь 2026 года. Корт можно арендовать.', 'Namangandagi bolalar, o‘smirlar va kattalar uchun tennis maktabi. Bolalar guruhlari haftada uch marta shug‘ullanadi: dushanba, chorshanba va juma yoki seshanba, payshanba va shanba kunlari. Boshlanishi 08:00, 09:30, 14:00 va 15:30 — 2026-yil sentyabr jadvali. Kortni ijaraga olish mumkin.', 'A tennis school in Namangan for children, juniors and adults. Children’s groups train three times a week: Monday, Wednesday and Friday, or Tuesday, Thursday and Saturday. Start times are 08:00, 09:30, 14:00 and 15:30, as of September 2026. The court can be rented.'],
+   courts:[], tel:'+998999359393',
+   links:[['https://www.instagram.com/ziyatov_tennis/', 'ig', '@ziyatov_tennis']]},
+  {id:'qarshi-tennis', n:'Теннисный клуб Карши', nUz:'Qarshi tennis klubi', nEn:'Karshi Tennis Club', logo:'img/clubs/qarshi-tennis.webp', logo_fit:'cover', bg:'#1f5f57', city:[['в Карши', 'Qarshidagi', 'in Karshi'], ['Карши', 'Qarshi', 'Karshi']],
+   alt:['Матч на открытом корте с трибунами, Карши', 'Tribunali ochiq kortdagi o‘yin, Qarshi', 'A match on an outdoor court with stands, Karshi'],
+   d:['Группы и индивидуальные тренировки в Карши для детей от 5 до 17 лет и взрослых. Занятия утром и вечером, для начинающих и среднего уровня.', 'Qarshida 5 yoshdan 17 yoshgacha bolalar va kattalar uchun guruh va yakka mashg‘ulotlar. Ertalab va kechqurun, boshlang‘ich va o‘rta daraja uchun.', 'Group and private training in Karshi for children aged 5 to 17 and adults. Morning and evening sessions for beginners and intermediate players.'],
+   courts:[], tel:'+998939014737',
+   links:[['https://www.instagram.com/tennisclub_qarshi/', 'ig', '@tennisclub_qarshi']]}
 ];
 const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
 function renderClubs() {
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
   grid.innerHTML = CLUBS.map(c => `<article class="club-card" id="club-${c.id}">
-      <a class="club-logo club-logo-link${c.logo_fit === 'cover' ? ' logo-cover' : ''}" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${clubName(c)}" loading="lazy" width="320" height="320"></a>
+      <a class="club-logo club-logo-link${c.logo_fit === 'cover' ? ' logo-cover' : ''}" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.alt ? L_(...c.alt) : clubName(c)}" loading="lazy" width="320" height="320"></a>
       <div class="club-copy"><h3><a href="clubs/${c.id}/">${clubName(c)}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
   const all = document.getElementById('club-map-all');
   if (all) { all.setAttribute('aria-label', L_('Карта клубов', 'Klublar xaritasi', 'Map of clubs')); clubMapObserver.observe(all); }
