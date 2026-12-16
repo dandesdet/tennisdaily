@@ -72,22 +72,27 @@
     ['Chilonzordagi kortlar', 'Uchqunda murabbiy', 'AJOUda bron', 'Uchqun telefoni', 'Erkaklar turnirlari', 'Aralash turnirlar', 'Bolalar murabbiyi', 'Yopiq kortlar', 'Raketkaga tor tortish'],
     ['Courts in Chilanzar', 'Coach at Uchqun', 'Book AJOU', 'Uchqun phone', 'Men’s tournaments', 'Mixed tournaments', 'Kids coach', 'Indoor courts', 'Restring a racket']];
   // Слово-намерение говорит, что искать, остальные слова — где и для кого
-  const STOP = /^(na|v|vo|dlya|u|po|s|i|gde|kak|in|at|for|the|a|to|of|on|uchun|qayerda|tashkent.*|toshkent.*)$/;
+  const STOP = /^(na|v|vo|dlya|u|po|s|i|gde|kak|in|at|for|the|a|to|of|on|uchun|qayerda|kaki[a-z]*|est|qanday|bor|what|are|is|there|tashkent.*|toshkent.*)$/;
   const INTENT = [['contact', /^(bron|zabron|telefon|phone|nomer|kontakt|contact|book|pozvon|svyaz|aloqa)/], ['coach', /^(trener|murabbiy|coach|trenir)/], ['tour', /^(turnir|tournament)/], ['court', /^(kort|court)/], ['club', /^(klub|club)/]];
+  // Слова о времени у турниров — не название, а отбор по дате: «текущие», «ближайшие», «прошедшие»
+  const SOON = /^(idut|budut|tekush|seychas|seichas|blija|predstoya|budush|aktualn|skoro|segodnya|joriy|hozir|yaqin|bugun|kelgusi|kelayotgan|current|now|upcoming|next|nearest|soon|today)/, PAST = /^(proshed|proshl|zaversh|otgan|past|previous|finished)/;
+  const today = () => new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
   const byDate = list => {   // турниры: сначала ближайшие, потом прошедшие от новых к старым
-    const now = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10), up = e => e.x.t >= now;
+    const now = today(), up = e => e.x.t >= now;
     return [...list.filter(up).sort((a, b) => a.x.t.localeCompare(b.x.t)), ...list.filter(e => !up(e)).sort((a, b) => b.x.t.localeCompare(a.x.t))];
   };
   const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w))).map(qFold);   // без слов-намерений и предлогов
   function ask(raw) {
     const words = raw.filter(w => !STOP.test(w)), hit = INTENT.find(([, re]) => words.some(w => re.test(w)));
     if (!hit) return null;
-    const kind = hit[0], rest = bare(raw);
+    const kind = hit[0], when = kind === 'tour' && (words.some(w => SOON.test(w)) ? 1 : words.some(w => PAST.test(w)) ? -1 : 0);
+    const rest = bare(when ? raw.filter(w => !SOON.test(w) && !PAST.test(w)) : raw);
     const all = (list, key, fuzzy) => list.filter(e => rest.every(w => e[key].some(h => wordHit(w, h, fuzzy))));
     const first = (...tries) => { for (const f of tries) { const r = f(); if (r.length) return r; } return []; };
     const g = {contact: [0, 2], coach: [2], tour: [4], court: [0], club: [1]}[kind];
     let pool = INDEX.filter(e => g.includes(e.g) && (kind !== 'tour' || e.x.t) && (kind !== 'contact' || e.x.c?.length));
     if (kind === 'contact' && !rest.length) pool = pool.filter(e => e.g === 0);
+    if (when) pool = pool.filter(e => when > 0 ? e.x.t >= today() : e.x.t < today());
     let list = kind === 'contact' ? first(() => all(pool, 'n', false), () => all(pool, 'n', true), () => all(pool.filter(e => e.g === 0), 'h', false)) : first(() => all(pool, 'h', false), () => all(pool, 'h', true));
     if (kind === 'tour') list = byDate(list).slice(0, 8); else list.sort((a, b) => (a.x.off || 0) - (b.x.off || 0));
     return list.length ? {kind, list} : null;
