@@ -541,7 +541,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=7">
-<link rel="stylesheet" href="/styles/editorial.css?v=5">
+<link rel="stylesheet" href="/styles/editorial.css?v=6">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1164,7 +1164,8 @@ def reviews_html(t):
 LANG3 = {"ru": ("русский", "rus tili", "Russian"), "uz": ("узбекский", "o‘zbek tili", "Uzbek"), "en": ("английский", "ingliz tili", "English")}
 KIND3 = {"women": ("для женщин", "ayollar uchun", "for women"), "men": ("для мужчин", "erkaklar uchun", "for men"), "kids": ("для детей", "bolalar uchun", "for kids"),
          "adults": ("для взрослых", "kattalar uchun", "for adults"), "group": ("группы", "guruhda", "group"), "private": ("индивидуально", "yakka tartibda", "private"),
-         "sparring": ("спарринг", "sparring", "sparring")}
+         "sparring": ("спарринг", "sparring", "sparring"),
+         "visit": ("выезд в клуб ученика", "o‘quvchi klubiga borish", "visits to the student’s club")}
 up1 = lambda x: x[:1].upper() + x[1:]
 
 
@@ -1220,7 +1221,7 @@ def coach_facts(t, by_id):
     # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
     courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
     if courts:
-        items.append((R["courts"] if len(courts) > 1 else ("Корт", "Kort", "Court"), "<br>".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
+        items.append((("Основные корты", "Asosiy kortlar", "Main courts") if len(courts) > 1 else ("Основной корт", "Asosiy kort", "Main court"), "<br>".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
     who = t.get("for", [])
     if "women" in who and "men" in who:  # both: «взрослые», not two separate words
         who = [x for x in who if x not in ("women", "men")] + ["adults"]
@@ -1333,7 +1334,7 @@ d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});})
 <body>
 <main class="narrow coach-page">
 {TOP.replace("{NAV}", NAV_T)}
-<h1 class="coach-name">{Le(*n3)}</h1>
+<h1 class="coach-name">{coach_n(t, page=True)}</h1>
 {sub}{portrait}
 {profile}
 {reviews_html(t)}
@@ -1404,6 +1405,19 @@ def face_y(photo, ratio=16 / 9):
     return start / (1 - view)
 
 
+def coach_n(t, page=False):
+    """Coach name (HTML); a verified profile (ver) gets the badge after the last word, on the coach page with a tooltip on hover and tap."""
+    n3 = [t["n"][i] if len(t["n"]) > i and t["n"][i] else t["n"][0] for i in range(3)]
+    if not t.get("ver"):
+        return Le(*n3)
+    extra = (lambda v: ' tabindex="0"') if page else (lambda v: f' title="{v}"')
+    out = []
+    for n, v in zip(n3, ("Проверенный профиль", "Tasdiqlangan profil", "Verified profile")):
+        first, _, last = esc(n).rpartition(" ")
+        out.append(f'{first} <span class="ver-w">{last}<span class="ver" role="img" aria-label="{v}"{extra(v)}></span></span>')
+    return L(*out)
+
+
 def coach_thumb(t):
     photo = t.get("photo_page") or t.get("photo")
     if not photo or not (ROOT / photo).is_file():
@@ -1437,7 +1451,7 @@ def trainers_landing(trainers, by_id):
             yn = int(re.match(r"\d+", yv).group())
             years = f'<span>{L(yv + " " + ru_plural(yn, "год", "года", "лет") + " стажа", yv + " yil tajriba", yv + " years coaching")}</span>'
         items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-y="{coach_years(t)}" data-lang="{" ".join(t.get("lang", []))}" data-for="{" ".join(t.get("for", [])).replace("adults", "women men")}" data-fmt="{" ".join(t.get("fmt", []))}">{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
-                     f'<h3>{Le(*t["n"])}</h3><p class="coach-sub">{Le(*t["f"])}</p>'
+                     f'<h3>{coach_n(t)}</h3><p class="coach-sub">{Le(*t["f"])}</p>'
                      f'<p class="meta coach-where{"" if courts else " none"}">{courts}</p>'
                      f'<div class="coach-bottom">{years}<span class="coach-pill" aria-hidden="true">{L("Профиль", "Profil", "Profile")}&nbsp;↗</span></div></div></li>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
@@ -1515,6 +1529,10 @@ def club_page(k, by_id):
     places = club_places(k, courts)
     if places:
         rows.append((R["route"], "<br>".join((f"{Le(*n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
+    # Под заголовком — строка текста; у длинного описания это первое предложение, остальное после контактов.
+    lead, rest = k["d"], ("", "", "")
+    if len(k["d"][0]) > 200:
+        lead, rest = zip(*((a + ".", b) for a, _, b in (x.partition(". ") for x in k["d"])))
     dl = rows_dl(rows)
     ld = {"@context": "https://schema.org", "@type": "SportsClub", "name": name, "description": desc, "url": url,
           "sport": "Tennis", "image": image or None, "telephone": k.get("tel"),
@@ -1528,9 +1546,10 @@ def club_page(k, by_id):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV_C)}
 <h1>{club_n(k)}</h1>
+<p class="lead">{Le(*lead)}</p>
 {club_logo(k)}
 <dl>{dl}</dl>
-<p class="lead">{Le(*k["d"])}</p>
+{f"<p>{Le(*rest)}</p>" if rest[0] else ""}
 {club_map(k, courts) if on_map else ""}
 {club_trainers(tr)}
 <p><a href="/clubs/">{L("Все клубы", "Barcha klublar", "All clubs")}</a></p>
@@ -1568,7 +1587,7 @@ def club_trainers(tr):
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
         + coach_thumb(t)
-        + f'<h3>{Le(*t["n"])}</h3></a>{catalog_text(t["id"], t["d"] if t["d"][0] else t.get("sub", t["d"]))}</li>' for t in tr)
+        + f'<h3>{coach_n(t)}</h3></a>{catalog_text(t["id"], t["d"] if t["d"][0] else t.get("sub", t["d"]))}</li>' for t in tr)
     return f'<h2 class="club-coaches">{L("Тренеры", "Murabbiylar", "Coaches")}</h2>\n<ul class="grid">{items}</ul>'
 
 
@@ -1716,6 +1735,7 @@ def sitemap_page(by_id):
 <main class="narrow">
 {TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"'))}
 <h1>{L("Карта сайта", "Sayt xaritasi", "Site map")}</h1>
+<p class="lead">{L("Все страницы по разделам.", "Barcha sahifalar bo‘limlar bo‘yicha.", "Every page, by section.")}</p>
 {blocks}
 <section class="sm"><h2>{L("Публикации", "Nashrlar", "Posts")}</h2><ul class="sm-posts">{posts}</ul></section>
 {FOOT}
