@@ -157,7 +157,7 @@
     "n": "Tennis Plus",
     "ph": "img/groups/tp.webp"
    },
-   "checked": "2026-12-15T20:19",
+   "checked": "2026-12-16T10:30",
    "posts": [
     "post-ajou-secret-santa-dec-27"
    ],
@@ -388,7 +388,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-16T09:23",
+   "checked": "2026-12-16T11:35",
    "posts": [
     "post-rtshor-singles-dec-20"
    ],
@@ -416,7 +416,7 @@
    "end": "2026-12-20T17:00",
    "unit": "players",
    "limit": 24,
-   "count": 16,
+   "count": 22,
    "fee": "350 000 сум с игрока",
    "place": "РТШОР",
    "reg": {
@@ -430,6 +430,23 @@
        "n": "Алишер Абдувахидов",
        "av": "https://playon.uz/api/uploads/avatars/f5c3b1d7bc892345ff0c8c87b6cc9619.jpg",
        "ph": "av/abduvakhidov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
       }
      ]
     },
@@ -477,6 +494,14 @@
     {
      "p": [
       {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Медведчума Медведев",
        "av": "https://playon.uz/api/uploads/avatars/1de3e8638911006dd5eecec6968cfdc9.jpg"
       }
@@ -518,6 +543,15 @@
     {
      "p": [
       {
+       "n": "Полина Птухина",
+       "av": "https://playon.uz/api/uploads/avatars/b54141e3a7cfc64d75cfad3585aedb1f.jpg",
+       "ph": "av/ptukhina.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Анжелика Розыева"
       }
      ]
@@ -551,6 +585,20 @@
        "n": "Гулсанам Азимова"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Озода Бекмуродова"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Динара Карибекова"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -561,7 +609,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-16T09:23",
+   "checked": "2026-12-16T11:35",
    "keep": [
     "limit",
     "fee"
@@ -602,7 +650,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-10T12:53",
+   "checked": "2026-12-16T10:30",
    "posts": [
     "post-rtshor-mixed-doubles-dec-20"
    ],
@@ -613,6 +661,176 @@
    "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит новогодний турнир смешанных пар под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Можно записаться без пары — она поможет найти партнёра.",
    "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> havo gumbazi ostida yangi yil aralash juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Juftsiz ham yozilish mumkin — u sherik topishga yordam beradi.",
    "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds a New Year mixed doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. You can sign up without a partner; she will help you find one."
+  },
+  {
+   "id": "meridian-doubles-2026-12-19",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmxlt7b0x004801mthbnzqrjz"
+   },
+   "start": "2026-12-19T16:00",
+   "end": "2026-12-19T22:00",
+   "unit": "pairs",
+   "limit": 12,
+   "count": 12,
+   "fee": "350 000 сум с игрока",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmxlt7b0x004801mthbnzqrjz"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдуллох Ахмедходжаев"
+      },
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "ph": "av/mirzaev.webp"
+      },
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Темур Туланов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Акмаль Файзуллаев"
+      },
+      {
+       "n": "Михаил Нур",
+       "ph": "av/nur.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Даврон Раззоков"
+      },
+      {
+       "n": "Музаффар Гафуров",
+       "ph": "av/gafurov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "ph": "av/ivko.webp"
+      },
+      {
+       "n": "Искандар"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бонур Латипов",
+       "ph": "av/latipov.webp"
+      },
+      {
+       "n": "Абдуллох Тошмирзаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азиз Туйчиев"
+      },
+      {
+       "n": "Дилшод Хабибуллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ахмад Усманов"
+      },
+      {
+       "n": "Бахтиёр Мухамедов",
+       "ph": "av/mukhamedov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ильхом Халилжонов",
+       "ph": "av/khaliljonov.webp"
+      },
+      {
+       "n": "Абдулбосит Халилжонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Хакназаров",
+       "ph": "av/khaknazarov.webp"
+      },
+      {
+       "n": "Абубакир Акбаров",
+       "ph": "av/akbarov-abubakir.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Гайрат Рахматуллаев"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужские пары · Меридиан",
+   "organizer": {
+    "n": "Рахматжон Закиров",
+    "ph": "av/zakirov.webp"
+   },
+   "checked": "2026-12-16T11:40",
+   "keep": [
+    "fee"
+   ],
+   "posts": [
+    "post-meridian-doubles-dec-19"
+   ],
+   "level": "NTRP пары до 7.5",
+   "court": "meridian",
+   "cover": "img/courts/meridian.webp",
+   "about": "В <a href=\"/courts/meridian/\">Меридиане</a>: 4 группы по 3 пары, по двое выходят в основную сетку; для третьих мест — дополнительный турнир. Сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Заявки подтверждает организатор.",
+   "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a>: 3 juftdan 4 guruh, har guruhdan ikkitasi asosiy bosqichga, uchinchi o‘rinlar qo‘shimcha turnirga chiqadi. Set 6 gacha, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Arizalarni tashkilotchi tasdiqlaydi.",
+   "about_en": "At <a href=\"/courts/meridian/\">Meridian</a>: four groups of three pairs, the top two advance to the main draw, third places play an extra tournament. One set to 6, tie-break at 5:5. The fee covers courts, balls and a meal. The organizer confirms entries."
   },
   {
    "id": "meridian-doubles-2026-12-13",
