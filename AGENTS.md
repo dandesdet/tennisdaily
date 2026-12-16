@@ -63,3 +63,4 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 - Add a coach only after a personal agreement with that coach, confirmed by the user. Never add coaches from a club's profile or other public sources on your own. A coach the user calls independent has no `club`.
 - Every page has a line of text right under its `<h1>` (`.lead` or the page's own meta line), before any picture, list or contacts.
 - `ver:true` in COACHES is the verified badge (blue star with a check after the name on every page). Only the user decides who gets it.
+- Arrows on buttons and links point forward: «→», the same as on tournament buttons. Never use the diagonal «↗», not even for external links.

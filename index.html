@@ -3799,7 +3799,7 @@ const COACHES = [
    facts:[[['Специализация', 'Yo‘nalish', 'Focus'], ['Обучение с нуля, постановка техники, совершенствование игры', 'Noldan o‘rgatish, texnikani qo‘yish, o‘yinni takomillashtirish', 'Teaching from scratch, technique, improving your game']],
      [['В теннисе', 'Tennisda', 'In tennis'], ['С 1975 года', '1975-yildan', 'Since 1975']]],
    sections:[{h:['Подход к тренировкам', 'Mashg‘ulotlarga yondashuv', 'Coaching approach'], t:['Особое внимание уделяет работе с детьми и начинающими игроками. Обучение начинает с развития чувства мяча, правильного хвата ракетки и базовой техники. Постепенно переходит к контролю ударов, стабильности розыгрыша и игровому мышлению.\n\nСчитает важным с первых занятий привить интерес к теннису. Поддерживает семейный теннис — за годы работы тренировал несколько поколений одних и тех же семей.', 'Bolalar va yangi boshlovchilar bilan ishlashga alohida e’tibor beradi. O‘qitishni to‘p sezgisi, raketkani to‘g‘ri ushlash va asosiy texnikadan boshlaydi. Asta-sekin zarbalarni nazorat qilish, o‘yindagi barqarorlik va o‘yin tafakkuriga o‘tadi.\n\nBirinchi mashg‘ulotlardanoq tennisga qiziqish uyg‘otishni muhim deb biladi. Oilaviy tennisni qo‘llab-quvvatlaydi: yillar davomida bir oilalarning bir necha avlodini o‘qitgan.', 'Pays special attention to children and beginners. Starts with a feel for the ball, the right grip and basic technique, then moves on to shot control, consistency in rallies and match thinking.\n\nBelieves it matters to spark an interest in tennis from the very first lessons. Supports family tennis: over the years he has coached several generations of the same families.']},
-     {h:['Видеоинтервью', 'Videointervyu', 'Video interview'], t:['[Знакомство с тренером ↗](https://www.youtube.com/watch?v=Y2_jKQUWUu4)', '[Murabbiy bilan tanishuv ↗](https://www.youtube.com/watch?v=Y2_jKQUWUu4)', '[Meet the coach ↗](https://www.youtube.com/watch?v=Y2_jKQUWUu4)']}],
+     {h:['Видеоинтервью', 'Videointervyu', 'Video interview'], t:['[Знакомство с тренером →](https://www.youtube.com/watch?v=Y2_jKQUWUu4)', '[Murabbiy bilan tanishuv →](https://www.youtube.com/watch?v=Y2_jKQUWUu4)', '[Meet the coach →](https://www.youtube.com/watch?v=Y2_jKQUWUu4)']}],
    book:'tel:+998901885480',
    f:['Сборная Узбекистана на Кубке Дэвиса 1994', 'Devis kubogi 1994: O‘zbekiston terma jamoasi', 'Uzbekistan Davis Cup team, 1994'], for:['kids', 'women', 'men'], y:'35+',
    club:'sportification', courts:['meridian'], tel:['+998901885480'],
@@ -3873,7 +3873,7 @@ function renderCoaches() {
       <div class="coach-panel">
         <h3>${coachName(c)}</h3><p class="coach-sub">${L_(...c.f)}</p>
         <p class="club-courts coach-where${courts.length ? '' : ' none'}">${courts.map(x => `<button type="button" data-court="${x.id}">${courtTiny(x)}</button>`).join(', ')}</p>
-        <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;↗</span></div></div></article>`;
+        <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;→</span></div></div></article>`;
   }).join('');
   grid.append(add);
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));

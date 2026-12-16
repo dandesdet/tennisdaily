@@ -1453,7 +1453,7 @@ def trainers_landing(trainers, by_id):
         items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-y="{coach_years(t)}" data-lang="{" ".join(t.get("lang", []))}" data-for="{" ".join(t.get("for", [])).replace("adults", "women men")}" data-fmt="{" ".join(t.get("fmt", []))}">{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
                      f'<h3>{coach_n(t)}</h3><p class="coach-sub">{Le(*t["f"])}</p>'
                      f'<p class="meta coach-where{"" if courts else " none"}">{courts}</p>'
-                     f'<div class="coach-bottom">{years}<span class="coach-pill" aria-hidden="true">{L("Профиль", "Profil", "Profile")}&nbsp;↗</span></div></div></li>')
+                     f'<div class="coach-bottom">{years}<span class="coach-pill" aria-hidden="true">{L("Профиль", "Profil", "Profile")}&nbsp;→</span></div></div></li>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Ташкенте",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}trainers/{t['id']}/", "name": t["n"][0]}
                               for i, t in enumerate(trainers)]}
