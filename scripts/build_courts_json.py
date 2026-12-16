@@ -1364,11 +1364,15 @@ CATALOG_SHORT = {  # (ru, uz, en)
 }
 
 
-def catalog_text(i, d):
-    """d: (ru, uz, en) descriptions; the catalog shows the first sentence of each."""
+def catalog_line(i, d):
+    """d: (ru, uz, en) descriptions; the catalog and the site search show the first sentence of each."""
     d = list(d) + [d[0]] * (3 - len(d))
     first = lambda x: re.split(r"(?<=[.!?])\s+(?=[А-ЯЁA-Z«‘O‘G‘])", plain(x))[0]
-    t = CATALOG_SHORT[i] if i in CATALOG_SHORT else [first(x or d[0]) for x in d]
+    return list(CATALOG_SHORT[i]) if i in CATALOG_SHORT else [first(x or d[0]) for x in d]
+
+
+def catalog_text(i, d):
+    t = catalog_line(i, d)
     return f"<p>{Le(*t)}</p>" if t and t[0] else ""
 
 
@@ -2102,7 +2106,8 @@ def search_index(all_courts):
                        "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
                        "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn"), *sorted({roof[t[1]] for t in c.get("t", []) if len(t) > 1 and t[1] in roof})])),
                        "c": tels(c.get("tel")) + book([(b["u"], b["k"], b.get("t")) for b in c.get("bk", [])]), "off": int(c.get("st") == "off")})
-    clubs = [{"id": k["id"], "n": k["n"], "s": k["d"], "img": absu(k.get("logo", ""))} for k in CLUBS]
+    clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("logo", "")),
+              "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
     posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]

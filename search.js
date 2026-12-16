@@ -29,7 +29,7 @@
 .ss-res h3{margin:16px 0 4px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:normal;color:var(--muted,#4F4F4F)}
 .ss-res a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;margin:0 -8px;border-radius:8px;color:inherit;text-decoration:none}.ss-res a:hover{background:var(--soft,#F4F4F0)}
 .ss-res img,.ss-res i{flex:none;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--soft,#F4F4F0)}
-.ss-res b{display:block;font-weight:600}.ss-res small{display:block;color:var(--muted,#4F4F4F);font-size:13px}.ss-empty{margin:16px 0 4px;color:var(--muted,#4F4F4F)}
+.ss-res b{display:block;font-weight:600}.ss-res small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted,#4F4F4F);font-size:13px}.ss-empty{margin:16px 0 4px;color:var(--muted,#4F4F4F)}
 .ss-tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ss-tips[hidden]{display:none}
 .ss-tips button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft,#F4F4F0);color:inherit;font:inherit;font-size:16px;cursor:pointer;transition:background .15s,color .15s}
 .ss-tips button:hover{background:var(--ink,#111);color:#fff}.ss-tips button:active{transform:scale(.97)}.ss-tips button:focus-visible,.ss-res .ss-ct a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}
@@ -49,8 +49,9 @@
   const input = dlg.querySelector('input'), res = dlg.querySelector('.ss-res'), title = dlg.querySelector('h2'), tips = dlg.querySelector('.ss-tips'), close = dlg.querySelector('.ss-close');
   let opener = null, DATA = null, INDEX = null;
   const load = () => DATA || (DATA = fetch('/search.json').then(r => r.json()).then(d => {
-    const hay = (...t) => qWords(t.flat().filter(Boolean).join(' ')).map(qFold);
-    INDEX = [...d.courts.map(x => ({g: 0, x, h: hay(x.n, x.k), n: hay(x.n, x.id)})), ...d.clubs.map(x => ({g: 1, x, h: hay(x.n, x.s)})),
+    // «Ёшлик» пишут и через «е»: слово с «yo» ищется и как «e»
+    const hay = (...t) => qWords(t.flat().filter(Boolean).join(' ')).flatMap(w => w.includes('yo') ? [w, w.replace(/yo/g, 'e')] : [w]).map(qFold);
+    INDEX = [...d.courts.map(x => ({g: 0, x, h: hay(x.n, x.k), n: hay(x.n, x.id)})), ...d.clubs.map(x => ({g: 1, x, h: hay(x.n, x.s, x.k)})),
       ...d.coaches.map(x => ({g: 2, x, h: hay(x.n, x.s, x.k), n: hay(x.n)})), ...d.posts.map(x => ({g: 3, x, h: hay(x.n)})), ...(d.pages || []).map(x => ({g: 4, x, h: hay(x.n, x.s, x.k)}))];
   }).catch(() => { DATA = null; }));
   const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts'], ['Страницы', 'Sahifalar', 'Pages'], ['Турниры', 'Turnirlar', 'Tournaments']];
@@ -72,18 +73,19 @@
     ['Courts in Chilanzar', 'Coach at Uchqun', 'Book AJOU', 'Uchqun phone', 'Men’s tournaments', 'Mixed tournaments', 'Kids coach', 'Indoor courts', 'Restring a racket']];
   // Слово-намерение говорит, что искать, остальные слова — где и для кого
   const STOP = /^(na|v|vo|dlya|u|po|s|i|gde|kak|in|at|for|the|a|to|of|on|uchun|qayerda|tashkent.*|toshkent.*)$/;
-  const INTENT = [['contact', /^(bron|zabron|telefon|phone|nomer|kontakt|contact|book|pozvon|svyaz|aloqa)/], ['coach', /^(trener|murabbiy|coach|trenir)/], ['tour', /^(turnir|tournament)/], ['court', /^(kort|court)/]];
+  const INTENT = [['contact', /^(bron|zabron|telefon|phone|nomer|kontakt|contact|book|pozvon|svyaz|aloqa)/], ['coach', /^(trener|murabbiy|coach|trenir)/], ['tour', /^(turnir|tournament)/], ['court', /^(kort|court)/], ['club', /^(klub|club)/]];
   const byDate = list => {   // турниры: сначала ближайшие, потом прошедшие от новых к старым
     const now = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10), up = e => e.x.t >= now;
     return [...list.filter(up).sort((a, b) => a.x.t.localeCompare(b.x.t)), ...list.filter(e => !up(e)).sort((a, b) => b.x.t.localeCompare(a.x.t))];
   };
+  const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w))).map(qFold);   // без слов-намерений и предлогов
   function ask(raw) {
     const words = raw.filter(w => !STOP.test(w)), hit = INTENT.find(([, re]) => words.some(w => re.test(w)));
     if (!hit) return null;
-    const kind = hit[0], rest = words.filter(w => !INTENT.some(([, re]) => re.test(w))).map(qFold);
+    const kind = hit[0], rest = bare(raw);
     const all = (list, key, fuzzy) => list.filter(e => rest.every(w => e[key].some(h => wordHit(w, h, fuzzy))));
     const first = (...tries) => { for (const f of tries) { const r = f(); if (r.length) return r; } return []; };
-    const g = {contact: [0, 2], coach: [2], tour: [4], court: [0]}[kind];
+    const g = {contact: [0, 2], coach: [2], tour: [4], court: [0], club: [1]}[kind];
     let pool = INDEX.filter(e => g.includes(e.g) && (kind !== 'tour' || e.x.t) && (kind !== 'contact' || e.x.c?.length));
     if (kind === 'contact' && !rest.length) pool = pool.filter(e => e.g === 0);
     let list = kind === 'contact' ? first(() => all(pool, 'n', false), () => all(pool, 'n', true), () => all(pool.filter(e => e.g === 0), 'h', false)) : first(() => all(pool, 'h', false), () => all(pool, 'h', true));
@@ -98,11 +100,11 @@
     const a = ask(raw);
     if (a) {
       const part = (i, h) => { const l = a.list.filter(e => e.g === i); return l.length ? `<h3>${h}</h3>` + l.map(e => row(e) + (a.kind === 'contact' ? contacts(e.x) : '')).join('') : ''; };
-      res.innerHTML = a.kind === 'tour' ? part(4, T(...GROUPS[5])) : part(0, T(...GROUPS[0])) + part(2, T(...GROUPS[2]));
+      res.innerHTML = a.kind === 'tour' ? part(4, T(...GROUPS[5])) : part(0, T(...GROUPS[0])) + part(1, T(...GROUPS[1])) + part(2, T(...GROUPS[2]));
       return;
     }
-    const find = fuzzy => INDEX.filter(e => words.every(w => e.h.some(h => wordHit(w, h, fuzzy))));
-    let hits = find(false); if (!hits.length) hits = find(true);
+    const find = (q, fuzzy) => q.length ? INDEX.filter(e => q.every(w => e.h.some(h => wordHit(w, h, fuzzy)))) : [];
+    let hits = []; for (const q of [words, bare(raw)]) for (const fuzzy of [false, true]) if (!hits.length) hits = find(q, fuzzy);
     if (!hits.length) { tips.hidden = false; res.innerHTML = `<p class="ss-empty">${T('Ничего не нашлось. Попробуйте другое слово.', 'Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.', 'Nothing found. Try another word.')}</p>`; return; }
     res.innerHTML = [4, 0, 1, 2, 5, 3].map(i => { const gr = GROUPS[i];
       let list = hits.filter(e => (e.x.t ? 5 : e.g) === i);
