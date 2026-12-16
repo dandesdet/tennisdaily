@@ -1360,7 +1360,7 @@ CATALOG_SHORT = {  # (ru, uz, en)
     "igor-shelyakin": ("Тренер ITF Level 3, основатель Smart Tennis School.", "ITF Level 3 murabbiyi, Smart Tennis School asoschisi.", "ITF Level 3 coach, founder of Smart Tennis School."),
     "sardor-madrakhimov": ("Учит с нуля до уверенной игры, больше 7 лет опыта.", "Noldan ishonchli o‘yingacha o‘rgatadi, 7 yildan ortiq tajriba.", "Teaches from scratch to confident play, over 7 years of experience."),
     "crown": ("Тренирует Олег Ким, занятия на нескольких площадках города.", "Murabbiy — Oleg Kim, mashg‘ulotlar shaharning bir nechta maydonida.", "Coached by Oleg Kim, lessons at several venues in the city."),
-    "kamila-erkhodzhaeva": ("Сертифицированный тренер, в теннисе с 7 лет.", "Sertifikatlangan murabbiy, 7 yoshidan tennisda.", "Certified coach, playing tennis since the age of 7."),
+    "kamila-erkhodzhaeva": ("Сертифицированный тренер, играет турниры.", "Sertifikatlangan murabbiy, turnirlarda o‘ynaydi.", "Certified coach, plays tournaments."),
     "smart-tennis": ("Школа для юниоров и взрослых любителей, первое занятие бесплатно.", "Yoshlar va havaskor kattalar uchun maktab, birinchi mashg‘ulot bepul.", "School for juniors and adult amateurs, the first lesson is free."),
     "saida-urinbaeva": ("Тренирует детей с 5 лет и женщин. Стаж 14 лет, высшая тренерская категория.", "5 yoshdan bolalar va ayollarni o‘qitadi. 14 yillik tajriba, oliy toifali murabbiy.", "Coaches kids from 5 and women. 14 years of experience, top coaching grade."),
 }
