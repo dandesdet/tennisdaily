@@ -114,7 +114,7 @@
    "id": "ajou-secret-santa-2026-12-27",
    "start": "2026-12-27",
    "end": null,
-   "count": 3,
+   "count": 4,
    "unit": "pairs",
    "limit": 12,
    "fee": "400 000 сум",
@@ -147,6 +147,16 @@
        "n": "Музаффар"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Володя"
+      },
+      {
+       "n": "Екатерина"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -157,7 +167,7 @@
     "n": "Tennis Plus",
     "ph": "img/groups/tp.webp"
    },
-   "checked": "2026-12-16T10:30",
+   "checked": "2026-12-16T13:08",
    "posts": [
     "post-ajou-secret-santa-dec-27"
    ],
