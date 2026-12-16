@@ -16,7 +16,6 @@
 .head .logo .b::after{right:-26%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
 .nav-toggle{flex:none;display:none;place-items:center;width:44px;height:44px;padding:10px;border:0;border-radius:8px;corner-shape:squircle;background:none;color:var(--ink);cursor:pointer}
 .nav-toggle svg{width:24px;height:24px;pointer-events:none}
-.nav-toggle .nav-cross,.nav-toggle[aria-expanded="true"] .nav-bars{display:none}.nav-toggle[aria-expanded="true"] .nav-cross{display:block}
 .nav-toggle:hover{background:var(--court-soft,#E1ECE4)}.nav-toggle:active{opacity:.6}
 .nav-toggle:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
 .head.nav-ready :is(.top-r,.bar-r){grid-area:actions;display:flex;align-items:center;gap:4px;justify-self:end}
@@ -38,11 +37,18 @@ html[lang="ru"] .head .section-nav a>[data-ru],html[lang="uz"] .head .section-na
 .head .langs:has(button:nth-of-type(2)[aria-pressed="true"])::before{left:52px}
 .head .langs:has(button:nth-of-type(3)[aria-pressed="true"])::before{left:104px}
 @media(prefers-reduced-motion:reduce){.head.nav-ready .langs::before,.head .langs button{transition:none}}
-.head.menu-open{transform:none!important}
-.head-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:21;width:min(320px,100%);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:24px;corner-shape:squircle;background:var(--paper,#fff);box-shadow:0 8px 28px #0003}
-.head-menu[hidden]{display:none}
+/* Меню на телефоне — шторка снизу. */
+.head-menu{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 48px);margin:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px max(20px,env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;corner-shape:squircle;background:var(--paper,#fff);color:var(--ink);box-shadow:0 -8px 40px #0003;touch-action:none}
+.head-menu::backdrop{background:#0007;animation:sheet-back .3s}
+.head-menu.closing::backdrop{opacity:0;transition:opacity .24s}
+@keyframes sheet-back{from{opacity:0}}
+html:has(.head-menu[open]){overflow:hidden}
+.sheet-grip{display:block;width:88px;height:32px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer}
+.sheet-grip::before{content:"";display:block;width:40px;height:5px;margin:auto;border-radius:9px;background:var(--line)}
+.sheet-grip:hover::before{background:var(--muted)}
+.sheet-grip:focus-visible{outline:2px solid var(--court);outline-offset:-4px;border-radius:12px}
 .head .head-menu .section-nav{display:flex;flex-direction:column;gap:4px;justify-self:stretch;max-width:none;padding:0;border:0;overflow:visible}
-.head .head-menu .section-nav a{flex:none;justify-content:flex-start;justify-items:start;min-height:44px;padding:10px 12px;font-size:16px;border-radius:8px;corner-shape:squircle}
+.head .head-menu .section-nav a{flex:none;justify-content:flex-start;justify-items:start;min-height:52px;padding:12px;font-size:20px;border-radius:12px;corner-shape:squircle}
 .head-menu .langs{justify-content:flex-start;margin-top:8px;padding:12px 0 0;border-top:1px solid var(--line)}
 /* На планшете и компьютере разделы видны постоянно. */
 @media(min-width:760px){
@@ -60,6 +66,5 @@ html[lang="ru"] .head .section-nav a>[data-ru],html[lang="uz"] .head .section-na
  .head .header-brand .logo{font-size:23px}
  .header-brand{gap:4px}
  .nav-toggle:not([hidden]){display:grid}
- .head-menu{width:100%}
 }
 .nav-toggle[hidden]{display:none}

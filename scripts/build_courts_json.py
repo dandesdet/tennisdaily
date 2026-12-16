@@ -540,13 +540,15 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=8">
-<link rel="stylesheet" href="/styles/editorial.css?v=7">
+<link rel="stylesheet" href="/styles/site-header.css?v=9">
+<link rel="stylesheet" href="/styles/editorial.css?v=8">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
-<script src="/scripts/site-header.js?v=3" defer></script>
+<script src="/scripts/site-header.js?v=4" defer></script>
+<script src="/scripts/glass.js?v=3" defer></script>
+<script src="/scripts/coach-open.js?v=1"></script>
 """
 
 
@@ -1302,7 +1304,7 @@ def trainer_page(t, by_id):
     if image:
         styles = (["max-width:412px"] if t.get("small_photo") else []) + [f"object-position:50% {face_y(page_photo):.0%}"]
         small = ' style="' + ";".join(styles) + '"' if styles else ""
-        portrait = f'<img class="ph" src="/{page_photo}"{coach_alt(t["n"], city_n)}{small}>'
+        portrait = f'<img class="ph coach-portrait" decoding="sync" src="/{page_photo}"{coach_alt(t["n"], city_n)}{small}>'
 
     videos = ""
     if t.get("videos"):
