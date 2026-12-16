@@ -64,3 +64,4 @@ Tennis Daily is a static, multilingual site for amateur tennis in Tashkent. The 
 - Every page has a line of text right under its `<h1>` (`.lead` or the page's own meta line), before any picture, list or contacts.
 - `ver:true` in COACHES is the verified badge (blue star with a check after the name on every page). Only the user decides who gets it.
 - Arrows on buttons and links point forward: «→», the same as on tournament buttons. Never use the diagonal «↗», not even for external links.
+- Write all site data (coach, club, court and tournament texts) by the principles of ASD-STE100 Simplified Technical English, in all three languages: one idea per sentence, at most 20 words; active voice, present tense; simple common words; one term for one thing; no filler or figures of speech. Show only what helps the client choose or act; leave out biography that does not (when the coach took up tennis, an unrelated first degree).
