@@ -547,7 +547,7 @@ def head(title, desc, url, image):
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <script src="/scripts/site-header.js?v=4" defer></script>
-<script src="/scripts/glass.js?v=3" defer></script>
+<script src="/scripts/glass.js?v=4" defer></script>
 <script src="/scripts/coach-open.js?v=1"></script>
 """
 

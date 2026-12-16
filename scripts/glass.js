@@ -2,7 +2,8 @@
 // backdrop-filter с SVG-линзой понимает только Chromium, а canvas одинаков везде, включая Safari.
 (() => {
   if(matchMedia('(prefers-reduced-transparency:reduce)').matches)return;
-  const RIM=16, STRETCH=.42, dpr=1; // мельче экрана: растянутая картинка сама дает мягкость стекла, без filter
+  const RIM=16, STRETCH=.42, FROST=.4, // матовость: 0 — прозрачное, 1 — прежняя матовая панель с размытием 23px
+     dpr=1; // мельче экрана: растянутая картинка сама дает мягкость стекла, без filter
   const make=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
   // Фотография в границах карточки — так же, как ее кладет CSS (object-fit, object-position, transform).
   function photo(ctx,img,box){
@@ -25,6 +26,19 @@
   }
   // Куда смотрит точка стекла: у кромки луч резко уходит наружу, в середине слегка волнится.
   const bend=(p,size)=>{const d=Math.min(p,size-p), k=d<RIM?(1-d/RIM)**2:0;return (p<size/2?-1:1)*k*RIM*1.6;};
+  // Размытие тремя проходами среднего (почти гауссово): filter у canvas в Safari нет.
+  function frost(img,W,H,sigma){
+    const r=Math.round(sigma), n=2*r+1; let a=img.data, b=new Uint8ClampedArray(a.length);
+    const pass=(len,lines,step,jump)=>{for(let l=0;l<lines;l++)for(let c=0;c<3;c++){
+      const o=l*jump+c, at=i=>a[o+Math.min(len-1,Math.max(0,i))*step]; let sum=0;
+      for(let i=-r;i<=r;i++)sum+=at(i);
+      for(let i=0;i<len;i++){b[o+i*step]=sum/n;sum+=at(i+r+1)-at(i-r);}
+    }};
+    for(let k=0;k<3;k++){pass(W,H,4,W*4);[a,b]=[b,a];pass(H,W,W*4,4);[a,b]=[b,a];}
+    for(let i=3;i<a.length;i+=4)a[i]=255;
+    img.data.set(a);
+    return img;
+  }
   function draw(panel){
     const card=panel.closest('.coach-glass'), imgs=[...card.querySelectorAll('.coach-bg')];
     if(!imgs.length)return;
@@ -40,7 +54,7 @@
     const out=make(W,H), o=out.getContext('2d',{willReadFrequently:true});
     for(let x=0;x<W;x++){const p=x/dpr, sx=p+bend(p,w)+Math.sin(p/w*Math.PI*6)*w*.03;o.drawImage(mid,clamp(x0+sx*dpr,src.width),0,1,H,x,0,1,H);}
     // Плотность затемнения — по самой светлой части под текстом: белый текст читается и на белой футболке.
-    const d=o.getImageData(0,0,W,H).data, lum=[];
+    const px=frost(o.getImageData(0,0,W,H),W,H,23*FROST), d=px.data, lum=[];o.putImageData(px,0,0);
     for(let i=0;i<d.length;i+=4*97)lum.push(.2126*(d[i]/255)**2.2+.7152*(d[i+1]/255)**2.2+.0722*(d[i+2]/255)**2.2);
     lum.sort((a,b)=>a-b);
     const L=lum[Math.floor(lum.length*.95)]||0, tint=Math.min(.62,Math.max(.14,1-(.16/Math.max(L,.01))**(1/2.2)));
