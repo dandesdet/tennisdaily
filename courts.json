@@ -131,6 +131,16 @@
    "lon": 69.241747
   },
   {
+   "id": "smash-salar",
+   "name": {
+    "ru": "Smash · Салар",
+    "uz": "Smash · Salar",
+    "en": "Smash · Salar"
+   },
+   "lat": 41.378032,
+   "lon": 69.34641
+  },
+  {
    "id": "ace-club",
    "name": {
     "ru": "Ace club",

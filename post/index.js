@@ -99,6 +99,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-seven-sets-oct-25",
   "post-shans-mixed-match-video",
   "post-shans-unlucky-rally",
+  "post-smash-salar-dec-15",
   "post-sportification-dec-10",
   "post-team-meridian-nov-28",
   "post-team-meridian-nov-28-results",
