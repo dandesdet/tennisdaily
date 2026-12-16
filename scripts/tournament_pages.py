@@ -141,21 +141,22 @@ CSS = """
 .place{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;color:inherit;text-decoration:none}
 .place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner);background:var(--soft)}.place:hover h3{color:var(--court)}.place p{margin:0}
 .t-posts{list-style:none;padding:0;margin:0}.t-posts li{padding:10px 0;border-top:1px solid var(--line)}
-.t-vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.t-vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-inner)}
-.t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
+.t-vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)}.t-vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-inner)}
+.t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap)}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
 .src{margin:40px 0 0;font-size:14px;color:var(--muted)}
-.t-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.t-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:40px var(--gap)}
 .t-list a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}.t-list a:hover h3{color:var(--court)}
 .t-list .cv{position:relative}
 .t-list .t-date{min-width:56px;padding:6px 8px}.t-list .t-date b{font-size:24px}
 .t-list .meta{margin:12px 0 4px;color:var(--muted);font-size:15px}
 .t-list .win{display:flex;align-items:center;gap:10px;font-size:15px}
 .t-list .win .fc>*{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--soft);display:grid;place-items:center;font:600 11px 'Golos Text',sans-serif;color:var(--muted);box-shadow:0 0 0 1.5px #B89B5E}
+.t-list .win .fc{flex:none;display:flex}.t-list .win .nm{min-width:0}
 .t-list .win .fc>*+*{margin-left:-8px}
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
-@media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}.t-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{grid-template-columns:1fr}.place{grid-template-columns:1fr}.t-list{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
+@media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{grid-template-columns:1fr}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
 """
 
 
@@ -559,7 +560,7 @@ class Pages:
                      f'<div class="bar2" aria-hidden="true"><i style="width:{min(100, round(100 * n / lim))}%"></i></div></div>')
         champ = next((p["e"] for p in t.get("podium", []) if p["place"] == 1), None)
         if champ is not None:
-            extra = f'<p class="win"><span class="fc">{self.fc(t, champ)}</span>{self.who(t, champ)}</p>'
+            extra = f'<p class="win"><span class="fc">{self.fc(t, champ)}</span><span class="nm">{self.who(t, champ)}</span></p>'
         cover = (f'<div class="cv"><img class="ph" src="/{img}" alt="" loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
@@ -585,7 +586,7 @@ class Pages:
                        "Tennis tournaments in Tashkent: sign-up, draws and winners · Tennis Daily"),
                       "Любительские теннисные турниры Ташкента: запись, участники, сетки, счёт и победители.", url, f"{self.SITE}img/og-site.jpg")
             + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
-            + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>\n"
+            + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"cat\">\n{self.top}\n<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>\n"
             + f'<p class="lead">{L("Любительские турниры Ташкента: запись, участники, сетки, счёт и победители.", "Toshkentdagi havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar, to‘rlar, hisob va g‘oliblar.", "Amateur tournaments in Tashkent: sign-up, players, draws, scores and winners.")}</p>\n'
             + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
 
