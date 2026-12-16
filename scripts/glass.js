@@ -4,7 +4,7 @@
 (() => {
   const blink = navigator.userAgentData || (/\b(Chrome|Chromium|Edg)\//.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent));
   if (!blink || matchMedia('(prefers-reduced-transparency:reduce)').matches) return;
-  const BAND = 16, PUSH = 72, BLUR = 7; // ширина кромки, наибольший сдвиг и размытие середины, px
+  const BAND = 20, PUSH = 50, BLUR = 7; // ширина кромки, наибольший сдвиг и размытие середины, px
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   const box = document.createElement('div');
   box.setAttribute('aria-hidden', 'true');
@@ -32,7 +32,7 @@
     const pass = (k, m, out) => `<feDisplacementMap in="SourceGraphic" in2="map" scale="${PUSH * k}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix values="${m} 0 0 0 1 0" result="${out}"/>`;
     const el = document.createElement('div');
     el.innerHTML = `<svg width="0" height="0"><filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${canvas.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>`
-      + pass(1.16, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0', 'r') + pass(1.08, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0', 'g') + pass(1, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0', 'b')
+      + pass(1.04, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0', 'r') + pass(1.02, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0', 'g') + pass(1, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0', 'b')
       + '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen" result="rim"/>'
       + `<feGaussianBlur in="SourceGraphic" stdDeviation="${BLUR}" edgeMode="duplicate" result="soft"/><feColorMatrix in="map" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0" result="mid"/>`
       + '<feComposite in="soft" in2="mid" operator="in" result="frost"/><feMerge><feMergeNode in="rim"/><feMergeNode in="frost"/></feMerge></filter></svg>';
