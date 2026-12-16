@@ -98,7 +98,7 @@ footer h4{font:500 24px 'Literata',Georgia,serif;margin:0 0 10px}footer p{margin
 .tg-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 24px;margin:8px 0 0;border-radius:999px;background:var(--ball);color:var(--ink)!important;font:600 18px/1 'Golos Text',sans-serif;text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset,0 6px 16px rgba(169,184,44,.35)}
 .tg-btn svg{width:22px;height:22px}
 @media(max-width:760px){footer{grid-template-columns:1fr;gap:24px}.section-nav a{padding:0 14px}}@media(max-width:520px){.section-nav{gap:0;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav a{flex:1 0 auto;padding:0 4px;font-size:14px}}
-h1{font:500 clamp(36px,6vw,64px)/1.05 'Literata',Georgia,serif;margin:32px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4}
+h1{font:500 clamp(36px,6vw,64px)/1.05 'Literata',Georgia,serif;margin:32px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:none}
 h2{font:500 clamp(26px,3vw,36px)/1.15 'Literata',Georgia,serif;margin:48px 0 12px}
 h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--ink);text-decoration:none}
 .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:760px}
@@ -135,11 +135,6 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
 .club-logo.logo-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.grid .club-logo{margin-bottom:8px}
 .map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
-.coach-sort{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 16px;color:var(--muted)}
-.coach-sort button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.coach-sort button:hover{color:var(--clay)}.coach-sort button:active{opacity:.6}
-.coach-sort button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:none;cursor:default}
-.coach-sort button:focus-visible{outline:2px solid var(--court);outline-offset:2px;border-radius:4px}
 .grid.coach-cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:760px){.grid.coach-cat{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}@media(min-width:1100px){.grid.coach-cat{grid-template-columns:repeat(4,minmax(0,1fr))}}.grid li.coach-glass{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;aspect-ratio:2/3;--panel-inset:12px;padding:var(--panel-inset);overflow:hidden;border-radius:24px;corner-shape:squircle;background:var(--court);isolation:isolate}.coach-glass .coach-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.coach-glass .coach-fill{z-index:-3;filter:blur(18px) saturate(110%);transform:scale(1.2)}.coach-glass .coach-fade{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.coach-glass::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 33%,rgba(0,0,0,.03) 50%,rgba(0,0,0,.27) 100%)}.coach-panel{display:grid;gap:4px;padding:14px;color:#fff;background:rgba(22,27,30,.6);-webkit-backdrop-filter:blur(23px) saturate(120%);backdrop-filter:blur(23px) saturate(120%);border:1px solid rgba(255,255,255,.27);border-radius:calc(24px - var(--panel-inset));corner-shape:squircle}.grid .coach-glass p,.grid .coach-glass .meta{margin:0;color:#fff}.coach-glass .coach-rate{display:block;height:18px;line-height:18px;overflow:hidden;font-size:13px}.coach-glass .coach-rate b{color:#fff}.coach-glass .coach-rate .coach-n{position:relative;z-index:1;margin-left:4px;color:rgba(255,255,255,.72)}.coach-glass .coach-rate .coach-n:hover{color:#fff}.coach-glass h3{height:2.4em;margin:0;display:flex;align-items:flex-end;overflow:hidden;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:#fff}.coach-open,.coach-open:hover,.coach-open:visited{color:#fff;text-decoration:none}.coach-hit{position:absolute;inset:0;z-index:0;border-radius:24px;corner-shape:squircle}.coach-hit:focus-visible{outline:2px solid var(--ball);outline-offset:-3px}.coach-glass .coach-panel{position:relative;z-index:1;pointer-events:none}.coach-glass .coach-where{pointer-events:auto}.grid .coach-glass .coach-sub{height:3.2em;font:400 16px/1.6 'Golos Text',-apple-system,sans-serif;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.coach-glass .coach-where{height:20px;line-height:20px;font-size:13px}.coach-glass .coach-where::before{background:#fff}.coach-glass .coach-where.none::before{display:none}.coach-glass .coach-where a{position:relative;z-index:1;color:#fff;text-decoration-color:rgba(255,255,255,.4)}.coach-glass .coach-where a:hover,.coach-glass .coach-where a:visited{color:#fff}.coach-glass .coach-where a:hover{text-decoration-color:#fff}.coach-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.82)}.coach-pill{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:transform .2s}.coach-glass:hover .coach-pill{transform:translateY(-2px)}.grid .coach-add-li a.coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:24px;corner-shape:squircle;background:var(--soft);text-align:center}.coach-add-li .coach-add-ph{display:block;border:0;background:none;font-size:36px;line-height:1;color:#77766f}.coach-add-li .coach-add h3{margin:0}.coach-add-li .coach-add-btn{margin:0;white-space:nowrap}@media(max-width:759px){.grid li.coach-glass{--panel-inset:8px}.coach-panel{padding:10px}.coach-glass h3{font-size:17px}.coach-glass .coach-rate,.coach-glass .coach-where{font-size:12px}.grid .coach-glass .coach-sub,.coach-bottom{display:none}.coach-add-li .coach-add-btn{padding:6px 12px;font-size:14px;white-space:normal}.grid .coach-add-li a.coach-add{min-width:0;padding:12px 6px}.coach-add-li .coach-add h3{font-size:18px}}.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}.coach-add-ph{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:#77766f;font-size:32px;line-height:1}.coach-add-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:6px 16px;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}.grid a.coach-add:hover h3{color:inherit}.grid a.coach-add:hover .coach-add-btn{background:#D0E03A}
 @media(min-width:1100px){.coach-glass .coach-panel h3{height:auto;max-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
@@ -542,8 +537,9 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=5">
-<link rel="stylesheet" href="/styles/editorial.css?v=1">
+<link rel="stylesheet" href="/styles/editorial.css?v=2">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
+<script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <script src="/scripts/site-header.js?v=3" defer></script>
@@ -1173,7 +1169,7 @@ COACH_CSS = """/* Профиль тренера: сетка коротких ф�
 .coach-facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}.coach-facts dt{font-size:14px;line-height:1.4;margin-bottom:4px}.coach-facts dd{margin:0;line-height:1.5;text-wrap:pretty}
 .coach-nums{list-style:none;display:flex;flex-wrap:wrap;gap:16px 40px;margin:0 0 16px;padding:0}.coach-nums li{flex:0 1 180px}.coach-nums b{display:block;font:500 44px/1.1 'Literata',Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}.coach-nums li>span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
 .coach-contact ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0}.coach-prof .coach-videos{margin:0}.coach-prof .coach-contact{margin-bottom:-16px}.coach-cta .btn{min-height:48px;padding-inline:24px}
-@media(max-width:600px){.coach-prof{gap:32px}.coach-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:24px}.coach-facts dd{hyphens:auto;hyphenate-limit-chars:18 4 4}.coach-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.coach-contact ul{display:grid;gap:10px}.coach-cta{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.coach-cta .btn{width:100%;justify-content:center}}@media(max-width:360px){.coach-facts dd{hyphenate-limit-chars:10 4 4}}
+@media(max-width:600px){.coach-prof{gap:32px}.coach-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:24px}.coach-facts dd{hyphens:none}.coach-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.coach-contact ul{display:grid;gap:10px}.coach-cta{position:sticky;bottom:0;z-index:5;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.coach-cta .btn{width:100%;justify-content:center}}
 """
 
 # Разделы профиля в порядке показа. Ключ задают t["dh"] (по одному на абзац d) и sections[].k; у раздела со своим h порядок — как в данных, после этих.
@@ -1376,6 +1372,10 @@ def coach_thumb(t):
     return f'<span class="ph coach-thumb"><img src="/{esc(t["photo"])}" alt="" loading="lazy" style="object-position:center {position};transform:scale({zoom})"></span>'
 
 
+# Фильтры и сортировка тренеров — тот же блок, что на главной.
+COACH_TOOLS = re.search(r"<!-- coach-tools.*?-->\n(.*?)\s*<!-- /coach-tools -->", (ROOT / "index.html").read_text(encoding="utf-8"), re.S).group(1)
+
+
 def trainers_landing(trainers, by_id):
     url = f"{SITE}trainers/"
     title = ("Тренеры по теннису в Ташкенте · Tennis Daily", "Toshkentdagi tennis murabbiylari · Tennis Daily", "Tennis coaches in Tashkent · Tennis Daily")
@@ -1397,7 +1397,7 @@ def trainers_landing(trainers, by_id):
             yv = str(t["y"])
             yn = int(re.match(r"\d+", yv).group())
             years = f'<span>{L(yv + " " + ru_plural(yn, "год", "года", "лет") + " стажа", yv + " yil tajriba", yv + " years coaching")}</span>'
-        items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-y="{coach_years(t)}">{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
+        items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-y="{coach_years(t)}" data-lang="{" ".join(t.get("lang", []))}" data-for="{" ".join(t.get("for", [])).replace("adults", "women men")}" data-fmt="{" ".join(t.get("fmt", []))}">{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
                      f'<h3>{Le(*t["n"])}</h3><p class="coach-sub">{Le(*t["f"])}</p>'
                      f'<p class="meta coach-where{"" if courts else " none"}">{courts}</p>'
                      f'<div class="coach-bottom">{years}<span class="coach-pill" aria-hidden="true">{L("Профиль", "Profil", "Profile")}&nbsp;↗</span></div></div></li>')
@@ -1414,11 +1414,12 @@ def trainers_landing(trainers, by_id):
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{L("Тренеры в Ташкенте", "Toshkentdagi murabbiylar", "Coaches in Tashkent")}</h1>
 <p class="lead">{L("На каких кортах занимаются и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they teach and how to sign up.")}</p>
-<div class="coach-sort" id="coach-sort" role="group"><span data-ru>Сначала</span><span data-uz>Avval</span><span data-en>Sort by</span><button type="button" data-by="merit" aria-pressed="true"><span data-ru>заслуженные</span><span data-uz>eng nufuzli</span><span data-en>merit</span></button><button type="button" data-by="years" aria-pressed="false"><span data-ru>опытные</span><span data-uz>eng tajribali</span><span data-en>experience</span></button></div>
+{COACH_TOOLS}
 <ul class="grid coach-cat">{"".join(items)}<li class="coach-add-li"><a class="card coach-add" href="/#add-coach"><span class="coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
-<script>{{const box=document.getElementById('coach-sort'),ul=document.querySelector('.coach-cat'),all=[...ul.querySelectorAll('[data-coach]')],add=ul.lastElementChild;
-box.addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-(b.dataset.by==='years'?[...all].sort((x,y)=>y.dataset.y-x.dataset.y):all).forEach(x=>add.before(x))}})}}</script>
+<script src="/scripts/coach-filter.js?v=1" defer></script>
+<script>{{const box=document.getElementById('coach-tools'),ul=document.querySelector('.coach-cat'),all=[...ul.querySelectorAll('[data-coach]')],add=ul.lastElementChild,pick=g=>box.querySelector(`[data-g="${{g}}"] [aria-pressed="true"]`).dataset.v;
+box.addEventListener('coachfilter',()=>{{const show=all.filter(x=>['lang','for','fmt'].every(g=>!pick(g)||x.dataset[g].split(' ').includes(pick(g))));
+all.forEach(x=>x.remove());(pick('by')==='years'?[...show].sort((x,y)=>y.dataset.y-x.dataset.y):show).forEach(x=>add.before(x));document.getElementById('coach-empty').hidden=show.length>0}})}}</script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 {FOOT}
 </main>

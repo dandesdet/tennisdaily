@@ -11,9 +11,21 @@ WORDS = (
 RE = re.compile(r"(?<![\w'’‘`-])(" + "|".join(WORDS) + r") +(?=[\w«„\"(])", re.IGNORECASE)
 
 
+# Смысловые части не рвутся: «Level 2», «35 лет», «20 декабря», «200 000», имена из PHRASES.
+UNITS = (r"лет год\w* месяц\w* недел\w* дн\w* день час\w* минут\w* раза? корт\w* мест\w* человек\w* участник\w* команд\w* детей сум тыс млн км м января февраля марта апреля мая июня июля августа сентября октября ноября декабря yil\w* yosh\w* oy kun\w* soat\w* daqiqa\w* kort\w* kishi ta so‘m years? months? weeks? days? hours? minutes? courts? spots? players? teams? km january february march april may june july august september october november december").replace(" ", "|")
+PHRASES = re.compile(r"(?<![^\W\d_])(?:Tennis Plus|Start Tennis|Play Tennis|Tennis Family|Fight Club|Ace Club|ITF Level|ITF CBI|Мастер спорта|мастера спорта|Кубок Дэвиса|Кубка Дэвиса|Кубке Дэвиса|Sport ustasi|Master of Sport|Davis Cup)(?![^\W\d_])", re.IGNORECASE)
+UNIT = re.compile(r"(\d\+?) +(?=(?:" + UNITS.replace(r"\w", r"[^\W\d_]") + r")(?![^\W\d_]))", re.IGNORECASE)
+TAIL = re.compile(r"(?<=[^\W\d_]) +(?=\d[\d–]*(?:\s*$|[.,;:!?)]))|(?:(?<=\bLevel)|(?<=№)) +(?=\d)|(?<=\d) +(?=\d{3}(?!\d))", re.IGNORECASE)
+
+
+def glue(text):
+    text = PHRASES.sub(lambda m: m.group().replace(" ", "\u00a0"), text)
+    return TAIL.sub("\u00a0", UNIT.sub("\\1\u00a0", text))
+
+
 def nb(text):
     # тире не уходит в начало строки: привязано к предыдущему слову
-    return re.sub(r" +—", "\u00a0—", RE.sub("\\1\u00a0", text))
+    return re.sub(r" +—", "\u00a0—", glue(RE.sub("\\1\u00a0", text)))
 
 
 def nb_html(html):

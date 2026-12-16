@@ -727,7 +727,7 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 .club-logo.logo-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .club-card h3{margin:0;font:500 clamp(22px,2.2vw,32px)/1.16 var(--serif)}
 .club-card p{margin:0}
-.club-card .club-copy{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;gap:8px;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:10 4 4}
+.club-card .club-copy{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;gap:8px;overflow-wrap:break-word;hyphens:none}
 .club-d{color:var(--muted)}
 .club-map{height:180px;border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:var(--soft,#f4f4f0);z-index:0}
 .club-map.club-map-all{border-radius:var(--r-img);height:440px;margin-bottom:40px}
@@ -739,12 +739,6 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 .club-courts button:hover{color:var(--court)}
 .club-courts a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.club-courts a:hover{color:var(--court)}
 #coaches .sh h2 a,#clubs .sh h2 a,.club-card h3 a{color:inherit;text-decoration:none}.club-card h3 a:hover,.club-logo-link:hover+.club-copy h3 a{color:var(--court)}#coaches .sh h2 a:hover,#clubs .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
-.coach-sort{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 16px;color:var(--muted)}
-.coach-sort button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.coach-sort button:hover{color:var(--clay)}.coach-sort button:active{opacity:.6}
-.coach-sort button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:none;cursor:default}
-.coach-sort button:focus-visible{outline:2px solid var(--court);outline-offset:2px;border-radius:4px}
-.coach-filt{margin:0 0 12px}.coach-filt:empty{display:none}
 .coach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
 .coach-card:not(:has(>.coach-portrait)){grid-template-columns:1fr}
@@ -928,8 +922,10 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=5">
-<link rel="stylesheet" href="/styles/editorial.css?v=1">
+<link rel="stylesheet" href="/styles/editorial.css?v=2">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
+<script src="/scripts/fit-words.js?v=1" defer></script>
+<script src="/scripts/coach-filter.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <script src="/scripts/site-header.js?v=3" defer></script>
@@ -999,7 +995,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 })();
 </script>
 
-<script src="scripts/typo.js" defer></script>
+<script src="scripts/typo.js?v=2" defer></script>
 
 <header class="mast">
   <div class="mast-copy">
@@ -1905,11 +1901,15 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
 
 <section id="coaches">
   <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
-  <div class="csort coach-filt" id="coach-filt" role="group" aria-label="Фильтры тренеров"></div>
-  <div class="coach-sort" id="coach-sort" role="group"><span data-ru>Сначала</span><span data-uz>Avval</span><span data-en>Sort by</span>
-    <button type="button" data-by="merit" aria-pressed="true"><span data-ru>заслуженные</span><span data-uz>eng nufuzli</span><span data-en>merit</span></button>
-    <button type="button" data-by="years" aria-pressed="false"><span data-ru>опытные</span><span data-uz>eng tajribali</span><span data-en>experience</span></button></div>
-  <p class="cnote" id="coach-empty" hidden></p>
+  <!-- coach-tools: этот же блок build_courts_json.py ставит в /trainers/ -->
+  <div class="coach-tools" id="coach-tools">
+  <div class="seg-field"><span class="seg-label" id="seg-lang"><span data-ru>Язык</span><span data-uz>Til</span><span data-en>Language</span></span><div class="seg" data-g="lang" role="group" aria-labelledby="seg-lang"><button type="button" data-v="" aria-pressed="true"><span data-ru>Любой</span><span data-uz>Istalgan</span><span data-en>Any</span></button><button type="button" data-v="ru" aria-pressed="false"><span data-ru>Русский</span><span data-uz>Rus</span><span data-en>Russian</span></button><button type="button" data-v="uz" aria-pressed="false"><span data-ru>Узбекский</span><span data-uz>O‘zbek</span><span data-en>Uzbek</span></button><button type="button" data-v="en" aria-pressed="false"><span data-ru>Английский</span><span data-uz>Ingliz</span><span data-en>English</span></button></div></div>
+  <div class="seg-field"><span class="seg-label" id="seg-for"><span data-ru>Для кого</span><span data-uz>Kim uchun</span><span data-en>For</span></span><div class="seg" data-g="for" role="group" aria-labelledby="seg-for"><button type="button" data-v="" aria-pressed="true"><span data-ru>Для всех</span><span data-uz>Hamma</span><span data-en>Anyone</span></button><button type="button" data-v="women" aria-pressed="false"><span data-ru>Женщины</span><span data-uz>Ayollar</span><span data-en>Women</span></button><button type="button" data-v="men" aria-pressed="false"><span data-ru>Мужчины</span><span data-uz>Erkaklar</span><span data-en>Men</span></button><button type="button" data-v="kids" aria-pressed="false"><span data-ru>Дети</span><span data-uz>Bolalar</span><span data-en>Kids</span></button></div></div>
+  <div class="seg-field"><span class="seg-label" id="seg-fmt"><span data-ru>Занятия</span><span data-uz>Mashg‘ulotlar</span><span data-en>Lessons</span></span><div class="seg" data-g="fmt" role="group" aria-labelledby="seg-fmt"><button type="button" data-v="" aria-pressed="true"><span data-ru>Любые</span><span data-uz>Istalgan</span><span data-en>Any</span></button><button type="button" data-v="private" aria-pressed="false"><span data-ru>Индивидуально</span><span data-uz>Yakka</span><span data-en>Private</span></button><button type="button" data-v="group" aria-pressed="false"><span data-ru>Группы</span><span data-uz>Guruh</span><span data-en>Group</span></button><button type="button" data-v="sparring" aria-pressed="false"><span data-ru>Спарринг</span><span data-uz>Sparring</span><span data-en>Sparring</span></button></div></div>
+  <div class="seg-field seg-sort"><span class="seg-label" id="seg-by"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span data-ru>Сортировка</span><span data-uz>Saralash</span><span data-en>Sort by</span></span><div class="seg" data-g="by" role="group" aria-labelledby="seg-by"><button type="button" data-v="merit" aria-pressed="true"><span data-ru>По заслугам</span><span data-uz>Yutuqlar bo‘yicha</span><span data-en>Merit</span></button><button type="button" data-v="years" aria-pressed="false"><span data-ru>По стажу</span><span data-uz>Tajriba bo‘yicha</span><span data-en>Experience</span></button></div></div>
+  </div>
+  <p class="cnote" id="coach-empty" hidden><span data-ru>Таких тренеров пока нет. Измените один из фильтров.</span><span data-uz>Hozircha bunday murabbiylar yo‘q. Filtrlardan birini o‘zgartiring.</span><span data-en>No coaches like that yet. Change one of the filters.</span></p>
+  <!-- /coach-tools -->
   <div class="coach-grid coach-real" id="coach-real">
     <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
       <span class="cth" aria-hidden="true">+</span>
@@ -3766,45 +3766,25 @@ const COACHES = [
    courts:[],
    links:[['https://t.me/alidiyor', 'tg', '@alidiyor']]}
 ];
-// Фильтры тренеров: язык занятий, для кого, формат. Внутри группы — «или», между группами — «и».
-const COACH_TAGS = [
-  ['lang', 'en', 'На английском', 'Ingliz tilida', 'In English'], ['lang', 'uz', 'На узбекском', 'O‘zbek tilida', 'In Uzbek'], ['lang', 'ru', 'На русском', 'Rus tilida', 'In Russian'],
-  ['for', 'women', 'Для женщин', 'Ayollar uchun', 'For women'], ['for', 'men', 'Для мужчин', 'Erkaklar uchun', 'For men'], ['for', 'kids', 'Для детей', 'Bolalar uchun', 'For kids'],
-  ['fmt', 'group', 'Группы', 'Guruhlar', 'Groups'], ['fmt', 'private', 'Индивидуально', 'Yakka', 'Private'], ['fmt', 'sparring', 'Спарринг', 'Sparring', 'Sparring']];
 const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
-const coachF = new Set();
-const coachMatch = (c, sel = coachF) => ['lang', 'for', 'fmt'].every(g => {
-  const want = [...sel].filter(k => k.startsWith(g + ':')).map(k => k.slice(g.length + 1));
-  return !want.length || want.some(v => (c[g] || []).includes(v));
-});
-function renderCoachFilt() {
-  const el = document.getElementById('coach-filt'); if (!el) return;
-  el.setAttribute('aria-label', L_('Фильтры тренеров', 'Murabbiy filtrlari', 'Coach filters'));
-  // A chip that matches nobody or everybody filters nothing, so it is not shown.
-  el.innerHTML = COACH_TAGS.filter(([g, v]) => { const n = COACHES.filter(c => (c[g] || []).includes(v)).length; return coachF.has(`${g}:${v}`) || (n && n < COACHES.length); }).map(([g, v, ru, uz, en]) => {
-    const k = `${g}:${v}`, on = coachF.has(k);
-    return `<button type="button" data-k="${k}" aria-pressed="${on}">${L_(ru, uz, en)}</button>`;
-  }).join('');
-  el.querySelectorAll('button').forEach(b => b.onclick = () => { coachF.has(b.dataset.k) ? coachF.delete(b.dataset.k) : coachF.add(b.dataset.k); renderCoaches(); });
-}
-let COACH_REVIEWS = [], coachBy = 'merit';
+// Фильтры и сортировка тренеров: выбор хранит сам блок #coach-tools (scripts/coach-filter.js). «adults» — и женщины, и мужчины.
+const coachTools = document.getElementById('coach-tools');
+const coachPick = g => coachTools.querySelector(`[data-g="${g}"] [aria-pressed="true"]`).dataset.v;
+const coachMatch = c => ['lang', 'for', 'fmt'].every(g => { const v = coachPick(g), has = c[g] || []; return !v || has.includes(v) || (g === 'for' && v !== 'kids' && has.includes('adults')); });
+coachTools.addEventListener('coachfilter', () => renderCoaches());
+let COACH_REVIEWS = [];
 // Порядок тренеров: заслуги + стаж (до 3) + отзывы (до 2). Та же формула — coach_score() в build_courts_json.py.
 const coachYears = c => parseInt(c.y) || 0;
 const coachScore = c => (c.m || 0) + Math.min(coachYears(c), 30) / 10 +
   Math.max(-2, Math.min(2, COACH_REVIEWS.filter(r => r.coach === c.id).reduce((n, r) => n + ((r.r ?? 10) - 6) / 10, 0)));
-const coachSorted = list => [...list].sort((a, b) => (coachBy === 'years' && coachYears(b) - coachYears(a)) || coachScore(b) - coachScore(a));
-document.getElementById('coach-sort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { coachBy = b.dataset.by; renderCoaches(); } });
+const coachSorted = list => [...list].sort((a, b) => (coachPick('by') === 'years' && coachYears(b) - coachYears(a)) || coachScore(b) - coachScore(a));
 fetch('/reviews.json?' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : []).catch(() => []).then(all => { COACH_REVIEWS = all; renderCoaches(); });
 // Каталог тренеров: корт одним словом — короткое имя без уточнений после «·» и в скобках; полное — в карточке корта.
 const courtTiny = x => (x.short ? L_(...x.short) : x[lang] || x.ru).split(' · ')[0].replace(/\s*\(.*\)$/, '');
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
-  renderCoachFilt();
-  document.querySelectorAll('#coach-sort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.by === coachBy));
-  const shown = coachSorted(COACHES.filter(c => coachMatch(c)));
-  const empty = document.getElementById('coach-empty');
-  empty.hidden = shown.length > 0;
-  empty.textContent = L_('Таких тренеров пока нет. Снимите один из фильтров.', 'Hozircha bunday murabbiylar yo‘q. Filtrlardan birini olib tashlang.', 'No coaches like that yet. Remove one of the filters.');
+  const shown = coachSorted(COACHES.filter(coachMatch));
+  document.getElementById('coach-empty').hidden = shown.length > 0;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
   const add = document.getElementById('coach-add-open');
   grid.innerHTML = shown.map(c => {
