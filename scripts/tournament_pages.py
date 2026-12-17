@@ -100,7 +100,7 @@ CSS = """
 .t-meta a{color:var(--ink)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .t-status{display:inline-block;padding:4px 12px;border-radius:999px;corner-shape:squircle;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .t-status.live{background:#E1ECE4;color:var(--court)}
-.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img)}
+.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);corner-shape:squircle}
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
 .t-fill .bar2{height:8px;border-radius:99px;corner-shape:squircle;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.t-cta .btn{min-height:56px;padding:0 28px;font-size:18px}
@@ -109,7 +109,7 @@ CSS = """
 .sec{margin:72px 0 0}.sec>h2{margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.sec>h2 small{font:400 16px 'Golos Text',sans-serif;color:var(--muted)}
 .about{max-width:760px;font-size:18px;margin:0 0 20px}
 .pod{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:24px;align-items:end}
-.pod-c{text-align:center;padding:28px 16px 24px;border-radius:var(--r-img);background:var(--soft)}
+.pod-c{text-align:center;padding:28px 16px 24px;border-radius:var(--r-img);corner-shape:squircle;background:var(--soft)}
 .pod-c.p1{padding-top:40px;padding-bottom:32px}
 .faces{display:flex;justify-content:center;margin-bottom:16px}
 .face{width:96px;height:96px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff;display:grid;place-items:center;font:600 26px 'Golos Text',sans-serif;color:var(--muted);box-shadow:0 0 0 2px var(--m)}
@@ -124,7 +124,7 @@ CSS = """
 .brk>div{display:flex;flex-direction:column}
 .brk h3,.grp h3{font:600 13px 'Golos Text',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
 .rnd{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
-.mt{border:1px solid var(--line);border-radius:var(--r-inner);overflow:hidden;background:#fff}
+.mt{border:1px solid var(--line);border-radius:var(--r-inner);corner-shape:squircle;overflow:hidden;background:#fff}
 .mt div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 12px;font-size:15px}
 .mt div+div{border-top:1px solid var(--line)}.mt .w{font-weight:600}.mt div:not(.w){color:var(--muted)}
 .mt b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.mt b span+span{margin-left:8px}.mt sup{font-size:11px;color:var(--muted);font-weight:400;margin-left:1px}
@@ -132,17 +132,17 @@ CSS = """
 .grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .grp table{width:100%;border-collapse:collapse;font-size:15px}.grp td{padding:8px 0;border-top:1px solid var(--line)}.grp td.n{width:24px;color:var(--muted);font-variant-numeric:tabular-nums}.grp td.v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;padding-left:12px}
 .ppl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ppl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-inner);background:var(--soft);min-width:0}
+.ppl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft);min-width:0}
 .fc{display:flex;flex:none}.ppl .fc>*{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);object-fit:cover;background:#fff;display:grid;place-items:center;font:600 14px 'Golos Text',sans-serif;color:var(--muted)}
 .ppl .fc>*+*{margin-left:-12px}.ppl li>span:last-child{font-size:15px;line-height:1.3;min-width:0}
 .ppl li.free{background:none;border:1px dashed #C9C9C3;justify-content:center}
 .ppl li.free a{font-weight:600;color:var(--court);text-decoration:none}.ppl li.free a:hover{color:var(--clay)}
 .ppl .n{flex:none;width:18px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .place{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;color:inherit;text-decoration:none}
-.place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner)}.place:hover h3{color:var(--court)}.place p{margin:0}
+.place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner);corner-shape:squircle}.place:hover h3{color:var(--court)}.place p{margin:0}
 .t-posts{list-style:none;padding:0;margin:0}.t-posts li{padding:10px 0;border-top:1px solid var(--line)}
-.t-vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)}.t-vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-inner)}
-.t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap)}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
+.t-vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)}.t-vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-inner);corner-shape:squircle}
+.t-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap)}.t-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner);corner-shape:squircle}
 .src{margin:40px 0 0;font-size:14px;color:var(--muted)}
 .t-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:40px var(--gap)}
 .t-list a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}.t-list a:hover h3{color:var(--court)}
@@ -578,7 +578,7 @@ class Pages:
     def landing(self):
         up = sorted([t for t in self.T if self.is_upcoming(t)], key=lambda t: t["start"])
         past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") == "done"], key=lambda t: t["start"], reverse=True)
-        blocks = f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list">{"".join(self.card(t) for t in up)}</ul>' if up else ""
+        blocks = f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list t-up">{"".join(self.card(t) for t in up)}</ul>' if up else ""
         months = {}
         for t in past:
             s = dt(t["start"])

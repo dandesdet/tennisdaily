@@ -515,10 +515,10 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 .tg-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 24px;margin-top:20px;border-radius:var(--pill);corner-shape:squircle;background:var(--ball);color:var(--ink)!important;font:600 18px/1 var(--body);text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset,0 6px 16px rgba(169,184,44,.35);transition:background .15s,transform .1s}
 .tg-btn svg{width:22px;height:22px;flex:none}
 .tg-btn:hover{background:#D0E03A}.tg-btn:active{transform:scale(.97)}
-.issue .tg-btn{display:flex;width:max-content;margin-left:auto}
+.issue .tg-btn{display:flex;width:max-content;margin-left:auto}.issue .tg-day{width:100%;margin:0 0 12px;font-size:16px}
 footer .tg-btn{margin:8px 0 40px}
 .tg-note{display:block;margin-top:8px;font:400 16px/1.3 var(--body);color:var(--muted)}
-@media (max-width:900px){.issue{flex-wrap:wrap}.issue .tg-btn{margin:12px 0 0;width:100%;justify-content:center}.issue footer .tg-btn{margin:8px 0 40px}
+@media (max-width:900px){.issue{flex-wrap:wrap}.issue .tg-day{margin-bottom:4px}.issue .tg-btn{margin:12px 0 0;width:100%;justify-content:center}.issue footer .tg-btn{margin:8px 0 40px}
 .tg-note{display:none}}
 .a2hs{margin:8px 0 40px}.a2hs ol{margin:0;padding-left:24px;font:400 16px/1.6 var(--body)}.a2hs .ic{display:inline-block;min-width:20px;text-align:center;font-weight:600}
 .a2hs .os{display:block;margin-left:-24px;font-weight:600}html.ios .a2hs .os,html.android .a2hs .os{display:none}
@@ -827,7 +827,7 @@ a.vplay{display:block}
 .coach-real .coach-add .court-suggestion-copy{justify-items:center}.coach-real .coach-add .court-suggestion-action{white-space:nowrap}
 @media(min-width:1100px){.coach-glass .coach-panel h3{height:auto;max-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 @media (max-width:759px){
-  .coach-glass{--panel-inset:8px}
+  .coach-glass{--panel-inset:var(--inset)}
   .coach-panel{gap:4px;padding:10px}
   .coach-glass .coach-panel h3{font-size:17px}
   .coach-glass .coach-meta,.coach-glass .coach-where{font-size:12px}
@@ -894,8 +894,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
 :root{--visited:#6E8379}
 </style>
-<link rel="stylesheet" href="/styles/site-header.css?v=9">
-<link rel="stylesheet" href="/styles/editorial.css?v=10">
+<link rel="stylesheet" href="/styles/site-header.css?v=10">
+<link rel="stylesheet" href="/styles/editorial.css?v=11">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <script src="/scripts/coach-filter.js?v=1" defer></script>
@@ -979,7 +979,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
     <p data-uz>Toshkentda tennis: turnirlar, kortlar, murabbiylar va bron uchun aloqa ma’lumotlari.</p><p data-en>Tennis in Tashkent: tournaments, courts, coaches and booking contacts.</p>
 
   </div>
-  <div class="issue"><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></div>
+  <div class="issue"><p class="tg-day"><span data-ru>Обновления каждый день</span><span data-uz>Har kuni yangilanadi</span><span data-en>Updated every day</span></p><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></div>
 </header>
 <script>
 // Мелкий логотип в шапке появляется, когда крупный ушел под нее
@@ -1963,7 +1963,7 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
     <h4 data-ru>Источники</h4><h4 data-uz>Manbalar</h4><h4 data-en>Sources</h4>
     <div class="srcs" id="srcs"></div>
   </div>
-  <div><h4 class="tg-h" data-ru>Главное за день — в Telegram</h4><h4 class="tg-h" data-uz>Kunning asosiysi — Telegramda</h4><h4 class="tg-h" data-en>The day’s highlights on Telegram</h4>
+  <div><h4 class="tg-h" data-ru>Обновления каждый день — в Telegram</h4><h4 class="tg-h" data-uz>Har kuni yangiliklar — Telegramda</h4><h4 class="tg-h" data-en>Daily updates on Telegram</h4>
     <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></p>
     <h4 class="a2hs-h" data-ru>Tennis Daily на рабочем столе</h4><h4 class="a2hs-h" data-uz>Tennis Daily ish stolida</h4><h4 class="a2hs-h" data-en>Tennis Daily on your home screen</h4>
     <div class="a2hs" id="a2hs">

@@ -91,19 +91,17 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 #soon .events{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 @media(min-width:640px) and (max-width:1099px){#soon .ev h3{font-size:22px}}
 @media(min-width:1100px){#soon .ev h3{font-size:26px}}
-/* Турниры по две на телефоне: описание — на странице турнира, по нажатию на карточку. */
+/* Скругления на телефоне меньше, чтобы не съедать фотографии. Одна формула: внешнее 16 − отступ 6 = внутреннее 10. */
+@media(max-width:759px){:root{--r-card:16px;--r-img:16px;--r-inner:10px;--inset:6px;--r-nest:10px}}
+/* Ближайшие турниры на телефоне по одному, с крупной обложкой; описание — на странице турнира, по нажатию на карточку. */
 @media(max-width:639px){
- #soon .events{row-gap:40px}
- #soon .ev h3{font-size:18px;line-height:1.2;margin-top:10px}
+ #soon .events,ul.t-up{grid-template-columns:minmax(0,1fr);row-gap:48px}
  #soon .ev{grid-row:span 7}#soon .ev .note{display:none}
- #soon .ev .ph :is(img,.ph-link){border-radius:16px}
- #soon .ev .when{left:6px;top:6px}
- #soon .ev .post-share{top:6px;right:6px}
- #soon .ev .via{margin-top:12px;font-size:13px;gap:6px}
- #soon .ev .facts{margin-top:10px;gap:4px}#soon .ev .fact{padding:4px 8px;font-size:12px;line-height:1.3;border-radius:10px}
- #soon .ev .fill{margin-top:12px}#soon .ev .fill .lbl{font-size:13px;flex-wrap:wrap}
- #soon .ev :is(.spots-row,.live){grid-row:6;margin-top:12px}#soon .ev .spots{font-size:14px}#soon .ev .chk{font-size:11px}
- #soon .ev .ct{grid-row:7;margin-top:12px;flex-direction:column;align-items:stretch;gap:6px}#soon .ev .ct a{justify-content:center;text-align:center;padding-inline:8px;font-size:14px}
+ #soon .ev h3,.t-list.t-up h3{font-size:24px;line-height:1.2}
+ #soon .ev h3{margin-top:12px}#soon .ev .via{margin-top:16px}
+ #soon .ev :is(.facts,.fill){margin-top:12px}
+ #soon .ev :is(.spots-row,.live){grid-row:6;margin-top:12px}
+ #soon .ev .ct{grid-row:7}
 }
 .coach-grid.club-grid{grid-template-columns:minmax(0,1fr);row-gap:28px}
 @media(min-width:820px){.coach-grid.club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -115,7 +113,7 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 .grid>li,.grid .card,.t-list>li,.t-list>li>a{min-width:0;max-width:100%}
 .grid .card,.grid>li{overflow-wrap:anywhere}
 .grid:not(.coach-cat)>li:not(.coach-glass){grid-template-columns:minmax(0,1fr)}
-@media(max-width:639px){.grid:not(.coach-cat) h3,.t-list h3{font-size:18px;line-height:1.2}.grid:not(.coach-cat) p,.t-list p,.t-list .meta{font-size:14px;line-height:1.45}.grid:not(.coach-cat) :is(.ph,.club-logo),.t-list .cv{border-radius:16px}}
+@media(max-width:639px){.grid:not(.coach-cat) h3,.t-list h3{font-size:18px;line-height:1.2}.grid:not(.coach-cat) p,.t-list p,.t-list .meta{font-size:14px;line-height:1.45}}
 @media(max-width:350px){ul.t-list{grid-template-columns:minmax(0,1fr)}}
 ul.t-list .nm{overflow-wrap:anywhere}
 /* На телефоне имена победителей под аватарами, во всю ширину карточки: рядом длинная фамилия рвалась посреди слова. */
@@ -125,14 +123,14 @@ ul.t-list .nm{overflow-wrap:anywhere}
 img:is(.gav,.cav,.face),.res .pod-av img.a{background:none}
 .t-list .win .fc>img{background:none}
 /* Дата на фото турнира — как иконка «Календаря»: красный день недели, крупное число, месяц. */
-.when,.t-date{position:absolute;left:8px;top:8px;display:grid;align-content:center;justify-items:center;gap:2px;width:72px;height:72px;border-radius:16px;corner-shape:squircle;background:linear-gradient(#fff,#F1F1F3);box-shadow:inset 0 0 0 .5px #fff,0 0 0 .5px #0000001f,0 3px 10px #0000002e;color:#1C1C1E;text-align:center;line-height:1}
+.when,.t-date{position:absolute;left:var(--inset);top:var(--inset);display:grid;align-content:center;justify-items:center;gap:2px;width:72px;height:72px;border-radius:var(--r-nest);corner-shape:squircle;background:linear-gradient(#fff,#F1F1F3);box-shadow:inset 0 0 0 .5px #fff,0 0 0 .5px #0000001f,0 3px 10px #0000002e;color:#1C1C1E;text-align:center;line-height:1}
 :is(.when,.t-date) b{display:block;font:400 34px/.95 'Golos Text',-apple-system,sans-serif;letter-spacing:-.04em;font-variant-numeric:lining-nums}
 :is(.when,.t-date) small{font:500 12px/1 'Golos Text',-apple-system,sans-serif;color:#5C5C61}
 :is(.when,.t-date) small:has(~b){font-weight:600;font-size:13px;color:#D9302A;text-transform:capitalize}
 @media(max-width:639px){
- #soon .when,.t-list .t-date{width:54px;height:54px;gap:1px;border-radius:13px}
- #soon .when b,.t-list .t-date b{font-size:25px}
- :is(#soon .when,.t-list .t-date) small{font-size:10px}:is(#soon .when,.t-list .t-date) small:has(~b){font-size:11px}
+ .t-list:not(.t-up) .t-date{width:54px;height:54px;gap:1px}
+ .t-list:not(.t-up) .t-date b{font-size:25px}
+ .t-list:not(.t-up) .t-date small{font-size:10px}.t-list:not(.t-up) .t-date small:has(~b){font-size:11px}
 }
 /* Проверенный профиль тренера, только на его странице: звездочка с галочкой после имени, не отрывается от последнего слова. */
 .ver-w{white-space:nowrap}
