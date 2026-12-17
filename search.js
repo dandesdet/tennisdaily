@@ -34,8 +34,7 @@
 .ss-tips button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft,#F4F4F0);color:inherit;font:inherit;font-size:16px;cursor:pointer;transition:background .15s,color .15s}
 .ss-tips button:hover{background:var(--ink,#111);color:#fff}.ss-tips button:active{transform:scale(.97)}.ss-tips button:focus-visible,.ss-res .ss-ct a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}
 .ss-ct{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px 56px}.ss-res .ss-ct a{min-height:44px;margin:0;padding:8px 16px;border-radius:999px;background:var(--court-soft,#E1ECE4);color:var(--court,#1E4D3A);font-weight:600;white-space:nowrap}.ss-res .ss-ct a:hover{background:var(--court,#1E4D3A);color:#fff}
-@media(max-width:520px){.ss-dialog{padding:16px 16px 20px;margin-top:12px;max-height:calc(100dvh - 24px)}.ss-field{min-height:60px;padding:0 18px}.ss-field input{font-size:18px}.ss-ct{margin-left:0}}
-.ss-open{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted,#4F4F4F);cursor:pointer;transition:background .15s,color .15s}.ss-open:hover{color:var(--ink,#111);background:var(--soft,#F4F4F0)}.ss-open:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}`;
+@media(max-width:520px){.ss-dialog{padding:16px 16px 20px;margin-top:12px;max-height:calc(100dvh - 24px)}.ss-field{min-height:60px;padding:0 18px}.ss-field input{font-size:18px}.ss-ct{margin-left:0}}`;
   const LANGS = ['ru', 'uz', 'en'];
   const li = () => Math.max(0, LANGS.indexOf(document.documentElement.lang));
   const T = (...v) => v[li()] ?? v[0];

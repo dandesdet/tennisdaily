@@ -81,7 +81,7 @@ main{max-width:1240px;margin:0 auto;padding:20px 20px 64px}main.narrow{max-width
 .logo .b::before{left:-26%;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
 .logo .b::after{right:-26%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
 .cempty{margin:16px 0 0;color:var(--muted)}
-.cmap-wrap{position:relative}
+.cmap-wrap{isolation:isolate;position:relative}
 .me-dot{position:relative;width:16px;height:16px;border-radius:50%;background:#2F6DB5;border:3px solid #fff;box-shadow:0 1px 4px #0005;transform:translate(-50%,-50%)}
 .me-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#2F6DB5;opacity:.5;animation:me-pulse 2s ease-out infinite;z-index:-1}
 @keyframes me-pulse{from{transform:scale(1);opacity:.5}to{transform:scale(3.2);opacity:0}}
@@ -540,13 +540,13 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=10">
+<link rel="stylesheet" href="/styles/site-header.css?v=11">
 <link rel="stylesheet" href="/styles/editorial.css?v=11">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
-<script src="/scripts/site-header.js?v=4" defer></script>
+<link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=4" defer></script>
 <script src="/scripts/coach-open.js?v=1"></script>
 """
@@ -572,6 +572,7 @@ NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/tournament
 TOP = """<div class="head">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">""" + L("Поиск по сайту", "Saytdan qidirish", "Search the site") + """</span></button>""" + LANG_BUTTONS + """</span></div>
 </div>
+<script src="/scripts/site-header.js?v=5"></script>
 <script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today-a.dataset.keep*864e5)a.remove()})}</script>
 """ + SWITCH_JS + """
 <script src="/search.js" defer></script>
@@ -683,7 +684,22 @@ def search_js():
     return src[a:b]
 
 
+SEASON_OFF = {"co"}  # как SEASON_OFF на главной: уличный грунт закрыт на зиму; весной очистить в обоих местах
+
+
+def season_types(c):
+    """Types played now, covered ones first in winter (same rules as courtRank / courtPhoto on the main page)."""
+    ts = [t for t in c.get("t", []) if t[0] + (t[1] or "") not in SEASON_OFF and t[0] + (t[1] or "") not in (c.get("full") or [])]
+    return sorted(ts, key=lambda t: bool(SEASON_OFF) and (t[1] or "-") not in "idr")
+
+
+def court_rank(c):
+    ts = [] if c.get("st") == "off" or c.get("far") else season_types(c)
+    return 2 if not ts else 1 if SEASON_OFF and (ts[0][1] or "-") not in "idr" else 0
+
+
 def landing_page(all_courts):
+    all_courts = sorted(all_courts, key=court_rank)
     url = f"{SITE}courts/"
     SEARCH_JS = search_js()
     title = ("Теннисные корты Ташкента — где поиграть и как забронировать · Tennis Daily",
@@ -696,7 +712,7 @@ def landing_page(all_courts):
             "Часы работы, цены, телефоны и ссылки на онлайн-бронь.")
     items, pts, F = [], [], []
     for c in all_courts:
-        photos = photos_of(c)
+        photos = [t[2] for t in season_types(c) if len(t) > 2 and t[2] and (ROOT / t[2]).exists()] or photos_of(c)
         img = (f'<img class="ph" src="/{photos[0]}"{court_alt(c)} loading="lazy">'
                if photos else '<span class="ph none"></span>')
         meta = [" · ".join(x for x in xs if x) for xs in zip(types3(c), hours3(c))]
@@ -787,7 +803,7 @@ def landing_page(all_courts):
   {JS_LANG}
   // Same filters as the map on the main page, in three languages (CTYPES).
   const TYPES = {json.dumps([[k, list(v)] for k, v in CTYPE3.items()], ensure_ascii=False)}.map(([k, n]) => [k, n]);
-  const SEASON_OFF = ['co'];
+  const SEASON_OFF = {json.dumps(sorted(SEASON_OFF))};
   const span = t => {{ const m = (t || '').match(/^(\\d\\d):(\\d\\d)–(\\d\\d):(\\d\\d)$/); return m && [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]; }};
   // Same rules as «Открыто сейчас» on the main page: winter clay, booked types, days off, courts without floodlights
   // (sunrise to sunset) and rain: outdoor courts are wet during rain, 3 hours after it and an hour before it (Open-Meteo).

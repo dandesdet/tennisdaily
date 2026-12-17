@@ -282,7 +282,7 @@ a.via:hover{color:var(--court)}
 
 /* корты и карта */
 .courts .ch{display:flex;align-items:baseline;gap:20px;margin:0 0 32px;flex-wrap:wrap}
-.courts .ch h2{font:500 72px/1 var(--serif);letter-spacing:-.03em;margin:0}
+.courts .ch h2{font:500 72px/1 var(--serif);letter-spacing:-.03em;margin:0}.ctotal{width:100%;margin:0;font-size:18px;color:var(--muted)}.ctotal b{color:var(--ink)}
 .map-frame{position:relative}
 .map-photo-credits{margin:6px 0 18px;text-align:right;color:var(--muted);font-size:13px}
 .map-photo-credits summary{cursor:pointer}
@@ -894,14 +894,14 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
 :root{--visited:#6E8379}
 </style>
-<link rel="stylesheet" href="/styles/site-header.css?v=10">
+<link rel="stylesheet" href="/styles/site-header.css?v=11">
 <link rel="stylesheet" href="/styles/editorial.css?v=11">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <script src="/scripts/coach-filter.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
-<script src="/scripts/site-header.js?v=4" defer></script>
+<link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=4" defer></script>
 <script src="/scripts/coach-open.js?v=1"></script>
 </head>
@@ -936,6 +936,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 </div>
 
 </div>
+<script src="/scripts/site-header.js?v=5"></script>
 <script>
 // Шапка: уезжает вместе с прокруткой вниз, выезжает при прокрутке вверх — язык всегда под рукой
 (() => {
@@ -998,7 +999,14 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
 <!-- ====== SOON ====== -->
 <section id="soon">
   <div class="sh"><h2 data-ru>Ближайшие турниры</h2><h2 data-uz>Yaqin turnirlar</h2><h2 data-en>Upcoming tournaments</h2></div>
-  <div class="events">
+  <script>
+// Прошедшие турниры прячем по мере загрузки: на медленной сети они успевали показаться первыми. Совсем их убирает скрипт ниже.
+if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.currentScript.parentNode, {childList: true, subtree: true}); addEventListener('DOMContentLoaded', () => o.disconnect()); })(
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(a => {
+    if (a.matches?.('article[data-start]') && [a.dataset.start, a.dataset.registrationUntil].some(t => t && Date.now() >= Date.parse(t + ':00+05:00'))) a.style.display = 'none';
+  }))));
+</script>
+    <div class="events">
     <article class="ev" id="post-rtshor-women-doubles-dec-13" data-d="2026-12-13" data-start="2026-12-13T09:00" data-end="2026-12-13T18:00" data-registration-until="2026-12-13T08:00" data-checked="2026-12-12T14:57">
       <div class="ph"><a class="ph-link" href="/tournaments/rtshor-women-doubles-2026-12-13/" tabindex="-1" aria-hidden="true"><img src="img/rtshor-women-doubles-dec-13.webp" alt="Афиша турнира и корт под надувным куполом РТШОР" data-l='{"alt": ["Афиша турнира и корт под надувным куполом РТШОР", "Turnir afishasi va Olimpiya zaxirasi maktabining havo gumbazi ostidagi korti", "Tournament poster and the air-dome court at the Olympic Reserve School"]}' loading="lazy"></a><div class="when"><small data-ru>вс</small><small data-uz>ya</small><small data-en>Sun</small><b>13</b><small data-ru>дек</small><small data-uz>dek</small><small data-en>Dec</small></div></div>
       <div class="bd">
@@ -1878,7 +1886,7 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
 <!-- ====== COURTS ====== -->
 <section id="courts">
   <div class="courts">
-    <div class="ch"><h2 data-ru>Где сыграть в Ташкенте</h2><h2 data-uz>Toshkentda qayerda o‘ynash mumkin</h2><h2 data-en>Where to play in Tashkent</h2></div>
+    <div class="ch"><h2 data-ru>Где сыграть в Ташкенте</h2><h2 data-uz>Toshkentda qayerda o‘ynash mumkin</h2><h2 data-en>Where to play in Tashkent</h2><p class="ctotal" id="ctotal"></p></div>
     <div class="map-frame">
       <div class="cmap" id="cmap" role="region" aria-label="Карта кортов"></div>
       <div class="map-zoom-hint">
@@ -1914,7 +1922,7 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
     <p class="cnote" id="cnote" hidden></p>
     <p class="cempty" id="cempty" hidden></p>
     <div class="crows brief" id="crows">
-      <p class="all-link"><a class="cta cta-alt" href="/courts/"><span data-ru>Все корты</span><span data-uz>Barcha kortlar</span><span data-en>All courts</span>&nbsp;→</a></p>
+      <p class="all-link"><a class="cta cta-alt" href="/courts/"><span id="crows-all"><span data-ru>Все корты</span><span data-uz>Barcha kortlar</span><span data-en>All courts</span></span>&nbsp;→</a></p>
       <button type="button" class="crow court-suggestion" id="court-suggestion-open" aria-haspopup="dialog" aria-controls="court-suggestion-dialog">
         <span class="cth" aria-hidden="true">+</span>
         <span class="court-suggestion-copy">
@@ -2654,7 +2662,19 @@ const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kin
   (filter !== 'now' || typeOpenNow(c, all[i])) &&
   (!isSurfaceFilter(filter) || filter === surface || filter === courtTypeKey(surface, kind)) &&
   (!qKinds(q) || ((!q.S.size || q.S.has(surface)) && (!q.K.size || q.K.has(kind)))));
-const courtPhoto = c => (!isSurfaceFilter(CF) && !qKinds(CQ) && c.img) || courtTypes(c).find(([, , img]) => img)?.[2];
+// Сезон: пока действует SEASON_OFF (зима), первыми идут корты под крышей, за ними открытый хард, в конце — закрытые. На фото — тоже корт, где сейчас играют.
+const inSeason = (c, [s, k]) => !SEASON_OFF[s + (k || '')] && !(c.full || []).includes(s + (k || ''));
+const covered = ([, k]) => 'idr'.includes(k || '-');
+const winter = () => Object.keys(SEASON_OFF).length > 0;
+const courtRank = c => {
+  const now = c.st === 'off' || c.far ? [] : (c.t || []).filter(v => inSeason(c, v));
+  return !now.length ? 2 : winter() && !now.some(covered) ? 1 : 0;
+};
+const courtPhoto = c => {
+  if (!isSurfaceFilter(CF) && !qKinds(CQ) && c.img) return c.img;
+  const ts = courtTypes(c).filter(([, , img]) => img), now = ts.filter(v => inSeason(c, v));
+  return (winter() && now.find(covered) || now[0] || ts[0])?.[2];
+};
 // Open right now by Tashkent time: any court type whose hours cover this minute (closures, days off and winter clay included).
 // Дождь или снег в Ташкенте (Open-Meteo): сейчас (RAIN), за последние 3 часа или в ближайший час (WET) — корты на улице мокрые,
 // в «Открыто сейчас» их не показываем. Модель часто «заканчивает» дождь раньше, поэтому одного текущего значения мало.
@@ -2813,7 +2833,7 @@ function courtOrder(a, b) {
   const ref = courtRef();
   if (CSORT === 'price') return (minPrice(a) ?? 1e12) - (minPrice(b) ?? 1e12) || fresh(b) - fresh(a);
   if (ref) return kmTo(a.ll, ref) - kmTo(b.ll, ref);
-  return fresh(b) - fresh(a);
+  return courtRank(a) - courtRank(b) || fresh(b) - fresh(a);
 }
 function courtExtra(c) {
   const ref = courtRef(), p = minPrice(c);
@@ -2838,6 +2858,14 @@ function renderSort() {
   el.innerHTML = `<button type="button" data-s="near" aria-pressed="${CSORT === 'near'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 4 4 11l7 2 2 7z"/></svg>${L_('Рядом со мной', 'Menga yaqin', 'Near me')}</button>`
     + `<button type="button" data-s="price" aria-pressed="${CSORT === 'price'}">${L_('Дешевле', 'Arzonroq', 'Cheapest')}</button>`;
   el.querySelectorAll('button').forEach(b => b.onclick = () => setSort(b.dataset.s));
+}
+// Сколько локаций всего: под заголовком раздела и на кнопке списка
+function renderTotal() {
+  const n = COURTS.length, k = COURTS.filter(c => courtRank(c) === 0).length;
+  const ru = n % 10 === 1 && n % 100 !== 11 ? 'локация' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'локации' : 'локаций';
+  document.getElementById('ctotal').innerHTML = L_(`<b>${n} ${ru}</b> в Ташкенте и рядом.`, `Toshkentda va yaqinida <b>${n} ta joy</b>.`, `<b>${n} locations</b> in and near Tashkent.`)
+    + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
+  document.getElementById('crows-all').textContent = L_(`${n % 10 === 1 && n % 100 !== 11 ? 'Вся' : 'Все'} ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
 }
 function renderNote() {
   const el = document.getElementById('cnote'); if (!el) return;
@@ -3213,7 +3241,7 @@ function renderCourts() {
   rows.querySelectorAll('.crow[data-i]').forEach(row => {
     row.onclick = () => openCourtDetails(COURTS[+row.dataset.i], row.querySelector('.cth')?.dataset.full);
   });
-  renderCF(); renderSort(); applyCF(); renderNote(); syncCourtUrl();
+  renderCF(); renderSort(); applyCF(); renderNote(); renderTotal(); syncCourtUrl();
   landmarkLabels.forEach((label, i) => {
     label.textContent = LANDMARKS[i][lang];
     label.parentElement.querySelector('.lm-button').setAttribute('aria-label', label.textContent);
