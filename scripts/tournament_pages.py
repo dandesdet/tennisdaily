@@ -31,7 +31,7 @@ WD_UZ = ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Y
 WD_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 WD2_UZ = ["du", "se", "cho", "pa", "ju", "sha", "ya"]
 STATUS3 = {"open": ("Идёт запись", "Ro‘yxatga olish davom etmoqda", "Registration open"), "closed": ("Запись закрыта", "Ro‘yxatga olish yopilgan", "Registration closed"),
-           "done": ("Завершён", "Yakunlangan", "Finished")}
+           "reserve": ("Открыт резерв", "Zaxira ochiq", "Reserve list open"), "done": ("Завершён", "Yakunlangan", "Finished")}
 UNIT_UZ = {"pairs": "juftlik", "players": "o‘yinchi", "teams": "jamoa"}
 UNIT_EN = {"pairs": ("pair", "pairs"), "players": ("player", "players"), "teams": ("team", "teams")}
 # Title parts; the main page's own translations of post titles come first (ctx["post_t"]).
@@ -98,11 +98,11 @@ CSS = """
 .t-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:16px 0 0}
 .t-hero h1{margin:12px 0}.t-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--muted);margin:0 0 20px}
 .t-meta a{color:var(--ink)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.t-status{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
+.t-status{display:inline-block;padding:4px 12px;border-radius:999px;corner-shape:squircle;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .t-status.live{background:#E1ECE4;color:var(--court)}
 .t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img)}
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
-.t-fill .bar2{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
+.t-fill .bar2{height:8px;border-radius:99px;corner-shape:squircle;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.t-cta .btn{min-height:56px;padding:0 28px;font-size:18px}
 .t-dm{font-weight:600;color:var(--court);text-decoration:none}.t-dm::after{content:' →'}
 .chk{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
@@ -359,11 +359,19 @@ class Pages:
             return ""
         return f'<section class="sec"><h2>{L("Условия", "Shartlar", "Terms")}</h2><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl></section>"
 
+    @staticmethod
+    def reserve(t):
+        """Мест нет, но запись открыта. Пара без напарника — свободное место для одного игрока, а не резерв."""
+        e, lim = t.get("entries") or [], t.get("limit")
+        half = t.get("unit") == "pairs" and any(len(x.get("p") or []) < 2 for x in e)
+        return bool(t.get("status") == "open" and lim and len(e) >= lim and not half)
+
     def place(self, t):
         c = self.by_id.get(t.get("court") or "")
         if not c:
             return ""
-        ph = self.photos_of(c)
+        # venue (ручное поле): покрытие и тип корта турнира, как в t у корта, — hd, hi, hr… Без него — первое фото корта.
+        ph = [x[2] for x in c.get("t", []) if len(x) > 2 and x[2] and x[0] + (x[1] or "") == t.get("venue")] or self.photos_of(c)
         img = f'<img src="/{ph[0]}"{alt3(*self.court3(c))} loading="lazy">' if ph else ""
         sub = [re.split(r"(?<=[.!?])\s", c.get(k) or c.get("dRu") or "")[0] for k in ("dRu", "dUz", "dEn")]
         return (f'<section class="sec"><h2>{L("Место", "Joy", "Venue")}</h2><a class="place" href="/courts/{c["id"]}/">{img}<div><h3>{Le(*self.court3(c))}</h3>'
@@ -458,7 +466,10 @@ class Pages:
                  f"{hh[2]}, {d3[2]} — tennis tournament · Tennis Daily")
         st, cls = STATUS.get(t.get("status"), ("", "")) if upcoming or t.get("status") == "done" else ("", "")
         if st:
-            st = L(*STATUS3[t["status"]])
+            if self.reserve(t):
+                st, cls = L(*STATUS3["reserve"]), ""
+            else:
+                st = L(*STATUS3[t["status"]])
         c = self.by_id.get(t.get("court") or "")
         org = t.get("organizer") or {}
         meta = [f"<span>{self.date_line(t)}</span>"]
@@ -484,9 +495,7 @@ class Pages:
                 # contact — запись лично у организатора (ручное поле: reg перезаписывает импорт)
                 # отдельная ссылка у кнопки — только когда имя организатора уже ведет на страницу клуба
                 ct = (t.get("contact") or {}) if t.get("club") else {}
-                # пара без напарника — свободное место для одного игрока, а не резерв
-                half = t.get("unit") == "pairs" and any(len(x.get("p") or []) < 2 for x in t.get("entries") or [])
-                reserve = lim and n >= lim and not half
+                reserve = self.reserve(t)
                 label = ["Записаться в резерв", "Zaxiraga yozilish", "Join the reserve list"] if reserve else ["Записаться", "Yozilish", "Sign up"]
                 if ct.get("url") and t.get("src"):
                     sn = SRC[t["src"]["kind"]]

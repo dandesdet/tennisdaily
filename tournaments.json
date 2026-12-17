@@ -414,7 +414,8 @@
    },
    "keep": [
     "reg"
-   ]
+   ],
+   "venue": "hi"
   },
   {
    "id": "rtshor-americano-2026-12-20",
@@ -646,7 +647,8 @@
     "label": "Организатор"
    },
    "about_uz": "<a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> 3 ta yopiq hard korti, havo gumbazlarisiz. Har kim yakka yoziladi: har raundda sherik va raqiblar yangi, ochkolar shaxsiy jadvalga yoziladi. Rejada 6 raund. Ishtirokchilar uchun yengil tamaddi va tushlik, birinchi uch o‘rin uchun sovg‘alar. Arizalarni tashkilotchi tasdiqlaydi.",
-   "about_en": "Three indoor hard courts at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>, not air domes. You sign up on your own: every round brings a new partner and new opponents, and points go to your personal standings. Six rounds are planned. Refreshments and a light lunch for participants, gifts for the top three. The organizer confirms entries."
+   "about_en": "Three indoor hard courts at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>, not air domes. You sign up on your own: every round brings a new partner and new opponents, and points go to your personal standings. Six rounds are planned. Refreshments and a light lunch for participants, gifts for the top three. The organizer confirms entries.",
+   "venue": "hi"
   },
   {
    "id": "rtshor-mixed-doubles-2026-12-20",
@@ -774,7 +776,8 @@
    "cover": "img/rtshor-mixed-doubles-dec-20-v2.webp",
    "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит новогодний турнир смешанных пар под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Финалисткам — подарки от магазина Prêt-à-Porter.",
    "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> havo gumbazi ostida yangi yil aralash juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Finalga chiqqan ayollarga — Prêt-à-Porter do‘konidan sovg‘alar.",
-   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds a New Year mixed doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. Women finalists get gifts from the Prêt-à-Porter shop."
+   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds a New Year mixed doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. Women finalists get gifts from the Prêt-à-Porter shop.",
+   "venue": "hd"
   },
   {
    "id": "meridian-doubles-2026-12-19",
@@ -1658,7 +1661,8 @@
     "place"
    ],
    "about_uz": "Scandi Home va <a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> havo gumbazi ostida ayollar juftlik turnirini o‘tkazdi. Tashkilotchi — Malika Orazaliyeva.",
-   "about_en": "Scandi Home and <a href=\"/clubs/universal-tennis/\">Universal Tennis</a> held a women’s doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva."
+   "about_en": "Scandi Home and <a href=\"/clubs/universal-tennis/\">Universal Tennis</a> held a women’s doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva.",
+   "venue": "hd"
   },
   {
    "id": "fc-masters-doubles-2026-12-12",
@@ -4671,7 +4675,8 @@
    ],
    "level": "NTRP до 3.6",
    "cover": "img/uchqun_hard.webp",
-   "court": "uchqun"
+   "court": "uchqun",
+   "venue": "hr"
   },
   {
    "id": "meridian-masters-2026-11-15",
@@ -5531,7 +5536,8 @@
     "post-uchqun-doubles-nov-8"
    ],
    "cover": "img/uchqun.webp",
-   "court": "uchqun"
+   "court": "uchqun",
+   "venue": "hr"
   },
   {
    "id": "meridian-singles-2026-11-08",
