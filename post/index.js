@@ -14,6 +14,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-autumn-cup-semi-video",
   "post-backhand-dec-14",
   "post-backhand-vs-volley",
+  "post-ball-tracking-dec-16",
   "post-burevestnik-closure-nov-7",
   "post-clay-clip-dec-14",
   "post-court-closeup-dec-7",

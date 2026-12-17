@@ -398,7 +398,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-16T11:35",
+   "checked": "2026-12-17T11:40",
    "posts": [
     "post-rtshor-singles-dec-20"
    ],
@@ -437,15 +437,6 @@
     {
      "p": [
       {
-       "n": "Алишер Абдувахидов",
-       "av": "https://playon.uz/api/uploads/avatars/f5c3b1d7bc892345ff0c8c87b6cc9619.jpg",
-       "ph": "av/abduvakhidov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
        "n": "Зафар Ахмадхужаев",
        "ph": "av/akhmadkhujaev.webp"
       }
@@ -457,15 +448,6 @@
        "n": "Боходир Дусматов",
        "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
        "ph": "av/dusmatov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Абдукарим Мирзаев",
-       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
-       "ph": "av/mirzaev.webp"
       }
      ]
     },
@@ -487,9 +469,23 @@
     {
      "p": [
       {
+       "n": "Уткиржон Эркаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Джамолиддинхужа Абдужаббаров",
        "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
        "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Отабек Азизов"
       }
      ]
     },
@@ -583,6 +579,13 @@
     {
      "p": [
       {
+       "n": "Любовь Смирнова"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Анастасия Фахрутдинова"
       }
      ]
@@ -616,13 +619,6 @@
        "n": "Озода Бекмуродова"
       }
      ]
-    },
-    {
-     "p": [
-      {
-       "n": "Динара Карибекова"
-      }
-     ]
     }
    ],
    "groups": [],
@@ -633,7 +629,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-16T14:33",
+   "checked": "2026-12-17T11:40",
    "keep": [
     "limit",
     "fee"
@@ -700,7 +696,8 @@
    "fee": "350 000 сум с игрока",
    "place": "Меридиан",
    "reg": {
-    "url": "https://playon.uz/tournaments/cmxlt7b0x004801mthbnzqrjz"
+    "url": "https://playon.uz/tournaments/cmxlt7b0x004801mthbnzqrjz",
+    "until": "2026-12-18T20:00"
    },
    "status": "open",
    "entries": [
@@ -712,6 +709,14 @@
       {
        "n": "Зафар Ахмадхужаев",
        "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "ph": "av/gafurov.webp"
       }
      ]
     },
@@ -742,17 +747,6 @@
       {
        "n": "Михаил Нур",
        "ph": "av/nur.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Даврон Раззоков"
-      },
-      {
-       "n": "Музаффар Гафуров",
-       "ph": "av/gafurov.webp"
       }
      ]
     },
@@ -842,9 +836,10 @@
     "n": "Рахматжон Закиров",
     "ph": "av/zakirov.webp"
    },
-   "checked": "2026-12-16T11:40",
+   "checked": "2026-12-17T11:40",
    "keep": [
-    "fee"
+    "fee",
+    "reg"
    ],
    "posts": [
     "post-meridian-doubles-dec-19"

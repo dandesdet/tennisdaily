@@ -482,7 +482,9 @@ class Pages:
                 # contact — запись лично у организатора (ручное поле: reg перезаписывает импорт)
                 # отдельная ссылка у кнопки — только когда имя организатора уже ведет на страницу клуба
                 ct = (t.get("contact") or {}) if t.get("club") else {}
-                reserve = lim and n >= lim
+                # пара без напарника — свободное место для одного игрока, а не резерв
+                half = t.get("unit") == "pairs" and any(len(x.get("p") or []) < 2 for x in t.get("entries") or [])
+                reserve = lim and n >= lim and not half
                 label = ["Записаться в резерв", "Zaxiraga yozilish", "Join the reserve list"] if reserve else ["Записаться", "Yozilish", "Sign up"]
                 if ct.get("url") and t.get("src"):
                     sn = SRC[t["src"]["kind"]]
