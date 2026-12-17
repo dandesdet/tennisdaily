@@ -494,7 +494,7 @@ class Pages:
                 label = L(*label)
                 cl = ct.get("label") or "Организатор"
                 dm = f'<a class="t-dm" href="{e(ct["url"])}" target="_blank" rel="noopener">{Le(cl, *CONTACT3.get(cl, (cl, cl)))}</a>' if ct.get("url") else ""
-                cta += f'<div class="t-cta"><a class="btn" href="{e(reg["url"])}" rel="noopener">{label}</a>{dm}</div>'
+                cta += f'<div class="t-cta"><a class="btn{" btn-alt" if reserve else ""}" href="{e(reg["url"])}" rel="noopener">{label}</a>{dm}</div>'
             chk = []
             u = dt(reg.get("until"))
             if t.get("status") == "open" and u and u > self.now:

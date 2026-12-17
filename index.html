@@ -535,6 +535,16 @@ html.standalone body{overscroll-behavior-y:contain}
 .spots-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--pill);corner-shape:squircle;background:var(--ball);color:var(--ink);font:600 16px/1 var(--body);text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset;transition:background .15s,transform .1s}
 .cta:hover{background:#D0E03A}.cta:active{transform:scale(.97)}
+/* Спокойная кнопка: запись в резерв (яркая — только там, где есть места) и «Все корты». Та же — .btn-alt на внутренних страницах. */
+.cta-alt,.ev:has(.spots.reserve) [data-registration-action]{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
+.cta-alt:hover,.ev:has(.spots.reserve) [data-registration-action]:hover{background:var(--soft)}
+/* Главная на телефоне: по 6 кортов, клубов и тренеров, полные списки — на своих страницах. */
+.all-link{display:none}
+@media (max-width:759px){
+  .all-link{display:block;grid-column:1/-1;margin:20px 0 0}
+  .all-link .cta{display:flex;justify-content:center}
+  .cfoot-all,.crows.brief .crow[data-i]:nth-child(n+7),.coach-real.brief .coach-card:nth-child(n+7),.club-grid>:nth-child(n+7){display:none}
+}
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
 .vids{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .vids>.vid{flex:0 0 280px;scroll-snap-align:start}
@@ -554,11 +564,8 @@ html.standalone body{overscroll-behavior-y:contain}
 .totop{position:fixed;right:20px;bottom:20px;z-index:40;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,background .15s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--court)}.totop:active{transform:scale(.94)}
 .totop svg{width:22px;height:22px}
-/* счётчик посещений: левый нижний угол, по центру кнопки «наверх» */
-.visits{position:fixed;left:20px;bottom:30px;z-index:40;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:var(--pill);corner-shape:squircle;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font:500 13px/1 var(--body);font-variant-numeric:tabular-nums}
+/* счётчик посещений — строка в подвале */
 .visits[hidden]{display:none}
-.visits svg{width:16px;height:16px;flex:none}
-.visits .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* бегущая строка: видно, что дальше есть ещё — край затухает, следующий пункт выглядывает */
 .ticker{gap:32px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
 .ticker.end{-webkit-mask-image:none;mask-image:none}
@@ -825,7 +832,12 @@ a.vplay{display:block}
   .coach-glass .coach-panel h3{font-size:17px}
   .coach-glass .coach-meta,.coach-glass .coach-where{font-size:12px}
   .coach-sub,.coach-bottom{display:none}
-  .coach-real .coach-add .court-suggestion-action{padding:6px 12px;font-size:14px}
+  /* «Вы тренер?» и «Знаете ещё корты?» — строка во всю ширину под ссылкой на полный список */
+  .coach-real .coach-add,.crows .court-suggestion{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:auto;margin:0;padding:12px 16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);font-size:16px;text-align:left}
+  .crows .court-suggestion{margin-top:12px}
+  :is(.coach-real .coach-add,.crows .court-suggestion) .cth{display:none}
+  :is(.coach-real .coach-add,.crows .court-suggestion) .court-suggestion-copy{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+  .coach-real .coach-add .court-suggestion-action,.crows .court-suggestion-action{flex:none;padding:6px 14px;font-size:14px}
 }
 .coach-form textarea{min-height:96px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400;resize:vertical}
 .coach-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:2px}
@@ -1846,7 +1858,7 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
       </span>
     </button>
   </div>
-  <p class="arch-link"><a href="?archive"><span data-ru>Архив: старые итоги, анонсы и новости</span><span data-uz>Arxiv: eski natijalar, e’lonlar va yangiliklar</span><span data-en>Archive: older results, announcements and news</span> →</a></p>
+  <p class="arch-link"><a href="?archive"><span><span data-ru>Архив: старые итоги, анонсы и новости</span><span data-uz>Arxiv: eski natijalar, e’lonlar va yangiliklar</span><span data-en>Archive: older results, announcements and news</span>&nbsp;→</span></a></p>
 </section>
 
 <!-- ====== GEAR ====== -->
@@ -1901,7 +1913,8 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
     <div class="csort" id="csort" role="group"></div>
     <p class="cnote" id="cnote" hidden></p>
     <p class="cempty" id="cempty" hidden></p>
-    <div class="crows" id="crows">
+    <div class="crows brief" id="crows">
+      <p class="all-link"><a class="cta cta-alt" href="/courts/"><span data-ru>Все корты</span><span data-uz>Barcha kortlar</span><span data-en>All courts</span>&nbsp;→</a></p>
       <button type="button" class="crow court-suggestion" id="court-suggestion-open" aria-haspopup="dialog" aria-controls="court-suggestion-dialog">
         <span class="cth" aria-hidden="true">+</span>
         <span class="court-suggestion-copy">
@@ -1910,8 +1923,8 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
         </span>
       </button>
     </div>
-    <p class="cfoot" data-ru>Все корты списком: <a href="/courts/">теннисные корты Ташкента</a>. Условия аренды и контакты указаны в карточках кортов. Онлайн-бронь: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, боты <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
-    <p class="cfoot" data-uz>Barcha kortlar ro‘yxati: <a href="/courts/">Toshkent tennis kortlari</a>. Ijara shartlari va aloqa ma’lumotlari kort kartochkalarida. Onlayn bron: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a>, <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p><p class="cfoot" data-en>All courts as a list: <a href="/courts/">tennis courts in Tashkent</a>. See each court card for rental details and contacts. Online booking: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, bots <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> and <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
+    <p class="cfoot" data-ru><span class="cfoot-all">Все корты списком: <a href="/courts/">теннисные корты Ташкента</a>. </span>Условия аренды и контакты указаны в карточках кортов. Онлайн-бронь: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, боты <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
+    <p class="cfoot" data-uz><span class="cfoot-all">Barcha kortlar ro‘yxati: <a href="/courts/">Toshkent tennis kortlari</a>. </span>Ijara shartlari va aloqa ma’lumotlari kort kartochkalarida. Onlayn bron: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a>, <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p><p class="cfoot" data-en><span class="cfoot-all">All courts as a list: <a href="/courts/">tennis courts in Tashkent</a>. </span>See each court card for rental details and contacts. Online booking: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, bots <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> and <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
   </div>
 </section>
 
@@ -1919,6 +1932,7 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
   <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2></div>
   <div class="club-map club-map-all" id="club-map-all" role="img" aria-label="Карта клубов"></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
+  <p class="all-link"><a class="cta cta-alt" href="/clubs/"><span data-ru>Все клубы</span><span data-uz>Barcha klublar</span><span data-en>All clubs</span>&nbsp;→</a></p>
 </section>
 
 <section id="coaches">
@@ -1932,7 +1946,8 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
   </div>
   <p class="cnote" id="coach-empty" hidden><span data-ru>Таких тренеров пока нет. Измените один из фильтров.</span><span data-uz>Hozircha bunday murabbiylar yo‘q. Filtrlardan birini o‘zgartiring.</span><span data-en>No coaches like that yet. Change one of the filters.</span></p>
   <!-- /coach-tools -->
-  <div class="coach-grid coach-real" id="coach-real">
+  <div class="coach-grid coach-real brief" id="coach-real">
+    <p class="all-link" id="coach-all"><a class="cta cta-alt" href="/trainers/"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span>&nbsp;→</a></p>
     <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
       <span class="cth" aria-hidden="true">+</span>
       <span class="court-suggestion-copy">
@@ -1964,7 +1979,8 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · © 2026 tennisdaily.uz</p>
-    <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
+    <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    <p class="visits" id="visits" hidden><span data-ru>Посещений сайта:</span><span data-uz>Saytga tashriflar:</span><span data-en>Site visits:</span> <span id="visits-n"></span></p></div>
 </footer>
 </div>
 
@@ -2875,6 +2891,8 @@ function geoLookup() {
 }
 function applyCF() {
   let shown = 0;
+  // На телефоне без поиска, фильтра и сортировки видно 6 кортов, остальные — в /courts/.
+  document.getElementById('crows').classList.toggle('brief', CF === 'all' && !CSORT && !document.getElementById('csearch').value.trim());
   document.querySelectorAll('#crows .crow[data-i]').forEach(r => { r.hidden = !cMatch(COURTS[+r.dataset.i]); shown += !r.hidden; });
   const empty = document.getElementById('cempty');
   if (!shown) geoLookup();
@@ -3847,7 +3865,8 @@ function renderCoaches() {
   const shown = coachSorted(COACHES.filter(coachMatch));
   document.getElementById('coach-empty').hidden = shown.length > 0;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  const add = document.getElementById('coach-add-open');
+  const add = document.getElementById('coach-add-open'), all = document.getElementById('coach-all');
+  grid.classList.toggle('brief', !coachPick('lang') && !coachPick('for') && !coachPick('fmt') && coachPick('by') === 'merit');
   grid.innerHTML = shown.map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
@@ -3861,7 +3880,7 @@ function renderCoaches() {
         <p class="club-courts coach-where${courts.length ? '' : ' none'}">${courts.map(x => `<button type="button" data-court="${x.id}">${courtTiny(x)}</button>`).join(', ')}</p>
         <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;→</span></div></div></article>`;
   }).join('');
-  grid.append(add);
+  grid.append(all, add);
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }
 function renderSources() {
@@ -4071,7 +4090,6 @@ document.querySelectorAll('.ev, .mini, .res, .nw').forEach(card => {
 });
 
 </script>
-<p class="visits" id="visits" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl" data-ru>Посещений сайта:</span><span class="lbl" data-uz>Saytga tashriflar:</span><span class="lbl" data-en>Site visits:</span><span id="visits-n"></span></p>
 <script>
 // счётчик посещений (Supabase, проект Tennis Match Covers): +1 один раз за сессию и только на tennisdaily.uz
 (() => {
