@@ -131,6 +131,8 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 .cf-head h2{flex:1;min-width:0;margin:0;font-size:24px}
 .cf-x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none}.cf-x:hover{background:var(--soft)}
 .cf-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:8px 20px 20px}
+/* Тень у нижнего края, пока ниже есть группы. */
+.cf-body{background:linear-gradient(#fff0,#fff 70%) bottom/100% 40px no-repeat local,linear-gradient(#1110,#1111111f) bottom/100% 14px no-repeat scroll}
 .cf-g{min-width:0;margin:0;padding:0;border:0}
 .cf-g legend{padding:0;margin:0 0 8px;font-weight:600}
 .cf-opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -139,10 +141,12 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 .cf-o>span{display:flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:12px;corner-shape:squircle;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.2;transition:background .15s,box-shadow .15s}
 html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-en]{display:none}
 .cf-o:hover>span{background:var(--soft)}
+/* При текущем выборе вариант никого не найдет. */
+.cf-o:has(:disabled),.cf-o input:disabled{cursor:default}.cf-o input:disabled+span{background:none;color:#A3A39D;box-shadow:inset 0 0 0 1px #EFEFEB}.visit .cf-o input:disabled+span{box-shadow:none}.visit .cf-o input:disabled+span::after{opacity:.35}
 .cf-o input:checked+span{background:#E1ECE4;box-shadow:inset 0 0 0 1.5px var(--court);color:var(--court)}
 .cf-o input:focus-visible+span{outline:2px solid var(--court);outline-offset:2px}
 .cf-opts.short .far:not(:has(:checked)){display:none}
-.cf-more{min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600}.cf .cf-more{color:var(--court)}.cf .cf-more:hover{color:var(--clay)}
+.cf-more{min-height:44px;padding:0 8px;border:0;background:none;font-size:15px;font-weight:600}.cf .cf-more{color:var(--court)}.cf .cf-more:hover{color:var(--clay)}
 /* «Выезжает на корт клиента» — да или нет: строка с выключателем, а не плашка. */
 .visit .cf-o{width:100%}
 .visit .cf-o>span{justify-content:space-between;gap:16px;padding:0;box-shadow:none;background:none!important}
@@ -154,16 +158,21 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 .cf-show:hover{background:#D0E03A}.cf-show:disabled{background:var(--soft);color:var(--muted);cursor:default;opacity:1}
 /* Список не короче экрана: подвал не прыгает, когда тренеров стало меньше. */
 .cf-list{min-height:70vh}
+/* Выбор пришел в адресе, а скрипт еще грузится: полный список не показываем, чтобы не мелькал. */
+.cf-wait :is(.cf-list,.cf-count){visibility:hidden}
 .cf-empty{padding:40px 0}.cf-empty h2{margin:0 0 8px;font-size:26px}.cf-empty p{margin:0 0 20px;color:var(--muted)}
 .cf-empty .cf-reset{border:0;font:600 16px/1.2 'Golos Text',sans-serif;cursor:pointer}
 @media(min-width:760px){
  .cf-q{flex:0 1 360px}
  .cf-chips{order:0;flex:1 1 0}
- .cf-panel{position:absolute;z-index:10;inset:calc(100% + 8px) auto auto 0;width:min(760px,100%);border-radius:16px;corner-shape:squircle;box-shadow:0 0 0 1px #0000000f,0 16px 48px #0000002e}
- .cf-panel[open]{animation:cf-drop .2s cubic-bezier(.22,1,.36,1)}.cf-panel.out{animation:cf-drop .2s ease-in reverse forwards}
  .cf-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-inline:24px}
  .cf-head{padding:12px 12px 4px 24px}.cf-foot{padding-inline:24px}
  .cf-g.place{grid-column:1/-1}
+}
+/* Окно под кнопкой — когда хватает высоты; на телефоне горизонтально остается лист снизу. То же условие — wide в coach-filter.js. */
+@media(min-width:760px) and (min-height:560px){
+ .cf-panel{position:absolute;z-index:10;inset:calc(100% + 8px) auto auto 0;width:min(760px,100%);border-radius:16px;corner-shape:squircle;scroll-margin-bottom:16px;box-shadow:0 0 0 1px #0000000f,0 16px 48px #0000002e}
+ .cf-panel[open]{animation:cf-drop .2s cubic-bezier(.22,1,.36,1)}.cf-panel.out{animation:cf-drop .2s ease-in reverse forwards}
 }
 @media(prefers-reduced-motion:reduce){.cf-panel,.cf-panel[open],.cf-panel::backdrop{animation:none}.cf *,.cf *::after{transition:none!important}}
 /* Главная: четыре тренера — 2×2, на широком экране в один ряд. */

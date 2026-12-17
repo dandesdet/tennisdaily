@@ -541,7 +541,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=11">
-<link rel="stylesheet" href="/styles/editorial.css?v=12">
+<link rel="stylesheet" href="/styles/editorial.css?v=13">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1476,8 +1476,8 @@ def coach_tools(trainers, places, data):
         options = [o for o in options if any(o[0] in d[name] for d in data.values())]
         more = len(options) - short if short else 0
         return (f'<fieldset class="cf-g {name}"><legend>{L(*legend)}</legend><div class="cf-opts{" short" if more > 0 else ""}">'
-                + "".join(option(name, *o, far=more > 0 and i >= short) for i, o in enumerate(options)) + "</div>"
-                + (f'<button type="button" class="cf-more">{L(f"Ещё {more}", f"Yana {more} ta", f"{more} more")}</button>' if more > 0 else "") + "</fieldset>")
+                + "".join(option(name, *o, far=more > 0 and i >= short) for i, o in enumerate(options))
+                + (f'<button type="button" class="cf-more">{L(f"Ещё {more}", f"Yana {more} ta", f"{more} more")}</button>' if more > 0 else "") + "</div></fieldset>")
 
     langs = [(k, tuple(upfirst(x) for x in (v[0], {"ru": "rus", "uz": "o‘zbek", "en": "ingliz"}[k], v[2])), None) for k, v in LANG3.items()]
     n = len(trainers)
@@ -1540,6 +1540,8 @@ def trainers_landing(trainers, by_id):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+<link rel="preload" as="script" href="/scripts/coach-filter.js?v=3">
+<script>if(/[?&](q|place|for|fmt|speaks|visit|sort)=/.test(location.search))document.documentElement.classList.add('cf-wait')</script>
 </head>
 <body>
 <main class="cat">
@@ -1551,7 +1553,7 @@ def trainers_landing(trainers, by_id):
 <div class="cf-empty" id="coach-empty" hidden><h2>{L("Никого не нашлось", "Hech kim topilmadi", "No coaches found")}</h2><p>{L("Измените условия или сбросьте фильтры.", "Shartlarni o‘zgartiring yoki filtrlarni tozalang.", "Change the conditions or reset the filters.")}</p><button type="button" class="btn btn-alt cf-reset">{L("Сбросить всё", "Tozalash", "Reset all")}</button></div>
 <ul class="grid coach-cat">{"".join(items)}<li class="coach-add-li"><a class="card coach-add" href="/#add-coach"><span class="coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
 </div>
-<script src="/scripts/coach-filter.js?v=2"></script>
+<script src="/scripts/coach-filter.js?v=3" onerror="document.documentElement.classList.remove('cf-wait')"></script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 {FOOT}
 </main>

@@ -33,10 +33,12 @@
   }
   function render() {
     const on = checks.filter(c => c.checked), words = norm(search.value).split(/\s+/).filter(Boolean);
-    const show = all.filter(x => words.every(w => names.get(x).includes(w)) && groups.every(g => {
-      const want = on.filter(c => c.name === g);
-      return !want.length || want.some(c => (x.dataset[g] || '').split(' ').includes(c.value));
-    }));
+    const has = (x, c) => (x.dataset[c.name] || '').split(' ').includes(c.value);
+    const found = all.filter(x => words.every(w => names.get(x).includes(w)));
+    const fits = (x, skip) => groups.every(g => { const want = on.filter(c => c.name === g); return g === skip || !want.length || want.some(c => has(x, c)); });
+    const show = found.filter(x => fits(x));
+    // Вариант, который при текущем выборе никого не добавит, приглушен; выбранный можно снять всегда.
+    checks.forEach(c => { c.disabled = !c.checked && !found.some(x => has(x, c) && fits(x, c.name)); });
     if (sort.value) show.sort((a, b) => b.dataset[sort.value] - a.dataset[sort.value]);
     const n = show.length, next = n ? [...show, add] : [];
     if (next.length !== list.children.length || next.some((x, i) => x !== list.children[i])) list.replaceChildren(...next);
@@ -58,13 +60,14 @@
   }
   const reset = () => { checks.forEach(c => { c.checked = false; }); search.value = ''; render(); };
 
-  // Одна панель: на телефоне — лист снизу поверх страницы, шире 760 px — окно под кнопкой, карточки за ним меняются сразу.
-  const wide = matchMedia('(min-width:760px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // Одна панель: на телефоне — лист снизу поверх страницы, на широком и высоком экране — окно под кнопкой, карточки за ним меняются сразу.
+  const wide = matchMedia('(min-width:760px) and (min-height:560px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const lock = v => { document.documentElement.style.overflow = v ? 'hidden' : ''; };
   function show() {
     // Окно помещается на экран целиком: кнопка внизу видна, список прокручивается внутри.
     panel.style.maxHeight = wide.matches ? Math.max(360, innerHeight - opener.getBoundingClientRect().bottom - 24) + 'px' : '';
     if (wide.matches) panel.show(); else { panel.showModal(); lock(true); }
+    if (wide.matches) panel.scrollIntoView({block: 'nearest'});
     panel.focus({preventScroll: true});
     opener.setAttribute('aria-expanded', 'true');
   }
@@ -81,7 +84,7 @@
     if (e.target === panel) return hide(); // затемнение вокруг листа
     const b = e.target.closest('button'); if (!b) return;
     if (b.matches('.cf-x,.cf-show')) hide();
-    if (b.matches('.cf-more')) { const first = panel.querySelector('.cf-opts.short .far input'); b.previousElementSibling.classList.remove('short'); b.remove(); first?.focus(); }
+    if (b.matches('.cf-more')) { const first = panel.querySelector('.cf-opts.short .far input'); b.parentNode.classList.remove('short'); b.remove(); first?.focus(); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.open && wide.matches) hide(); });
   document.addEventListener('pointerdown', e => { if (panel.open && wide.matches && !panel.contains(e.target) && !opener.contains(e.target)) hide(false); });
@@ -105,4 +108,5 @@
   });
   addEventListener('popstate', () => { read(); render(); });
   read(); render();
+  document.documentElement.classList.remove('cf-wait');
 })();
