@@ -538,12 +538,13 @@ html.standalone body{overscroll-behavior-y:contain}
 /* Спокойная кнопка: запись в резерв (яркая — только там, где есть места) и «Все корты». Та же — .btn-alt на внутренних страницах. */
 .cta-alt,.ev:has(.spots.reserve) [data-registration-action]{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
 .cta-alt:hover,.ev:has(.spots.reserve) [data-registration-action]:hover{background:var(--soft)}
-/* Главная на телефоне: по 6 кортов, клубов и тренеров, полные списки — на своих страницах. */
+/* Главная на телефоне: по 6 кортов и клубов; тренеров на любой ширине 4. Полные списки — на своих страницах. */
 .all-link{display:none}
+#coaches .all-link{display:block;margin:28px 0 0}
 @media (max-width:759px){
-  .all-link{display:block;grid-column:1/-1;margin:20px 0 0}
+  .all-link,#coaches .all-link{display:block;grid-column:1/-1;margin:20px 0 0}
   .all-link .cta{display:flex;justify-content:center}
-  .cfoot-all,.crows.brief .crow[data-i]:nth-child(n+7),.coach-real.brief .coach-card:nth-child(n+7),.club-grid>:nth-child(n+7){display:none}
+  .cfoot-all,.crows.brief .crow[data-i]:nth-child(n+7),.club-grid>:nth-child(n+7){display:none}
 }
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
 .vids{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -728,7 +729,7 @@ a.vplay{display:block}
 .coach-open::after{content:"";position:absolute;inset:0;border-radius:var(--r-inner);corner-shape:squircle}
 .coach-open:focus-visible::after{outline:2px solid var(--court);outline-offset:-3px}
 .coach-card:hover .coach-open{color:var(--court)}
-.coach-real{margin-bottom:28px}.coach-real .coach-open{text-decoration:none}.coach-where{position:relative;z-index:1;justify-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.coach-real .coach-open{text-decoration:none}.coach-where{position:relative;z-index:1;justify-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .coach-where::before{content:"";display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-6.5-7-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14 12 21 12 21z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='9.5' r='2.3' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-6.5-7-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14 12 21 12 21z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='9.5' r='2.3' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .coach-n{position:relative;z-index:1;color:var(--muted);font-weight:400;text-decoration:none}.coach-n:hover{color:var(--clay)}
 .coach-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--muted)}
@@ -785,10 +786,6 @@ a.vplay{display:block}
 @keyframes news-copy-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.news-plane{display:none}.news-check,.news-check path,.news-sent>:not(.news-sent-art){animation:none;opacity:1;stroke-dashoffset:0}}
 
-.coach-add{display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:center;gap:20px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.coach-add .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--r-inner);corner-shape:squircle;background:var(--paper);color:#77766f;font:400 32px/1 var(--body)}
-.coach-add:hover .court-suggestion-action{background:#D0E03A}
-.coach-add:focus-visible{outline:2px solid var(--court);outline-offset:4px}
 /* «Узнали о чём-то первым?» — последняя карточка в новостях, открывает форму новости для редакции */
 .news-add{grid-row:span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:320px;margin-top:40px;padding:16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);color:inherit;font:inherit;text-align:center;cursor:pointer}
 .news-add .cth{width:auto;height:auto;aspect-ratio:auto;border:0;background:none;outline:0;filter:none;color:#77766f;font:400 36px/1 var(--body)}
@@ -822,9 +819,6 @@ a.vplay{display:block}
 .coach-sub{height:3.2em}
 .coach-glass .coach-where{height:20px;line-height:20px}.coach-glass .coach-where.none::before{display:none}
 .coach-bottom{min-height:52px}
-.coach-real .coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);text-align:center}
-.coach-real .coach-add .cth{width:auto;height:auto;aspect-ratio:auto;border:0;background:none;outline:0;filter:none;font-size:36px}
-.coach-real .coach-add .court-suggestion-copy{justify-items:center}.coach-real .coach-add .court-suggestion-action{white-space:nowrap}
 @media(min-width:1100px){.coach-glass .coach-panel h3{height:auto;max-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 @media (max-width:759px){
   .coach-glass{--panel-inset:var(--inset)}
@@ -832,17 +826,17 @@ a.vplay{display:block}
   .coach-glass .coach-panel h3{font-size:17px}
   .coach-glass .coach-meta,.coach-glass .coach-where{font-size:12px}
   .coach-sub,.coach-bottom{display:none}
-  /* «Вы тренер?» и «Знаете ещё корты?» — строка во всю ширину под ссылкой на полный список */
-  .coach-real .coach-add,.crows .court-suggestion{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:auto;margin:0;padding:12px 16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);font-size:16px;text-align:left}
+  /* «Знаете ещё корты?» — строка во всю ширину под ссылкой на полный список */
+  .crows .court-suggestion{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:auto;margin:0;padding:12px 16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);font-size:16px;text-align:left}
   .crows .court-suggestion{margin-top:12px}
-  :is(.coach-real .coach-add,.crows .court-suggestion) .cth{display:none}
-  :is(.coach-real .coach-add,.crows .court-suggestion) .court-suggestion-copy{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-  .coach-real .coach-add .court-suggestion-action,.crows .court-suggestion-action{flex:none;padding:6px 14px;font-size:14px}
+  .crows .court-suggestion .cth{display:none}
+  .crows .court-suggestion .court-suggestion-copy{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+  .crows .court-suggestion-action{flex:none;padding:6px 14px;font-size:14px}
 }
 .coach-form textarea{min-height:96px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400;resize:vertical}
 .coach-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 @media (max-width:620px){
-  .coach-card,.coach-add{grid-template-columns:min(40%,144px) minmax(0,1fr);gap:12px}
+  .coach-card{grid-template-columns:min(40%,144px) minmax(0,1fr);gap:12px}
   .coach-card h3{font-size:20px}
   .coach-card-copy{gap:4px}
   .coach-detail{grid-template-columns:1fr}
@@ -895,15 +889,14 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=11">
-<link rel="stylesheet" href="/styles/editorial.css?v=11">
+<link rel="stylesheet" href="/styles/editorial.css?v=12">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
-<script src="/scripts/coach-filter.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=4" defer></script>
-<script src="/scripts/coach-open.js?v=1"></script>
+<script src="/scripts/coach-open.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1945,25 +1938,9 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
 
 <section id="coaches">
   <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
-  <!-- coach-tools: этот же блок build_courts_json.py ставит в /trainers/ -->
-  <div class="coach-tools" id="coach-tools">
-  <div class="seg-field"><span class="seg-label" id="seg-lang"><span data-ru>Язык</span><span data-uz>Til</span><span data-en>Language</span></span><div class="seg" data-g="lang" role="group" aria-labelledby="seg-lang"><button type="button" data-v="" aria-pressed="true"><span data-ru>Любой</span><span data-uz>Istalgan</span><span data-en>Any</span></button><button type="button" data-v="ru" aria-pressed="false"><span data-ru>Русский</span><span data-uz>Rus</span><span data-en>Russian</span></button><button type="button" data-v="uz" aria-pressed="false"><span data-ru>Узбекский</span><span data-uz>O‘zbek</span><span data-en>Uzbek</span></button><button type="button" data-v="en" aria-pressed="false"><span data-ru>Английский</span><span data-uz>Ingliz</span><span data-en>English</span></button></div></div>
-  <div class="seg-field"><span class="seg-label" id="seg-for"><span data-ru>Для кого</span><span data-uz>Kim uchun</span><span data-en>For</span></span><div class="seg" data-g="for" role="group" aria-labelledby="seg-for"><button type="button" data-v="" aria-pressed="true"><span data-ru>Для всех</span><span data-uz>Hamma</span><span data-en>Anyone</span></button><button type="button" data-v="women" aria-pressed="false"><span data-ru>Женщины</span><span data-uz>Ayollar</span><span data-en>Women</span></button><button type="button" data-v="men" aria-pressed="false"><span data-ru>Мужчины</span><span data-uz>Erkaklar</span><span data-en>Men</span></button><button type="button" data-v="kids" aria-pressed="false"><span data-ru>Дети</span><span data-uz>Bolalar</span><span data-en>Kids</span></button></div></div>
-  <div class="seg-field"><span class="seg-label" id="seg-fmt"><span data-ru>Занятия</span><span data-uz>Mashg‘ulotlar</span><span data-en>Lessons</span></span><div class="seg" data-g="fmt" role="group" aria-labelledby="seg-fmt"><button type="button" data-v="" aria-pressed="true"><span data-ru>Любые</span><span data-uz>Istalgan</span><span data-en>Any</span></button><button type="button" data-v="private" aria-pressed="false"><span data-ru>Личные</span><span data-uz>Yakka</span><span data-en>Private</span></button><button type="button" data-v="group" aria-pressed="false"><span data-ru>Группы</span><span data-uz>Guruh</span><span data-en>Group</span></button><button type="button" data-v="sparring" aria-pressed="false"><span data-ru>Спарринг</span><span data-uz>Sparring</span><span data-en>Sparring</span></button><button type="button" data-v="visit" aria-pressed="false"><span data-ru>Выезд</span><span data-uz>Klubingizda</span><span data-en>At your club</span></button></div></div>
-  <div class="seg-field seg-sort"><span class="seg-label" id="seg-by"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span data-ru>Сортировка</span><span data-uz>Saralash</span><span data-en>Sort by</span></span><div class="seg" data-g="by" role="group" aria-labelledby="seg-by"><button type="button" data-v="merit" aria-pressed="true"><span data-ru>По заслугам</span><span data-uz>Yutuqlar bo‘yicha</span><span data-en>Merit</span></button><button type="button" data-v="years" aria-pressed="false"><span data-ru>По стажу</span><span data-uz>Tajriba bo‘yicha</span><span data-en>Experience</span></button></div></div>
-  </div>
-  <p class="cnote" id="coach-empty" hidden><span data-ru>Таких тренеров пока нет. Измените один из фильтров.</span><span data-uz>Hozircha bunday murabbiylar yo‘q. Filtrlardan birini o‘zgartiring.</span><span data-en>No coaches like that yet. Change one of the filters.</span></p>
-  <!-- /coach-tools -->
-  <div class="coach-grid coach-real brief" id="coach-real">
-    <p class="all-link" id="coach-all"><a class="cta cta-alt" href="/trainers/"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span>&nbsp;→</a></p>
-    <button type="button" class="coach-add" id="coach-add-open" aria-haspopup="dialog" aria-controls="coach-add-dialog">
-      <span class="cth" aria-hidden="true">+</span>
-      <span class="court-suggestion-copy">
-        <b><span data-ru>Вы тренер?</span><span data-uz>Murabbiymisiz?</span><span data-en>Are you a coach?</span></b>
-        <span class="court-suggestion-action"><span data-ru>Добавить себя</span><span data-uz>O‘zingizni qo‘shing</span><span data-en>Add yourself</span></span>
-      </span>
-    </button>
-  </div>
+  <!-- Только первые четыре; поиск, фильтры и сортировка — в каталоге /trainers/. -->
+  <div class="coach-grid coach-real" id="coach-real"></div>
+  <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span>&nbsp;→</a></p>
 </section>
 
 <footer>
@@ -2436,7 +2413,7 @@ const COURTS = [
    dRu:'Оккургон, 16 (бывший стадион «Старт»). Два крытых харда — зимние корты. Руководитель — Зайнаб Джалилова, бронь у неё.', dUz:'Oqqo‘rg‘on, 16 (sobiq «Start» stadioni). Ikkita yopiq hard — qishki kortlar. Rahbar — Zaynab Jalilova, bron undan.', dEn:'Okkurgon St, 16 (former Start stadium). Two indoor hard courts, the winter courts. Run by Zaynab Djalilova; book with her.',
    access:['Вход на территорию стадиона — 50 000 сум сверх аренды корта.','Stadion hududiga kirish — kort ijarasidan tashqari 50 000 so‘m.','Stadium entry: 50,000 sum on top of the court rental.'], tel:'+998931712333', h:'05:00–24:00',
    bk:[{u:'https://t.me/zaynab_djalilova', k:'tg', t:'@zaynab_djalilova'}], t:[["h", "i",'img/courts/yoshlik-winter.webp',['фото: top-school.uz','surat: top-school.uz','photo: top-school.uz']]]},
-  {id:'yoshlik-beglaryan', ru:'Ешлик', uz:'Yoshlik', en:'Yoshlik', short:['Ешлик','Yoshlik','Yoshlik'], counts:{co:2}, st:'off', stRu:'грунт закрыт на зиму', stUz:'grunt qishga yopiq', stEn:'clay closed for winter', ll:[41.32490,69.30570],
+  {id:'yoshlik-beglaryan', ru:'Ёшлик', uz:'Yoshlik', en:'Yoshlik', short:['Ёшлик','Yoshlik','Yoshlik'], counts:{co:2}, st:'off', stRu:'грунт закрыт на зиму', stUz:'grunt qishga yopiq', stEn:'clay closed for winter', ll:[41.32490,69.30570],
    dRu:'Оккургон, 16 (бывший стадион «Старт»). Два грунтовых корта сразу справа от входа, рядом с ITEK. Ведёт тренер Александр Бегларян.', dUz:'Oqqo‘rg‘on, 16 (sobiq «Start» stadioni). Kirishdan o‘ngdagi, ITEK yonidagi ikkita grunt kort. Murabbiy Aleksandr Beglaryan.', dEn:'Okkurgon St, 16 (former Start stadium). Two clay courts right of the entrance, next to ITEK, run by coach Alexander Beglaryan.',
    access:['Вход на территорию стадиона — 50 000 сум сверх аренды корта.','Stadion hududiga kirish — kort ijarasidan tashqari 50 000 so‘m.','Stadium entry: 50,000 sum on top of the court rental.'], h:'05:00–23:00',
    bk:[{u:'https://t.me/arendaKorta_Nbu_Start', k:'tg', t:'Aleks.Tennis.Coach'}], t:[["c", "o",'img/courts/yoshlik-clay-beglaryan-2.webp'], ["c", "o",'img/courts/yoshlik-clay-beglaryan-1.webp']]},
@@ -3873,29 +3850,20 @@ const COACHES = [
    links:[['https://t.me/A_Sam_01', 'tg', '@A_Sam_01']]}
 ];
 const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
-// Фильтры и сортировка тренеров: выбор хранит сам блок #coach-tools (scripts/coach-filter.js). «adults» — и женщины, и мужчины.
-const coachTools = document.getElementById('coach-tools');
-const coachPick = g => coachTools.querySelector(`[data-g="${g}"] [aria-pressed="true"]`).dataset.v;
-const coachMatch = c => ['lang', 'for', 'fmt'].every(g => { const v = coachPick(g), has = c[g] || []; return !v || has.includes(v) || (g === 'for' && v !== 'kids' && has.includes('adults')); });
-coachTools.addEventListener('coachfilter', () => renderCoaches());
 let COACH_REVIEWS = [];
 // Порядок тренеров: заслуги + стаж (до 3) + отзывы (до 2). Та же формула — coach_score() в build_courts_json.py.
 const coachYears = c => parseInt(c.y) || 0;
 const coachScore = c => (c.m || 0) + Math.min(coachYears(c), 30) / 10 +
   Math.max(-2, Math.min(2, COACH_REVIEWS.filter(r => r.coach === c.id).reduce((n, r) => n + ((r.r ?? 10) - 6) / 10, 0)));
-const coachSorted = list => [...list].sort((a, b) => (coachPick('by') === 'years' && coachYears(b) - coachYears(a)) || coachScore(b) - coachScore(a));
+const coachSorted = list => [...list].sort((a, b) => coachScore(b) - coachScore(a));
 fetch('/reviews.json?' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : []).catch(() => []).then(all => { COACH_REVIEWS = all; renderCoaches(); });
 // Каталог тренеров: корт одним словом — короткое имя без уточнений после «·» и в скобках; полное — в карточке корта.
 const courtTiny = x => (x.short ? L_(...x.short) : x[lang] || x.ru).split(' · ')[0].replace(/\s*\(.*\)$/, '');
 // ver — проверенный профиль, ставит только пользователь. Та же разметка — coach_n() в build_courts_json.py.
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
-  const shown = coachSorted(COACHES.filter(coachMatch));
-  document.getElementById('coach-empty').hidden = shown.length > 0;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  const add = document.getElementById('coach-add-open'), all = document.getElementById('coach-all');
-  grid.classList.toggle('brief', !coachPick('lang') && !coachPick('for') && !coachPick('fmt') && coachPick('by') === 'merit');
-  grid.innerHTML = shown.map(c => {
+  grid.innerHTML = coachSorted(COACHES).slice(0, 4).map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
     // Карточка как в макете: фото на всю карточку, сверху стеклянная панель; вся карточка — ссылка на страницу тренера.
@@ -3908,7 +3876,6 @@ function renderCoaches() {
         <p class="club-courts coach-where${courts.length ? '' : ' none'}">${courts.map(x => `<button type="button" data-court="${x.id}">${courtTiny(x)}</button>`).join(', ')}</p>
         <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;→</span></div></div></article>`;
   }).join('');
-  grid.append(all, add);
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
 }
 function renderSources() {
@@ -4257,9 +4224,8 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const form = dialog.querySelector('.coach-form');
   const f = id => document.getElementById('coach-add-' + id);
   const photo = f('photo'), thumb = photo.parentElement.querySelector('img'), err = dialog.querySelector('.ca-err'), done = dialog.querySelector('.ca-done');
-  document.getElementById('coach-add-open').addEventListener('click', () => { form.hidden = false; done.hidden = true; dialog.showModal(); f('name').focus(); });
   // /trainers/ ведёт на /#add-coach: форма открывается сразу.
-  if (location.hash === '#add-coach') { document.getElementById('coaches').scrollIntoView(); document.getElementById('coach-add-open').click(); history.replaceState(null, '', location.pathname + location.search); }
+  if (location.hash === '#add-coach') { document.getElementById('coaches').scrollIntoView(); dialog.showModal(); f('name').focus(); history.replaceState(null, '', location.pathname + location.search); }
   photo.addEventListener('change', () => { const x = photo.files[0]; thumb.hidden = !x; if (x) thumb.src = URL.createObjectURL(x); });
   // «Отправить заявку» недоступна, пока не заполнены фото, имя, место и контакт.
   const sb = form.querySelector('.coach-submit'), chk = () => { sb.disabled = !(photo.files.length && ['name', 'where', 'contact'].every(id => f(id).value.trim())); };

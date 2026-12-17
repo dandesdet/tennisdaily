@@ -4,6 +4,8 @@
   const KEY='td-coach', SEL='.coach-glass.vt';
   const own=()=>location.pathname.match(/^\/trainers\/([^/]+)\//)?.[1];
   const unmark=()=>document.querySelectorAll(SEL).forEach(c=>c.classList.remove('vt'));
+  // «Все тренеры» на странице тренера возвращает в каталог с тем же поиском и фильтрами.
+  document.addEventListener('click',e=>{const a=e.target.closest?.('p a[href="/trainers/"]');if(a&&own())try{a.search=sessionStorage.getItem('td-coaches')||''}catch(e){}});
   document.addEventListener('click',e=>{const a=e.target.closest?.('.coach-hit');if(!a)return;unmark();a.closest('.coach-glass').classList.add('vt');});
   addEventListener('pageswap',e=>{
     if(!e.viewTransition)return;

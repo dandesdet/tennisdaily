@@ -54,29 +54,11 @@ h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:bala
  html.js .head:not(.nav-ready) :is(.top-r,.bar-r){margin-left:auto}
  html.js .head:not(.nav-ready) .logo{font-size:23px}
 }
-/* Фильтры и сортировка тренеров: одна темная плашка на группу, как у переключателя языка. */
-.coach-tools{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 24px}
-.seg-field{display:grid;gap:6px;min-width:0}
-.seg-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;line-height:20px}
-.seg-sort{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.seg-label svg{flex:none}
-.seg{position:relative;display:flex;width:max-content;max-width:100%;border-radius:999px;corner-shape:squircle;background:var(--soft)}
-.seg button{position:relative;min-height:44px;padding:0 12px;border:0;border-radius:999px;corner-shape:squircle;background:none;color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color .25s}
-.seg button:hover{color:var(--clay)}.seg button:active{opacity:.6}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;cursor:default;opacity:1}
-.seg button:focus-visible{outline:2px solid var(--court);outline-offset:2px}
-.seg.on button[aria-pressed="true"]{background:none}
-.seg.on::before{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:var(--w);border-radius:999px;corner-shape:squircle;background:var(--ink)}
-.coach-tools.ready .seg::before{transition:left .3s cubic-bezier(.3,.8,.3,1),width .3s cubic-bezier(.3,.8,.3,1)}
-@media(max-width:480px){.coach-tools{gap:12px}.seg-field{flex-basis:100%}.seg{width:100%}.seg button{flex:1 1 auto;padding:0 4px;font-size:14px}.seg-sort .seg{flex:1 0 auto;width:auto}}
-@media(max-width:350px){.seg button{padding:0 2px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.coach-tools.ready .seg::before,.seg button{transition:none}}
 /* Переносов по слогам нет: длинное слово в заголовке не рвется, размер подбирает scripts/fit-words.js. */
 h1,h2,h3{overflow-wrap:normal}
 @media(max-width:480px){.club-card{grid-template-columns:34% minmax(0,1fr);gap:16px}}
 :where(main) :where(div,li,dd){min-width:0}
 @media(max-width:350px){.coach-facts{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:350px){.seg-sort .seg{flex:1 0 100%}}
 /* Сетка карточек одна на весь сайт: --gap — расстояние, --cols — число карточек в ряд (2, 3, 4, 5), --tcols — новости и итоги с длинным текстом (1, 2, 3, 4, 5). */
 :root{--gap:12px;--cols:2;--tcols:1}
 @media(min-width:640px){:root{--gap:24px;--tcols:2}}
@@ -103,6 +85,90 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
  #soon .ev :is(.spots-row,.live){grid-row:6;margin-top:12px}
  #soon .ev .ct{grid-row:7}
 }
+/* Каталог тренеров: поиск, фильтры, сортировка. Поведение — scripts/coach-filter.js. */
+.cf{margin:0 0 16px}
+.cf-bar{position:relative;display:flex;gap:8px}
+.cf-q{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:48px;padding:0 12px 0 16px;border:1px solid var(--soft);border-radius:999px;corner-shape:squircle;background:var(--soft);cursor:text;transition:background .15s,border-color .15s}
+.cf-q:hover{border-color:var(--line)}.cf-q:focus-within{background:#fff;border-color:var(--ink)}
+.cf-q svg{flex:none;color:var(--muted)}
+.cf-q input{flex:1;min-width:0;width:100%;height:46px;padding:0;border:0;outline:0;background:none;color:var(--ink);font:400 16px/1.2 'Golos Text',sans-serif;-webkit-appearance:none;appearance:none}
+.cf-q input::-webkit-search-cancel-button{-webkit-appearance:none;width:28px;height:44px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F4F4F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E") center/18px no-repeat}
+.cf-q input:placeholder-shown::-webkit-search-cancel-button{display:none}
+.cf-q input::placeholder{color:var(--muted);opacity:1}
+.cf :is(button,select){color:var(--ink);font-family:'Golos Text',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cf-open{flex:none;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:none;box-shadow:inset 0 0 0 1.5px var(--line);font-size:16px;font-weight:600;white-space:nowrap;transition:background .15s}
+.cf-open:hover,.cf-open[aria-expanded="true"]{background:var(--soft)}
+.cf-n{display:grid;place-items:center;min-width:22px;height:22px;margin-right:-4px;padding:0 6px;border-radius:11px;background:var(--ball);font-size:14px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.cf-n[hidden],.cf [hidden]{display:none}
+.cf-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:8px}
+.cf-count{flex:none;margin:0;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+.cf-chips{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 8px;min-width:0}
+.cf-chips:empty{display:none}
+/* Площадь нажатия 44 px, видимая плашка — 32 px. */
+.cf-chip{position:relative;z-index:0;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:44px;padding:0 10px 0 12px;border:0;background:none;font-size:15px;font-weight:500;line-height:1.2}
+.cf-chip::before{content:"";position:absolute;z-index:-1;inset:6px 0;border-radius:999px;corner-shape:squircle;background:#E1ECE4;transition:background .15s}
+.cf-chip:hover::before{background:#D0E0D5}
+.cf-chip .t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cf-chip svg{flex:none}
+.cf .cf-reset{min-height:44px;padding:0 8px;border:0;background:none;color:var(--court);font-size:15px;font-weight:600;white-space:nowrap}
+.cf-chips .cf-reset{padding:0}
+@media(max-width:759px){.cf-chips{gap:0 6px}.cf-chip{gap:4px;padding:0 8px 0 10px}.cf-chip,.cf .cf-chips .cf-reset{font-size:14px}}
+.cf .cf-reset:hover{color:var(--clay)}
+.cf-sort{margin-left:auto;min-width:0}
+.cf-sort select{height:44px;max-width:100%;padding:0 24px 0 8px;border:0;border-radius:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/18px no-repeat;font-size:16px;font-weight:500;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;field-sizing:content}
+.cf-sort select:hover{color:var(--clay)}
+.cf :is(button,select):active{opacity:.6}
+:is(.cf,.cf-empty) :is(button,select):focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.cf-panel{inset:auto 0 0;width:100%;max-width:none;max-height:88vh;max-height:88dvh;margin:0;padding:0;border:0;border-radius:var(--r-card) var(--r-card) 0 0;background:#fff;color:var(--ink);overflow:hidden;outline:0}
+.cf-panel[open]{animation:cf-up .22s cubic-bezier(.22,1,.36,1)}.cf-panel.out{animation:cf-up .2s ease-in reverse forwards}
+.cf-panel::backdrop{background:rgba(17,17,17,.4);animation:cf-fade .22s}.cf-panel.out::backdrop{animation:cf-fade-out .2s forwards}
+@keyframes cf-up{from{transform:translateY(100%)}}
+@keyframes cf-drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes cf-fade{from{opacity:0}}
+@keyframes cf-fade-out{to{opacity:0}}
+.cf-in{display:flex;flex-direction:column;max-height:inherit}
+@media(max-width:350px){.cf-q{padding:0 4px 0 12px}.cf-q svg{display:none}.cf-open{gap:6px;padding:0 12px}}
+.cf-head{flex:none;display:flex;align-items:center;gap:4px;padding:12px 8px 4px 20px}
+.cf-head h2{flex:1;min-width:0;margin:0;font-size:24px}
+.cf-x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none}.cf-x:hover{background:var(--soft)}
+.cf-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:8px 20px 20px}
+.cf-g{min-width:0;margin:0;padding:0;border:0}
+.cf-g legend{padding:0;margin:0 0 8px;font-weight:600}
+.cf-opts{display:flex;flex-wrap:wrap;gap:8px}
+.cf-o{position:relative;display:block;max-width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cf-o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cf-o>span{display:flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:12px;corner-shape:squircle;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.2;transition:background .15s,box-shadow .15s}
+html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-en]{display:none}
+.cf-o:hover>span{background:var(--soft)}
+.cf-o input:checked+span{background:#E1ECE4;box-shadow:inset 0 0 0 1.5px var(--court);color:var(--court)}
+.cf-o input:focus-visible+span{outline:2px solid var(--court);outline-offset:2px}
+.cf-opts.short .far:not(:has(:checked)){display:none}
+.cf-more{min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600}.cf .cf-more{color:var(--court)}.cf .cf-more:hover{color:var(--clay)}
+/* «Выезжает на корт клиента» — да или нет: строка с выключателем, а не плашка. */
+.visit .cf-o{width:100%}
+.visit .cf-o>span{justify-content:space-between;gap:16px;padding:0;box-shadow:none;background:none!important}
+.visit .cf-o input:checked+span{box-shadow:none;color:var(--ink)}
+.visit .cf-o>span::after{content:"";flex:none;width:48px;height:28px;border-radius:14px;background:radial-gradient(circle at 14px 50%,#fff 11px,transparent 11.5px) #8A8A84;transition:background-color .2s,background-position .2s;background-position:0 0}
+.visit .cf-o input:checked+span::after{background-color:var(--court);background-image:radial-gradient(circle at 34px 50%,#fff 11px,transparent 11.5px)}
+.cf-foot{flex:none;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cf-show{width:100%;min-height:48px;padding:0 20px;border:0;border-radius:999px;corner-shape:squircle;background:var(--ball);font-size:16px;font-weight:600}
+.cf-show:hover{background:#D0E03A}.cf-show:disabled{background:var(--soft);color:var(--muted);cursor:default;opacity:1}
+/* Список не короче экрана: подвал не прыгает, когда тренеров стало меньше. */
+.cf-list{min-height:70vh}
+.cf-empty{padding:40px 0}.cf-empty h2{margin:0 0 8px;font-size:26px}.cf-empty p{margin:0 0 20px;color:var(--muted)}
+.cf-empty .cf-reset{border:0;font:600 16px/1.2 'Golos Text',sans-serif;cursor:pointer}
+@media(min-width:760px){
+ .cf-q{flex:0 1 360px}
+ .cf-chips{order:0;flex:1 1 0}
+ .cf-panel{position:absolute;z-index:10;inset:calc(100% + 8px) auto auto 0;width:min(760px,100%);border-radius:16px;corner-shape:squircle;box-shadow:0 0 0 1px #0000000f,0 16px 48px #0000002e}
+ .cf-panel[open]{animation:cf-drop .2s cubic-bezier(.22,1,.36,1)}.cf-panel.out{animation:cf-drop .2s ease-in reverse forwards}
+ .cf-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-inline:24px}
+ .cf-head{padding:12px 12px 4px 24px}.cf-foot{padding-inline:24px}
+ .cf-g.place{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.cf-panel,.cf-panel[open],.cf-panel::backdrop{animation:none}.cf *,.cf *::after{transition:none!important}}
+/* Главная: четыре тренера — 2×2, на широком экране в один ряд. */
+#coaches .coach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1024px){#coaches .coach-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .coach-grid.club-grid{grid-template-columns:minmax(0,1fr);row-gap:28px}
 @media(min-width:820px){.coach-grid.club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1600px){.coach-grid.club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
