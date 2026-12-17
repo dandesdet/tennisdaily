@@ -541,7 +541,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=11">
-<link rel="stylesheet" href="/styles/editorial.css?v=13">
+<link rel="stylesheet" href="/styles/editorial.css?v=14">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1467,7 +1467,29 @@ def coach_places(trainers, by_id):
     return sorted(places.values(), key=lambda x: (-len(x["t"]), x["n"][0].lower()))
 
 
-def coach_tools(trainers, places, data):
+def coach_hints(places, by_id):
+    """Примеры запросов под полем поиска: самый частый корт, самый частый клуб и по одному запросу на остальные темы. Число тренеров и показ — coach-filter.js."""
+    court = next(p["n"] for p in places if p["id"] in by_id)
+    club = next(p["n"] for p in places if p["id"] not in by_id)
+    words = [court, club, ("для детей", "bolalar uchun", "for kids"), ("в группе", "guruhda", "group"),
+             ("на английском", "ingliz tilida", "in English"), ("спарринг", "sparring", "sparring")]
+    return (f'<div class="cf-hints" role="group"{attr(aria_label=["Примеры запросов", "So‘rov namunalari", "Example searches"])} hidden><p>{L("Например", "Masalan", "For example")}</p><div class="cf-opts">'
+            + "".join(f'<button type="button" class="cf-hint">{Le(*w)} <b></b></button>' for w in words) + "</div></div>")
+
+
+def coach_find(t, by_id):
+    """По чему ищут тренера, кроме условий фильтра: имя, корты и клуб полностью, после «||» — строка карточки и подзаголовок; всё на трех языках."""
+    found = [*t["n"]]
+    for i in t.get("courts", []):
+        if c := by_id.get(i):
+            found += [c["ru"], c.get("uz") or "", c.get("en") or "", *(c.get("short") or [])]
+    for k in CLUBS:
+        if k["id"] == t.get("club"):
+            found += club_n3(k)
+    return " | ".join(dict.fromkeys(x for x in found if x)) + " || " + " | ".join(plain(x) for x in [*t["f"], *t.get("sub", [])])
+
+
+def coach_tools(trainers, places, data, by_id):
     def option(name, value, label, chip, far=False):
         return (f'<label class="cf-o{" far" if far else ""}"><input type="checkbox" name="{name}" value="{value}"><span>{Le(*label)}</span>'
                 + (f"<template>{Le(*chip)}</template>" if chip else "") + "</label>")
@@ -1486,7 +1508,8 @@ def coach_tools(trainers, places, data):
               ("merit", ("По достижениям", "Yutuqlar bo‘yicha", "By achievements"))]
     return f"""<form class="cf" id="coach-find" role="search">
 <div class="cf-bar">
-<label class="cf-q">{ICON_SEARCH}<input type="search" name="q" autocomplete="off" enterkeyhint="search"{attr(placeholder=["Имя тренера", "Murabbiy ismi", "Coach name"], aria_label=["Поиск по имени и фамилии", "Ism va familiya bo‘yicha qidirish", "Search by first or last name"])}></label>
+<label class="cf-q">{ICON_SEARCH}<input type="search" name="q" autocomplete="off" enterkeyhint="search"{attr(aria_label=["Поиск по имени, корту, клубу или языку", "Ism, kort, klub yoki til bo‘yicha qidirish", "Search by name, court, club or language"])} placeholder=" "><span class="cf-ph" aria-hidden="true"><span class="s">{L("Имя или корт", "Ism yoki kort", "Name or court")}</span><span class="l">{L("Имя, корт, клуб или язык", "Ism, kort, klub yoki til", "Name, court, club or language")}</span></span></label>
+{coach_hints(places, by_id)}
 <button type="button" class="cf-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-panel">{ICON_SLIDERS}{L("Фильтры", "Filtrlar", "Filters")}<b class="cf-n" hidden></b></button>
 <dialog class="cf-panel" id="cf-panel" aria-labelledby="cf-title" tabindex="-1"><div class="cf-in">
 <div class="cf-head"><h2 id="cf-title">{L("Фильтры", "Filtrlar", "Filters")}</h2><button type="button" class="cf-reset" hidden>{L("Сбросить всё", "Tozalash", "Reset all")}</button><button type="button" class="cf-x"{attr(aria_label=["Закрыть", "Yopish", "Close"])}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -1529,7 +1552,7 @@ def trainers_landing(trainers, by_id):
             yv = str(t["y"])
             yn = int(re.match(r"\d+", yv).group())
             years = f'<span>{L(yv + " " + ru_plural(yn, "год", "года", "лет") + " стажа", yv + " yil tajriba", yv + " years coaching")}</span>'
-        items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-name="{esc(" ".join(t["n"]))}" data-years="{coach_years(t)}" data-merit="{t.get("m", 0)}"{"".join(f' data-{g}="{" ".join(v)}"' for g, v in data[t["id"]].items())}>{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
+        items.append(f'<li class="coach-glass" data-coach="{esc(t["id"])}" data-find="{esc(coach_find(t, by_id))}" data-years="{coach_years(t)}" data-merit="{t.get("m", 0)}"{"".join(f' data-{g}="{" ".join(v)}"' for g, v in data[t["id"]].items())}>{photo}<a class="coach-hit" href="/trainers/{t["id"]}/" aria-label="{esc(t["n"][0])}"></a><div class="coach-panel">'
                      f'<h3>{coach_n(t)}</h3><p class="coach-sub">{Le(*t["f"])}</p>'
                      f'<p class="meta coach-where{"" if courts else " none"}">{courts}</p>'
                      f'<div class="coach-bottom">{years}<span class="coach-pill" aria-hidden="true">{L("Профиль", "Profil", "Profile")}&nbsp;→</span></div></div></li>')
@@ -1540,7 +1563,7 @@ def trainers_landing(trainers, by_id):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
-<link rel="preload" as="script" href="/scripts/coach-filter.js?v=3">
+<link rel="preload" as="script" href="/scripts/coach-filter.js?v=4">
 <script>if(/[?&](q|place|for|fmt|speaks|visit|sort)=/.test(location.search))document.documentElement.classList.add('cf-wait')</script>
 </head>
 <body>
@@ -1548,12 +1571,12 @@ def trainers_landing(trainers, by_id):
 {TOP.replace("{NAV}", NAV_T)}
 <h1>{L("Тренеры в Ташкенте", "Toshkentdagi murabbiylar", "Coaches in Tashkent")}</h1>
 <p class="lead">{L("На каких кортах занимаются и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they teach and how to sign up.")}</p>
-{coach_tools(trainers, places, data)}
+{coach_tools(trainers, places, data, by_id)}
 <div class="cf-list">
-<div class="cf-empty" id="coach-empty" hidden><h2>{L("Никого не нашлось", "Hech kim topilmadi", "No coaches found")}</h2><p>{L("Измените условия или сбросьте фильтры.", "Shartlarni o‘zgartiring yoki filtrlarni tozalang.", "Change the conditions or reset the filters.")}</p><button type="button" class="btn btn-alt cf-reset">{L("Сбросить всё", "Tozalash", "Reset all")}</button></div>
+<div class="cf-empty" id="coach-empty" hidden><h2>{L("Никого не нашлось", "Hech kim topilmadi", "No coaches found")}</h2><p>{L("Измените запрос или фильтры.", "So‘rov yoki filtrlarni o‘zgartiring.", "Change the search or the filters.")}</p><button type="button" class="btn btn-alt cf-reset">{L("Сбросить всё", "Tozalash", "Reset all")}</button></div>
 <ul class="grid coach-cat">{"".join(items)}<li class="coach-add-li"><a class="card coach-add" href="/#add-coach"><span class="coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
 </div>
-<script src="/scripts/coach-filter.js?v=3" onerror="document.documentElement.classList.remove('cf-wait')"></script>
+<script src="/scripts/coach-filter.js?v=4" onerror="document.documentElement.classList.remove('cf-wait')"></script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 {FOOT}
 </main>

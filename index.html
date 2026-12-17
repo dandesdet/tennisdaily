@@ -889,7 +889,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=11">
-<link rel="stylesheet" href="/styles/editorial.css?v=13">
+<link rel="stylesheet" href="/styles/editorial.css?v=14">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1938,8 +1938,12 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
 
 <section id="coaches">
   <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
-  <!-- Только первые четыре; поиск, фильтры и сортировка — в каталоге /trainers/. -->
-  <div class="coach-grid coach-real" id="coach-real"></div>
+  <!-- Лента первых восьми; поиск, фильтры и сортировка — в каталоге /trainers/. -->
+  <div class="coach-rail">
+    <div class="coach-grid coach-real" id="coach-real"></div>
+    <button type="button" class="rail-go" data-step="-1" tabindex="-1" aria-hidden="true" hidden>‹</button>
+    <button type="button" class="rail-go" data-step="1" tabindex="-1" aria-hidden="true" hidden>›</button>
+  </div>
   <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span>&nbsp;→</a></p>
 </section>
 
@@ -3863,7 +3867,7 @@ const courtTiny = x => (x.short ? L_(...x.short) : x[lang] || x.ru).split(' · '
 function renderCoaches() {
   const grid = document.getElementById('coach-real'); if (!grid) return;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  grid.innerHTML = coachSorted(COACHES).slice(0, 4).map(c => {
+  grid.innerHTML = coachSorted(COACHES).slice(0, 8).map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
     // Карточка как в макете: фото на всю карточку, сверху стеклянная панель; вся карточка — ссылка на страницу тренера.
@@ -3877,7 +3881,23 @@ function renderCoaches() {
         <div class="coach-bottom">${y ? `<span>${y}</span>` : ''}<span class="coach-pill" aria-hidden="true">${L_('Профиль', 'Profil', 'Profile')}&nbsp;→</span></div></div></article>`;
   }).join('');
   grid.querySelectorAll('[data-court]').forEach(b => b.onclick = () => openCourtDetails(COURTS.find(x => x.id === b.dataset.court)));
+  grid.dispatchEvent(new Event('scroll'));
 }
+// Стрелки ленты тренеров: для мыши; листают на целый экран карточек и пропадают у края.
+(() => {
+  const rail = document.getElementById('coach-real'), go = [...document.querySelectorAll('.coach-rail .rail-go')];
+  const upd = () => { go[0].hidden = rail.scrollLeft < 2; go[1].hidden = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2; };
+  let snapBack = 0;
+  go.forEach(b => b.onclick = () => {
+    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft, n = Math.max(1, Math.round(rail.parentNode.clientWidth / step));
+    // Safari: плавная прокрутка из кода спорит с scroll-snap — на время прокрутки привязку снимаем.
+    rail.style.scrollSnapType = 'none';
+    rail.scrollTo({left: (Math.round(rail.scrollLeft / step) + b.dataset.step * n) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    clearTimeout(snapBack); snapBack = setTimeout(() => { rail.style.scrollSnapType = ''; }, 800);
+  });
+  rail.addEventListener('scroll', upd, {passive: true});
+  new ResizeObserver(upd).observe(rail);
+})();
 function renderSources() {
   document.getElementById('srcs').innerHTML = SOURCES.map(g => {
     const link = g.link || (g.u && 'https://t.me/' + g.u);

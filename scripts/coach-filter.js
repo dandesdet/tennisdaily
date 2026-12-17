@@ -11,8 +11,37 @@
   const checks = [...panel.querySelectorAll('input')], groups = [...new Set(checks.map(c => c.name))];
   const T = (ru, uz, en) => `<span data-ru>${ru}</span><span data-uz>${uz}</span><span data-en>${en}</span>`;
   const one = n => n % 10 === 1 && n % 100 !== 11, few = n => [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100);
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ‘’'`ʻʼ]/g, '');
-  const names = new Map(all.map(x => [x, norm(x.dataset.name)]));
+  // Поиск: имя, корт, клуб и строка карточки (data-find) плюс условия фильтра обычными словами. Слово совпадает с начала.
+  const WORDS = {
+    for: {kids: 'для детей | дети | детям | ребенок | ребенка | детский | bolalar uchun | for kids | children', adults: 'для взрослых | взрослые | взрослым | kattalar uchun | for adults',
+      men: 'для мужчин | мужчины | мужчинам | erkaklar uchun | for men', women: 'для женщин | женщины | женщинам | ayollar uchun | for women'},
+    fmt: {private: 'индивидуально | индивидуальные | индивидуальная | персональные | персональная | личные | yakka | shaxsiy | private | personal | individual',
+      group: 'в группе | группа | группы | группах | групповые | групповая | guruh | guruhda | group', sparring: 'спарринг | спаринг | sparring'},
+    speaks: {ru: 'на русском | русский язык | rus tilida | rus tili | ruscha | in Russian', uz: 'на узбекском | узбекский язык | o‘zbek tilida | o‘zbek tili | o‘zbekcha | in Uzbek',
+      en: 'на английском | английский язык | ingliz tilida | ingliz tili | inglizcha | in English'},
+    visit: {1: 'с выездом | выезд на корт | выезжает | kortga boradi | travels to you'},
+    any: 'тренер по теннису | тренировки | занятия | корт | клуб | для | на | и | в Ташкенте | tennis murabbiyi | mashg‘ulotlar | kort | klub | va | Toshkentda | tennis coach | trainer | lessons | training | court | club | and | in Tashkent'
+  };
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ‘’'`ʻʼ]/g, '').replace(/[^\p{L}\p{N}|]+/gu, ' ').trim();
+  const names = new Map(all.map(x => [x, ' ' + norm(x.dataset.find.split('||')[0])]));
+  const text = new Map(all.map(x => [x, ' ' + norm([x.dataset.find, ...groups.flatMap(g => (x.dataset[g] || '').split(' ').map(v => WORDS[g]?.[v] || '')), WORDS.any].join(' | '))]));
+  // Эти слова подходят каждому тренеру и ничего не уточняют: «тренировки для детей» — то же, что «для детей».
+  const COMMON = /^(тренер(ы|а|ов)?|тренировк[аи]|тренировок|заняти[еяи]|теннис[ау]?|корты?|клуб|tennis|murabbiy(lar|i)?|mashgulot(lar|i|lari)?|kort|klub|coach(es)?|trainers?|lessons?|training|court|club)$/;
+  // Название из нескольких слов ищем целиком («Tennis for All»), остальное — все слова в любом порядке.
+  // У длинных русских слов последняя буква не важна: «юниоры» находит «юниоров».
+  function find(q) {
+    const said = norm(q).replace(/\|/g, ' ').split(/\s+/).filter(Boolean), words = said.filter(w => !COMMON.test(w));
+    if (!words.length) return all;
+    const whole = said.length > 1 ? all.filter(x => names.get(x).includes(' ' + said.join(' '))) : [];
+    if (whole.length) return whole;
+    return all.filter(x => words.every(w => text.get(x).includes(' ' + (/^[а-я]{5,}$/.test(w) ? w.slice(0, -1) : w))));
+  }
+  // Примеры запросов: под полем, пока оно пустое, и там, где никого не нашлось.
+  const tips = $('.cf-hints');
+  empty.querySelector('p').after(tips.cloneNode(true));
+  const hints = [...document.querySelectorAll('.cf-hint')];
+  const hintText = (b, l) => (b.querySelector(`[data-${l}]`) || b.firstChild).textContent.replace(/\xa0/g, ' ').trim();
+  const tipsShow = on => { tips.hidden = !on || !!search.value.trim() || !tips.querySelector('.cf-hint:not([hidden])'); };
 
   function read() {
     const p = new URLSearchParams(location.search);
@@ -32,13 +61,18 @@
     try { sessionStorage.setItem('td-coaches', s); } catch (e) {}
   }
   function render() {
-    const on = checks.filter(c => c.checked), words = norm(search.value).split(/\s+/).filter(Boolean);
+    const on = checks.filter(c => c.checked);
     const has = (x, c) => (x.dataset[c.name] || '').split(' ').includes(c.value);
-    const found = all.filter(x => words.every(w => names.get(x).includes(w)));
+    const found = find(search.value);
     const fits = (x, skip) => groups.every(g => { const want = on.filter(c => c.name === g); return g === skip || !want.length || want.some(c => has(x, c)); });
     const show = found.filter(x => fits(x));
     // Вариант, который при текущем выборе никого не добавит, приглушен; выбранный можно снять всегда.
     checks.forEach(c => { c.disabled = !c.checked && !found.some(x => has(x, c) && fits(x, c.name)); });
+    hints.forEach(b => {
+      const k = find(hintText(b, 'ru')).filter(x => fits(x)).length;
+      b.hidden = !k; b.lastElementChild.textContent = k;
+    });
+    empty.querySelector('.cf-hints').hidden = hints.every(b => b.hidden);
     if (sort.value) show.sort((a, b) => b.dataset[sort.value] - a.dataset[sort.value]);
     const n = show.length, next = n ? [...show, add] : [];
     if (next.length !== list.children.length || next.some((x, i) => x !== list.children[i])) list.replaceChildren(...next);
@@ -57,6 +91,22 @@
     if (on.length) { const r = $('.cf-reset').cloneNode(true); r.hidden = false; r.classList.add('in-row'); chips.append(r); }
     panel.querySelector('.cf-reset').hidden = !on.length;
     write();
+  }
+  // Сортировка на компьютере: карточка переезжает со старого места на новое. Издалека — только от края экрана.
+  function move() {
+    if (calm.matches || innerWidth < 760) return render();
+    const from = new Map([...list.children].map(x => [x, x.getBoundingClientRect()]));
+    [...list.children].forEach(x => { x.style.zIndex = ''; x.getAnimations().forEach(a => a.id === 'move' && a.cancel()); });
+    render();
+    const edge = y => Math.max(-500, Math.min(innerHeight + 100, y));
+    [...list.children].forEach((x, i, {length}) => {
+      const a = from.get(x), b = x.getBoundingClientRect(); if (!a) return;
+      const dx = a.left - b.left, dy = edge(a.top) - edge(b.top);
+      if (!dx && !dy || Math.max(a.bottom, b.bottom) < 0 || Math.min(a.top, b.top) > innerHeight) return;
+      x.style.zIndex = length - i;
+      const run = x.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: 'none'}], {id: 'move', duration: 600, easing: 'cubic-bezier(.3,0,.1,1)'});
+      run.onfinish = () => { x.style.zIndex = ''; };
+    });
   }
   const reset = () => { checks.forEach(c => { c.checked = false; }); search.value = ''; render(); };
 
@@ -92,8 +142,20 @@
   wide.addEventListener('change', () => { if (panel.open) { panel.classList.remove('out'); panel.close(); lock(false); opener.setAttribute('aria-expanded', 'false'); } });
 
   panel.addEventListener('change', render);
-  search.addEventListener('input', render);
-  sort.addEventListener('change', render);
+  search.addEventListener('input', () => { render(); tipsShow(true); });
+  search.addEventListener('focus', () => tipsShow(true));
+  box.addEventListener('focusout', e => { if (e.relatedTarget !== search && !tips.contains(e.relatedTarget)) tipsShow(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && !tips.hidden) { search.focus(); tipsShow(false); } });
+  tips.addEventListener('mousedown', e => e.preventDefault()); // поле не теряет фокус раньше нажатия
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.cf-hint'); if (!b) return;
+    search.value = hintText(b, document.documentElement.lang || 'ru');
+    render(); search.focus({preventScroll: true}); tipsShow(false);
+    if (matchMedia('(pointer:coarse)').matches) search.blur(); // клавиатура не закрывает найденных
+  });
+  sort.addEventListener('change', move);
+  // Фотографии дальних карточек нужны до переезда, иначе они едут пустыми.
+  sort.addEventListener('pointerenter', () => list.querySelectorAll('img[loading]').forEach(i => { i.loading = 'eager'; }), {once: true});
   box.addEventListener('submit', e => { e.preventDefault(); search.blur(); });
   chips.addEventListener('click', e => {
     const b = e.target.closest('.cf-chip'); if (!b) return;
