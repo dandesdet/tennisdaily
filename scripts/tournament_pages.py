@@ -61,6 +61,8 @@ def tr3(ru, table):
 
 
 def level3(ru):
+    if ru == "любой уровень":
+        return ru, "har qanday daraja", "any level"
     uz = re.sub(r"NTRP пары до ([\d.]+)", r"Juftlik NTRP \1 gacha", ru)
     uz = re.sub(r"пара до ([\d.]+)", r"juftlik \1 gacha", re.sub(r"NTRP до ([\d.]+)", r"NTRP \1 gacha", uz))
     en = re.sub(r"NTRP пары до ([\d.]+)", r"Pair NTRP up to \1", ru)

@@ -652,7 +652,7 @@
    "id": "rtshor-mixed-doubles-2026-12-20",
    "start": "2026-12-20T10:00",
    "end": null,
-   "count": 0,
+   "count": 8,
    "unit": "pairs",
    "limit": 8,
    "fee": "350 000 сум с игрока",
@@ -661,7 +661,101 @@
     "url": "https://t.me/universaltennisuz"
    },
    "status": "open",
-   "entries": [],
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Александра Ткаченко",
+       "ph": "av/tkachenko.webp"
+      },
+      {
+       "n": "Улугбек Бухаров",
+       "ph": "av/bukharov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Зилола Расулова",
+       "ph": "av/rasulova.webp"
+      },
+      {
+       "n": "Заррух Ниязов",
+       "ph": "av/niyazov-zarrukh.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Малика Оразалиева",
+       "ph": "av/orazalieva.webp"
+      },
+      {
+       "n": "Шохрух Ниязов",
+       "ph": "av/niyazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Ранай Уткельбаева",
+       "ph": "av/utkelbaeva.webp"
+      },
+      {
+       "n": "Петро Захарченко",
+       "ph": "av/zakharchenko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Елена Ким",
+       "ph": "av/kim.webp"
+      },
+      {
+       "n": "Руслан Бахтеев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Наргиза Ходжаева",
+       "ph": "av/khodjaeva.webp"
+      },
+      {
+       "n": "Шахриер Шукуруллаев"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Камила Мусина",
+       "ph": "av/musina-kamila.webp"
+      },
+      {
+       "n": "Руслан Халеулин",
+       "ph": "av/khaleulin.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Олеся Грущак",
+       "ph": "av/grushak.webp"
+      },
+      {
+       "n": "Далер Максадов"
+      }
+     ]
+    }
+   ],
    "groups": [],
    "brackets": [],
    "podium": [],
@@ -670,17 +764,17 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-16T10:30",
+   "checked": "2026-12-17T16:45",
    "posts": [
     "post-rtshor-mixed-doubles-dec-20"
    ],
-   "level": "NTRP пары до 8.5",
+   "level": "любой уровень",
    "court": "olympic-reserve",
    "club": "universal-tennis",
-   "cover": "img/rtshor-mixed-doubles-dec-20.webp",
-   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит новогодний турнир смешанных пар под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Можно записаться без пары — она поможет найти партнёра.",
-   "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> havo gumbazi ostida yangi yil aralash juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Juftsiz ham yozilish mumkin — u sherik topishga yordam beradi.",
-   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds a New Year mixed doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. You can sign up without a partner; she will help you find one."
+   "cover": "img/rtshor-mixed-doubles-dec-20-v2.webp",
+   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит новогодний турнир смешанных пар под надувным куполом <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Финалисткам — подарки от магазина Prêt-à-Porter.",
+   "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabining</a> havo gumbazi ostida yangi yil aralash juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Finalga chiqqan ayollarga — Prêt-à-Porter do‘konidan sovg‘alar.",
+   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds a New Year mixed doubles tournament in the air dome at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. Women finalists get gifts from the Prêt-à-Porter shop."
   },
   {
    "id": "meridian-doubles-2026-12-19",
