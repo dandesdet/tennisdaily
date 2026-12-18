@@ -625,9 +625,9 @@ def court_page(c):
         rows.append((R["tel"], f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
     links = booking_links(c)
     if links:
-        rows.append((R["book"], " · ".join(link_html(u, n) for u, n in links)))
+        rows.append((R["book"], "\u00a0· ".join(link_html(u, n) for u, n in links)))
     for sc in c.get("schools", []):
-        ls = " · ".join(f'<a href="{esc(b["u"])}" rel="noopener">{esc(b["t"]) if b.get("t") else Le("Пост в Instagram", "Instagramdagi post", "Instagram post") if b.get("k") == "post" else esc(b["u"])}</a>'
+        ls = "\u00a0· ".join(f'<a href="{esc(b["u"])}" rel="noopener">{esc(b["t"]) if b.get("t") else Le("Пост в Instagram", "Instagramdagi post", "Instagram post") if b.get("k") == "post" else esc(b["u"])}</a>'
                         for b in sc.get("l", []))
         txt = esc(sc["n"]) + (f' — {Lt(sc["d"])}' if sc.get("d") else "") + (f"<br>{ls}" if ls else "") + \
             (f'<br><span class="note">{Lt(sc["src"])}</span>' if sc.get("src") else "")
@@ -635,7 +635,7 @@ def court_page(c):
     tr = [t for t in TRAINERS if cid in t.get("courts", [])]
     cl = [k for k in CLUBS if cid in k.get("courts", [])]
     if cl:
-        rows.append((R["clubs"], " · ".join(f'<a href="/clubs/{k["id"]}/">{club_n(k)}</a>' for k in cl)))
+        rows.append((R["clubs"], "\u00a0· ".join(f'<a href="/clubs/{k["id"]}/">{club_n(k)}</a>' for k in cl)))
     ll = c.get("ll") or []
     if len(ll) == 2:
         rows.append((R["route"], route_links(ll, cid)))
@@ -715,12 +715,12 @@ def landing_page(all_courts):
         photos = [t[2] for t in season_types(c) if len(t) > 2 and t[2] and (ROOT / t[2]).exists()] or photos_of(c)
         img = (f'<img class="ph" src="/{photos[0]}"{court_alt(c)} loading="lazy">'
                if photos else '<span class="ph none"></span>')
-        meta = [" · ".join(x for x in xs if x) for xs in zip(types3(c), hours3(c))]
+        meta = ["\u00a0· ".join(x for x in xs if x) for xs in zip(types3(c), hours3(c))]
         meta = [m[:1].upper() + m[1:] for m in meta]
         links = booking_links(c)
-        bk = " · ".join(link_html(u, n) for u, n in links)
+        bk = "\u00a0· ".join(link_html(u, n) for u, n in links)
         tel = f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>' if c.get("tel") else ""
-        contact = " · ".join(x for x in [tel, bk] if x)
+        contact = "\u00a0· ".join(x for x in [tel, bk] if x)
         items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3>{Lt([c.get("ru"), c.get("uz"), c.get("en")])}</h3></a>'
                      f'<p>{Lt([c.get("dRu"), c.get("dUz"), c.get("dEn")])}</p>' + (f'<p class="meta">{Lt(meta)}</p>' if meta[0] else "") +
                      (f"<p>{contact}</p>" if contact else "") + "</li>")
@@ -1126,7 +1126,7 @@ def rev_who(r):
     n = esc(r.get("n") or "")
     if r.get("ig"):
         n = f'<a href="https://www.instagram.com/{esc(r["ig"])}/" rel="noopener">{n}</a>'
-    return " · ".join(x for x in (n, esc(r.get("w") or "")) if x)
+    return "\u00a0· ".join(x for x in (n, esc(r.get("w") or "")) if x)
 
 
 def coach_rate(t):
@@ -1622,14 +1622,14 @@ def club_page(k, by_id):
     rows = []
     courts = [by_id[i] for i in k.get("courts", []) if i in by_id]
     if courts:
-        rows.append((R["courts"], " · ".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
+        rows.append((R["courts"], "\u00a0· ".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
     tr = club_coaches(k)
     if k.get("tel"):
         rows.append((R["tel"], f'<a href="tel:{esc(k["tel"])}">{fmt_tel(k["tel"])}</a>'))
     links = [(u, n if kind == "ig" or kind not in CLUB_LINK else tuple(" ".join(x for x in (lab, n) if x) for lab in CLUB_LINK[kind]))
              for u, kind, n in k.get("links", [])]
     if links:
-        rows.append((R["contact"], " · ".join(link_html(u, n) for u, n in links)))
+        rows.append((R["contact"], "\u00a0· ".join(link_html(u, n) for u, n in links)))
     places = club_places(k, courts)
     if places:
         rows.append((R["route"], "<br>".join((f"{Le(*n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
@@ -2032,7 +2032,7 @@ def cemetery_page():
         cards = []
         for x in items:
             name = f'<a href="{x["href"]}">{Le(*t3(x["n"]))}</a>' if x.get("href") else Le(*t3(x["n"]))
-            src = " · ".join(f'<a href="{esc(u)}" rel="noopener">{Le(*t3(t))}</a>' for u, t in x.get("src", []))
+            src = "\u00a0· ".join(f'<a href="{esc(u)}" rel="noopener">{Le(*t3(t))}</a>' for u, t in x.get("src", []))
             text = [" ".join(t3(y)[i] for y in [x.get("where", ""), x["d"]] if y) for i in range(3)]
             cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
                          + (f'<p class="cm-meta">{Le(*t3(x["meta"]))}</p>' if x.get("meta") else "")
@@ -2125,12 +2125,12 @@ def stringing_page(by_id):
             rows.append((R["addr"], Le(*t3(p["addr"]))))
         if p.get("hours"):
             rows.append((R["hrs"], Le(*t3(p["hours"]))))
-        tels = " · ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
+        tels = "\u00a0· ".join(f'<a href="tel:{t}">{fmt_tel(t)}</a>' for t in p.get("tel", []))
         tr = next((t for t in TRAINERS if t["id"] == p.get("trainer")), None)
         if tels:
             rows.append((R["tel"], tels + (f' ({L("тренер", "murabbiy", "coach")} <a href="/trainers/{tr["id"]}/">{Le(*tr["n"])}</a>)' if tr else "")))
         if p.get("links"):
-            rows.append((R["contact"], " · ".join(link_html(u, t3(n)) for u, n in p["links"])))
+            rows.append((R["contact"], "\u00a0· ".join(link_html(u, t3(n)) for u, n in p["links"])))
         if ll:
             bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
             rows.append((R["route"], route_links(ll, bot)))
