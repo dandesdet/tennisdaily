@@ -1630,6 +1630,9 @@ def club_page(k, by_id):
              for u, kind, n in k.get("links", [])]
     if links:
         rows.append((R["contact"], "\u00a0· ".join(link_html(u, n) for u, n in links)))
+    st = next((p for p in STRINGING if p.get("club") == kid), None)
+    if st:
+        rows.append((("Перетяжка струн", "Tor tortish", "Restringing"), f'<a href="/stringing/#{st["id"]}">{L("адрес и телефон", "manzil va telefon", "address and phone")}</a>'))
     places = club_places(k, courts)
     if places:
         rows.append((R["route"], "<br>".join((f"{Le(*n)}: " if len(places) > 1 else "") + route_links(ll, bot) for n, ll, bot in places)))
