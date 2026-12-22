@@ -122,5 +122,6 @@ window.tennisDailyPostPreviews = new Set([
   "post-what-a-shot-ajou",
   "post-wilson-blade-100-pro-v10",
   "post-winning-drive-volley",
-  "post-yoshlik-entry-fee-nov-1"
+  "post-yoshlik-entry-fee-nov-1",
+  "post-yunusabad-new-year-mixed-jan-2"
 ]);

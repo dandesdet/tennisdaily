@@ -301,6 +301,132 @@
    "title_en": "Masters · Meridian"
   },
   {
+   "id": "yunusabad-new-year-mixed-2027-01-02",
+   "start": "2027-01-02T13:00",
+   "end": "2027-01-02T18:00",
+   "unit": "players",
+   "limit": 24,
+   "count": 12,
+   "place": "Юнусабад",
+   "reg": {
+    "url": "https://t.me/Lubovsmi"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "ph": "av/ivko.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Данияр Башаров"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Нематжон Ахмеджанов",
+       "ph": "av/akhmedjanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Отабек Азизов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Нодир Хайдаров",
+       "ph": "av/khaydarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Дмитрий Королёв"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Неля Фатхуллина"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Гулсанам Азимова"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Олеся Грущак",
+       "ph": "av/grushak.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Татьяна Солянок"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Татьяна Ли"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Новогодний микст · Юнусабад",
+   "title_uz": "Yangi yil miksti · Yunusobod",
+   "title_en": "New Year mixed doubles · Yunusabad",
+   "organizer": {
+    "n": "Любовь Смирнова",
+    "ph": "av/smirnova.webp"
+   },
+   "contact": {
+    "url": "https://t.me/Lubovsmi",
+    "label": "Организатор"
+   },
+   "checked": "2026-12-22T20:22",
+   "court": "yunusabad",
+   "cover": "img/courts/yunusabad-dome.webp",
+   "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>. Записывайтесь по одному: пары определит жеребьевка на месте. Матч — до 4 геймов, при 3:3 играют решающий гейм. Телефон для записи — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_uz": "Tennis Family’ning <a href=\"/courts/yunusabad/\">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Yozilish uchun telefon — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>. Sign up on your own: a draw on site decides the pairs. Each match is first to 4 games, with a deciding game at 3:3. Phone for sign-up: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "posts": [
+    "post-yunusabad-new-year-mixed-jan-2"
+   ]
+  },
+  {
    "id": "meridian-masters-2026-12-27",
    "src": {
     "kind": "playon",
