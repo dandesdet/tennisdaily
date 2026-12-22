@@ -250,16 +250,24 @@ def gallery_items(c):
 GENERAL_VIEW = ("Общий вид", "Umumiy ko‘rinish", "General view")
 
 
+# только на страницах кортов с роликом
+COURT_VIDEO_CSS = """<style>.court-video{position:relative}.court-video video.ph{display:block;background:#111;object-fit:contain}.court-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border:0;border-radius:50%;background:rgba(17,17,17,.72);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}.court-play:hover{background:var(--court)}.court-play svg{width:28px;height:28px;margin-left:3px}</style>"""
+
 GALLERY_JS = """<script>
 (() => {
   const g = document.querySelector('.gal'); if (!g) return;
   const figs = g.querySelectorAll('figure'), th = document.querySelectorAll('.thumbs button');
   let cur = 0;
   const show = i => { cur = (i + figs.length) % figs.length;
-    figs.forEach((f, k) => f.hidden = k !== cur); th.forEach((b, k) => b.setAttribute('aria-current', k === cur)); };
+    figs.forEach((f, k) => { f.hidden = k !== cur; if (f.hidden) f.querySelector('video')?.pause(); }); th.forEach((b, k) => b.setAttribute('aria-current', k === cur)); };
   g.querySelector('.prev')?.addEventListener('click', () => show(cur - 1));
   g.querySelector('.next')?.addEventListener('click', () => show(cur + 1));
   th.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  g.querySelectorAll('.court-play').forEach(b => b.addEventListener('click', () => {  // как в карточке корта на главной
+    const box = b.parentElement, v = document.createElement('video');
+    Object.assign(v, {src: box.dataset.video, controls: true, autoplay: true, muted: true, playsInline: true, loop: true, poster: box.querySelector('img').src, className: 'ph'});
+    box.replaceChildren(v);
+  }));
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea')) return;
     if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
@@ -642,12 +650,19 @@ def court_page(c):
     dl = rows_dl(rows)
     items = gallery_items(c)
     if len(items) > 1:
-        figs = "".join(f'<figure{" hidden" if i else ""}><img class="ph" src="/{src}"{court_alt(c, lab)}'
-                       f'{" loading=\"lazy\"" if i else ""}><figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
+        vids = {t[2]: t[4] for t in c.get("t", []) if len(t) > 4 and t[4]}
+
+        def with_play(src, img):
+            if src not in vids:
+                return img
+            return (f'<div class="court-video" data-video="/{vids[src]}">{img}<button type="button" class="court-play" aria-label="Смотреть видео"{attr(aria_label=["Смотреть видео", "Videoni ko‘rish", "Watch video"])}>'
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>')
+
+        figs = "".join(f'<figure{" hidden" if i else ""}>' + with_play(src, f'<img class="ph" src="/{src}"{court_alt(c, lab)}{" loading=\"lazy\"" if i else ""}>') + f'<figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
                        for i, (src, lab) in enumerate(items))
         thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}"{alt3(*lab)} loading="lazy"></button></li>'
                          for i, (src, lab) in enumerate(items))
-        pic = (f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}>‹</button>'
+        pic = ((COURT_VIDEO_CSS if vids else "") + f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}>‹</button>'
                f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}>›</button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
         # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
