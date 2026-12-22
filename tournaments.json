@@ -729,7 +729,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-22T19:30",
+   "checked": "2026-12-22T19:12",
    "posts": [
     "post-rtshor-women-doubles-dec-27"
    ],
@@ -809,7 +809,7 @@
     "n": "Tennis Plus",
     "ph": "img/groups/tp.webp"
    },
-   "checked": "2026-12-22T19:30",
+   "checked": "2026-12-22T19:12",
    "posts": [
     "post-ajou-secret-santa-dec-27"
    ],
@@ -929,8 +929,8 @@
    "start": "2026-12-26T16:00",
    "end": "2026-12-26T22:00",
    "unit": "pairs",
-   "limit": 12,
-   "count": 12,
+   "limit": 16,
+   "count": 13,
    "fee": "750 000 сум за пару",
    "place": "Меридиан",
    "reg": {
@@ -1080,6 +1080,18 @@
        "n": "Наталя Ким"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Фируза Олламова"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -1090,7 +1102,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-22T19:12",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
@@ -1103,9 +1115,9 @@
    "posts": [
     "post-meridian-mixed-dec-26"
    ],
-   "about": "Турнир смешанных пар в <a href=\"/courts/meridian/\">Меридиане</a>. 4 группы по 3 пары, затем плей-офф. Матч — один сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Призы — за первые два места и за победу в утешительной сетке. Состав подтверждает организатор.",
-   "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a> aralash juftliklar turniri. 3 juftdan 4 guruh, keyin pley-off. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Sovrinlar — birinchi ikki o‘rin va tasalli to‘ri g‘olibi uchun. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of three pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries."
+   "about": "Турнир смешанных пар в <a href=\"/courts/meridian/\">Меридиане</a>. 4 группы по 4 пары, затем плей-офф. Матч — один сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Призы — за первые два места и за победу в утешительной сетке. Состав подтверждает организатор.",
+   "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a> aralash juftliklar turniri. 4 juftdan 4 guruh, keyin pley-off. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Sovrinlar — birinchi ikki o‘rin va tasalli to‘ri g‘olibi uchun. Tarkibni tashkilotchi tasdiqlaydi.",
+   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of four pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries."
   },
   {
    "id": "evening-singles-2026-12-23",
@@ -2517,7 +2529,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-22T19:30",
+   "checked": "2026-12-22T19:12",
    "posts": [
     "post-rtshor-mixed-doubles-dec-20"
    ],
