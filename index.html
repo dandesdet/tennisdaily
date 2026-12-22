@@ -3639,7 +3639,7 @@ const CLUBS = [
    courts:['hadra'], tel:'+998870664477',
    links:[['https://t.me/Avengers_tennis_team', 'tg', '@Avengers_tennis_team'], ['https://www.instagram.com/avengerstennisteam/', 'ig', '@avengerstennisteam']],
    src:'Instagram @avengerstennisteam, 2GIS'},
-  {id:'itek', n:'ITEK tennis club', logo:'img/clubs/itek.webp', bg:'#000',
+  {id:'itek', n:'ITEK tennis club', logo:'img/clubs/itek-wide.webp', logo_fit:'cover', mark:'img/clubs/itek-mark.webp', bg:'#2b4b5f',
    d:['Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Занятия — на стадионе «Ёшлик» (Оккургон, 16) и на кортах CSKA. Есть пробная тренировка.', 'Tennis klubi: turnirlarga tayyorgarlik, yoshlar, kort ijarasi. Mashg‘ulotlar «Yoshlik» stadionida (Oqqo‘rg‘on, 16) va CSKA kortlarida o‘tadi. Sinov mashg‘uloti bor.', 'A tennis club: tournament preparation, juniors, court rental. Sessions are at Yoshlik Stadium (Okkurgon 16) and at the CSKA courts. Trial sessions available.'],
    courts:['cska'], pts:[{ll:[41.324598,69.306003], n:['Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16', '«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16', 'Yoshlik stadium (formerly Start), Okkurgon 16']}], tel:'+998994009444',
    links:[['https://itek.uz/', 'site', 'itek.uz'], ['https://t.me/itektennisclub', 'tg', '@itektennisclub'], ['https://www.instagram.com/itektennisclub/', 'ig', '@itektennisclub']],
@@ -3756,7 +3756,7 @@ function drawClubMap(el, tries = 0) {
     const b = document.createElement('a');
     b.className = 'club-pin'; b.style.background = s.club.bg; b.href = `clubs/${s.club.id}/`;
     b.title = `${clubName(s.club)} · ${s.name}`; b.setAttribute('aria-label', b.title);
-    b.innerHTML = `<img src="${s.club.logo}" alt="${L_('Логотип ' + clubName(s.club), clubName(s.club) + ' logotipi', clubName(s.club) + ' logo')}">`;
+    b.innerHTML = `<img src="${s.club.mark || s.club.logo}" alt="${L_('Логотип ' + clubName(s.club), clubName(s.club) + ' logotipi', clubName(s.club) + ' logo')}">`;
     return b;
   };
   if (window.google?.maps?.Map) {

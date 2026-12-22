@@ -1729,7 +1729,7 @@ window.initMap = () => {{
   {SAT_JS}
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
-    a.innerHTML = '<img src="/{k["logo"]}">'; a.firstChild.alt = TX({json.dumps(list(club_n3(k)), ensure_ascii=False)});
+    a.innerHTML = '<img src="/{k.get("mark") or k["logo"]}">'; a.firstChild.alt = TX({json.dumps(list(club_n3(k)), ensure_ascii=False)});
     const pos = new g.LatLng(...p.ll), ov = new g.OverlayView();
     ov.onAdd = () => ov.getPanes().overlayMouseTarget.append(a);
     ov.draw = () => {{ const pt = ov.getProjection().fromLatLngToDivPixel(pos); if (pt) {{ a.style.left = pt.x + 'px'; a.style.top = pt.y + 'px'; }} }};
@@ -2155,7 +2155,7 @@ def stringing_page(by_id):
             bot = p["court"] if p.get("court") in by_id else f'str-{p["id"]}'
             rows.append((R["route"], route_links(ll, bot)))
         club = next((k for k in CLUBS if k["id"] == p.get("club")), None)
-        logo, bg = (club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
+        logo, bg = (club.get("mark") or club["logo"], club.get("bg", "#fff")) if club else (p["logo"], p.get("bg", "#fff"))
         if ll:
             pts.append({"id": p["id"], "n": list(t3(p["n"])), "ll": ll, "logo": "/" + logo, "bg": bg})
         name = f'<a href="/clubs/{p["club"]}/">{Le(*t3(p["n"]))}</a>' if p.get("club") else Le(*t3(p["n"]))
@@ -2251,7 +2251,7 @@ def search_index(all_courts):
                        "s": [", ".join(t[i] for t in types) for i in range(3)], "img": absu(img),
                        "k": " ".join(filter(None, [c["id"], alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn"), *sorted({roof[t[1]] for t in c.get("t", []) if len(t) > 1 and t[1] in roof})])),
                        "c": tels(c.get("tel")) + book([(b["u"], b["k"], b.get("t")) for b in c.get("bk", [])]), "off": int(c.get("st") == "off")})
-    clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("logo", "")),
+    clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("mark") or k.get("logo", "")),
               "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
