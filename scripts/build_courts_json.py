@@ -1092,7 +1092,8 @@ def court_n(c):
     return Le(c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru"))
 
 
-CLUB_N3 = {"Теннисный клуб Карши": ("Теннисный клуб Карши", "Qarshi tennis klubi", "Karshi Tennis Club"),
+CLUB_N3 = {"Школа Ироды Тулягановой": ("Школа Ироды Тулягановой", "Iroda To‘laganova tennis maktabi", "Iroda Tulyaganova Tennis School"),
+           "Теннисный клуб Карши": ("Теннисный клуб Карши", "Qarshi tennis klubi", "Karshi Tennis Club"),
            "Спорткомплекс «Юнусабад»": ("Спорткомплекс «Юнусабад»", "Yunusobod sport majmuasi", "Yunusabad Sports Complex"),
            "Клуб социального предпринимательства": ("Клуб социального предпринимательства", "Ijtimoiy tadbirkorlik klubi", "Social Entrepreneurship Club")}
 

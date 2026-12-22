@@ -1994,7 +1994,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2></div>
   <div class="club-map club-map-all" id="club-map-all" role="img" aria-label="Карта клубов"></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
-  <p class="all-link"><a class="cta cta-alt" href="/clubs/"><span data-ru>Все клубы</span><span data-uz>Barcha klublar</span><span data-en>All clubs</span>&nbsp;→</a></p>
+  <p class="all-link"><a class="cta cta-alt" href="/clubs/"><span id="clubs-all"><span data-ru>Все клубы</span><span data-uz>Barcha klublar</span><span data-en>All clubs</span></span>&nbsp;→</a></p>
 </section>
 
 <section id="coaches">
@@ -2005,7 +2005,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
     <button type="button" class="rail-go" data-step="-1" tabindex="-1" aria-hidden="true" hidden>‹</button>
     <button type="button" class="rail-go" data-step="1" tabindex="-1" aria-hidden="true" hidden>›</button>
   </div>
-  <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span>&nbsp;→</a></p>
+  <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span id="coaches-all"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span></span>&nbsp;→</a></p>
 </section>
 
 <footer>
@@ -2544,7 +2544,7 @@ const COURTS = [
    t:[['c','o','img/courts/ipak.webp'], ['h','i','img/courts/ipakchi-indoor.webp']],
    pT:{hi:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        src:['Данные корта на 19 ноября 2026', 'Kort ma’lumoti, 2026-yil 19-noyabr', 'Court’s figures as of 19 November 2026']}},
-  {id:'cska', ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", stEn:"clay closed for winter", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Outdoor clay courts.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'off', stRu:'грунт закрыт на зиму', stUz:'grunt qishga yopiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Открытые грунтовые корты.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. Ochiq grunt kortlar.', h:'09:00–21:00', tel:'+998935646880', t:[["c","o",'img/courts/iroda.webp']], bk:[]},
+  {id:'cska', ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort.', h:'09:00–21:00', tel:'+998935646880', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-indoor.webp']], bk:[]},
   {id:'umid', ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Tennis Olympic Reserve School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments are sometimes held here (PlayOn).", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Иногда здесь проходят любительские турниры (PlayOn).', dUz:'«UMID» — Respublika tennis olimpiya zaxiralari maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Ba’zan havaskor turnirlar o‘tadi (PlayOn).', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
   {id:'mdis', ru:'Сингапурский институт (MDIS)', short:['MDIS', 'MDIS', 'MDIS'], uz:'Singapur instituti (MDIS)', en:'Singapore Institute (MDIS)',
    ll:[41.269655,69.202787], access:['Доступ для гостей уточняйте у MDIS.','Mehmonlar uchun kirish tartibini MDIS’dan so‘rang.','Ask MDIS about guest access.'], tel:'+998781137702',
@@ -3640,8 +3640,8 @@ const CLUBS = [
    links:[['https://t.me/Avengers_tennis_team', 'tg', '@Avengers_tennis_team'], ['https://www.instagram.com/avengerstennisteam/', 'ig', '@avengerstennisteam']],
    src:'Instagram @avengerstennisteam, 2GIS'},
   {id:'itek', n:'ITEK tennis club', logo:'img/clubs/itek.webp', bg:'#000',
-   d:['Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Две площадки в центре города, одна из них — на стадионе «Старт» (Оккургон, 16). Есть пробная тренировка.', 'Tennis klubi: turnirlarga tayyorgarlik, yoshlar, kort ijarasi. Shahar markazida ikkita maydon, biri — «Start» stadionida (Oqqo‘rg‘on, 16). Sinov mashg‘uloti bor.', 'A tennis club: tournament preparation, juniors, court rental. Two locations in the city centre, one at Start Stadium (Okkurgon 16). Trial sessions available.'],
-   courts:[], pts:[{ll:[41.324598,69.306003], n:['Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16', '«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16', 'Yoshlik stadium (formerly Start), Okkurgon 16']}], tel:'+998994009444',
+   d:['Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Занятия — на стадионе «Ёшлик» (Оккургон, 16) и на кортах CSKA. Есть пробная тренировка.', 'Tennis klubi: turnirlarga tayyorgarlik, yoshlar, kort ijarasi. Mashg‘ulotlar «Yoshlik» stadionida (Oqqo‘rg‘on, 16) va CSKA kortlarida o‘tadi. Sinov mashg‘uloti bor.', 'A tennis club: tournament preparation, juniors, court rental. Sessions are at Yoshlik Stadium (Okkurgon 16) and at the CSKA courts. Trial sessions available.'],
+   courts:['cska'], pts:[{ll:[41.324598,69.306003], n:['Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16', '«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16', 'Yoshlik stadium (formerly Start), Okkurgon 16']}], tel:'+998994009444',
    links:[['https://itek.uz/', 'site', 'itek.uz'], ['https://t.me/itektennisclub', 'tg', '@itektennisclub'], ['https://www.instagram.com/itektennisclub/', 'ig', '@itektennisclub']],
    src:'Instagram @itektennisclub'},
   {id:'tennis-city', n:'Tennis City', logo:'img/clubs/tennis-city.webp', bg:'#1d1d1f',
@@ -3709,6 +3709,10 @@ const CLUBS = [
    d:['Теннисный клуб: тренировки для детей и взрослых, индивидуально и в группах, аренда кортов.', 'Tennis klubi: bolalar va kattalar uchun yakka va guruh mashg‘ulotlari, kort ijarasi.', 'A tennis club: private and group training for children and adults, court rental.'],
    courts:['lokomotiv'],
    links:[['https://t.me/tennisclub_prestige', 'tg', '@tennisclub_prestige'], ['https://www.instagram.com/tennis.prestige/', 'ig', '@tennis.prestige']]},
+  {id:'iroda-tulyaganova', n:'Школа Ироды Тулягановой', nUz:'Iroda To‘laganova tennis maktabi', nEn:'Iroda Tulyaganova Tennis School', logo:'img/clubs/iroda-tulyaganova.webp', bg:'#5335a3',
+   d:['Теннисная школа Ироды Тулягановой, бывшей 16-й ракетки мира. Занятия проходят на кортах CSKA. Есть индивидуальные тренировки и турниры.', 'Jahonning sobiq 16-raketkasi Iroda To‘laganovaning tennis maktabi. Mashg‘ulotlar CSKA kortlarida o‘tadi. Yakka mashg‘ulotlar va turnirlar bor.', 'The tennis school of Iroda Tulyaganova, former world No. 16. Sessions are at the CSKA courts. Private lessons and tournaments are available.'],
+   courts:['cska'], tel:'+998935646880',
+   links:[['https://www.instagram.com/tennis_school_irodatulyaganova/', 'ig', '@tennis_school_irodatulyaganova']]},
   // city: клуб не в Ташкенте — [в каком городе], [город]; на главной таких нет, в /clubs/ они идут отдельным списком «Другие города»
   {id:'ziyatov-tennis', n:'Ziyatov Tennis', logo:'img/clubs/ziyatov-tennis.webp', logo_fit:'cover', bg:'#12302b', city:[['в Намангане', 'Namangandagi', 'in Namangan'], ['Наманган', 'Namangan', 'Namangan']],
    alt:['Тренер Ziyatov Tennis на корте в Намангане', 'Ziyatov Tennis murabbiyi Namangandagi kortda', 'Ziyatov Tennis coach on court in Namangan'],
@@ -3722,7 +3726,11 @@ const CLUBS = [
    links:[['https://www.instagram.com/tennisclub_qarshi/', 'ig', '@tennisclub_qarshi']]}
 ];
 const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
+// Число на кнопках «Все … тренеров» и «Все … клубов», как у кортов
+const allCount = (id, n, ru, uz, en) => { document.getElementById(id).textContent =
+  L_(`Все ${n} ${ru[{one: 0, few: 1}[new Intl.PluralRules('ru').select(n)] ?? 2]}`, `Barcha ${n} ta ${uz}`, `All ${n} ${en}`); };
 function renderClubs() {
+  allCount('clubs-all', CLUBS.length, ['клуб', 'клуба', 'клубов'], 'klub', 'clubs');
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
   grid.innerHTML = CLUBS.filter(c => !c.city).map(c => `<article class="club-card" id="club-${c.id}">
@@ -3940,6 +3948,7 @@ fetch('/reviews.json?' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.jso
 const courtTiny = x => (x.short ? L_(...x.short) : x[lang] || x.ru).split(' · ')[0].replace(/\s*\(.*\)$/, '');
 // ver — проверенный профиль, ставит только пользователь. Та же разметка — coach_n() в build_courts_json.py.
 function renderCoaches() {
+  allCount('coaches-all', COACHES.length, ['тренер', 'тренера', 'тренеров'], 'murabbiy', 'coaches');
   const grid = document.getElementById('coach-real'); if (!grid) return;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
   grid.innerHTML = coachSorted(COACHES).slice(0, 8).map(c => {
