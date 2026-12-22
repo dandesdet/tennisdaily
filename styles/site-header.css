@@ -29,10 +29,7 @@
 .head.nav-ready .date{display:block;font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .head.at-mast .header-mark .date{opacity:1;visibility:visible}
 .head.nav-ready .date-mid{display:none}.head.nav-ready .date-long{display:inline}
-/* Меню не дергается при смене языка: в каждом пункте лежат все три слова, место — по самому длинному. */
-.head .section-nav a{display:grid;justify-content:center;justify-items:center;align-items:center}
-.head .section-nav a>span{display:block!important;grid-area:1/1;visibility:hidden}
-html[lang="ru"] .head .section-nav a>[data-ru],html[lang="uz"] .head .section-nav a>[data-uz],html[lang="en"] .head .section-nav a>[data-en]{visibility:visible}
+/* Промежутки между пунктами равные: ширина пункта — по слову текущего языка. Меню стоит по центру, логотип и языки при смене языка не двигаются. */
 /* Переключатель языка: темная плашка одна и переезжает к выбранному. */
 .head .langs{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:48px;gap:4px}
 .head .langs button{position:relative;min-width:0;height:44px;padding:0;transition:color .25s}
@@ -66,7 +63,7 @@ html[lang="ru"] .head .section-nav a>[data-ru],html[lang="uz"] .head .section-na
 /* На планшете и компьютере разделы видны постоянно. */
 @media(min-width:760px){
  .head.nav-ready :is(.top,.bar)>.section-nav{grid-area:nav;display:flex;flex-direction:row;justify-self:center;gap:2px;max-width:100%;padding:0;border:0;overflow-x:auto;scrollbar-width:none}
- .head.nav-ready :is(.top,.bar)>.section-nav a{flex:none;padding:0 clamp(6px,.8vw,16px);min-height:44px;font-size:16px;white-space:nowrap}
+ .head.nav-ready :is(.top,.bar)>.section-nav a{flex:none;padding:0 clamp(6px,1.2vw,20px);min-height:44px;font-size:16px;white-space:nowrap}
  .head.nav-ready .nav-toggle{display:none}
 }
 @media(min-width:760px) and (max-width:1099px){
