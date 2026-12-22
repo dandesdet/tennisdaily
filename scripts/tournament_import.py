@@ -370,7 +370,7 @@ def playon(url, names):
                 mm["w"] = 0 if x["a"].get("won") else 1
             brackets[0]["rounds"].append({"label": "Матч за третье место", "matches": [mm]})
             break
-    cnt = re.search(r"Участники · (\d+)(?:/(\d+))?( пар)?", t)
+    cnt = re.search(r"Участники · (\d+)(?:(?:/| из )(\d+))?( пар)?", t)
     org = re.search(r'"children":"Организатор: ([^"]+)"', t)
     offer = ld.get("offers") or {}
     doubles = bool(entries) and all(len(e["p"]) == 2 for e in entries)

@@ -18,7 +18,8 @@ WD = ["Понедельник", "Вторник", "Среда", "Четверг"
 WD2 = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
 # «… в Меридиане»: заголовок «Мужские пары · Меридиан» на странице читается как фраза
 LOC = {"meridian": "Меридиане", "olympic-reserve": "РТШОР", "uchqun": "Учкуне", "olympic-village": "Олимпийском городке", "humson": "Хумсоне"}
-STATUS = {"open": ("Идёт запись", "live"), "closed": ("Запись закрыта", ""), "done": ("Завершён", "")}
+STATUS = {"open": ("Идёт запись", "live"), "closed": ("Запись закрыта", ""), "done": ("Завершён", ""),
+          "cancelled": ("Отменён", ""), "doubt": ("Под вопросом", "")}
 UNIT = {"pairs": ("пара", "пары", "пар"), "players": ("игрок", "игрока", "игроков"), "teams": ("команда", "команды", "команд")}
 SRC = {"playon": "PlayOn", "matchball": "MatchBall"}
 TZ = timezone(timedelta(hours=5))
@@ -31,7 +32,8 @@ WD_UZ = ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Y
 WD_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 WD2_UZ = ["du", "se", "cho", "pa", "ju", "sha", "ya"]
 STATUS3 = {"open": ("Идёт запись", "Ro‘yxatga olish davom etmoqda", "Registration open"), "closed": ("Запись закрыта", "Ro‘yxatga olish yopilgan", "Registration closed"),
-           "reserve": ("Открыт резерв", "Zaxira ochiq", "Reserve list open"), "done": ("Завершён", "Yakunlangan", "Finished")}
+           "reserve": ("Открыт резерв", "Zaxira ochiq", "Reserve list open"), "done": ("Завершён", "Yakunlangan", "Finished"),
+           "cancelled": ("Отменён", "Bekor qilingan", "Cancelled"), "doubt": ("Под вопросом", "O‘tkazilishi noaniq", "In doubt")}
 UNIT_UZ = {"pairs": "juftlik", "players": "o‘yinchi", "teams": "jamoa"}
 UNIT_EN = {"pairs": ("pair", "pairs"), "players": ("player", "players"), "teams": ("team", "teams")}
 # Title parts; the main page's own translations of post titles come first (ctx["post_t"]).
@@ -43,6 +45,7 @@ PHRASE = {"Мастерс": ("Masters", "Masters"), "Мужская одиноч
 BRACKET3 = {"Плей-офф": ("Pley-off", "Playoffs"), "Утешительная сетка": ("Tasalli to‘ri", "Consolation draw"), "Мастерс": ("Masters", "Masters"), "Фьючерс": ("Fyuchers", "Futures")}
 ROUND3 = {"1/8 финала": ("1/8 final", "Round of 16"), "1/4 финала": ("Chorak final", "Quarterfinals"), "Полуфиналы": ("Yarim finallar", "Semifinals"),
           "Финал": ("Final", "Final"), "Матч за третье место": ("Uchinchi o‘rin uchun o‘yin", "Third-place match")}
+GROUP3 = {"Мужчины": ("Erkaklar", "Men"), "Женщины": ("Ayollar", "Women")}
 CONTACT3 = {"У Малики в Telegram": ("Malikaga Telegramda", "Malika on Telegram"), "Организатор": ("Tashkilotchi", "Organizer")}
 
 
@@ -190,12 +193,16 @@ def wins3(w):
     return L(f"{w} {plural(w, ('победа', 'победы', 'побед'))}", f"{w} g‘alaba", f"{w} win" + ("" if w == 1 else "s"))
 
 
+def pts3(n):
+    return L(f"{n} {plural(n, ('очко', 'очка', 'очков'))}", f"{n} ochko", f"{n} point" + ("" if n == 1 else "s"))
+
+
 class Pages:
     def __init__(self, ctx):
         self.__dict__.update(ctx)  # ROOT, SITE, esc, head, TOP, NAV, FOOT, by_id, photos_of
         f = self.ROOT / "tournaments.json"
         self.db = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"tournaments": []}
-        self.T = [t for t in self.db["tournaments"] if t.get("status") != "cancelled" and t.get("start")]
+        self.T = [t for t in self.db["tournaments"] if t.get("start")]
         self.now = datetime.now(TZ).replace(tzinfo=None)
         self.post_titles = {}
         for page in (self.ROOT / "post").glob("post-*/index.html"):
@@ -279,7 +286,7 @@ class Pages:
         by = {}
         for p in t.get("podium") or []:
             by.setdefault(p["place"], []).append(p["e"])
-        if 1 not in by:
+        if len(by.get(1, [])) != 1:  # два зачёта (мужской и женский): победители — в таблицах итогов
             return ""
         pairs = t.get("unit") == "pairs"
         lbl = {1: L("Чемпионы", "Chempionlar", "Champions") if pairs else L("Чемпион", "Chempion", "Champion"),
@@ -318,12 +325,12 @@ class Pages:
         gs = t.get("groups") or []
         if not gs:
             return ""
-        out = []
+        out, final = [], all(r.get("pts") for g in gs for r in g["rows"])  # pts — итоговая таблица американо по очкам
         for g in gs:
             rows = "".join(f'<tr><td class="n">{r.get("place") or k + 1}</td><td>{self.who(t, r["e"])}</td>'
-                           f'<td class="v">{wins3(r.get("w") or 0)}</td></tr>' for k, r in enumerate(g["rows"]))
-            out.append(f'<div class="grp"><h3>{Le(*tr3(g["name"], {}))}</h3><table>{rows}</table></div>')
-        return f'<section class="sec"><h2>{L("Группы", "Guruhlar", "Groups")}</h2><div class="grps">{"".join(out)}</div></section>'
+                           f'<td class="v">{pts3(r["pts"]) if final else wins3(r.get("w") or 0)}</td></tr>' for k, r in enumerate(g["rows"]))
+            out.append(f'<div class="grp"><h3>{Le(*tr3(g["name"], GROUP3))}</h3><table>{rows}</table></div>')
+        return f'<section class="sec"><h2>{L("Итоги", "Natijalar", "Results") if final else L("Группы", "Guruhlar", "Groups")}</h2><div class="grps">{"".join(out)}</div></section>'
 
     @staticmethod
     def entered(t, upcoming):
@@ -418,7 +425,7 @@ class Pages:
         tz = lambda s: (s + ":00+05:00") if s and len(s) == 16 else s
         c = self.by_id.get(t.get("court") or "", {})
         d = {"@context": "https://schema.org", "@type": "SportsEvent", "name": h1(t), "url": url, "sport": "Tennis",
-             "startDate": tz(t["start"]), "eventStatus": "https://schema.org/EventScheduled",
+             "startDate": tz(t["start"]), "eventStatus": "https://schema.org/" + ("EventCancelled" if t.get("status") == "cancelled" else "EventScheduled"),
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [image],
              "location": {"@type": "Place", "name": c.get("ru") or t.get("place"),
                           "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"}}}
@@ -446,9 +453,9 @@ class Pages:
         bits = [f"Турнир по теннису в Ташкенте, {day(s)}" + (f", {c['ru']}" if c.get("ru") else "")]
         if t.get("level"):
             bits.append(t["level"])
-        champ = next((p["e"] for p in t.get("podium", []) if p["place"] == 1), None)
-        if champ is not None:
-            bits.append(("Чемпионы — " if t.get("unit") == "pairs" else "Чемпион — ") + " и ".join(p["n"] for p in t["entries"][champ]["p"]))
+        champs = [q["n"] for p in t.get("podium", []) if p["place"] == 1 for q in t["entries"][p["e"]]["p"]]
+        if champs:
+            bits.append(("Чемпионы — " if len(champs) > 1 else "Чемпион — ") + " и ".join(champs))
         elif self.is_upcoming(t):
             bits.append("Участники, условия и запись")
         return ". ".join(bits) + "."
@@ -464,7 +471,7 @@ class Pages:
         hh, d3 = self.h1_3(t), day3(s)
         title = (f"{hh[0]}, {d3[0]} — теннисный турнир · Tennis Daily", f"{hh[1]}, {d3[1]} — tennis turniri · Tennis Daily",
                  f"{hh[2]}, {d3[2]} — tennis tournament · Tennis Daily")
-        st, cls = STATUS.get(t.get("status"), ("", "")) if upcoming or t.get("status") == "done" else ("", "")
+        st, cls = STATUS.get(t.get("status"), ("", "")) if upcoming or t.get("status") in ("done", "cancelled", "doubt") else ("", "")
         if st:
             if self.reserve(t):
                 st, cls = L(*STATUS3["reserve"]), ""
@@ -560,7 +567,7 @@ class Pages:
         s = dt(t["start"])
         img = t.get("cover") if t.get("cover") and (self.ROOT / t["cover"]).exists() else None
         c = self.by_id.get(t.get("court") or "", {})
-        place = self.court3(c) if c.get("ru") else (t.get("place"),) * 3 if t.get("place") else None
+        place = self.court3(c) if c.get("ru") else (t.get("place"),) * 3 if t.get("place") not in (None, "", "Ташкент") else None
         lv = level3(t["level"]) if t.get("level") else None
         meta = [" · ".join(x[i] for x in (place, lv) if x) for i in range(3)]
         extra = ""
@@ -568,9 +575,9 @@ class Pages:
             n, lim = len(t.get("entries") or []), t["limit"]
             extra = (f'<div class="t-fill"><div class="lbl"><span>{L("Записались", "Yozilganlar", "Signed up")}</span><span>{L(f"{n} из {lim}", f"{n} / {lim}", f"{n} of {lim}")}</span></div>'
                      f'<div class="bar2" aria-hidden="true"><i style="width:{min(100, round(100 * n / lim))}%"></i></div></div>')
-        champ = next((p["e"] for p in t.get("podium", []) if p["place"] == 1), None)
-        if champ is not None:
-            extra = f'<p class="win"><span class="fc">{self.fc(t, champ)}</span><span class="nm">{self.who(t, champ)}</span></p>'
+        champs = [p["e"] for p in t.get("podium", []) if p["place"] == 1]
+        if champs:
+            extra = f'<p class="win"><span class="fc">{"".join(self.fc(t, i) for i in champs)}</span><span class="nm">{" / ".join(self.who(t, i) for i in champs)}</span></p>'
         cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
@@ -618,6 +625,8 @@ class Pages:
     def search(self):
         out = []
         for t in self.T:
+            if t.get("status") in ("cancelled", "doubt"):
+                continue
             s = dt(t["start"])
             c = self.by_id.get(t.get("court") or "", {})
             names = " ".join(p["n"] for e in t.get("entries", []) for p in e["p"])
