@@ -18,7 +18,7 @@
    "end": "2027-01-17T21:00",
    "unit": "players",
    "limit": 8,
-   "count": 5,
+   "count": 6,
    "fee": "400 000 сум",
    "place": "Меридиан",
    "reg": {
@@ -68,6 +68,13 @@
        "ph": "av/mukhitdinov.webp"
       }
      ]
+    },
+    {
+     "p": [
+      {
+       "n": "Азиз Туйчиев"
+      }
+     ]
     }
    ],
    "groups": [],
@@ -78,7 +85,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T11:38",
    "court": "meridian",
    "cover": "img/meridian_ev.webp",
    "level": "NTRP 4.5–5.0",
@@ -753,7 +760,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T11:38",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -1228,7 +1235,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-22T19:12",
+   "checked": "2026-12-23T11:38",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
