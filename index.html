@@ -2792,13 +2792,13 @@ function openNow(c) {
   return ((c.t && c.t.length) ? c.t : [null]).some(v => typeOpenNow(c, v));
 }
 // Главная без поиска и фильтров показывает (списком и на карте) все корты, которые сегодня работают и принимают бронь:
-// есть телефон или бронь, покрытие не закрыто на зиму, на улице сухо. Время суток и неизвестные часы корт не прячут.
+// есть телефон или бронь, покрытие не закрыто на зиму. Открытые корты — только в теплый сезон и в сухую погоду. Время суток и неизвестные часы корт не прячут.
 // ask: true — аренды нет. Остальные корты открывает кнопка «Все N локаций».
 let allCourts = false;
 const onlyToday = () => !allCourts && !CQ && !CourtPanel.active();
 function typeToday(c, v) {
   const day = new Date(Date.now() + 5 * 3600e3).getUTCDay();
-  if (c.ask || c.far || c.st === 'off' || (c.offDays || []).includes(day) || !inSeason(c, v) || (v[1] === 'o' && WET)) return false;
+  if (c.ask || c.far || c.st === 'off' || (c.offDays || []).includes(day) || !inSeason(c, v) || (v[1] === 'o' && (WET || winter()))) return false;
   return !!c.tel || (c.bk || []).some(b => ['bot', 'tg', 'playon', 'playsport'].includes(b.k));
 }
 const bookToday = c => (c.t || []).some(v => typeToday(c, v));
@@ -2963,7 +2963,7 @@ function renderTotal() {
   const ru = n % 10 === 1 && n % 100 !== 11 ? 'локация' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'локации' : 'локаций';
   const today = COURTS.filter(bookToday).length;
   document.getElementById('ctotal').innerHTML = onlyToday()
-    ? L_(`Сегодня работают и принимают бронь <b>${today} из ${n}</b>. Свободное время уточните при брони.`, `Bugun <b>${n} ta joydan ${today} tasi</b> ishlaydi va bron qabul qiladi. Bo‘sh vaqtni bron qilishda aniqlang.`, `<b>${today} of ${n}</b> are open today and take bookings. Check the free time when you book.`)
+    ? L_(`Сегодня ${winter() ? 'под крышей' : 'работают и'} принимают бронь <b>${today} из ${n}</b>. Свободное время уточните при брони.`, `Bugun <b>${n} ta joydan ${today} tasi</b> ${winter() ? 'tom ostida' : 'ishlaydi va'} bron qabul qiladi. Bo‘sh vaqtni bron qilishda aniqlang.`, `<b>${today} of ${n}</b> ${winter() ? 'take bookings under a roof today' : 'are open today and take bookings'}. Check the free time when you book.`)
     : L_(`<b>${n} ${ru}</b> в Ташкенте и рядом.`, `Toshkentda va yaqinida <b>${n} ta joy</b>.`, `<b>${n} locations</b> in and near Tashkent.`)
       + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
   document.getElementById('crows-more').hidden = !!CQ || CourtPanel.active() || today === n;
