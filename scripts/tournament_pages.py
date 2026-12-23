@@ -135,12 +135,12 @@ CSS = """
 .grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .grp table{width:100%;border-collapse:collapse;font-size:15px}.grp td{padding:8px 0;border-top:1px solid var(--line)}.grp td.n{width:24px;color:var(--muted);font-variant-numeric:tabular-nums}.grp td.v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;padding-left:12px}
 .ppl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ppl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft);min-width:0}
-.fc{display:flex;flex:none}.ppl .fc>*{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);object-fit:cover;background:#fff;display:grid;place-items:center;font:600 14px 'Golos Text',sans-serif;color:var(--muted)}
-.ppl .fc>*+*{margin-left:-12px}.ppl li>span:last-child{font-size:15px;line-height:1.3;min-width:0}
-.ppl li.free{background:none;border:1px dashed #C9C9C3;justify-content:center}
+.ppl li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px 16px;text-align:center;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft);min-width:0}
+.fc{display:flex;flex:none}.ppl .fc>*{width:96px;height:96px;border-radius:50%;border:3px solid var(--soft);object-fit:cover;background:#fff;display:grid;place-items:center;font:600 26px 'Golos Text',sans-serif;color:var(--muted)}
+.ppl .fc>*+*{margin-left:-16px}.ppl li>span:last-child{font-size:15px;line-height:1.35;min-width:0;text-wrap:balance}
+.ppl li.free{min-height:120px;background:none;border:1px dashed #C9C9C3;justify-content:center}
 .ppl li.free a{font-weight:600;color:var(--court);text-decoration:none}.ppl li.free a:hover{color:var(--clay)}
-.ppl .n{flex:none;width:18px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ppl .n{position:absolute;top:12px;left:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .place{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;color:inherit;text-decoration:none}
 .place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner);corner-shape:squircle}.place:hover h3{color:var(--court)}.place p{margin:0}
 .t-posts{list-style:none;padding:0;margin:0}.t-posts li{padding:10px 0;border-top:1px solid var(--line)}
@@ -158,7 +158,7 @@ CSS = """
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
 @media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{grid-template-columns:1fr}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
+@media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{gap:12px}.ppl .fc>*{width:80px;height:80px;font-size:22px}.ppl .fc>*+*{margin-left:-20px}.ppl li{padding:28px 8px 14px}.ppl li>span:last-child{font-size:14px}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
 """
 
 
@@ -245,7 +245,7 @@ class Pages:
         n = self.n3(p["n"])
         return f'<b class="{cls}" aria-hidden="true">{L(*[initials(x) for x in n])}</b>'
 
-    def who(self, t, i, sep=" / "):
+    def who(self, t, i, sep="&nbsp;/ "):
         return sep.join(Le(*self.n3(p["n"])) for p in t["entries"][i]["p"])
 
     def fc(self, t, i):
