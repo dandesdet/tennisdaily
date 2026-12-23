@@ -284,14 +284,14 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 .coach-player.flying .shv-track{opacity:0}
 .coach-player.closing::backdrop,.coach-player.closing :is(.share-close,.shv-sound,.shv-arr){opacity:0;transition:opacity .3s}
 @keyframes shv-in{from{opacity:0}}
-/* Все ссылки подчеркнуты одинаково: волосяная линия — нижняя граница в один физический пиксель, цвет — как у текста ссылки (bureau.ru/soviet/20240606).
+/* Все ссылки подчеркнуты одинаково: волосяная линия — нижняя граница в один физический пиксель, цвет — как у текста ссылки, но непрозрачный лишь на 20 % (bureau.ru/soviet/20240606; так в блоге ilyabirman.ru, на 3x — 2 физических пикселя).
    Не ::after: линия идет под каждой строкой длинной ссылки. Без черты — меню, кнопки, фото; у карточки-ссылки подчеркнуто название. */
 :root{--hair:1px}
 @media(-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){:root{--hair:.5px}}
-@media(-webkit-min-device-pixel-ratio:3),(min-resolution:3dppx){:root{--hair:.333px}}
+@media(-webkit-min-device-pixel-ratio:3),(min-resolution:3dppx){:root{--hair:.667px}}
 a:not([class],nav a,.loc a,.t-list a,.langs a,.gm-style a),a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.more),.club-courts button,.court-videos button,.res.clip .more,
-a.via>span,.ticker a>span:not(:first-child),:is(a.card:not(.coach-add),.t-list a,a.place) :is(h3>span,h3:not(:has(span))){text-decoration:none!important;border-bottom:var(--hair) solid}
-.coach-glass .coach-where :is(a,button):not(:hover){border-bottom-color:rgba(255,255,255,.4)}
+a.via>span,.ticker a>span:not(:first-child),:is(a.card:not(.coach-add),.t-list a,a.place) :is(h3>span,h3:not(:has(span))){text-decoration:none!important;border-bottom:var(--hair) solid;border-bottom-color:color-mix(in srgb,currentColor 20%,transparent)}
+.coach-glass .coach-where :is(a,button):not(:hover){border-bottom-color:rgba(255,255,255,.2)}
 /* Один hover на всех страницах — цвет глины; на темном фоне — приглушение. */
 a:not([class],nav a,.loc a,.t-list a,.langs a,.gm-style a):hover,a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.via,.more):hover,.club-courts button:hover,.court-videos button:hover,.res.clip .more:hover,.ticker a:hover,
 :is(a.card:not(.coach-add),.t-list a,a.place):hover h3{color:var(--clay)!important}
