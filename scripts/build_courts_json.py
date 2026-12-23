@@ -164,42 +164,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .thumbs{display:flex;gap:8px;margin:12px 0 0;padding:0;list-style:none;overflow-x:auto}
 .thumbs li{flex:none}.thumbs button{width:112px;padding:0;border:2px solid transparent;border-radius:var(--r-inner);corner-shape:squircle;background:none;cursor:pointer;overflow:hidden}
 .thumbs button[aria-current="true"]{border-color:var(--ink)}.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.cfind{margin:16px 0}
-.cfind-bar{display:flex;align-items:center;gap:12px;min-height:72px;padding:0 12px 0 24px;border:1px solid var(--soft);border-radius:999px;corner-shape:squircle;background:var(--soft);cursor:text;transition:background .15s,border-color .15s}
-.cfind-bar:hover{border-color:var(--line)}
-.cfind.open .cfind-bar,.cfind-bar:focus-within{background:#fff;border-color:var(--ink)}
-.cfind-bar>svg{flex:none;color:var(--muted)}
-.cfind-bar input{flex:1;min-width:40px;height:56px;border:0;padding:0;background:none;color:var(--ink);font:400 22px/1.2 'Golos Text',sans-serif;outline:none}
-.cfind-bar input::placeholder{color:var(--muted)}
-.cfind-bar input::-webkit-search-cancel-button{display:none}
-.cfind-tok{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 8px;border:0;border-radius:999px;corner-shape:squircle;background:var(--ink);color:#fff;font:500 18px/1 'Golos Text',sans-serif;cursor:pointer;white-space:nowrap}
-.cfind-tok .l{overflow:hidden;text-overflow:ellipsis}
-.cfind-tok .x{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ffffff26;font-size:18px;line-height:1}
-.cfind-tok:hover .x{background:#ffffff40}
-.cfind-x{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background .15s}
-.cfind-x:hover{background:var(--soft);color:var(--ink)}
-.cfind-x[hidden],.cfind-tok[hidden]{display:none}
-.cfilt{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 4px}
-.cfilt[hidden]{display:none}
-.cfind.open .cfilt{animation:cfind-in .18s ease-out}
-@keyframes cfind-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.cfind.open .cfilt{animation:none}}
-.cfilt button{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft);color:var(--ink);font:500 18px/1 'Golos Text',sans-serif;cursor:pointer;transition:background .15s,transform .1s}
-.cfilt button:has(.ic){padding-left:8px}
-.cfilt button:hover{background:var(--line)}.cfilt button:active{transform:scale(.97)}
-.cfilt button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.cfilt small{font:500 15px/1 'Golos Text',sans-serif;opacity:.55}
-.cfilt .ic,.cfind-tok .ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff}
-.ic svg{width:18px;height:18px}
-.ic.h{background:#2F6DB5}.ic.c{background:#C2683A}.ic.now{background:var(--ball);color:var(--ink)}.ic.d24{background:var(--court)}
-@media (max-width:700px){
-  .cfind-bar{min-height:56px;padding:0 6px 0 18px;gap:8px}
-  .cfind-bar:has(.cfind-tok:not([hidden])){padding-left:6px}.cfind-bar:has(.cfind-tok:not([hidden]))>svg{display:none}.cfind-bar input{min-width:24px}
-  .cfind-bar input{height:44px;font-size:18px}
-  .cfind-tok{height:40px;font-size:16px;gap:8px}.cfind-tok .ic,.cfind-tok .x{width:28px;height:28px}
-  .cfind-x{width:44px;height:44px}
-  .cfilt{gap:8px}.cfilt button{height:44px;font-size:16px;padding:0 18px}.cfilt button:has(.ic){padding-left:6px}
-}
+.ckm{color:var(--muted)}
 .grid li[hidden]{display:none}
 .bar-r{display:flex;align-items:center;gap:8px}.dm{display:none}.bar[data-date=mid] .dl{display:none}.bar[data-date=mid] .dm{display:inline}.bar[data-date=none] #today{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sm{margin:40px 0}.sm h2{margin:0 0 12px}.sm ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}.sm li{break-inside:avoid;padding:6px 0}.sm .meta{color:var(--muted);white-space:nowrap}.sm ul.sm-posts{columns:1}@media (max-width:640px){.sm ul{columns:1}}
@@ -559,7 +524,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=23">
+<link rel="stylesheet" href="/styles/editorial.css?v=24">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -709,6 +674,27 @@ def search_js():
     return src[a:b]
 
 
+def court_panel():
+    """Разметка панели поиска кортов: одна на главную и /courts/."""
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    a = src.index('<div class="cpanel"'); b = src.index("<!-- /court-panel -->", a)
+    return re.sub(r"\n\s+", "", src[a:b]).strip()
+
+
+def price_note():
+    """Строка о ценах под сортировкой «Дешевле» — та же, что renderNote на главной; % — число кортов с ценой."""
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"st\.sort === 'price' \? L_\(`(.*?)`, `(.*?)`, `(.*?)`\)", src)
+    return [t.replace("${priced}", "%") for t in m.groups()]
+
+
+def min_price(c):
+    """Самая низкая цена часа из тарифов, как minPrice на главной."""
+    v = [int(re.sub(r"\D", "", m)) for k, t in (c.get("pT") or {}).items() if k != "src" and k not in SEASON_OFF
+         for m in re.findall(r"(\d{1,3}(?:[ \u00a0]\d{3})+) сум", t[0])]
+    return min(v) if v else None
+
+
 SEASON_OFF = {"co"}  # как SEASON_OFF на главной: уличный грунт закрыт на зиму; весной очистить в обоих местах
 
 
@@ -781,7 +767,7 @@ def landing_page(all_courts):
                       "ph": "/" + img if img else ""}
         F.append({"id": c["id"], "t": sorted({t[0] + (t[1] or "") for t in c.get("t", [])}), "h": c.get("h") or "",
                   "hT": c.get("hT") or {}, "off": c.get("offDays") or [], "st": c.get("st") or "", "full": c.get("full") or [],
-                  "day": bool(c.get("day")), "ll": c.get("ll") or [], "sub": sub,
+                  "day": bool(c.get("day")), "ll": c.get("ll") or [], "sub": sub, "p": min_price(c), "far": bool(c.get("far")),
                   **{k: c[k] for k in ("ru", "uz", "en", "short", "dRu", "dUz", "dEn") if c.get(k)}})
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные корты Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}courts/{c['id']}/", "name": c.get("ru")}
@@ -805,29 +791,28 @@ def landing_page(all_courts):
                    f"Toshkentda qayerda tennis o‘ynash mumkin: {places3[1]} — ish vaqti, narxlar, telefonlar va bron havolalari.",
                    f"Where to play tennis in Tashkent: {places3[2]} with opening hours, prices, phones and booking links.")}</p>
 </div>
+<div class="cp-scope">
+{court_panel()}
 <div class="cmap-wrap"><div class="map" id="map"></div><button type="button" class="me-btn" id="me-btn"></button></div>
 <dialog class="lb" id="lm-photo"><form method="dialog"><button aria-label="Закрыть"{attr(aria_label=["Закрыть", "Yopish", "Close"])}>×</button></form><figure style="margin:0"><img alt=""><figcaption></figcaption></figure></dialog>
 <p class="legend"><span><i style="background:#2F6DB5"></i>{L("хард", "hard", "hard")}</span><span><i style="background:#C2683A"></i>{L("грунт", "grunt", "clay")}</span><span><i style="background:#285A47"></i>{L("хард и грунт", "hard va grunt", "hard and clay")}</span></p>
-<div class="cfind" id="cfind">
-<div class="cfind-bar" id="cfindBar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="cfind-tok" id="cfindTok" hidden></button><input type="search" id="csearch" autocomplete="off" enterkeyhint="search" aria-label="Поиск корта"{attr(aria_label=["Поиск корта", "Kort qidirish", "Search courts"])} aria-controls="cfilt" aria-expanded="false" placeholder="Грунт в зале, Юнусабад, открыто сейчас…"><button type="button" class="cfind-x" id="cfindX" aria-label="Очистить"{attr(aria_label=["Очистить", "Tozalash", "Clear"])} hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="cfilt" id="cfilt" role="group" aria-label="Фильтры кортов"{attr(aria_label=["Фильтры кортов", "Kort filtrlari", "Court filters"])} hidden></div>
-<p class="cempty" id="cempty" hidden>{L("Ничего не нашлось. Попробуйте название клуба, район или покрытие.", "Hech narsa topilmadi. Klub nomi, tuman yoki qoplamani yozib ko‘ring.", "Nothing found. Try a club name, a district or a surface.")}</p>
 <h2>{L("Как забронировать корт в Ташкенте", "Toshkentda kortni qanday bron qilish mumkin", "How to book a court in Tashkent")}</h2>
 <p>{L(BOOK_HOW[0], BOOK_HOW[1], BOOK_HOW[2])}</p>
 <h2>{L("Все корты", "Barcha kortlar", "All courts")}</h2>
-<ul class="grid">{"".join(items)}</ul>
+<p class="note" id="cnote" hidden></p>
+<ul class="grid" id="cgrid">{"".join(items)}</ul>
+</div>
 <p>{L('<a href="/courts/cemetery/">Кладбище кортов</a>: какие корты снесли или закрыли', '<a href="/courts/cemetery/">Kortlar qabristoni</a>: qaysi kortlar buzilgan yoki yopilgan', '<a href="/courts/cemetery/">Court graveyard</a>: courts that were demolished or closed')}</p>
 <p class="note">{L("Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Yana kort bilsangiz yoki xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. Know another court or see a mistake? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
+<script src="/scripts/court-panel.js?v=1"></script>
 <script>
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
   const F = {json.dumps(F, ensure_ascii=False)};
   const STYLE = {MAP_STYLE_POI};
   {JS_LANG}
-  // Same filters as the map on the main page, in three languages (CTYPES).
-  const TYPES = {json.dumps([[k, list(v)] for k, v in CTYPE3.items()], ensure_ascii=False)}.map(([k, n]) => [k, n]);
   const SEASON_OFF = {json.dumps(sorted(SEASON_OFF))};
   const span = t => {{ const m = (t || '').match(/^(\\d\\d):(\\d\\d)–(\\d\\d):(\\d\\d)$/); return m && [+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]; }};
   // Same rules as «Открыто сейчас» on the main page: winter clay, booked types, days off, courts without floodlights
@@ -854,16 +839,17 @@ def landing_page(all_courts):
     if (c.st === 'off' || c.off.includes(new Date(Date.now() + 5 * 3600e3).getUTCDay())) return false;
     return (c.t.length ? c.t : ['']).some(k => typeOpen(c, k));
   }};
-  const typeMatch = (k, f) => k === f || k[0] === f && f.length === 1;
-  const match = (c, f) => f === 'all' ? true : f === 'now' ? openNow(c) : f === '24h' ? c.h === '00:00–24:00' && c.st !== 'off'
-    : c.t.some(k => typeMatch(k, f));
+  // Покрытие, тип и «открыто сейчас» сходятся на одной и той же площадке, как на главной (courtTypes, cMatch).
+  const CF = CourtPanel.f, kinds = CourtPanel.kinds;
+  const typed = () => CF.S.size + CF.K.size > 0 || CQ && CQ.S.size + CQ.K.size > 0;
+  const typesOf = c => c.t.filter(k => (!(CF.now || CQ?.now) || typeOpen(c, k)) && kinds(k[0], k[1] || null) && (!CQ || kinds(k[0], k[1] || null, CQ)));
+  const match = c => qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || c.h === '00:00–24:00' && c.st !== 'off') && (!typed() || typesOf(c).length > 0);
   // A filtered card names and shows only the matching court types; with every type matching it keeps its full text and photo.
   const cardTypes = li => {{
     const c = F.find(x => x.id === li.dataset.id), meta = li.querySelector('.meta'), ph = li.querySelector('img.ph');
     if (meta && !('full' in meta.dataset)) meta.dataset.full = meta.innerHTML;
     if (ph && !ph.dataset.full) ph.dataset.full = ph.getAttribute('src');
-    const keys = CF === 'now' ? c.t.filter(k => typeOpen(c, k)) : CF === 'all' || CF === '24h' ? c.t : c.t.filter(k => typeMatch(k, CF));
-    const part = CF !== 'all' && keys.length;
+    const keys = typesOf(c), part = keys.length && keys.length < c.t.length;
     const sel = i => {{ const hs = new Set(keys.map(k => c.sub[k].h[i]));
       const t = hs.size > 1 ? keys.map(k => [c.sub[k].tx[i], c.sub[k].h[i]].filter(Boolean).join(' · ')).join('; ')
         : [keys.map(k => c.sub[k].tx[i]).join(', '), c.sub[keys[0]]?.h[i]].filter(Boolean).join(' · ');
@@ -880,53 +866,42 @@ def landing_page(all_courts):
   const esc = v => String(v).replace(/[&<>"]/g, ch => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}})[ch]);
   const COURTS = F;
 {SEARCH_JS}
-  let CF = 'all', groups = [], map = null;
+  let groups = [], map = null, shownIds = null, fitTimer = 0;
+  const cards = [...document.querySelectorAll('.grid li[data-id]')], rank = new Map(cards.map((li, i) => [li.dataset.id, i])), byId = new Map(F.map(c => [c.id, c]));
   const apply = () => {{
-    let shown = 0; F.forEach(c => {{ const ok = match(c, CF) && qMatch(c); shown += ok; const li = document.querySelector(`.grid li[data-id="${{c.id}}"]`); if (li) {{ li.hidden = !ok; if (ok) cardTypes(li); }}
- }}); groups.forEach(g => g.refresh()); document.getElementById('cempty').hidden = shown > 0;
-    const el = document.getElementById('cfilt');
-    el.innerHTML = TYPES.filter(([k]) => k !== 'all').map(([k, n]) => {{ const cnt = F.filter(c => match(c, k) && qMatch(c)).length;
-      return cnt || k === CF ? `<button type="button" data-k="${{k}}" aria-pressed="${{k === CF}}">${{cfIcon(k)}}${{TX(n)}} <small>${{cnt}}</small></button>` : ''; }}).join('');
-    el.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {{ setCF(b.dataset.k === CF ? 'all' : b.dataset.k); cfindOpen(false); }});
-    cfindSync();
+    const found = F.filter(match);
+    cards.sort((a, b) => CourtPanel.compare(byId.get(a.dataset.id), byId.get(b.dataset.id)) || rank.get(a.dataset.id) - rank.get(b.dataset.id));
+    const grid = document.getElementById('cgrid');
+    if (cards.some((li, i) => grid.children[i] !== li)) grid.append(...cards);
+    cards.forEach(li => {{
+      const c = byId.get(li.dataset.id), ok = found.includes(c), km = ok ? CourtPanel.extra(c) : '';
+      li.hidden = !ok; if (ok) cardTypes(li);
+      let el = li.querySelector('.ckm-row');
+      if (km && !el) {{ el = document.createElement('p'); el.className = 'ckm-row'; li.querySelector('.card').after(el); }}
+      if (el) {{ el.innerHTML = km; el.hidden = !km; }}
+    }});
+    CourtPanel.render(found.length);
+    const note = document.getElementById('cnote'), priced = F.filter(c => c.p).length; note.hidden = CourtPanel.st.sort !== 'price';
+    note.textContent = TX(PRICE_NOTE).replace('%', priced);
+    groups.forEach(g => g.refresh());
+    const ids = CQ || CourtPanel.active() ? found.map(c => c.id).join() || shownIds : '';
+    if (ids !== shownIds) {{ const first = shownIds === null; shownIds = ids; clearTimeout(fitTimer); if (!first || ids) fitTimer = setTimeout(fit, 300); }}
   }};
-  // Big search line, same as the main page: tap opens the chips, a chosen chip sits in the line, Esc or a tap elsewhere closes.
-  const CF_ICON = {{
-    now: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>',
-    '24h': '<svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Golos Text,sans-serif">24</text></svg>',
-    i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 5l8 6v8H4z"/></svg>',
-    d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M3 18h18"/></svg>',
-    o: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
-    r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 5l9 5M6 10v9M18 10v9"/></svg>',
-    s: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>'
+  // Без поиска и фильтров — весь город, с ними — найденные корты, как fitCourtView на главной.
+  const fit = () => {{
+    if (!map) return;
+    const all = F.filter(c => c.ll.length), idle = !CQ && !CourtPanel.active();
+    if (idle && cityView()) {{ map.setCenter({{lat: CITY_VIEW[0][0], lng: CITY_VIEW[0][1]}}); map.setZoom(CITY_VIEW[1]); return; }}
+    const found = idle ? all : all.filter(match), near = found.filter(c => !c.far), list = near.length ? near : found, b = new google.maps.LatLngBounds();
+    const da = idle ? 0 : .012, db = idle ? 0 : .016;
+    list.forEach(c => {{ b.extend({{lat: c.ll[0] - da, lng: c.ll[1] - db}}); b.extend({{lat: c.ll[0] + da, lng: c.ll[1] + db}}); }});
+    if (list.length) map.fitBounds(b, 40);
   }};
-  const cfIcon = k => k === 'now' ? `<span class="ic now">${{CF_ICON.now}}</span>` : k === '24h' ? `<span class="ic d24">${{CF_ICON['24h']}}</span>`
-    : /^[hc]/.test(k) ? `<span class="ic ${{k[0]}}">${{CF_ICON[k[1]] || CF_ICON.s}}</span>` : '';
-  const cfind = document.getElementById('cfind'), input = document.getElementById('csearch');
-  const cfindOpen = open => {{ cfind.classList.toggle('open', open); document.getElementById('cfilt').hidden = !open; input.setAttribute('aria-expanded', open); }};
-  const cfindSync = () => {{
-    const tok = document.getElementById('cfindTok'), t = TYPES.find(([k]) => k === CF);
-    tok.hidden = CF === 'all';
-    if (CF !== 'all') {{ tok.innerHTML = `${{cfIcon(CF)}}<span class="l">${{TX(t[1])}}</span><span class="x" aria-hidden="true">×</span>`; tok.setAttribute('aria-label', TX(['Снять фильтр: ', 'Filtrni olib tashlash: ', 'Remove filter: ']) + TX(t[1])); }}
-    input.placeholder = CF !== 'all' ? '' : TX(innerWidth < 700 ? ['Грунт в зале, Юнусабад…', 'Zalda grunt, Yunusobod…', 'Indoor clay, Yunusabad…']
-      : ['Грунт в зале, Юнусабад, открыто сейчас…', 'Zalda grunt, Yunusobod, hozir ochiq…', 'Indoor clay, Yunusabad, open now…']);
-    document.getElementById('cfindX').hidden = CF === 'all' && !input.value;
-  }};
-  const setCF = k => {{ CF = k; apply(); }};
-  input.onfocus = () => cfindOpen(true);
-  document.getElementById('cfindBar').onclick = e => {{ if (!e.target.closest('button')) {{ input.focus(); cfindOpen(true); }} }};
-  document.getElementById('cfindTok').onclick = () => {{ setCF('all'); input.focus(); }};
-  document.getElementById('cfindX').onclick = () => {{ input.value = ''; CQ = null; setCF('all'); input.focus(); }};
-  input.onkeydown = e => {{
-    if (e.key === 'Escape' || e.key === 'Enter') {{ cfindOpen(false); input.blur(); }}
-    if (e.key === 'Backspace' && !input.value && CF !== 'all') setCF('all');
-  }};
-  document.addEventListener('pointerdown', e => {{ if (!cfind.contains(e.target)) cfindOpen(false); }});
-  document.addEventListener('focusin', e => {{ if (!cfind.contains(e.target)) cfindOpen(false); }});
+  const PRICE_NOTE = {json.dumps(price_note(), ensure_ascii=False)};
+  CourtPanel.init({{tx: TX, apply, query: text => {{ CQ = parseQ(text); }}, list: 'cgrid', point: () => CQ?.pt, dist: kmTo, price: c => c.p}});
+  CourtPanel.restore();
   apply();
   document.addEventListener('langchange', apply);
-  document.getElementById('csearch').oninput = e => {{ CQ = parseQ(e.target.value); apply(); }};
-  setInterval(() => CF === 'now' && apply(), 60e3);
   // Map behaves like the one on the main page: one small dot per venue when zoomed out (mixed colour if hard + clay),
   // separate dots per court type with a short label from zoom 14, a popup with the type photo, landmark photos open large.
   const COL = {{h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', x: '#77746D'}}, DETAIL = 14;
@@ -945,7 +920,7 @@ def landing_page(all_courts):
     map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.33, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
       disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: STYLE}});
     {SAT_JS}
-    const info = new g.InfoWindow({{maxWidth: 300}}), bounds = new g.LatLngBounds();
+    const info = new g.InfoWindow({{maxWidth: 300}});
     let cur = null;
     info.addListener('close', () => {{ cur = null; }});
     map.addListener('click', () => info.close());
@@ -970,10 +945,9 @@ def landing_page(all_courts):
           marker.setLabel(label ? {{text: TX(p.s), className: 'court-map-label'}} : null);
         }}}};
       }});
-      if (!p.far) bounds.extend({{lat: p.ll[0], lng: p.ll[1]}});
       return {{refresh: () => {{
-        const ok = fc ? match(fc, CF) && qMatch(fc) : true;
-        const vis = entries.filter(e => ok && (!/^[hc]/.test(CF) || CF === e.type[0] + e.type[1] || CF === e.type[0]));
+        const ok = fc ? match(fc) : true, now = fc ? typesOf(fc) : [];
+        const vis = entries.filter(e => ok && (!now.length || now.includes(e.type[0] + e.type[1])));
         const compact = map.getZoom() < DETAIL;
         const mixed = compact && vis.length > 1 && vis.some(e => e.type[0] !== vis[0].type[0]);
         entries.forEach(e => {{
@@ -1002,8 +976,7 @@ def landing_page(all_courts):
     const zoomed = () => {{ const z = map.getZoom(); lms.forEach(([el, mz]) => el.hidden = z < mz);
       document.getElementById('map').classList.toggle('zoomed', z >= DETAIL); groups.forEach(gr => gr.refresh()); }};
     map.addListener('zoom_changed', zoomed);
-    // CITY_VIEW, as in index.html: a phone opens on the city inside the ring road
-    if (innerWidth < 760) {{ map.setCenter({{lat: 41.3139, lng: 69.2634}}); map.setZoom(11); }} else map.fitBounds(bounds, 40);
+    fit();
     zoomed(); apply(); window.meReady();
   }};
   let meMark = null, meWatch = null, meLast = null, meTimer = 0;
