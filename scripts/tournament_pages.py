@@ -149,7 +149,7 @@ CSS = """
 .src{margin:40px 0 0;font-size:14px;color:var(--muted)}
 .t-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:40px var(--gap)}
 .t-list a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}.t-list a:hover h3{color:var(--court)}
-.t-list .cv{position:relative}
+.t-list .cv{position:relative}.t-arch{margin:64px 0 0;font-size:17px;font-weight:600}
 .t-list .meta{margin:12px 0 4px;color:var(--muted);font-size:15px}
 .t-list .win{display:flex;align-items:center;gap:10px;font-size:15px}
 .t-list .win .fc>*{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--soft);display:grid;place-items:center;font:600 11px 'Golos Text',sans-serif;color:var(--muted);box-shadow:0 0 0 1.5px #B89B5E}
@@ -537,8 +537,9 @@ class Pages:
                                         f'{"To‘r va hisob" if br else "Ishtirokchilar ro‘yxati"} — {a} ma’lumotlari bo‘yicha.',
                                         f'{"Draw and scores" if br else "Player list"} from {a}.') + "</p>"
         status = f'<span class="t-status {cls}">{st}</span>' if st else ""
+        archive = f'<a href="/tournaments/archive/">{L("Архив", "Arxiv", "Archive")}</a> · '
         body = f"""
-<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a> · {L(*month3(s.month, s.year))}</p>
+<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a> · {"" if upcoming else archive}{L(*month3(s.month, s.year))}</p>
 <div class="t-hero">
 <div>
 {status}
@@ -580,32 +581,48 @@ class Pages:
             extra = f'<p class="win"><span class="fc">{"".join(self.fc(t, i) for i in champs)}</span><span class="nm">{" / ".join(self.who(t, i) for i in champs)}</span></p>'
         cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
-        return f'<li><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
+        start = f' data-start="{t["start"]}"' if self.is_upcoming(t) and "T" in t["start"] else ""
+        return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
+
+    def listing(self, path, ts, h1_l, lead, title, desc, blocks):
+        """Страница-список: /tournaments/ — предстоящие, /tournaments/archive/ — прошедшие."""
+        url = f"{self.SITE}{path}"
+        folder = self.ROOT / path
+        folder.mkdir(exist_ok=True)
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": desc, "url": url,
+              "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{self.SITE}tournaments/{t['id']}/", "name": h1(t)}
+                                  for i, t in enumerate(ts, 1)]}
+        (folder / "index.html").write_text(
+            self.head(title, desc, url, f"{self.SITE}img/og-site.jpg")
+            + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+            + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"cat\">\n{self.top}\n{h1_l}\n"
+            + f'<p class="lead">{lead}</p>\n' + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
 
     def landing(self):
         up = sorted([t for t in self.T if self.is_upcoming(t)], key=lambda t: t["start"])
-        past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") == "done"], key=lambda t: t["start"], reverse=True)
-        blocks = f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list t-up">{"".join(self.card(t) for t in up)}</ul>' if up else ""
+        past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)
+        blocks = (f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list t-up">{"".join(self.card(t) for t in up)}</ul>'
+                  # начавшийся турнир уходит со страницы сам, как на главной
+                  "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>") if up else ""
+        blocks += f'<p class="t-arch"><a href="/tournaments/archive/">{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")} →</a></p>'
+        self.listing("tournaments/", up, f"<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>",
+                     L("Ближайшие любительские турниры Ташкента: запись, участники и свободные места.", "Toshkentdagi yaqin havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar va bo‘sh joylar.",
+                       "Upcoming amateur tournaments in Tashkent: sign-up, players and open spots."),
+                     ("Теннисные турниры в Ташкенте: расписание и запись · Tennis Daily", "Toshkentdagi tennis turnirlari: jadval va ro‘yxatga olish · Tennis Daily",
+                      "Tennis tournaments in Tashkent: schedule and sign-up · Tennis Daily"),
+                     "Ближайшие любительские теннисные турниры Ташкента: запись, участники и свободные места.", blocks)
         months = {}
         for t in past:
             s = dt(t["start"])
             months.setdefault((s.year, s.month), []).append(t)
-        for (y, m), ts in months.items():
-            blocks += f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>'
-        url = f"{self.SITE}tournaments/"
-        folder = self.ROOT / "tournaments"
-        folder.mkdir(exist_ok=True)
-        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Любительские турниры по теннису в Ташкенте", "url": url,
-              "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{self.SITE}tournaments/{t['id']}/", "name": h1(t)}
-                                  for i, t in enumerate(up + past, 1)]}
-        (folder / "index.html").write_text(
-            self.head(("Теннисные турниры в Ташкенте: запись, сетки и победители · Tennis Daily", "Toshkentdagi tennis turnirlari: ro‘yxatga olish, to‘rlar va g‘oliblar · Tennis Daily",
-                       "Tennis tournaments in Tashkent: sign-up, draws and winners · Tennis Daily"),
-                      "Любительские теннисные турниры Ташкента: запись, участники, сетки, счёт и победители.", url, f"{self.SITE}img/og-site.jpg")
-            + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
-            + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"cat\">\n{self.top}\n<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>\n"
-            + f'<p class="lead">{L("Любительские турниры Ташкента: запись, участники, сетки, счёт и победители.", "Toshkentdagi havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar, to‘rlar, hisob va g‘oliblar.", "Amateur tournaments in Tashkent: sign-up, players, draws, scores and winners.")}</p>\n'
-            + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
+        blocks = "".join(f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>' for (y, m), ts in months.items())
+        self.listing("tournaments/archive/", past,
+                     f'<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a></p>\n<h1>{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")}</h1>',
+                     L("Прошедшие любительские турниры Ташкента: участники, сетки, счёт и победители.", "Toshkentda o‘tgan havaskorlar turnirlari: ishtirokchilar, to‘rlar, hisob va g‘oliblar.",
+                       "Past amateur tournaments in Tashkent: players, draws, scores and winners."),
+                     ("Архив теннисных турниров Ташкента: сетки и победители · Tennis Daily", "Toshkent tennis turnirlari arxivi: to‘rlar va g‘oliblar · Tennis Daily",
+                      "Tashkent tennis tournament archive: draws and winners · Tennis Daily"),
+                     "Прошедшие любительские теннисные турниры Ташкента: участники, сетки, счёт и победители.", blocks)
 
     @staticmethod
     def who_plays(t):
@@ -640,8 +657,9 @@ class Pages:
 def build(ctx):
     """Пишет страницы; возвращает (адреса для sitemap.xml, записи для search.json, пункты для /sitemap/)."""
     p = Pages(ctx)
-    urls = [f"{p.SITE}tournaments/"] + [p.page(t) for t in p.T]
+    urls = [f"{p.SITE}tournaments/", f"{p.SITE}tournaments/archive/"] + [p.page(t) for t in p.T]
     p.landing()
-    sm = [("/tournaments/", ("Все турниры", "Barcha turnirlar", "All tournaments"))] + [
+    sm = [("/tournaments/", ("Ближайшие турниры", "Yaqin turnirlar", "Upcoming tournaments")),
+          ("/tournaments/archive/", ("Архив турниров", "Turnirlar arxivi", "Tournament archive"))] + [
         (f"/tournaments/{t['id']}/", tuple(f"{h}, {d}" for h, d in zip(p.h1_3(t), day3(dt(t["start"]))))) for t in p.T]
     return urls, p.search(), sm
