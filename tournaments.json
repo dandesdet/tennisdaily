@@ -70,7 +70,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T17:57",
+   "checked": "2026-12-23T18:39",
    "keep": [
     "start",
     "end",
@@ -105,7 +105,7 @@
    "end": "2027-01-17T21:00",
    "unit": "players",
    "limit": 8,
-   "count": 6,
+   "count": 7,
    "fee": "400 000 сум",
    "place": "Меридиан",
    "reg": {
@@ -113,6 +113,14 @@
    },
    "status": "open",
    "entries": [
+    {
+     "p": [
+      {
+       "n": "Артём Кащей",
+       "ph": "av/kashey.webp"
+      }
+     ]
+    },
     {
      "p": [
       {
@@ -161,6 +169,7 @@
      "p": [
       {
        "n": "Азиз Туйчиев",
+       "av": "https://playon.uz/api/uploads/avatars/d4127757576b698776c553fc38f03446.jpg",
        "ph": "av/tuychiev.webp"
       }
      ]
@@ -174,7 +183,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T11:38",
+   "checked": "2026-12-23T18:39",
    "court": "meridian",
    "cover": "img/meridian_ev.webp",
    "level": "NTRP 4.5–5.0",
@@ -283,7 +292,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T18:39",
    "court": "meridian",
    "cover": "img/tahir_meridian.webp",
    "level": "NTRP 4.0–4.5",
@@ -389,7 +398,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T18:39",
    "court": "meridian",
    "cover": "img/meridian_ev.webp",
    "level": "NTRP 4.0–4.5",
@@ -405,7 +414,7 @@
    "end": "2027-01-02T18:00",
    "unit": "players",
    "limit": 24,
-   "count": 12,
+   "count": 13,
    "place": "Юнусабад",
    "reg": {
     "url": "https://kz-matchball-app.onrender.com/t/539",
@@ -469,6 +478,14 @@
     {
      "p": [
       {
+       "n": "Азамат Давлетяров",
+       "ph": "av/davletyarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Неля Фатхуллина",
        "ph": "av/fatkhullina.webp"
       }
@@ -520,7 +537,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-23T11:42",
+   "checked": "2026-12-23T18:38",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -539,7 +556,7 @@
    "start": "2026-12-27T16:00",
    "end": "2026-12-27T21:00",
    "unit": "players",
-   "limit": null,
+   "limit": 8,
    "count": 8,
    "fee": "400 000 сум",
    "place": "Меридиан",
@@ -626,7 +643,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-22T18:58",
+   "checked": "2026-12-23T18:39",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -836,6 +853,7 @@
      "p": [
       {
        "n": "Азиз Туйчиев",
+       "av": "https://playon.uz/api/uploads/avatars/d4127757576b698776c553fc38f03446.jpg",
        "ph": "av/tuychiev.webp"
       },
       {
@@ -866,7 +884,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T11:38",
+   "checked": "2026-12-23T18:39",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -970,7 +988,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-22T19:12",
+   "checked": "2026-12-23T18:38",
    "posts": [
     "post-rtshor-women-doubles-dec-27"
    ],
@@ -1157,7 +1175,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T18:39",
    "court": "smash-salar",
    "cover": "img/courts/smash-salar.webp",
    "about": "Две группы по 4 игрока. Матч — один сет. Участники разыгрывают все места.",
@@ -1358,7 +1376,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T11:38",
+   "checked": "2026-12-23T18:39",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
@@ -1454,7 +1472,7 @@
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-22T19:02",
+   "checked": "2026-12-23T18:39",
    "title_uz": "Kechki battl, erkaklar yakkalik bahsi",
    "title_en": "Evening battle, men’s singles",
    "contact": {
