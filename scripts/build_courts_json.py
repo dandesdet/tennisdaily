@@ -490,6 +490,8 @@ def rich(s):
 def link_html(u, n):
     """Ссылка брони; у Instagram — цветная иконка, как на главной. n — строка или (ru, uz, en)."""
     cls = ' class="ig"' if "instagram.com/" in u else ""
+    if cls:  # «@» не нужен: иконка уже говорит, что это Instagram
+        n = n.removeprefix("@") if isinstance(n, str) else tuple(x.removeprefix("@") for x in n)
     return f'<a{cls} href="{esc(u)}" rel="noopener">{Lt(n) if isinstance(n, (tuple, list)) else esc(n)}</a>'
 
 

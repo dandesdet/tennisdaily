@@ -2506,7 +2506,7 @@ const COURTS = [
   {id:'yoshlik-beglaryan', ru:'Ёшлик', uz:'Yoshlik', en:'Yoshlik', short:['Ёшлик','Yoshlik','Yoshlik'], counts:{co:2}, st:'off', stRu:'грунт закрыт на зиму', stUz:'grunt qishga yopiq', stEn:'clay closed for winter', ll:[41.32490,69.30570],
    dRu:'Оккургон, 16 (бывший стадион «Старт»). Два грунтовых корта сразу справа от входа, рядом с ITEK. Ведёт тренер Александр Бегларян.', dUz:'Oqqo‘rg‘on, 16 (sobiq «Start» stadioni). Kirishdan o‘ngdagi, ITEK yonidagi ikkita grunt kort. Murabbiy Aleksandr Beglaryan.', dEn:'Okkurgon St, 16 (former Start stadium). Two clay courts right of the entrance, next to ITEK, run by coach Alexander Beglaryan.',
    access:['Вход на территорию стадиона — 50 000 сум сверх аренды корта.','Stadion hududiga kirish — kort ijarasidan tashqari 50 000 so‘m.','Stadium entry: 50,000 sum on top of the court rental.'], h:'05:00–23:00',
-   bk:[{u:'https://t.me/arendaKorta_Nbu_Start', k:'tg', t:'Aleks.Tennis.Coach'}], t:[["c", "o",'img/courts/yoshlik-clay-beglaryan-2.webp'], ["c", "o",'img/courts/yoshlik-clay-beglaryan-1.webp']]},
+   bk:[{u:'https://t.me/arendaKorta_Nbu_Start', k:'tg', t:'@arendaKorta_Nbu_Start'}, {u:'https://www.instagram.com/aleks.tennis.coach/', k:'ig', t:'@aleks.tennis.coach'}], t:[["c", "o",'img/courts/yoshlik-clay-beglaryan-2.webp'], ["c", "o",'img/courts/yoshlik-clay-beglaryan-1.webp']]},
   {id:'yoshlik-gotennis', ru:'Ёшлик · GoTennis', uz:'Yoshlik · GoTennis', en:'Yoshlik · GoTennis', short:['Ёшлик · GoTennis','Yoshlik · GoTennis','Yoshlik · GoTennis'], st:'ok', stRu:'открыт', stUz:'ochiq', stEn:'open', counts:{co:3}, t:[['c','o','img/courts/yoshlik-gotennis.webp',['фото: GoTennis','surat: GoTennis','photo: GoTennis']]], ll:[41.32430,69.30640],
    dRu:'Оккургон, 16 (бывший стадион «Старт»). 3 взрослых грунтовых корта и детский корт клуба GoTennis — отдельные от кортов Зайнаб Джалиловой и Бегларяна.', dUz:'Oqqo‘rg‘on, 16 (sobiq «Start» stadioni). GoTennis klubining 3 ta kattalar grunt korti va bolalar korti — Zaynab va Beglaryan kortlaridan alohida.', dEn:'Okkurgon St, 16 (former Start stadium). GoTennis club’s 3 full-size clay courts and a kids’ court, separate from Zaynab’s and Beglaryan’s.',
    access:['Вход на территорию стадиона — 50 000 сум сверх аренды корта.','Stadion hududiga kirish — kort ijarasidan tashqari 50 000 so‘m.','Stadium entry: 50,000 sum on top of the court rental.'],
@@ -2646,7 +2646,7 @@ function schoolsHtml(c) {
     + (sc.src ? `<p class="school-src">${L_(...sc.src)}</p>` : '') + `</div>`).join('');
 }
 function bookHtml(c) {
-  const links = (c.bk || []).map(b => b.k === 'ig' ? `<a class="ig" href="${b.u}" target="_blank" rel="noopener">${b.t || 'Instagram'}</a>`
+  const links = (c.bk || []).map(b => b.k === 'ig' ? `<a class="ig" href="${b.u}" target="_blank" rel="noopener">${b.t ? b.t.replace(/^@/, '') : 'Instagram'}</a>`
     : `<a href="${b.u}" target="_blank" rel="noopener">${L_(...BK[b.k])}${b.t && !/^play/.test(b.k) ? ' · ' + b.t : ''}</a>`);
   if (links.length && c.tel) links.push(`<a href="tel:${c.tel}">${L_('Тел.', 'Tel.', 'Tel.')} ${fmtTel(c.tel)}</a>`);
   else if (c.tel) links.push(`<a href="tel:${c.tel}">${L_('Позвонить', 'Qo‘ng‘iroq qilish', 'Call')} ${fmtTel(c.tel)}</a>`);
