@@ -402,7 +402,10 @@ def price_lines(c):
     src = tuple((pT.get("src") or ["", "", ""]) + ["", ""])[:3]
     out = []
     # Тип корта перед ценой нужен, только когда цен несколько: при одной он повторяет строку «Корты».
-    multi = sum(k != "src" for k in pT) > 1
+    vals = [list(v) for k, v in pT.items() if k != "src"]
+    if vals and all(v == vals[0] for v in vals):  # одна цена на все корты — одна строка
+        pT = {"all": vals[0]}
+    multi = len(pT.keys() - {"src"}) > 1
     for k, v in pT.items():
         if k == "src":
             continue

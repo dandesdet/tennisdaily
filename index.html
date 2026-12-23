@@ -384,7 +384,7 @@ a.via:hover{color:var(--court)}
 .court-type-thumbs button[aria-current="true"]{opacity:1;outline-color:var(--ink)}
 .court-type-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .court-type-thumbs .c{background:#f5e6dd}.court-type-thumbs .h{background:#e6edf5}
-.hb{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft)}
+.court-hours:empty{display:none}.hb{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft)}
 .hb-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hb-time{font:600 20px/1.2 var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
 .hb-now{font:600 14px/1.2 var(--body);color:var(--muted)}
@@ -2512,7 +2512,7 @@ const COURTS = [
    pT:{ki:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        hr:['140 000 сум в час.', 'Soatiga 140 000 so‘m.', '140,000 sum per hour.'],
        src:['Данные корта на 1 декабря 2026', 'Kort ma’lumoti, 2026-yil 1-dekabr', 'Court’s figures as of 1 December 2026']}},
-  {id:'olympic-reserve', ru:'РТШОР', counts:{ho:13, co:4, hi:3}, short:['РТШОР', 'Olimpiya zaxirasi', 'Olympic Reserve'], en:"Republican Olympic Reserve School", stEn:"open", dEn:"Yalangach, 26A/1. 20 courts: 13 outdoor hard courts, 4 outdoor clay courts and 3 covered hard courts. The complex has air domes.", uz:'Respublika olimpiya zaxiralari maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.349572,69.34426], dRu:'Республиканская теннисная школа олимпийского резерва. Ялангач, 26А/1. 20 кортов: 13 открытых хардов, 4 открытых грунтовых и 3 крытых хардовых корта. На территории есть надувные купола.', dUz:'Yalang‘och, 26A/1. 20 kort: 13 ta ochiq hard, 4 ta ochiq grunt va 3 ta yopiq hard kort. Majmuada havo bilan shishiriladigan gumbazlar bor.', tel:'+998712081901', bk:[], t:[['h','o','img/courts/school.webp'], ['c','o','img/courts/rtshor-clay.webp'], ['h','i','img/courts/rtshor-hall.webp'], ['h','d','img/courts/rtshor-dome.webp']]},
+  {id:'olympic-reserve', ru:'РТШОР', counts:{hi:3, hd:2, ho:6, co:4}, short:['РТШОР', 'Olimpiya zaxirasi', 'Olympic Reserve'], en:"Republican Olympic Reserve School", stEn:"open", dEn:"Yalangach, 26A/1. 15 courts: 3 hard courts in a hall, 2 hard courts under an air dome, 6 outdoor hard courts and 4 outdoor clay courts.", uz:'Respublika olimpiya zaxiralari maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.349572,69.34426], dRu:'Республиканская теннисная школа олимпийского резерва. Ялангач, 26А/1. 15 кортов: 3 хардовых в зале, 2 хардовых под надувным куполом, 6 открытых хардовых и 4 открытых грунтовых.', dUz:'Yalang‘och, 26A/1. 15 kort: zalda 3 ta hard, havo gumbazi ostida 2 ta hard, 6 ta ochiq hard va 4 ta ochiq grunt kort.', tel:'+998712081901', bk:[], pT:{hi:['210 000 сум в час.', 'Soatiga 210 000 so‘m.', '210,000 sum per hour.'], hd:['210 000 сум в час.', 'Soatiga 210 000 so‘m.', '210,000 sum per hour.'], ho:['210 000 сум в час.', 'Soatiga 210 000 so‘m.', '210,000 sum per hour.']}, t:[['h','i','img/courts/rtshor-hall.webp'], ['h','d','img/courts/rtshor-dome.webp'], ['h','o','img/courts/school.webp'], ['c','o','img/courts/rtshor-clay.webp']]},
   {id:'meridian', ru:'Меридиан', counts:{hi:2}, en:"Meridian", stEn:"open", dEn:"Beshqo‘rg‘on, Tashkent district. 2 indoor courts.", uz:'Meridian', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.39119,69.27879], dRu:'Бешкурган, Ташкентский район. 2 крытых корта.', dUz:'Beshqo‘rg‘on. 2 ta yopiq kort.', tel:'+998998019966', h:'06:00–24:00', bk:[{u:'https://t.me/meriidiian', k:'tg', t:'@meriidiian'}, {u:'https://www.instagram.com/meridian.tennis/', k:'ig', t:'@meridian.tennis'}], t:[['h','i','img/courts/meridian.webp']],
    videos:[
      ['https://www.youtube.com/shorts/hh55DBUigII','Laver Cup: удар дня','Laver Cup: kun zarbasi','Laver Cup: shot of the day'],
@@ -3061,9 +3061,11 @@ function hoursBoard(court, variant, label) {
   const head = `<h3>${L_('Часы работы', 'Ish vaqti', 'Opening hours')}${label ? ` · <span class="hb-type">${label}</span>` : ''}</h3>`;
   const dayRow = court.day ? `<p class="hb-price">${L_('Фонарей нет: играют от рассвета до заката', 'Chiroqlar yo‘q: tongdan shomgacha o‘ynashadi', 'No floodlights: play from sunrise to sunset')}</p>` : '';
   const scale = `<div class="hb-scale"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
+  // Часов нет: строку «не указаны» не пишем, показываем только цену
+  if (!m && !closed && !court.day) return priceRow && `<h3>${L_('Цена', 'Narx', 'Price')}${label ? ` · <span class="hb-type">${label}</span>` : ''}</h3><div class="hb">${priceRow}</div>`;
   if (!m) {
     const note = closed || (court.tel ? L_('Уточняйте по телефону', 'Telefon orqali aniqlang', 'Call to confirm') : '');
-    const time = closed ? L_('Закрыт', 'Yopiq', 'Closed') : court.day ? L_('Днём', 'Kunduzi', 'Daytime') : L_('Не указаны', 'Ko‘rsatilmagan', 'Not listed');
+    const time = closed ? L_('Закрыт', 'Yopiq', 'Closed') : L_('Днём', 'Kunduzi', 'Daytime');
     if (closed) return `${head}<div class="hb unknown"><div class="hb-top"><b class="hb-time">${time}</b></div><p class="hb-price">${closed}</p><div class="hb-bar"></div>${scale}</div>`;
     return `${head}<div class="hb unknown"><div class="hb-top"><b class="hb-time">${time}</b><span class="hb-now">${note}</span></div><div class="hb-bar"></div>${scale}${dayRow}${priceRow}</div>`;
   }
