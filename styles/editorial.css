@@ -298,7 +298,7 @@ a:not([class],nav a,.loc a,.t-list a,.langs a,.gm-style a):hover,a:is(.ig,.dm,.t
 a.card h3:not(:has(span)){width:fit-content}
 .ticker a{white-space:nowrap;max-width:none}
 a.logo:hover{opacity:.72}a.tg-btn:hover{background:#D0E03A}a.ph-link:hover img{transform:scale(1.02)}
-:is(.coach-glass,.reel>.vid,.vids>.vid.wide) :is(p a,button,.coach-n):hover{color:#fff!important;opacity:.72}
+:is(.coach-glass,.reel>.vid,.vids>.vid.wide) :is(p a,button:not(.vplay),.coach-n):hover{color:#fff!important;opacity:.72}
 /* У этих ссылок были поля и скругление: черта отрывалась от текста и загибалась. Высоту строки держат внешние отступы, область нажатия — outline-невидимка ::before. */
 :is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src,.footer-links) a:not([class]),:is(.cfoot,.map-photo-credits li) a[href],footer p:not(.footer-links) a:not([class]),
 a:is(.dm,.a2hs-link){position:relative;display:inline;min-height:0;margin:0;padding:0;border-radius:0;vertical-align:baseline}
@@ -346,7 +346,7 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
 .cpanel.stuck::before{content:"";position:absolute;inset:auto 0 100%;height:var(--stick,0px);background:#fff}
 .cpanel.stuck::after{content:"";position:absolute;inset:auto 16px 0;height:1px;background:var(--line)}
 .cp-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.cp-field{flex:0 1 520px;min-width:0;display:flex;align-items:center;gap:12px;height:48px;padding:0 4px 0 18px;border:1px solid transparent;border-radius:999px;corner-shape:squircle;background:var(--soft);transition:border-color .15s}
+.cp-field{position:relative;flex:0 1 520px;min-width:0;display:flex;align-items:center;gap:12px;height:48px;padding:0 4px 0 18px;border:1px solid transparent;border-radius:999px;corner-shape:squircle;background:var(--soft);transition:border-color .15s}
 .cp-field:focus-within{border-color:var(--ink)}
 .cp-field>svg{flex:none;width:20px;height:20px;color:var(--muted)}
 .cp-field input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:none;background:none;color:var(--ink);font:400 17px/1.2 'Golos Text',sans-serif;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
@@ -355,6 +355,11 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
 .cp-x,.cp-share{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
 .cp-x svg,.cp-share svg{width:20px;height:20px}
 .cp-x[hidden]{display:none}.cp-x:hover{background:var(--line);color:var(--ink)}
+.cp-hints{position:absolute;z-index:2;top:calc(100% + 8px);left:0;right:0;max-height:min(312px,50vh);margin:0;padding:8px;overflow-y:auto;overscroll-behavior:contain;list-style:none;border-radius:24px;corner-shape:squircle;background:#fff;box-shadow:0 0 0 1px #0000000a,0 8px 28px #0000001f}
+.cp-hints[hidden]{display:none}.cpanel:has(.cp-hints:not([hidden])) .cp-toast{display:none}
+.cp-hints li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin:0;padding:0 12px;border-radius:16px;corner-shape:squircle;font:400 17px/1.25 'Golos Text',sans-serif;color:var(--ink);cursor:pointer}
+.cp-hints li:hover,.cp-hints li[aria-selected="true"]{background:var(--soft)}
+.cp-hints span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cp-hints small{flex:none;font-size:15px;color:var(--muted)}
 .cp-share{visibility:hidden}.cp-share.on{visibility:visible}.cp-share:hover{background:var(--soft);color:var(--ink)}
 .cp-meta{flex:none;display:flex;align-items:center;gap:8px;font:400 15px/1 'Golos Text',sans-serif;white-space:nowrap}
 .cp-count{font-weight:600;font-variant-numeric:tabular-nums}

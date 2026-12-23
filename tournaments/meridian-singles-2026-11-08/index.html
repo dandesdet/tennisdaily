@@ -128,7 +128,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] [data-ru],html[lang="en"] [data-ru]{display:none!important}.langs{display:flex;gap:4px}.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px 'Golos Text',sans-serif;color:var(--muted);padding:6px 12px;border-radius:999px;corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}.langs button:hover{color:var(--ink);background:var(--soft)}.langs button:active{transform:scale(.96)}.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}@media(max-width:520px){.langs{gap:0}.langs button{min-width:40px;padding:6px 8px}}
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=24">
+<link rel="stylesheet" href="/styles/editorial.css?v=25">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -197,6 +197,12 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 .t-list .win .fc>*+*{margin-left:-8px}
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
+.faq{max-width:760px}.faq details:not(.rf){border-top:1px solid var(--line)}.faq details:not(.rf):last-of-type{border-bottom:1px solid var(--line)}
+.faq details:not(.rf)>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}.faq details:not(.rf)>summary:hover{color:var(--clay)}
+.faq details:not(.rf)>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.faq details[open]:not(.rf)>summary::after{margin-top:6px;transform:rotate(-135deg)}
+.faq details:not(.rf)>p{margin:0;padding:0 40px 20px 0}.faq+.rf{margin-top:24px}
 @media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{gap:12px}.ppl .fc>*{width:80px;height:80px;font-size:22px}.ppl .fc>*+*{margin-left:-20px}.ppl li{padding:28px 8px 14px}.ppl li>span:last-child{font-size:14px}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
 </style>

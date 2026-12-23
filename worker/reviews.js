@@ -84,6 +84,15 @@ export default {
       return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
     }
 
+    // «Задать вопрос» на странице турнира: приходит редакции в Telegram; ответ — в поле faq турнира (tournaments.json).
+    if (d.kind === 'question') {
+      const t = s(d.t, 80), text = s(d.text, 1000), contact = s(d.contact, 120);
+      if (!/^[a-z0-9-]+$/.test(t) || text.length < 5) return reply(400, false);
+      const res = await tg('sendMessage', {chat_id: env.CHAT_ID, disable_web_page_preview: true,
+        text: `Вопрос о турнире: ${s(d.name, 160) || t}\nhttps://tennisdaily.uz/tournaments/${t}/#faq\n\n${text}${contact ? `\n\nКонтакт: ${contact}` : ''}`});
+      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+    }
+
     const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
     // Instagram автора — по желанию: принимаем @ник, ник или ссылку на профиль.
     const ig = (s(d.ig, 120).match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/) || [])[1] || '';

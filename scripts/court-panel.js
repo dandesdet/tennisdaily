@@ -49,6 +49,28 @@ const CourtPanel = (() => {
     change();
   }
 
+  // Подсказки под полем: стрелки и Enter, касание или щелчок. Выбор подставляет название и сразу ищет по нему
+  let tips = [], at = -1;
+  function hints(open) {
+    const el = $('chints'), input = $('csearch'), n = c => { const ru = c % 10 === 1 && c % 100 !== 11 ? 'корт' : [2, 3, 4].includes(c % 10) && ![12, 13, 14].includes(c % 100) ? 'корта' : 'кортов';
+      return L([`${c} ${ru}`, `${c} ta kort`, `${c} ${c === 1 ? 'court' : 'courts'}`]); };
+    tips = open && text() ? o.hints(text()).filter(h => h.t !== text()) : []; at = -1;
+    el.replaceChildren(...tips.map((h, i) => {
+      const li = document.createElement('li'), b = document.createElement('span'), s = document.createElement('small');
+      li.id = 'chint-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      b.textContent = h.t; s.textContent = !h.n ? L(['нет с фильтрами', 'filtrlarda yo‘q', 'none with filters']) : h.court ? L(['корт', 'kort', 'court']) : n(h.n);
+      li.append(b, s); return li;
+    }));
+    el.setAttribute('aria-label', L(['Подсказки', 'Takliflar', 'Suggestions']));
+    el.hidden = !tips.length; input.setAttribute('aria-expanded', !!tips.length); input.removeAttribute('aria-activedescendant');
+  }
+  function move(d) {
+    at = at < 0 && d < 0 ? tips.length - 1 : (at + d + tips.length) % tips.length;
+    [...$('chints').children].forEach((li, i) => { li.setAttribute('aria-selected', i === at); if (i === at) li.scrollIntoView({block: 'nearest'}); });
+    $('csearch').setAttribute('aria-activedescendant', 'chint-' + at);
+  }
+  function pick(i) { const input = $('csearch'); input.value = tips[i].t; o.query(input.value); hints(false); input.blur(); change(); }
+
   function build() {
     $('cfilt').innerHTML = GROUPS.map(([g, opts]) => `<div class="cp-g" role="group" aria-label="${L(g)}">${opts.map(([k, ...n]) => `<button type="button" data-k="${k}">${'hck'.includes(k) ? `<i class="${k}"></i>` : ''}${L(n)}</button>`).join('')}</div>`).join('');
     $('csort').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m-3.5-3.5L8 19l3.5-3.5M16 19V5m-3.5 3.5L16 5l3.5 3.5"/></svg>`
@@ -112,9 +134,18 @@ const CourtPanel = (() => {
   function init(options) {
     o = options; L = o.tx;
     const input = $('csearch'), panel = $('cpanel'), meta = $('cmeta'), phone = matchMedia('(max-width:700px)');
-    input.oninput = () => { o.query(input.value); change(); };
-    input.onkeydown = e => { if (e.key === 'Escape' || e.key === 'Enter') input.blur(); };
-    $('cfindX').onclick = () => { input.value = ''; o.query(''); change(); input.focus(); };
+    input.oninput = () => { o.query(input.value); change(); hints(true); };
+    input.onfocus = () => hints(true); input.onblur = () => hints(false);
+    input.onkeydown = e => {
+      if (e.isComposing) return;
+      if (tips.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); }
+      else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); pick(at); }
+      else if (e.key === 'Escape' && tips.length) { e.preventDefault(); hints(false); }
+      else if (e.key === 'Escape' || e.key === 'Enter') input.blur();
+    };
+    $('chints').onmousedown = e => e.preventDefault();   // поле не теряет фокус раньше выбора
+    $('chints').onclick = e => { const li = e.target.closest('li'); if (li) pick([...li.parentNode.children].indexOf(li)); };
+    $('cfindX').onclick = () => { input.value = ''; o.query(''); change(); hints(false); input.focus(); };
     $('cfindShare').onclick = e => { e.stopPropagation(); o.share?.($('cfindShare')); };
     $('cfilt').onclick = e => { const b = e.target.closest('button'); if (b) { put(b.dataset.k, !has(b.dataset.k)); change(); b.scrollIntoView({block: 'nearest', inline: 'nearest'}); } };
     $('csort').onclick = e => { const b = e.target.closest('button'); if (b) setSort(b.dataset.s); };

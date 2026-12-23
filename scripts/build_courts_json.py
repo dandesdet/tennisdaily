@@ -524,7 +524,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=24">
+<link rel="stylesheet" href="/styles/editorial.css?v=25">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -806,7 +806,7 @@ def landing_page(all_courts):
 <p class="note">{L("Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Yana kort bilsangiz yoki xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. Know another court or see a mistake? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
-<script src="/scripts/court-panel.js?v=1"></script>
+<script src="/scripts/court-panel.js?v=2"></script>
 <script>
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
@@ -898,7 +898,7 @@ def landing_page(all_courts):
     if (list.length) map.fitBounds(b, 40);
   }};
   const PRICE_NOTE = {json.dumps(price_note(), ensure_ascii=False)};
-  CourtPanel.init({{tx: TX, apply, query: text => {{ CQ = parseQ(text); }}, list: 'cgrid', point: () => CQ?.pt, dist: kmTo, price: c => c.p}});
+  CourtPanel.init({{tx: TX, apply, query: text => {{ CQ = parseQ(text); }}, list: 'cgrid', hints: text => courtHints(text, TX, match), point: () => CQ?.pt, dist: kmTo, price: c => c.p}});
   CourtPanel.restore();
   apply();
   document.addEventListener('langchange', apply);
@@ -2294,7 +2294,7 @@ for k in CLUBS:
     club_page(k, by_id)
 clubs_landing(by_id)
 # Турниры: /tournaments/ и /tournaments/<id>/ из tournaments.json (scripts/tournament_pages.py)
-T_URLS, T_SEARCH, T_SM = tournament_pages.build({"ROOT": ROOT, "SITE": SITE, "esc": esc, "head": head, "TOP": TOP, "NAV": NAV, "FOOT": FOOT,
+T_URLS, T_SEARCH, T_SM = tournament_pages.build({"REVIEW_URL": REVIEW_URL, "ROOT": ROOT, "SITE": SITE, "esc": esc, "head": head, "TOP": TOP, "NAV": NAV, "FOOT": FOOT,
                                                   "by_id": by_id, "photos_of": photos_of, "post_t": {a[0]: a[2] for a in articles()}})
 sitemap_page(by_id)
 stringing_page(by_id)

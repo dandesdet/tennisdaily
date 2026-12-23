@@ -157,9 +157,22 @@ CSS = """
 .t-list .win .fc>*+*{margin-left:-8px}
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
+.faq{max-width:760px}.faq details:not(.rf){border-top:1px solid var(--line)}.faq details:not(.rf):last-of-type{border-bottom:1px solid var(--line)}
+.faq details:not(.rf)>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}.faq details:not(.rf)>summary:hover{color:var(--clay)}
+.faq details:not(.rf)>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.faq details[open]:not(.rf)>summary::after{margin-top:6px;transform:rotate(-135deg)}
+.faq details:not(.rf)>p{margin:0;padding:0 40px 20px 0}.faq+.rf{margin-top:24px}
 @media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{gap:12px}.ppl .fc>*{width:80px;height:80px;font-size:22px}.ppl .fc>*+*{margin-left:-20px}.ppl li{padding:28px 8px 14px}.ppl li>span:last-child{font-size:14px}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
 """
+
+
+ASK_JS = """(()=>{const f=document.getElementById('ask'),d=f.closest('details'),ok=document.querySelector('.ask-ok'),b=f.querySelector('button'),er=f.querySelector('.rf-err');
+const chk=()=>{b.disabled=f.text.value.trim().length<5};f.addEventListener('input',chk);chk();d.addEventListener('toggle',()=>{if(d.open)f.text.focus()});
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;er.hidden=true;
+try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'question',t:f.dataset.t,name:f.dataset.name,text:f.text.value.trim(),contact:f.contact.value.trim(),site:f.site.value})});
+if(!r.ok)throw 0;f.reset();d.hidden=true;ok.hidden=false;ok.focus({preventScroll:true})}catch{er.hidden=false}chk()})})();"""
 
 
 def plural(n, forms):
@@ -384,6 +397,59 @@ class Pages:
         return (f'<section class="sec"><h2>{L("Место", "Joy", "Venue")}</h2><a class="place" href="/courts/{c["id"]}/">{img}<div><h3>{Le(*self.court3(c))}</h3>'
                 + (f'<p class="note">{Le(*sub)}</p>' if sub[0] else "") + "</div></a></section>")
 
+    def faq(self, t):
+        """Вопросы о ближайшем турнире. Сначала ответы на вопросы читателей и организатора: поле faq — [[вопрос ×3], [ответ ×3]].
+        Дальше — слова, которые есть на этой странице и непонятны новичку. То, что уже сказано на странице, не повторяем."""
+        items = [(q, a) for q, a in t.get("faq") or []]
+        url, about, level = (t.get("reg") or {}).get("url") or "", t.get("about") or "", t.get("level") or ""
+        if t.get("status") == "open" and url:
+            sn = SRC.get((t.get("src") or {}).get("kind")) or ("MatchBall" if "matchball" in url else "")
+            if sn:
+                a = (f"Нажмите «Записаться»: откроется страница турнира в {sn}. Там вы подаете заявку. Состав подтверждает организатор.",
+                     f"«Yozilish» tugmasini bosing: {sn}’da turnir sahifasi ochiladi. U yerda ariza berasiz. Tarkibni tashkilotchi tasdiqlaydi.",
+                     f"Press “Sign up”: the tournament page on {sn} opens. You send your entry there. The organizer confirms the entries.")
+            else:
+                a = ("Нажмите «Записаться»: откроется Telegram организатора. Напишите имя и уровень игры.",
+                     "«Yozilish» tugmasini bosing: tashkilotchining Telegrami ochiladi. Ismingiz va o‘yin darajangizni yozing.",
+                     "Press “Sign up”: the organizer’s Telegram opens. Send your name and level.")
+            if self.reserve(t):
+                items.append((("Мест нет. Что дает резерв?", "Joy qolmagan. Zaxira nima beradi?", "The draw is full. What does the reserve list give me?"),
+                              ("Если кто-то откажется, организатор возьмет игроков из резерва.", "Kimdir voz kechsa, tashkilotchi zaxiradagi o‘yinchilarni oladi.",
+                               "If someone withdraws, the organizer takes players from the reserve list.")))
+            else:
+                items.append((("Как записаться?", "Qanday yozilish mumkin?", "How do I sign up?"), a))
+        if "NTRP" in level:
+            a = ["NTRP — шкала уровня любителей. 1.0 — новичок, 7.0 — профессионал.", "NTRP — havaskorlar darajasi shkalasi. 1.0 — yangi boshlovchi, 7.0 — professional.",
+                 "NTRP is a scale of playing level. 1.0 is a beginner, 7.0 is a professional."]
+            if "пары до" in level:
+                x = level.split()[-1]
+                a = [a[0] + f" «Пары до {x}» — сумма уровней двух игроков не больше {x}.", a[1] + f" «Juftlik {x} gacha» — ikki o‘yinchi darajasining yig‘indisi {x} dan oshmaydi.",
+                     a[2] + f" “Pairs up to {x}” means that the levels of the two players add up to {x} at most."]
+            a = [a[0] + " Не знаете свой уровень — спросите тренера.", a[1] + " Darajangizni bilmasangiz, murabbiydan so‘rang.", a[2] + " If you do not know your level, ask a coach."]
+            items.append((("Что такое NTRP?", "NTRP nima?", "What is NTRP?"), a))
+        words = [("плей-офф", ("Что такое плей-офф?", "Pley-off nima?", "What is a play-off?"),
+                  ("Игры на выбывание после групп: проиграл — выбыл.", "Guruhlardan keyingi o‘yinlar: yutqazgan chiqib ketadi.", "Knockout matches after the groups: the loser is out.")),
+                 ("утешительн", ("Что такое утешительная сетка?", "Tasalli to‘ri nima?", "What is a consolation draw?"),
+                  ("Отдельные игры для тех, кто не вышел в плей-офф. У них свой победитель.", "Pley-offga chiqmaganlar uchun alohida o‘yinlar. Ularning o‘z g‘olibi bo‘ladi.",
+                   "Separate matches for those who miss the play-off. They have their own winner.")),
+                 ("тай-брейк", ("Что такое тай-брейк?", "Tay-breyk nima?", "What is a tie-break?"),
+                  ("Короткая игра на очки. Она решает сет при равном счете.", "Ochkolar uchun qisqa o‘yin. Hisob teng bo‘lganda setni hal qiladi.", "A short game for points. It decides the set when the score is level."))]
+        items += [(q, a) for w, q, a in words if w in about]
+        name = self.esc(f"{h1(t)}, {day(dt(t['start']))}")
+        qa = "".join(f"<details><summary>{L(*q)}</summary><p>{L(*a)}</p></details>" for q, a in items)
+        return (f'<section class="sec" id="faq"><h2>{L("Вопросы и ответы", "Savol-javob", "Questions and answers")}</h2>' + (f'<div class="faq">{qa}</div>' if qa else "")
+                + f'<details class="rf"><summary class="btn btn-alt">{L("Задать вопрос", "Savol berish", "Ask a question")}</summary>'
+                f'<form class="rf-form" id="ask" action="{self.esc(self.REVIEW_URL)}" method="post" data-t="{t["id"]}" data-name="{name}">'
+                f'<label><span>{L("Ваш вопрос о турнире", "Turnir haqida savolingiz", "Your question about the tournament")}</span><textarea name="text" required minlength="5" maxlength="1000" rows="4"></textarea></label>'
+                f'<label><span>{L("Telegram или телефон для ответа, по желанию", "Javob uchun Telegram yoki telefon, xohishga ko‘ra", "Telegram or phone for the reply, optional")}</span>'
+                '<input name="contact" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
+                '<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
+                f'<p><button class="btn" type="submit">{L("Отправить", "Yuborish", "Send")}</button></p>'
+                f'<p class="note rf-err" role="alert" hidden>{L("Не получилось отправить. Попробуйте еще раз чуть позже.", "Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", "Couldn’t send. Please try again a little later.")}</p>'
+                f'<p class="note">{L("Вопрос получит редакция Tennis Daily. Полезные ответы появятся на этой странице.", "Savolni Tennis Daily tahririyati oladi. Foydali javoblar shu sahifada chiqadi.", "The Tennis Daily editors get your question. Useful answers will appear on this page.")}</p></form></details>'
+                f'<p class="ask-ok" role="status" tabindex="-1" hidden>{L("Спасибо! Вопрос отправлен.", "Rahmat! Savol yuborildi.", "Thank you! Your question is sent.")}</p>'
+                f"<script>{ASK_JS}</script></section>")
+
     def posts(self, t):
         items = [(p, self.post_t.get(p) or [self.post_titles[p]] * 3) for p in t.get("posts", []) if p in self.post_titles]
         if not items:
@@ -554,7 +620,7 @@ class Pages:
 </div>
 {cover_html}
 </div>
-{self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.facts(t)}{self.place(t)}{self.posts(t)}
+{self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.facts(t)}{self.place(t)}{self.faq(t) if upcoming else ""}{self.posts(t)}
 {src}"""
         (folder / "index.html").write_text(self.head(title, self.description(t), url, image) + self.ld(t, url, image, upcoming)
                                            + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n{body}\n{self.FOOT}\n</main>\n</body>\n</html>\n",
