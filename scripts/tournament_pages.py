@@ -582,7 +582,7 @@ class Pages:
         champs = [p["e"] for p in t.get("podium", []) if p["place"] == 1]
         if champs:
             extra = f'<p class="win"><span class="fc">{"".join(self.fc(t, i) for i in champs)}</span><span class="nm">{" / ".join(self.who(t, i) for i in champs)}</span></p>'
-        cover = (f'<div class="cv{" poster" if t.get("poster") else ""}"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
+        cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         start = f' data-start="{t["start"]}"' if self.is_upcoming(t) and "T" in t["start"] else ""
         return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
