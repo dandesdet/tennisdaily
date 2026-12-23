@@ -238,15 +238,17 @@ img:is(.gav,.cav,.face),.res .pod-av img.a{background:none}
 .coach-lens{position:absolute;inset:-1px;z-index:-1;width:calc(100% + 2px);height:calc(100% + 2px);border-radius:inherit;corner-shape:inherit}
 .coach-panel.lens::after{content:"";position:absolute;inset:-1px;border-radius:inherit;corner-shape:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 1px 1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.1)}
 .coach-panel.lens .coach-pill{text-shadow:none}
-/* Фото тренера переезжает из карточки в профиль и обратно: имена ставит scripts/coach-open.js. */
+/* Фото тренера и корта переезжает из карточки на страницу и обратно: имена ставит scripts/coach-open.js. */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .coach-glass.vt,.coach-portrait{view-transition-name:coach-photo}
+img.ph.vt:not(.coach-portrait){view-transition-name:court-photo}
 .coach-glass.vt .coach-panel{view-transition-name:coach-panel}
-::view-transition-group(coach-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.3,1);overflow:clip;border-radius:24px}
+::view-transition-group(coach-photo),::view-transition-group(court-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.3,1);overflow:clip;border-radius:24px}
 ::view-transition-old(coach-photo),::view-transition-new(coach-photo){width:100%;height:100%;object-fit:cover;object-position:50% 0}
+::view-transition-old(court-photo),::view-transition-new(court-photo){width:100%;height:100%;object-fit:cover}
 /* Старое фото не гаснет, новое быстро проявляется поверх: два лица не накладываются и не засвечиваются. */
-::view-transition-old(coach-photo){animation:none;opacity:1;mix-blend-mode:normal}
-::view-transition-new(coach-photo){animation:coach-in .16s both;mix-blend-mode:normal}
+::view-transition-old(coach-photo),::view-transition-old(court-photo){animation:none;opacity:1;mix-blend-mode:normal}
+::view-transition-new(coach-photo),::view-transition-new(court-photo){animation:coach-in .16s both;mix-blend-mode:normal}
 @keyframes coach-in{from{opacity:0}}
 ::view-transition-old(coach-panel),::view-transition-new(coach-panel){animation-duration:.2s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}

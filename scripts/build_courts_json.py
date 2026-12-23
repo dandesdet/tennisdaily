@@ -235,7 +235,8 @@ def court_alt(c, lab=None):
 
 def gallery_items(c):
     out, seen = [], set()
-    for t in c.get("t", []):
+    now = season_types(c)  # первым — то же фото, что на карточке в каталоге
+    for t in now + [t for t in c.get("t", []) if t not in now]:
         if len(t) > 2 and t[2] and t[2] not in seen and (ROOT / t[2]).exists():
             seen.add(t[2])
             ru = upfirst(" ".join(x for x in [SURF.get(t[0], ""), KIND.get(t[1], "")] if x))
@@ -270,6 +271,11 @@ GALLERY_JS = """<script>
     Object.assign(v, {src: box.dataset.video, controls: true, autoplay: true, muted: true, playsInline: true, loop: true, poster: box.querySelector('img').src, className: 'ph'});
     box.replaceChildren(v);
   }));
+  try {  // пришли из каталога: открываем фото, на которое нажали
+    const s = JSON.parse(sessionStorage.getItem('td-court-photo')); sessionStorage.removeItem('td-court-photo');
+    const i = s && location.pathname.includes(`/courts/${s.id}/`) ? [...figs].findIndex(f => f.querySelector('img')?.getAttribute('src') === s.src) : -1;
+    if (i > 0) show(i);
+  } catch (e) {}
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea')) return;
     if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
@@ -551,14 +557,14 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=17">
+<link rel="stylesheet" href="/styles/editorial.css?v=18">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=4" defer></script>
-<script src="/scripts/coach-open.js?v=2"></script>
+<script src="/scripts/coach-open.js?v=3"></script>
 """
 
 
@@ -683,10 +689,10 @@ def court_page(c):
 {f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>' if closed else ""}
 <p class="lead">{Lt(desc3)}</p>
 {pic}
+{GALLERY_JS if len(items) > 1 else ""}
 <dl>{dl}</dl>
 <p><a class="btn" href="/?court={cid}">{L("Открыть на карте Tennis Daily", "Tennis Daily xaritasida ochish", "Open on the Tennis Daily map")}</a></p>
 {club_trainers(tr)}
-{GALLERY_JS if len(items) > 1 else ""}
 <p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.")} {note_edit("корте", "Kort", "court")}</p>
 {FOOT}
 </main>
