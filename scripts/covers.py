@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Серия обложек турнира через Gemini: python3 scripts/covers.py <id турнира> [номера сцен]
 
-Экономно: сначала python3 scripts/covers.py <id> --preview (все сцены мелко на одной картинке 1K, образец — scheme.png), потом чистовик только выбранной сцены: python3 scripts/covers.py <id> 2
+Экономно: сначала python3 scripts/covers.py <id> --preview (все сцены мелко на одной картинке 1K, образец — фото места из "place", без них scheme.png), потом чистовик только выбранной сцены: python3 scripts/covers.py <id> 2
 Показать в боте: python3 scripts/covers.py <id> --send 1-v2.jpg 2-v2.jpg 3-v2.jpg 4-v1.jpg «подпись» (нужен Pillow)
 Комментарии из бота: python3 scripts/covers.py <id> --comments
 
@@ -115,10 +115,12 @@ def ask(n, text, images, size="2K"):
 
 if "--preview" in sys.argv:
     text = (f"{job['poster']}\nEVENT: {job['event']}\nTASK: ONE image, a contact sheet of {len(job['scenes'])} small separate thumbnails in a 2x2 grid, equal 16:9 cells, "
-            "thin white gaps, no captions or numbers. The attached image is a rough scheme of the cells: keep its composition, places of heroes and title, "
-            "repaint everything in the STYLE, ignore its white date badges and leave calm background there.\n"
+            "thin white gaps, no captions or numbers. "
+            + ("The attached photos show the REAL place, use them as the CELLs say.\n" if job["place"] else
+               "The attached image is a rough scheme of the cells: keep its composition, places of heroes and title, "
+               "repaint everything in the STYLE, ignore its white date badges and leave calm background there.\n")
             + "\n".join(f"CELL {n} (left to right, top to bottom): {t}" for n, t in job["scenes"].items()))
-    print(ask("preview", text, [DIR / "scheme.png"], "1K"))
+    print(ask("preview", text, job["place"] or [DIR / "scheme.png"], "1K"))
     sys.exit()
 with ThreadPoolExecutor(4) as pool:
     print(*pool.map(draw, sys.argv[2:] or job["scenes"]), sep="\n")
