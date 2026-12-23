@@ -1,0 +1,27 @@
+# Обложки турниров: чему научил пользователь
+
+Порядок (пользователь, 23.12.2026): на каждый новый турнир без афиши организатора — серия из 4 вариантов. Пользователь комментирует каждый. Каждый комментарий сразу становится правилом ниже и записью в журнале, следующая серия рисуется уже по новым правилам. На сайт идет только утвержденный вариант. Без утверждения публиковать нельзя, пока пользователь сам не скажет, что обучение закончено.
+
+Рисует `scripts/covers.py <id турнира>`: сцены — в `~/Desktop/tennisdaily-covers/<id>/scenes.json`, правила ниже (между метками) уходят в запрос целиком. Каждый вариант перед показом проверить глазами по этим же правилам, брак перерисовать.
+
+<!-- rules -->
+- MEANING: the picture shows at a glance what tournament it is. Singles: one player on each side of the net. Doubles: two on each side. Mixed doubles: one man and one woman on each side. Men's or women's event: only men or only women.
+- MOOD: the picture shows the spirit of the event (New Year: hats, tree, garlands; a trip: sun and friendship; a strong-level event: tension and power).
+- PLACE: the real court from the photo is recognizable: its walls, roof, colours, signs. Correct geometry: one straight net with a white band, correct lines and perspective.
+- PHYSICS: a moment that can really happen. The ball is in front of the strings, on the side of the opponent, never behind the racket. The eyes are on the ball. At the moment of contact the others are in a ready stance, they do not run yet. Shadows fall in one direction.
+- NET: the net is always between the rivals. A player faces the net and hits toward it. If we see his face from the front, the camera is at the net, so behind him there is only his baseline and the back wall, never a net. If we see his back, the net and the opponent are in front of him, farther from the camera.
+- GRIP: a racket is held only by its handle, also when it hangs down at rest.
+- BALL SIDE: when we see a player from behind, the ball at contact is beyond the strings, so the strings cross in front of the ball. When we see him from the front, the ball is in front of the strings. Exactly one ball in play, no stray yellow dots.
+- POSITIONS: players stand where they stand in real play. In doubles the net player is 2-3 m from the net, partners are about 4 m apart, each in their own half.
+- ANATOMY: two arms, two legs, five fingers, one racket per player with real strings and a normal grip.
+- COMPOSITION: dynamic diagonal, one clear hero. The top left corner (25% of the width, 45% of the height) stays calm, without heads: a date badge covers it.
+- NO TEXT: no letters, numbers, dates or brand logos. The only exception is a sign that really hangs on the court.
+- PEOPLE: invented amateurs, 25-45 years old, natural bodies, ordinary sports clothes; they resemble no real person or celebrity.
+<!-- /rules -->
+
+## Журнал
+
+- 23.12, микст 26.12 в Меридиане. Не подошло: не видно, что это микст и Новый год; мяч позади ракетки; игроки бегут в момент удара; надпись на картинке. Выбрано: «Тактика шепотом» — пара шепчется, прикрыв рот мячом.
+- 23.12, Египет. Выбрано: «Компания у сетки» — четверо друзей на узнаваемом корте, солнце.
+- Стиль утвержденных обложек: живописный рисунок гуашью и маслом, крупные герои, светлый контур, фон мягче.
+- 23.12, Мастерс 17.01 в Меридиане, серия 1 (подача, бэкхенд, рукопожатие, восемь ракеток): до показа отбраковано — соперник сбоку от сетки, игрок бьет спиной к сетке, ракетку держат за голову. Выбрано: 1, «Подача» — видно двух соперников, сетку между ними и весь зал. Перед публикацией исправлено: мяч лежал поверх струн, под ним была лишняя точка. Причины отказа от 2–4 пользователь не назвал.
