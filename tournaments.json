@@ -316,7 +316,8 @@
    "count": 12,
    "place": "Юнусабад",
    "reg": {
-    "url": "https://t.me/Lubovsmi"
+    "url": "https://kz-matchball-app.onrender.com/t/539",
+    "until": "2027-01-01T20:00"
    },
    "status": "open",
    "entries": [
@@ -423,12 +424,12 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-22T20:22",
+   "checked": "2026-12-23T11:42",
    "court": "yunusabad",
-   "cover": "img/courts/yunusabad-dome.webp",
-   "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>. Записывайтесь по одному: пары определит жеребьевка на месте. Матч — до 4 геймов, при 3:3 играют решающий гейм. Телефон для записи — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
-   "about_uz": "Tennis Family’ning <a href=\"/courts/yunusabad/\">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Yozilish uchun telefon — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
-   "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>. Sign up on your own: a draw on site decides the pairs. Each match is first to 4 games, with a deciding game at 3:3. Phone for sign-up: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "cover": "img/yunusabad-new-year-mix-jan-2.webp",
+   "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_uz": "Tennis Family’ning <a href=\"/courts/yunusabad/\">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri, After Party New Year Tennis Mix. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. Avval guruhlar, keyin pley-off. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Ishtirokchilar Tennis Family’ning 2027-yilgi kalendarini oladi. Telefon — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>, After Party New Year Tennis Mix. Sign up on your own: a draw on site decides the pairs. Groups come first, then a play-off. Each match is first to 4 games, with a deciding game at 3:3. Players get a Tennis Family calendar for 2027. Phone: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
    "posts": [
     "post-yunusabad-new-year-mixed-jan-2"
    ]
