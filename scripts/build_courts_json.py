@@ -37,12 +37,6 @@ _ms = html.index("const MAP_STYLE = [")
 MAP_STYLE = html[_ms + len("const MAP_STYLE = "):html.index("\n];", _ms) + 2]
 # As MAP_STYLE_POI in index.html: landmarks, parks, places of worship and sports complexes stay visible; shops and cafes stay hidden.
 MAP_STYLE_POI = MAP_STYLE[:-1] + "".join(f"  {{featureType: '{f}', stylers: [{{visibility: 'on'}}]}},\n" for f in ("poi.attraction", "poi.park", "poi.place_of_worship", "poi.sports_complex")) + "]"
-# «Спутник / Карта» button on every map (hybrid: satellite with landmark labels), as satToggle() in index.html.
-SAT_JS = ("{ const b = document.createElement('button'); b.type = 'button'; b.className = 'map-sat';"
-          " const set = () => { const i = Math.max(0, ['ru', 'uz', 'en'].indexOf(document.documentElement.lang));"
-          " b.textContent = (map.getMapTypeId() === 'hybrid' ? ['Карта', 'Xarita', 'Map'] : ['Спутник', 'Sputnik', 'Satellite'])[i]; };"
-          " b.onclick = () => { map.setMapTypeId(map.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); set(); };"
-          " set(); document.addEventListener('langchange', set); map.controls[g.ControlPosition.TOP_LEFT].push(b); }")
 # Google Maps labels in the reader's language (the page sets html[lang] before this runs).
 GMAPS_LANG = "' + ({uz: 'uz', en: 'en'}[document.documentElement.lang] || 'ru') + '"
 _BK_LINKS = ('<a href="https://playon.uz/korty-tashkent" rel="noopener">PlayOn</a>', '<a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" rel="noopener">PlaySport</a>',
@@ -135,7 +129,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .club-logo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:rgba(17,17,17,.035);box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
 .club-logo img{position:absolute;inset:0;margin:auto;height:100%;width:auto;aspect-ratio:1}
 .club-logo.logo-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.grid .club-logo{margin-bottom:8px}
-.map-sat{margin:10px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font:600 15px 'Golos Text',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}.map-sat:hover{background:var(--soft)}.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
+.club-coaches{margin:48px 0 20px}.club-coaches+.grid{margin-bottom:40px}
 .grid li.coach-glass{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:0;aspect-ratio:2/3;--panel-inset:12px;padding:var(--panel-inset);overflow:hidden;border-radius:var(--r-card);corner-shape:squircle;isolation:isolate}.coach-glass .coach-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.coach-glass .coach-fill{z-index:-3;filter:blur(18px) saturate(110%);transform:scale(1.2)}.coach-glass .coach-fade{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.coach-glass::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 33%,rgba(0,0,0,.03) 50%,rgba(0,0,0,.27) 100%)}.coach-panel{display:grid;gap:4px;padding:14px;color:#fff;background:rgba(22,27,30,.6);-webkit-backdrop-filter:blur(23px) saturate(120%);backdrop-filter:blur(23px) saturate(120%);border:1px solid rgba(255,255,255,.27);border-radius:calc(var(--r-card) - var(--panel-inset));corner-shape:squircle}.grid .coach-glass p,.grid .coach-glass .meta{margin:0;color:#fff}.coach-glass .coach-rate{display:block;height:18px;line-height:18px;overflow:hidden;font-size:13px}.coach-glass .coach-rate b{color:#fff}.coach-glass .coach-rate .coach-n{position:relative;z-index:1;margin-left:4px;color:rgba(255,255,255,.72)}.coach-glass .coach-rate .coach-n:hover{color:#fff}.coach-glass h3{height:2.4em;margin:0;display:flex;align-items:flex-end;overflow:hidden;font-size:clamp(20px,1.8vw,26px);line-height:1.2;color:#fff}.coach-open,.coach-open:hover,.coach-open:visited{color:#fff;text-decoration:none}.coach-hit{position:absolute;inset:0;z-index:0;border-radius:var(--r-card);corner-shape:squircle}.coach-hit:focus-visible{outline:2px solid var(--ball);outline-offset:-3px}.coach-glass .coach-panel{position:relative;z-index:1;pointer-events:none}.coach-glass .coach-where{pointer-events:auto}.grid .coach-glass .coach-sub{height:3.2em;font:400 16px/1.6 'Golos Text',-apple-system,sans-serif;color:rgba(255,255,255,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.coach-glass .coach-where{height:20px;line-height:20px;font-size:13px}.coach-glass .coach-where::before{background:#fff}.coach-glass .coach-where.none::before{display:none}.coach-glass .coach-where a{position:relative;z-index:1;color:#fff;text-decoration-color:rgba(255,255,255,.4)}.coach-glass .coach-where a:hover,.coach-glass .coach-where a:visited{color:#fff}.coach-glass .coach-where a:hover{text-decoration-color:#fff}.coach-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.82)}.coach-pill{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;corner-shape:squircle;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:transform .2s}.coach-glass:hover .coach-pill{transform:translateY(-2px)}.grid .coach-add-li a.coach-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/3;padding:16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);text-align:center}.coach-add-li .coach-add-ph{display:block;border:0;background:none;font-size:36px;line-height:1;color:#77766f}.coach-add-li .coach-add h3{margin:0}.coach-add-li .coach-add-btn{margin:0;white-space:nowrap}@media(max-width:759px){.grid li.coach-glass{--panel-inset:var(--inset)}.coach-panel{padding:10px}.coach-glass h3{font-size:17px}.coach-glass .coach-rate,.coach-glass .coach-where{font-size:12px}.grid .coach-glass .coach-sub,.coach-bottom{display:none}.coach-add-li .coach-add-btn{padding:6px 12px;font-size:14px;white-space:normal}.grid .coach-add-li a.coach-add{min-width:0;padding:12px 6px}.coach-add-li .coach-add h3{font-size:18px}}.grid a.card{display:block;color:inherit;text-decoration:none}.grid a.card:hover h3{color:var(--court)}.coach-add-ph{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:#77766f;font-size:32px;line-height:1}.coach-add-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:6px 16px;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink);font-weight:600}.grid a.coach-add:hover h3{color:inherit}.grid a.coach-add:hover .coach-add-btn{background:#D0E03A}
 @media(min-width:1100px){.coach-glass .coach-panel h3{height:auto;max-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 .leaflet-popup-content{font:600 15px/1.35 'Golos Text',sans-serif;margin:10px 14px}.leaflet-popup-content a{color:var(--court)}
@@ -527,7 +521,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=25">
+<link rel="stylesheet" href="/styles/editorial.css?v=26">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -811,6 +805,7 @@ def landing_page(all_courts):
 {FOOT}
 </main>
 <script src="/scripts/court-panel.js?v=2"></script>
+<script src="/scripts/map-controls.js"></script>
 <script>
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
@@ -922,8 +917,8 @@ def landing_page(all_courts):
   window.initMap = () => {{
     const g = google.maps;
     map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.33, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
-      disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: STYLE}});
-    {SAT_JS}
+      disableDefaultUI: true, clickableIcons: false, styles: STYLE}});
+    mapControls(g, map);
     const info = new g.InfoWindow({{maxWidth: 300}});
     let cur = null;
     info.addListener('close', () => {{ cur = null; }});
@@ -1708,13 +1703,14 @@ def club_map(k, courts):
     pts += [{"id": "", "n": list(p["n"]), "ll": p["ll"]} for p in k.get("pts", [])]
     return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"{attr(aria_label=["Корты клуба на карте", "Klub kortlari xaritada", "The club’s courts on the map"])}></div>
 <style>.club-map{{height:360px;margin:24px 0}}.club-pin{{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:{k["bg"]};transition:transform .15s}}.club-pin:hover,.club-pin:focus-visible{{transform:scale(1.15)}}.club-pin img{{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}}</style>
+<script src="/scripts/map-controls.js"></script>
 <script>
 {JS_LANG}
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: P[0].ll[0], lng: P[0].ll[1]}}, zoom: 14, gestureHandling: 'cooperative',
-    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
-  {SAT_JS}
+    disableDefaultUI: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
+  mapControls(g, map);
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'club-pin'; if (p.id) a.href = '/courts/' + p.id + '/'; const nm = () => {{ a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
     a.innerHTML = '<img src="/{k.get("mark") or k["logo"]}">'; a.firstChild.alt = TX({json.dumps(list(club_n3(k)), ensure_ascii=False)});
@@ -2168,13 +2164,14 @@ def stringing_page(by_id):
 <p class="note">{L("Знаете ещё мастера или изменилась цена? Напишите ", "Yana usta bilasizmi yoki narx o‘zgardimi? Yozing: ", "Know another stringer or has a price changed? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
+<script src="/scripts/map-controls.js"></script>
 <script>
 {JS_LANG}
 window.initMap = () => {{
   const g = google.maps, P = {json.dumps(pts, ensure_ascii=False)};
   const map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.31, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
-    disableDefaultUI: true, zoomControl: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
-  {SAT_JS}
+    disableDefaultUI: true, clickableIcons: false, styles: {MAP_STYLE_POI}}});
+  mapControls(g, map);
   const b = new g.LatLngBounds();
   P.forEach(p => {{
     const a = document.createElement('a'); a.className = 'st-pin'; a.href = '#' + p.id; a.style.background = p.bg; const im = document.createElement('img'); im.src = p.logo; a.append(im); const nm = () => {{ im.alt = TX(p.n); a.title = TX(p.n); a.setAttribute('aria-label', TX(p.n)); }}; nm(); document.addEventListener('langchange', nm);
