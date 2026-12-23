@@ -284,10 +284,17 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 .coach-player.flying .shv-track{opacity:0}
 .coach-player.closing::backdrop,.coach-player.closing :is(.share-close,.shv-sound,.shv-arr){opacity:0;transition:opacity .3s}
 @keyframes shv-in{from{opacity:0}}
-/* Подчеркивание ссылок — волосяная линия: один физический пиксель экрана. Не ::after: линия идет под каждой строкой длинной ссылки. */
+/* Подчеркивание ссылок в тексте — волосяная линия: нижняя граница в один физический пиксель, цвет — как у текста ссылки (bureau.ru/soviet/20240606). Не ::after: линия идет под каждой строкой длинной ссылки. */
 :root{--hair:1px}
 @media(-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){:root{--hair:.5px}}
 @media(-webkit-min-device-pixel-ratio:3),(min-resolution:3dppx){:root{--hair:.333px}}
+a:not([class],nav a,h2 a,h3 a,footer a,.ct a,.cfoot a,.bk a,.loc a,.crumbs a,.free a,.t-list a,.arch-link a,.langs a),a.ig,.club-courts button{text-decoration:none;border-bottom:var(--hair) solid}
+.sh h2 a:hover{text-decoration:none!important;border-bottom:var(--hair) solid}
+.coach-glass .coach-where :is(a,button):not(:hover){border-bottom-color:rgba(255,255,255,.4)}
+/* У этих ссылок были поля и скругление: черта отрывалась от текста и загибалась. Область нажатия держит ::after. */
+:is(.news-source,.arch-bar,.map-photo-credits li) a[href]{position:relative;display:inline;min-height:0;margin:0;padding:0;border-radius:0;vertical-align:baseline}
+:is(.news-source,.arch-bar) a[href]::after{content:"";position:absolute;inset:-12px 0}
+.via>a:not([class]),.arch-bar a[href],.club-courts button{line-height:1.2}
 a,button:enabled{text-decoration-thickness:var(--hair)!important}
 /* Окно с фото: место под снимок есть до загрузки, крестик не ложится на подпись. */
 dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fit:contain;color:transparent}
