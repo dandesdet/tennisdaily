@@ -557,7 +557,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=20">
+<link rel="stylesheet" href="/styles/editorial.css?v=21">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">

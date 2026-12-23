@@ -103,7 +103,7 @@ CSS = """
 .t-meta a{color:var(--ink)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .t-status{display:inline-block;padding:4px 12px;border-radius:999px;corner-shape:squircle;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .t-status.live{background:#E1ECE4;color:var(--court)}
-.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);corner-shape:squircle}
+.t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);corner-shape:squircle}.t-cover.t-poster img{aspect-ratio:auto}
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
 .t-fill .bar2{height:8px;border-radius:99px;corner-shape:squircle;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.t-cta .btn{min-height:56px;padding:0 28px;font-size:18px}
@@ -525,7 +525,10 @@ class Pages:
                 cta += f'<span class="chk">{L(*[" · ".join(x[i] for x in chk) for i in range(3)])}</span>'
         cover = t.get("cover")
         cover_html = ""
-        if cover and (ROOT / cover).exists():
+        poster = t.get("poster")  # афиша организатора: на странице целиком, дата уже на ней
+        if poster and (ROOT / poster).exists():
+            cover_html = f'<div class="t-cover t-poster"><img src="/{poster}"{alt3(*self.h1_3(t))}></div>'
+        elif cover and (ROOT / cover).exists():
             cover_html = (f'<div class="t-cover"><img src="/{cover}"{alt3(*self.h1_3(t))}><div class="t-date"><small>{self.wd2(s)}</small>'
                           f'<b>{s.day}</b><small>{self.mon3(s)}</small></div></div>')
         about = f'<p class="about">{L(t["about"], t.get("about_uz") or t["about"], t.get("about_en") or t["about"])}</p>' if t.get("about") else ""
@@ -579,7 +582,7 @@ class Pages:
         champs = [p["e"] for p in t.get("podium", []) if p["place"] == 1]
         if champs:
             extra = f'<p class="win"><span class="fc">{"".join(self.fc(t, i) for i in champs)}</span><span class="nm">{" / ".join(self.who(t, i) for i in champs)}</span></p>'
-        cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
+        cover = (f'<div class="cv{" poster" if t.get("poster") else ""}"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         start = f' data-start="{t["start"]}"' if self.is_upcoming(t) and "T" in t["start"] else ""
         return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'

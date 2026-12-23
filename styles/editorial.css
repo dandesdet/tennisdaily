@@ -340,3 +340,5 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
  #soon .events:has(>:nth-child(1 of :not([style*="none"])):nth-last-child(5 of :not([style*="none"])))>:nth-child(-n+2 of :not([style*="none"])) h3{font-size:36px}
 }
 #soon .ev .fill,.t-up .t-fill{max-width:none}
+/* Афиша организатора на карточке: плашка с датой внизу слева, чтобы не закрывать название. */
+.ev .ph.poster .when,.cv.poster .t-date{top:auto;bottom:12px}
