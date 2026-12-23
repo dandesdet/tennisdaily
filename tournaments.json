@@ -86,7 +86,7 @@
    "city": "Шарм-эль-Шейх",
    "city_in": "Шарм-эль-Шейхе",
    "country": "EG",
-   "cover": "img/sharm-jan-26.webp",
+   "cover": "img/sharm-friends-jan-26.webp",
    "level": "NTRP 2.0–5.0",
    "about": "Любительский турнир в отеле Jaz Elite Palace (16+), 7 ночей. Запись на PlayOn — на мужские пары 28 января. В программе есть и одиночный, и командный турниры. В стоимость поездки входят перелет, отель, питание и страховка. Цену сообщает организатор.",
    "about_uz": "Jaz Elite Palace mehmonxonasida (16+) havaskorlar turniri, 7 kecha. PlayOnda 28-yanvardagi erkaklar juftligiga yozilish ochiq. Dasturda yakkalik va jamoaviy turnirlar ham bor. Sayohat narxiga parvoz, mehmonxona, ovqat va sug‘urta kiradi. Narxni tashkilotchi aytadi.",
@@ -995,7 +995,7 @@
    "level": "NTRP пары до 8.0",
    "court": "olympic-reserve",
    "club": "universal-tennis",
-   "cover": "img/universal-women-dec-27-cover.webp",
+   "cover": "img/universal-women-dec-27-cover-v2.webp",
    "poster": "img/universal-women-dec-27.webp",
    "venue": "hd",
    "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит последний женский парный турнир года в <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Записаться можно и без напарницы.",
@@ -1384,8 +1384,8 @@
     "label": "Организатор"
    },
    "court": "meridian",
-   "cover": "img/meridian-mixed-whisper-dec-26.webp",
-   "poster": "img/meridian-mixed-whisper-dec-26.webp",
+   "cover": "img/meridian-mixed-whisper-dec-26-v2.webp",
+   "poster": "img/meridian-mixed-whisper-dec-26-v2.webp",
    "level": "любой уровень",
    "posts": [
     "post-meridian-mixed-dec-26"
