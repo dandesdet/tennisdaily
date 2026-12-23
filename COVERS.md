@@ -8,6 +8,8 @@
 - MEANING: the picture shows at a glance what tournament it is. Singles: one player on each side of the net. Doubles: two on each side. Mixed doubles: one man and one woman on each side. Men's or women's event: only men or only women.
 - MOOD: the picture shows the spirit of the event (New Year: hats, tree, garlands; a trip: sun and friendship; a strong-level event: tension and power).
 - PLACE: the real court from the photo is recognizable: its walls, roof, colours, signs. Correct geometry: one straight net with a white band, correct lines and perspective.
+- CAMERA: the photo shows what the place looks like, not where the camera stands. Take the camera from the SCENE and redraw the whole hall and court from that point.
+- COUNT: draw exactly the number of people in the SCENE. Partners wear the same outfit (shirt and shorts), rivals wear another colour. Partners are different people, not twins. Nobody stands outside the court lines except behind the baseline.
 - PHYSICS: a moment that can really happen. The ball is in front of the strings, on the side of the opponent, never behind the racket. The eyes are on the ball. At the moment of contact the others are in a ready stance, they do not run yet. Shadows fall in one direction.
 - NET: the net is always between the rivals. A player faces the net and hits toward it. If we see his face from the front, the camera is at the net, so behind him there is only his baseline and the back wall, never a net. If we see his back, the net and the opponent are in front of him, farther from the camera.
 - GRIP: a racket is held only by its handle, also when it hangs down at rest.
@@ -25,3 +27,4 @@
 - 23.12, Египет. Выбрано: «Компания у сетки» — четверо друзей на узнаваемом корте, солнце.
 - Стиль утвержденных обложек: живописный рисунок гуашью и маслом, крупные герои, светлый контур, фон мягче.
 - 23.12, Мастерс 17.01 в Меридиане, серия 1 (подача, бэкхенд, рукопожатие, восемь ракеток): до показа отбраковано — соперник сбоку от сетки, игрок бьет спиной к сетке, ракетку держат за голову. Выбрано: 1, «Подача» — видно двух соперников, сетку между ними и весь зал. Перед публикацией исправлено: мяч лежал поверх струн, под ним была лишняя точка. Причины отказа от 2–4 пользователь не назвал.
+- 23.12, итоговые мужские пары 27.12 в РТШОР, серия 1 (розыгрыш, сигнал за спиной, радость партнеров, вид сверху): до показа отбраковано — игрок за углом корта, пятый человек, смешанные команды, партнеры в разной форме. Причина: Gemini копирует ракурс фотографии. Ждет комментариев.

@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Серия обложек турнира через Gemini: python3 scripts/covers.py <id турнира> [номера сцен]
 
+Показать в боте: python3 scripts/covers.py <id> --send 1-v2.jpg 2-v2.jpg 3-v2.jpg 4-v1.jpg «подпись» (нужен Pillow)
+Комментарии из бота: python3 scripts/covers.py <id> --comments
+
 Папка ~/Desktop/tennisdaily-covers/<id>/scenes.json: {"event": "...", "place": ["фото корта", ...], "style": "картинка", "scenes": {"1": "...", "2": "..."}}
 Правила берутся из COVERS.md. Ключ: ~/.config/tennisdaily/gemini.key. На сайт ничего не пишет.
 """
 import base64
+import io
 import json
 import mimetypes
 import re
+import secrets
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +23,49 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = Path.home() / "Desktop/tennisdaily-covers" / sys.argv[1]
+KV = "31ca43b4e93743c7a705fab4d419b1df"
+WORKER = "https://delicate-cloud-ab08.danya2a01.workers.dev/covers"
+
+
+def kv(*args):
+    r = subprocess.run(["wrangler", "kv", "key", *args, "--namespace-id", KV, "--remote"], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        sys.exit("wrangler: " + r.stderr[-400:])
+    return r.stdout
+
+
+def send(files, caption):
+    """Альбом в бот: номер варианта — в углу картинки."""
+    from PIL import Image, ImageDraw, ImageFont
+    font, images = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 64), []
+    for i, f in enumerate(files, 1):
+        im = Image.open(DIR / f).convert("RGB").resize((1600, 900), Image.LANCZOS)
+        d = ImageDraw.Draw(im)
+        d.ellipse((1484, 20, 1580, 116), fill="white")
+        d.text((1532, 68), str(i), fill="black", font=font, anchor="mm")
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=88)
+        images.append(base64.b64encode(buf.getvalue()).decode())
+    job = secrets.token_hex(16)
+    with tempfile.NamedTemporaryFile("w", suffix=".json") as tmp:
+        json.dump({"tournament": sys.argv[1], "caption": caption, "images": images}, tmp)
+        tmp.flush()
+        kv("put", f"covers_job:{job}", "--path", tmp.name, "--ttl", "3600")
+    r = subprocess.run(["curl", "-s", "-m", "60", "-w", " %{http_code}", "--data", job, WORKER], capture_output=True, text=True)
+    print("Бот:", r.stdout)
+
+
+def comments():
+    for k in json.loads(kv("list", "--prefix", f"cover_note:{sys.argv[1]}:")):
+        print(k["name"].rsplit(":", 1)[1], kv("get", k["name"], "--text").strip(), sep=" | ")
+
+
+if "--send" in sys.argv:
+    send(sys.argv[3:-1], sys.argv[-1])
+    sys.exit()
+if "--comments" in sys.argv:
+    comments()
+    sys.exit()
 KEY = (Path.home() / ".config/tennisdaily/gemini.key").read_text().strip()
 URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent"
 job = json.loads((DIR / "scenes.json").read_text(encoding="utf-8"))

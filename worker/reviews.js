@@ -10,7 +10,15 @@ export default {
 
     if (url.pathname === '/tg') {
       if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== secret) return new Response('', {status: 403});
-      const q = (await req.json()).callback_query;
+      const up = await req.json(), q = up.callback_query, m = up.message;
+      // Ответ редактора на серию обложек: сохраняем, читает scripts/covers.py --comments
+      if (m && String(m.from?.id) === String(env.CHAT_ID) && String(m.chat.id) === String(env.CHAT_ID)) {
+        const text = m.text || m.caption, last = await env.REVIEWS.get('covers_last');
+        if (!last || !text || text.startsWith('/')) return new Response('ok');
+        await env.REVIEWS.put(`cover_note:${last}:${m.message_id}`, text.slice(0, 2000), {expirationTtl: 60 * 60 * 24 * 60});
+        await tg('sendMessage', {chat_id: m.chat.id, text: 'Записал', reply_to_message_id: m.message_id});
+        return new Response('ok');
+      }
       if (!q || String(q.from.id) !== String(env.CHAT_ID)) return new Response('ok');
       const [act, id, n] = String(q.data).split(':');
       const r = await env.REVIEWS.get(id, 'json');
@@ -35,6 +43,23 @@ export default {
         text: `${q.message.text}\n\n${act === 'no' ? 'Отклонён' : 'Опубликован на сайте' + (off ? off === r.photos.length ? ' без фото' : ` без фото ${r.skip.map(i => i + 1).sort().join(', ')}` : '')}`,
         disable_web_page_preview: true});
       return new Response('ok');
+    }
+
+    // Серия обложек: scripts/covers.py кладет ее в KV под случайным ключом (это может только владелец) и вызывает отправку.
+    if (url.pathname === '/covers' && req.method === 'POST') {
+      const id = (await req.text()).trim();
+      const job = /^[0-9a-f]{32}$/.test(id) ? await env.REVIEWS.get(`covers_job:${id}`, 'json') : null;
+      if (!job) return new Response('', {status: 404});
+      const fd = new FormData();
+      fd.append('chat_id', env.CHAT_ID);
+      fd.append('media', JSON.stringify(job.images.map((_, i) => ({type: 'photo', media: `attach://c${i}`, ...(i ? {} : {caption: job.caption})}))));
+      job.images.forEach((b64, i) => fd.append(`c${i}`, new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type: 'image/jpeg'}), `c${i + 1}.jpg`));
+      const res = await tg('sendMediaGroup', fd);
+      if (!res.ok) return new Response((await res.json().catch(() => ({}))).description || 'Telegram', {status: 502});
+      await env.REVIEWS.put('covers_last', job.tournament);
+      await env.REVIEWS.delete(`covers_job:${id}`);
+      const h = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: secret, allowed_updates: ['callback_query', 'message']});
+      return new Response(h.ok ? 'ok' : 'webhook', {status: h.ok ? 200 : 502});
     }
 
     const ORIGINS = ['https://tennisdaily.uz', 'http://127.0.0.1:8788'];
@@ -105,7 +130,7 @@ export default {
     if (edit && !old) return reply(409, false, 'checked');
     const id = edit || crypto.randomUUID().slice(0, 8);
     if (await env.REVIEWS.get('_hook') !== secret) { // кнопки в Telegram: подключаем один раз, сами
-      const h = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: secret, allowed_updates: ['callback_query']});
+      const h = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: secret, allowed_updates: ['callback_query', 'message']});
       if (h.ok) await env.REVIEWS.put('_hook', secret);
     }
     const keep = edit && !photos.length ? old.photos : null;
