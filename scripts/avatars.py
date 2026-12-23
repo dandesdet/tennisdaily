@@ -7,9 +7,9 @@
 
 Нужны Pillow и opencv-python (поиск лица). База — ~/Downloads/tennis-base или TENNIS_BASE.
 Человек и фото выбираются так же, как в people.html (localhost:8766/people.html):
-- люди: data.js + игроки PlayOn + добавленные вручную, с правками из store.js (имя, склейки, удалённые);
+- люди: data.js + игроки PlayOn + бот обложек (covers_people.js) + добавленные вручную, с правками из store.js (имя, склейки, удалённые);
 - имя: полное совпадение с именем в базе или с привязанным игроком PlayOn; ручные привязки «фамилия и.» из списков;
-- фото: своё из store_photos.js → выбранное главное → обложка бота → Telegram → другие фото профиля.
+- фото: своё из store_photos.js → выбранное главное → обложка бота → лицо из Telegram → другие фото профиля.
 Решения по сайту — в av/people.json: {"Имя Фамилия": "<id из базы>"} или "skip" (чужое фото, ребёнок, нет лица).
 После --write открыть av/review.jpg и проверить каждое лицо глазами.
 """
@@ -40,7 +40,7 @@ def latin(s):
 
 def key(name):
     s = re.sub(r'[^a-z ]', '', latin(name))
-    for a, b in (('kh', 'x'), ('dj', 'j'), ('zh', 'j'), ('ts', 's'), ('ye', 'e'), ('yo', 'o'),
+    for a, b in (('w', 'v'), ('kh', 'x'), ('dj', 'j'), ('zh', 'j'), ('ts', 's'), ('ye', 'e'), ('yo', 'o'),
                  ('yu', 'u'), ('ya', 'a'), ('iy', 'i'), ('y', 'i'), ('ii', 'i')):
         s = s.replace(a, b)
     return ' '.join(sorted(s.split()))
@@ -57,8 +57,13 @@ def load_base():
     store = js_value('store.js', 'TG_STORE')
     edits = store.get('circle.edits', {})
     people = js_value('data.js', 'TG_DATA') + js_value('playon_people.js', 'TG_PLAYON_PEOPLE') \
-        + store.get('circle.added', [])
+        + js_value('covers_people.js', 'TG_COVER_PEOPLE') + store.get('circle.added', [])
     by_id = {str(p['id']): p for p in people}
+    cover_names, playon = js_value('covers.js', 'TG_COVER_NAMES'), js_value('playon.js', 'TG_PLAYON')
+    covers, faces = js_value('covers.js', 'TG_COVERS'), js_value('faces.js', 'TG_FACES')
+    profile = js_value('profile_photos.js', 'TG_PROFILE_PHOTOS')
+    extra = {pid: [faces.get('cover_' + pid), covers.get(pid), faces.get(pid), p.get('photo'),
+                   *(x.get('src') for x in profile.get(pid, {}).get('photos', []))] for pid, p in by_id.items()}
     names = {}
     for p in people:
         pid = str(p['id'])
@@ -66,11 +71,19 @@ def load_base():
         if ed.get('deleted') and not ed.get('mergedInto'):
             continue
         full = ed.get('name') or f"{p.get('first', '')} {p.get('last', '')}".strip()
-        po = ed.get('po') or p.get('po') or {}
-        for n in {full, po.get('name', '')} - {''}:
+        po = ed.get('po') or playon.get(pid) or p.get('po') or {}
+        for n in {full, po.get('name', ''), cover_names.get(pid, '')} - {''}:
             names.setdefault(key(n), set()).add(pid)
+    for k, ids in names.items():  # один человек в Telegram, PlayOn и боте обложек: основная карточка берёт фото остальных
+        ids = {alive(i, edits) for i in ids}
+        kind = {i: 'cover' if by_id.get(i, {}).get('coverOnly') else 'playon' if by_id.get(i, {}).get('playonOnly') else '' for i in ids}
+        if len(ids) > 1 and len(set(kind.values())) == len(ids):
+            main, *rest = sorted(ids, key=lambda i: ('', 'playon', 'cover').index(kind[i]))
+            extra[main] = extra.get(main, []) + [s for i in rest for s in extra.get(i, [])]
+            ids = {main}
+        names[k] = ids
     picks = store.get('circle.listpicks', {})
-    return by_id, edits, names, picks, js_value('store_photos.js', 'TG_STORE_PHOTOS'), js_value('covers.js', 'TG_COVERS')
+    return by_id, edits, names, picks, js_value('store_photos.js', 'TG_STORE_PHOTOS'), extra
 
 
 def alive(pid, edits):
@@ -83,8 +96,8 @@ def alive(pid, edits):
 
 
 def sources(pid, by_id, edits, own, covers):
-    ed, p = edits.get(pid, {}), by_id.get(pid, {})
-    for s in (own.get(pid), ed.get('photoMain'), covers.get(pid), p.get('photo'),
+    ed = edits.get(pid, {})
+    for s in (own.get(pid), ed.get('photoMain'), *covers.get(pid, []),
               *(ed.get('altPhotos') or []), ed.get('mergedPhoto')):
         if (isinstance(s, str) and s) or (isinstance(s, dict) and s.get('src')):
             yield s

@@ -390,7 +390,8 @@
     {
      "p": [
       {
-       "n": "Гулсанам Азимова"
+       "n": "Гулсанам Азимова",
+       "ph": "av/azimova.webp"
       }
      ]
     },
@@ -496,7 +497,8 @@
     {
      "p": [
       {
-       "n": "Бахтияр Муминов"
+       "n": "Бахтияр Муминов",
+       "ph": "av/muminov-bakhtiyar.webp"
       }
      ]
     },
@@ -992,7 +994,8 @@
      "p": [
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       }
      ]
     },
@@ -1145,7 +1148,8 @@
     {
      "p": [
       {
-       "n": "Анжелика Розыева"
+       "n": "Анжелика Розыева",
+       "ph": "av/rozieva.webp"
       },
       {
        "n": "Искандар Бахромов"
@@ -1155,7 +1159,8 @@
     {
      "p": [
       {
-       "n": "Анастасия Фахрутдинова"
+       "n": "Анастасия Фахрутдинова",
+       "ph": "av/fakhrutdinova.webp"
       },
       {
        "n": "Тахир Шерматов"
@@ -1230,7 +1235,8 @@
      "p": [
       {
        "n": "Саша Вао",
-       "av": "https://playon.uz/api/uploads/avatars/209b71916b5d9b30f26b47818480b632.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/209b71916b5d9b30f26b47818480b632.jpg",
+       "ph": "av/vao.webp"
       },
       {
        "n": "Наталя Ким"
@@ -1305,7 +1311,8 @@
     {
      "p": [
       {
-       "n": "Бобур Азимов"
+       "n": "Бобур Азимов",
+       "ph": "av/azimov.webp"
       }
      ]
     },
@@ -1578,7 +1585,8 @@
      "p": [
       {
        "n": "Шахриер Шукруллаев",
-       "av": "https://playon.uz/api/uploads/avatars/068fba8b72524866901e504d7c7d074c.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/068fba8b72524866901e504d7c7d074c.jpg",
+       "ph": "av/shukrullaev.webp"
       }
      ]
     }
@@ -2321,7 +2329,8 @@
     {
      "p": [
       {
-       "n": "Анжелика Розыева"
+       "n": "Анжелика Розыева",
+       "ph": "av/rozieva.webp"
       }
      ]
     },
@@ -2337,7 +2346,8 @@
     {
      "p": [
       {
-       "n": "Анастасия Фахрутдинова"
+       "n": "Анастасия Фахрутдинова",
+       "ph": "av/fakhrutdinova.webp"
       }
      ]
     },
@@ -2362,7 +2372,8 @@
     {
      "p": [
       {
-       "n": "Гулсанам Азимова"
+       "n": "Гулсанам Азимова",
+       "ph": "av/azimova.webp"
       }
      ]
     },
@@ -2648,7 +2659,8 @@
        "ph": "av/khodjaeva.webp"
       },
       {
-       "n": "Шахриер Шукуруллаев"
+       "n": "Шахриер Шукуруллаев",
+       "ph": "av/shukurullaev.webp"
       }
      ]
     },
@@ -2776,7 +2788,8 @@
     {
      "p": [
       {
-       "n": "Акмаль Файзуллаев"
+       "n": "Акмаль Файзуллаев",
+       "ph": "av/fayzullaev.webp"
       },
       {
        "n": "Михаил Нур",
@@ -3080,7 +3093,8 @@
     {
      "p": [
       {
-       "n": "Бобур Азимов"
+       "n": "Бобур Азимов",
+       "ph": "av/azimov.webp"
       }
      ]
     },
@@ -3088,7 +3102,8 @@
      "p": [
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       }
      ]
     },
@@ -3103,7 +3118,8 @@
     {
      "p": [
       {
-       "n": "Жамолиддин Султанов"
+       "n": "Жамолиддин Султанов",
+       "ph": "av/sultanov.webp"
       }
      ]
     },
@@ -3331,7 +3347,8 @@
     {
      "p": [
       {
-       "n": "Бахтияр Муминов"
+       "n": "Бахтияр Муминов",
+       "ph": "av/muminov-bakhtiyar.webp"
       }
      ]
     },
@@ -3638,7 +3655,8 @@
        "av": "https://playon.uz/api/uploads/avatars/99ad0a36e1905999a6728e7b6e1faee2.jpg"
       },
       {
-       "n": "Андрей Пятахин"
+       "n": "Андрей Пятахин",
+       "ph": "av/pyatakhin.webp"
       }
      ]
     }
@@ -3855,7 +3873,8 @@
        "ph": "av/smirnova.webp"
       },
       {
-       "n": "Феруза Алламова"
+       "n": "Феруза Алламова",
+       "ph": "av/allamova.webp"
       }
      ]
     },
@@ -3897,7 +3916,8 @@
     {
      "p": [
       {
-       "n": "Хурсана Абдукадырова"
+       "n": "Хурсана Абдукадырова",
+       "ph": "av/abdukadirova-khursana.webp"
       },
       {
        "n": "Марина Козяева"
@@ -4348,7 +4368,8 @@
       },
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       }
      ]
     }
@@ -4522,7 +4543,8 @@
      "p": [
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       }
      ]
     },
@@ -4546,7 +4568,8 @@
     {
      "p": [
       {
-       "n": "Жамолиддин Султанов"
+       "n": "Жамолиддин Султанов",
+       "ph": "av/sultanov.webp"
       }
      ]
     },
@@ -4756,7 +4779,8 @@
       },
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       }
      ]
     },
@@ -5352,7 +5376,8 @@
     {
      "p": [
       {
-       "n": "Шерзодбек Гуламов"
+       "n": "Шерзодбек Гуламов",
+       "ph": "av/gulamov.webp"
       }
      ]
     },
@@ -6113,7 +6138,8 @@
        "ph": "av/matkurbanov.webp"
       },
       {
-       "n": "Бобур Азимов"
+       "n": "Бобур Азимов",
+       "ph": "av/azimov.webp"
       }
      ]
     },
@@ -6435,7 +6461,8 @@
        "n": "Музаффар Сатаев"
       },
       {
-       "n": "Анастасия Фахрутдинова"
+       "n": "Анастасия Фахрутдинова",
+       "ph": "av/fakhrutdinova.webp"
       }
      ]
     },
@@ -6480,7 +6507,8 @@
     {
      "p": [
       {
-       "n": "Мера Сеитова"
+       "n": "Мера Сеитова",
+       "ph": "av/seitova.webp"
       },
       {
        "n": "Фуркат Каримов",
@@ -6492,7 +6520,8 @@
      "p": [
       {
        "n": "Анжелика Розыева",
-       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/8579/1795103276020866.jpg"
+       "av": "https://pub-0e21c69dfd7f4ace9f336cb97b447487.r2.dev/8579/1795103276020866.jpg",
+       "ph": "av/rozieva.webp"
       },
       {
        "n": "Дамир Ураков",
@@ -6540,7 +6569,8 @@
     {
      "p": [
       {
-       "n": "Акмал Файзутдинов"
+       "n": "Акмал Файзутдинов",
+       "ph": "av/fayzutdinov.webp"
       },
       {
        "n": "Зилола Расулова",
@@ -7525,7 +7555,8 @@
     {
      "p": [
       {
-       "n": "Бахтияр Муминов"
+       "n": "Бахтияр Муминов",
+       "ph": "av/muminov-bakhtiyar.webp"
       }
      ]
     },
@@ -7751,7 +7782,8 @@
     {
      "p": [
       {
-       "n": "Жамолиддин Султанов"
+       "n": "Жамолиддин Султанов",
+       "ph": "av/sultanov.webp"
       }
      ]
     },
@@ -8021,7 +8053,8 @@
      "p": [
       {
        "n": "Олимжон Ахмаджонов",
-       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
       },
       {
        "n": "Абдуллох Ахмедходжаев"
@@ -8032,7 +8065,8 @@
      "p": [
       {
        "n": "Бобурхан Абдурахманов",
-       "av": "https://playon.uz/api/uploads/avatars/c32d3df8cfd0e0e6b095f75d1389b63b.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/c32d3df8cfd0e0e6b095f75d1389b63b.jpg",
+       "ph": "av/abdurakhmanov.webp"
       },
       {
        "n": "Джамолиддинхужа Абдужаббаров",
@@ -8132,7 +8166,8 @@
       },
       {
        "n": "Жахонгир Камалов",
-       "av": "https://playon.uz/api/uploads/avatars/9e448c8530494472cba586be878d98c0.jpg"
+       "av": "https://playon.uz/api/uploads/avatars/9e448c8530494472cba586be878d98c0.jpg",
+       "ph": "av/kamalov.webp"
       }
      ]
     },
@@ -8371,7 +8406,8 @@
     {
      "p": [
       {
-       "n": "Отабек Халиков"
+       "n": "Отабек Халиков",
+       "ph": "av/khalikov.webp"
       }
      ]
     },
@@ -8387,7 +8423,8 @@
     {
      "p": [
       {
-       "n": "Шерзодбек Гуламов"
+       "n": "Шерзодбек Гуламов",
+       "ph": "av/gulamov.webp"
       }
      ]
     },
@@ -8642,7 +8679,8 @@
        "ph": "av/muminov.webp"
       },
       {
-       "n": "Жамолиддин Султанов"
+       "n": "Жамолиддин Султанов",
+       "ph": "av/sultanov.webp"
       }
      ]
     },
