@@ -289,3 +289,29 @@ body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
 a,button:enabled{text-decoration-thickness:var(--hair)!important}
 /* Окно с фото: место под снимок есть до загрузки, крестик не ложится на подпись. */
 dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fit:contain;color:transparent}
+/* Телефон в тексте не рвется между строками. */
+.note a[href^="tel:"]{white-space:nowrap}
+/* Ближайшие турниры: ряды всегда полные при любом числе карточек. 12 колонок; ряды по 4 и по 3, при 2 и 5 первые две карточки крупные.
+   :nth-child(1 of V):nth-last-child(An+B of V) — первая карточка «знает», сколько их всего. V — не скрытые: начавшиеся прячутся по ходу загрузки. */
+@media(min-width:640px){
+ :is(#soon .events,ul.t-up){grid-template-columns:repeat(12,minmax(0,1fr))}
+ :is(#soon .events,ul.t-up)>*{grid-column:span 6}
+}
+@media(min-width:640px) and (max-width:759px){
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(2n+1 of :not([style*="none"])))>:nth-child(1 of :not([style*="none"])){grid-column:span 12}
+}
+@media(min-width:760px) and (max-width:1099px){
+ :is(#soon .events,ul.t-up)>*{grid-column:span 4}
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(3n+2 of :not([style*="none"])))>:nth-child(-n+2 of :not([style*="none"])),
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(3n+1 of :not([style*="none"])))>:nth-child(-n+4 of :not([style*="none"])){grid-column:span 6}
+}
+@media(min-width:1100px){
+ :is(#soon .events,ul.t-up)>*{grid-column:span 3}
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(4n+3 of :not([style*="none"])))>:nth-child(-n+3 of :not([style*="none"])),
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(4n+6 of :not([style*="none"])))>:nth-child(-n+6 of :not([style*="none"])),
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(4n+5 of :not([style*="none"])))>:nth-child(-n+9 of :not([style*="none"])){grid-column:span 4}
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(-n+2 of :not([style*="none"])))>*,
+ :is(#soon .events,ul.t-up):has(>:nth-child(1 of :not([style*="none"])):nth-last-child(5 of :not([style*="none"])))>:nth-child(-n+2 of :not([style*="none"])){grid-column:span 6}
+ #soon .events:has(>:nth-child(1 of :not([style*="none"])):nth-last-child(5 of :not([style*="none"])))>:nth-child(-n+2 of :not([style*="none"])) h3{font-size:36px}
+}
+#soon .ev .fill,.t-up .t-fill{max-width:none}
