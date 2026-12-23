@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Серия обложек турнира через Gemini: python3 scripts/covers.py <id турнира> [номера сцен]
 
+Экономно: сначала python3 scripts/covers.py <id> --preview (все сцены мелко на одной картинке 1K, образец — scheme.png), потом чистовик только выбранной сцены: python3 scripts/covers.py <id> 2
 Показать в боте: python3 scripts/covers.py <id> --send 1-v2.jpg 2-v2.jpg 3-v2.jpg 4-v1.jpg «подпись» (нужен Pillow)
 Комментарии из бота: python3 scripts/covers.py <id> --comments
 
 Папка ~/Desktop/tennisdaily-covers/<id>/scenes.json: {"event": "...", "place": ["фото корта", ...], "style": "картинка", "scenes": {"1": "...", "2": "..."}}
-Правила берутся из COVERS.md. Ключ: ~/.config/tennisdaily/gemini.key. На сайт ничего не пишет.
+С "poster" (текст: стиль и правила) — плакат, правила COVERS.md в запрос не идут. Без "style" картинка — фотография, а не рисунок. Правила берутся из COVERS.md. Ключ: ~/.config/tennisdaily/gemini.key. На сайт ничего не пишет.
 """
 import base64
 import io
@@ -78,13 +79,23 @@ def image(path):
 
 
 def draw(n):
+    if job.get("poster"):  # плакат: свой стиль и свои правила вместо COVERS.md
+        return ask(n, f"{job['poster']}\nEVENT: {job['event']}\nSCENE: {job['scenes'][n]}", job["place"])
     places = job["place"]
-    text = (f"Create a wide 16:9 cover illustration for an amateur tennis tournament.\nEVENT: {job['event']}\n"
+    look = ("The last image is only the reference for painting style and character quality (bold gouache and oil figures, chiseled light planes, "
+            "cream rim light, softer background): do not copy its people, clothes, objects or decorations."
+            if job.get("style") else
+            "STYLE: a real sports photograph, not an illustration, not a painting, not a 3D render. Full-frame camera, natural daylight, true colours, "
+            "real skin with pores, sweat and small imperfections, real fabric folds, real racket strings, natural depth of field, light film grain, no retouched plastic look.")
+    text = (f"Create a wide 16:9 cover {'illustration' if job.get('style') else 'photograph'} for an amateur tennis tournament.\nEVENT: {job['event']}\n"
             f"The first {len(places)} image(s) show the REAL court: use the place only, ignore any people in them. "
-            "The last image is only the reference for painting style and character quality (bold gouache and oil figures, chiseled light planes, "
-            f"cream rim light, softer background): do not copy its people, clothes, objects or decorations.\nSCENE: {job['scenes'][n]}\nRULES:\n{rules}")
-    body = {"contents": [{"parts": [{"text": text}, *map(image, places), image(job["style"])]}],
-            "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": "2K"}}}
+            f"Ignore any text printed on them.\n{look}\nSCENE: {job['scenes'][n]}\nRULES:\n{rules}")
+    return ask(n, text, [*places, *filter(None, [job.get("style")])])
+
+
+def ask(n, text, images, size="2K"):
+    body = {"contents": [{"parts": [{"text": text}, *map(image, images)]}],
+            "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": size}}}
     req = urllib.request.Request(URL, json.dumps(body).encode(), {"x-goog-api-key": KEY, "Content-Type": "application/json"})
     try:
         res = json.load(urllib.request.urlopen(req, timeout=110))
@@ -102,5 +113,12 @@ def draw(n):
     return f"{n}: нет картинки"
 
 
+if "--preview" in sys.argv:
+    text = (f"{job['poster']}\nEVENT: {job['event']}\nTASK: ONE image, a contact sheet of {len(job['scenes'])} small separate thumbnails in a 2x2 grid, equal 16:9 cells, "
+            "thin white gaps, no captions or numbers. The attached image is a rough scheme of the cells: keep its composition, places of heroes and title, "
+            "repaint everything in the STYLE, ignore its white date badges and leave calm background there.\n"
+            + "\n".join(f"CELL {n} (left to right, top to bottom): {t}" for n, t in job["scenes"].items()))
+    print(ask("preview", text, [DIR / "scheme.png"], "1K"))
+    sys.exit()
 with ThreadPoolExecutor(4) as pool:
     print(*pool.map(draw, sys.argv[2:] or job["scenes"]), sep="\n")
