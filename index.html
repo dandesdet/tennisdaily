@@ -574,10 +574,8 @@ html.standalone body{overscroll-behavior-y:contain}
 @media (max-width:700px){.ticker{gap:24px}.ticker a{white-space:normal;max-width:68vw;line-height:1.35}}
 /* бегущая строка: JS оборачивает пункты в .tt и дублирует их; пауза под курсором и при фокусе */
 .ticker.run{overflow:hidden;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
-.ticker.run .tt{display:flex;gap:inherit;flex:none;animation:tick var(--dur,60s) linear infinite}
+.ticker.run .tt{display:flex;gap:inherit;flex:none}
 .ticker.run a{white-space:nowrap;max-width:none}
-.ticker.run:is(:hover,:focus-within) .tt{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(calc(-1 * var(--shift,50%)))}}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 18px/1.2 var(--body);color:#C62828}
 .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#E53935;box-shadow:0 0 0 4px rgba(229,57,53,.18)}
 .live.done{color:var(--muted)}.live.done::before{background:var(--muted);box-shadow:none}
@@ -1042,7 +1040,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
       <div class="bd">
         <span class="via"><img src="av/smirnova.webp" alt="Любовь Смирнова" data-l='{"alt": ["Любовь Смирнова", "Lyubov Smirnova", "Lyubov Smirnova"]}' loading="lazy"><a href="https://t.me/Lubovsmi" target="_blank" rel="noopener"><span data-ru>Любовь Смирнова</span><span data-uz>Lyubov Smirnova</span><span data-en>Lyubov Smirnova</span></a></span>
         <h3 data-ru><a href="/tournaments/yunusabad-new-year-mixed-2027-01-02/">Новогодний микст · Юнусабад</a></h3><h3 data-uz><a href="/tournaments/yunusabad-new-year-mixed-2027-01-02/">Yangi yil miksti · Yunusobod</a></h3><h3 data-en><a href="/tournaments/yunusabad-new-year-mixed-2027-01-02/">New Year mixed doubles · Yunusabad</a></h3>
-        <div class="facts"><span class="fact">13:00–18:00</span><span class="fact" data-ru>пары по жеребьевке</span><span class="fact" data-uz>juftlar qur’a bilan</span><span class="fact" data-en>pairs by draw</span></div>
+        <div class="facts"><span class="fact">13:00–18:00</span><span class="fact" data-ru>пары по жеребьевке</span><span class="fact" data-uz>juftlar qur’a bilan</span><span class="fact" data-en>pairs by draw</span><span class="fact" data-ru>350 000 сум с игрока</span><span class="fact" data-uz>o‘yinchidan 350 000 so‘m</span><span class="fact" data-en>350,000 sum per player</span></div>
         <div class="fill"><div class="lbl"><span data-ru>Участники</span><span data-uz>Ishtirokchilar</span><span data-en>Players</span><span data-ru>12 из 24</span><span data-uz>24 tadan 12</span><span data-en>12 of 24</span></div><div class="bar" aria-hidden="true"><i class="in" style="width:50%"></i></div></div>
         <p class="note" data-ru>Новогодний турнир Tennis Family на двух кортах <a href="/courts/yunusabad/">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Запись — до 1 января, 20:00. Телефон — <a href="tel:+998994786426">+998 99 478-64-26</a>.</p><p class="note" data-uz>Tennis Family’ning <a href="/courts/yunusabad/">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri, After Party New Year Tennis Mix. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. Avval guruhlar, keyin pley-off. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Ishtirokchilar Tennis Family’ning 2027-yilgi kalendarini oladi. Yozilish 1-yanvar 20:00 gacha. Telefon — <a href="tel:+998994786426">+998 99 478-64-26</a>.</p><p class="note" data-en>The Tennis Family New Year tournament on two courts at <a href="/courts/yunusabad/">Yunusabad</a>, After Party New Year Tennis Mix. Sign up on your own: a draw on site decides the pairs. Groups come first, then a play-off. Each match is first to 4 games, with a deciding game at 3:3. Players get a Tennis Family calendar for 2027. Sign up by 20:00 on 1 January. Phone: <a href="tel:+998994786426">+998 99 478-64-26</a>.</p>
         <div class="spots-row"><span class="spots open" data-ru>Осталось 12 мест</span><span class="spots open" data-uz>12 ta joy qoldi</span><span class="spots open" data-en>12 spots left</span><span class="chk" data-ru>сверено с Tennis Family 23 декабря в 11:42</span><span class="chk" data-uz>Tennis Family bilan 23-dekabr 11:42 da tekshirildi</span><span class="chk" data-en>checked with Tennis Family on 23 December at 11:42</span></div>
@@ -4271,9 +4269,16 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
     const items = [...t.children]; tt.append(...items);
     items.forEach(a => { const c = a.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; tt.append(c); });
     t.append(tt); t.classList.add('run');
-    const fit = () => { const shift = tt.children[items.length].offsetLeft - items[0].offsetLeft;
-      tt.style.setProperty('--shift', shift + 'px'); tt.style.setProperty('--dur', Math.round(shift / 50) + 's'); };
-    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+    // едем прокруткой, а не transform: сдвинутый слой браузер размывает, и линия под ссылкой толстеет
+    let x = 0, last = 0, seen = true;
+    new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(t);
+    const step = now => {
+      const dt = Math.min(now - last, 100); last = now;
+      if (!seen || t.matches(':hover,:focus-within')) x = t.scrollLeft;
+      else { x += dt * .05; const loop = tt.children[items.length].offsetLeft - items[0].offsetLeft; if (x >= loop) x -= loop; t.scrollLeft = x; }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   const upd = () => t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4);
   t.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
