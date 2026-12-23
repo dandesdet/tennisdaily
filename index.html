@@ -964,7 +964,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 })();
 </script>
 
-<script src="scripts/typo.js?v=2" defer></script>
+<script src="scripts/typo.js?v=3" defer></script>
 
 <header class="mast">
   <div class="mast-copy">
@@ -2055,7 +2055,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
     <h4 data-ru>Есть новость?</h4><h4 data-uz>Yangilik bormi?</h4><h4 data-en>Got news?</h4>
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
-    <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · © 2026 tennisdaily.uz</p>
+    <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · ©&nbsp;2026&nbsp;tennisdaily.uz</p>
     <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
     <p class="visits" id="visits" hidden><span data-ru>Посещений сайта:</span><span data-uz>Saytga tashriflar:</span><span data-en>Site visits:</span> <span id="visits-n"></span></p></div>
 </footer>
@@ -4381,8 +4381,9 @@ document.querySelectorAll('#video .vids').forEach(v => {
   const nd = document.getElementById('news-add-dialog'), nf = nd.querySelector('.coach-form'), n = id => document.getElementById('news-add-' + id);
   const nPhoto = n('photo'), nThumb = nPhoto.parentElement.querySelector('img'), nErr = nd.querySelector('.ca-err'), nDone = nd.querySelector('.ca-done'), nb = nf.querySelector('.coach-submit');
   const nOpen = document.getElementById('news-add-open');
-  if (new URLSearchParams(location.search).has('archive')) nOpen.remove();
-  else nOpen.addEventListener('click', () => { nd.showModal(); if (nDone.hidden) n('text').focus(); else nDone.querySelector('h3').focus(); });
+  // Раздела новостей нет, если за 7 дней не было ни одной: тогда нет и кнопки.
+  if (new URLSearchParams(location.search).has('archive')) nOpen?.remove();
+  else nOpen?.addEventListener('click', () => { nd.showModal(); if (nDone.hidden) n('text').focus(); else nDone.querySelector('h3').focus(); });
   let nSending = false;
   const nAgain = () => { nf.hidden = false; nDone.hidden = true; nErr.hidden = true; n('text').focus(); };
   nDone.querySelector('.news-again').addEventListener('click',nAgain);

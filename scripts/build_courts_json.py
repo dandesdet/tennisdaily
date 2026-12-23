@@ -18,6 +18,8 @@ from i18n import L, Le, Lt, alt3, attr, head_script, name3, LANG_BUTTONS, SWITCH
 import tournament_pages
 from pathlib import Path
 
+WJ = "\u2060"  # невидимый соединитель из typo.py: в описании для поисковиков не нужен
+
 ROOT = Path(__file__).resolve().parents[1]
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 start = html.index("const COURTS = [")
@@ -539,11 +541,11 @@ def head(title, desc, url, image):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {head_script(titles)}
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(desc).replace(WJ, "")}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tennis Daily">
 <meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:description" content="{esc(desc).replace(WJ, "")}">
 <meta property="og:url" content="{url}">
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -590,7 +592,7 @@ FOOT = f"""<footer>
 <div><h4>{L("Обновления каждый день — в Telegram", "Har kuni yangiliklar — Telegramda", "Daily updates on Telegram")}</h4>
 <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>{L("Подписывайтесь", "Obuna bo‘ling", "Subscribe")}</a></p></div>
 <div><h4>{L("Есть новость?", "Yangilik bormi?", "Got news?")}</h4><p>{L("Турнир, новый корт, итоги — пишите: ", "Turnir, yangi kort, natija — yozing: ", "A tournament, a new court, results — write to ")}{TG_DM}</p>
-<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a>&nbsp;· <a href="/?archive">{L("Архив", "Arxiv", "Archive")}</a>&nbsp;· <a href="/courts/">{L("Все корты Ташкента", "Toshkentning barcha kortlari", "All courts in Tashkent")}</a>&nbsp;· <a href="/sitemap/">{L("Карта сайта", "Sayt xaritasi", "Site map")}</a>&nbsp;· © 2026 tennisdaily.uz</p></div>
+<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a>&nbsp;· <a href="/?archive">{L("Архив", "Arxiv", "Archive")}</a>&nbsp;· <a href="/courts/">{L("Все корты Ташкента", "Toshkentning barcha kortlari", "All courts in Tashkent")}</a>&nbsp;· <a href="/sitemap/">{L("Карта сайта", "Sayt xaritasi", "Site map")}</a>&nbsp;· ©&nbsp;2026&nbsp;tennisdaily.uz</p></div>
 </footer>"""
 
 

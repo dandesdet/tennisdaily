@@ -18,7 +18,12 @@ UNIT = re.compile(r"(\d\+?) +(?=(?:" + UNITS.replace(r"\w", r"[^\W\d_]") + r")(?
 TAIL = re.compile(r"(?<=[^\W\d_]) +(?=\d[\d–]*(?:\s*$|[.,;:!?)]))|(?:(?<=\bLevel)|(?<=№)) +(?=\d)|(?<=\d) +(?=\d{3}(?!\d))", re.IGNORECASE)
 
 
+# Уровень «NTRP 2.5–4.0» не рвется: после тире стоит невидимый соединитель U+2060.
+NTRP = re.compile(r"NTRP +(\d\.\d–)?(?=\d)")
+
+
 def glue(text):
+    text = NTRP.sub(lambda m: "NTRP\u00a0" + (m[1] + "\u2060" if m[1] else ""), text)
     text = PHRASES.sub(lambda m: m.group().replace(" ", "\u00a0"), text)
     return TAIL.sub("\u00a0", UNIT.sub("\\1\u00a0", text))
 
