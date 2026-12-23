@@ -157,22 +157,37 @@ CSS = """
 .t-list .win .fc>*+*{margin-left:-8px}
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
-.faq{max-width:760px}.faq details:not(.rf){border-top:1px solid var(--line)}.faq details:not(.rf):last-of-type{border-bottom:1px solid var(--line)}
-.faq details:not(.rf)>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;font-weight:600}
-.faq summary::-webkit-details-marker{display:none}.faq details:not(.rf)>summary:hover{color:var(--clay)}
-.faq details:not(.rf)>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.faq details[open]:not(.rf)>summary::after{margin-top:6px;transform:rotate(-135deg)}
-.faq details:not(.rf)>p{margin:0;padding:0 40px 20px 0}.faq+.rf{margin-top:24px}
+.faq{display:grid;gap:8px}
+.qa{background:var(--soft);border-radius:var(--r-inner);corner-shape:squircle;transition:background .2s}
+.qa h3{margin:0;font:inherit}
+.qa button[aria-controls]{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:64px;padding:16px 24px;border:0;border-radius:inherit;corner-shape:squircle;background:none;color:var(--ink);font:600 18px/1.35 'Golos Text',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qa button[aria-controls]:active{opacity:.6}.qa button[aria-controls]:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
+.qa i{position:relative;flex:none;width:18px;height:18px;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.qa i::before,.qa i::after{content:"";position:absolute;inset:8px 0;border-radius:1px;background:currentColor}.qa i::after{transform:rotate(90deg)}
+.qa.on i{transform:rotate(45deg)}
+.qa-a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .32s}
+.qa.on .qa-a{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.qa-a>div{min-height:0;overflow:hidden}.qa-a>div>p{margin:0;padding:0 24px 24px;max-width:75ch}
+.qa-ask{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.faq .rf-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 12px;max-width:none;padding:4px 24px 24px}
+.faq .rf-form>:is(label:first-child,p){grid-column:1/-1}.faq .rf-form textarea{resize:vertical}.faq .rf-form[hidden]{display:none}
+.faq .rf-form input:not(.hp),.faq .rf-form .btn{min-height:48px;box-sizing:border-box}.faq .rf-form .btn{justify-content:center;padding-inline:28px}
+@media(hover:hover){.qa:not(.on):has(button[aria-controls]:hover){background:var(--line)}}
+@media(max-width:600px){.qa button[aria-controls]{min-height:60px;padding:14px 16px;font-size:17px}.qa-a>div>p{padding:0 16px 20px}.faq .rf-form{grid-template-columns:minmax(0,1fr);padding:4px 16px 20px}}
+@media(prefers-reduced-motion:reduce){.qa,.qa i,.qa-a{transition:none!important}}
 @media(max-width:900px){.t-hero{grid-template-columns:1fr;gap:20px}.t-cover{order:-1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pod{grid-template-columns:1fr}.pod-c.p1{order:-1}.ppl{gap:12px}.ppl .fc>*{width:80px;height:80px;font-size:22px}.ppl .fc>*+*{margin-left:-20px}.ppl li{padding:28px 8px 14px}.ppl li>span:last-child{font-size:14px}.place{grid-template-columns:1fr}.face{width:80px;height:80px}.p1 .face{width:104px;height:104px}.sec{margin-top:56px}.t-cover img{aspect-ratio:16/10}}
 """
 
 
-ASK_JS = """(()=>{const f=document.getElementById('ask'),d=f.closest('details'),ok=document.querySelector('.ask-ok'),b=f.querySelector('button'),er=f.querySelector('.rf-err');
-const chk=()=>{b.disabled=f.text.value.trim().length<5};f.addEventListener('input',chk);chk();d.addEventListener('toggle',()=>{if(d.open)f.text.focus()});
+ASK_JS = """(()=>{const box=document.querySelector('.faq'),f=document.getElementById('ask'),ok=box.querySelector('.ask-ok'),b=f.querySelector('.btn'),er=f.querySelector('.rf-err');
+const set=(q,on)=>{q.classList.toggle('on',on);q.querySelector('button').setAttribute('aria-expanded',on)};
+box.addEventListener('click',e=>{const t=e.target.closest('button[aria-controls]');if(!t)return;const q=t.closest('.qa'),on=!q.classList.contains('on');
+box.querySelectorAll('.qa.on').forEach(x=>set(x,false));if(on){set(q,true);if(q.contains(f)&&!f.hidden)f.text.focus({preventScroll:true})}});
+const chk=()=>{b.disabled=f.text.value.trim().length<5};f.addEventListener('input',chk);chk();
 f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;er.hidden=true;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'question',t:f.dataset.t,name:f.dataset.name,text:f.text.value.trim(),contact:f.contact.value.trim(),site:f.site.value})});
-if(!r.ok)throw 0;f.reset();d.hidden=true;ok.hidden=false;ok.focus({preventScroll:true})}catch{er.hidden=false}chk()})})();"""
+if(!r.ok)throw 0;f.reset();f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true})}catch{er.hidden=false}chk()})})();"""
 
 
 def plural(n, forms):
@@ -398,57 +413,80 @@ class Pages:
                 + (f'<p class="note">{Le(*sub)}</p>' if sub[0] else "") + "</div></a></section>")
 
     def faq(self, t):
-        """Вопросы о ближайшем турнире. Сначала ответы на вопросы читателей и организатора: поле faq — [[вопрос ×3], [ответ ×3]].
-        Дальше — слова, которые есть на этой странице и непонятны новичку. То, что уже сказано на странице, не повторяем."""
-        items = [(q, a) for q, a in t.get("faq") or []]
-        url, about, level = (t.get("reg") or {}).get("url") or "", t.get("about") or "", t.get("level") or ""
-        if t.get("status") == "open" and url:
-            sn = SRC.get((t.get("src") or {}).get("kind")) or ("MatchBall" if "matchball" in url else "")
-            if sn:
-                a = (f"Нажмите «Записаться»: откроется страница турнира в {sn}. Там вы подаете заявку. Состав подтверждает организатор.",
-                     f"«Yozilish» tugmasini bosing: {sn}’da turnir sahifasi ochiladi. U yerda ariza berasiz. Tarkibni tashkilotchi tasdiqlaydi.",
-                     f"Press “Sign up”: the tournament page on {sn} opens. You send your entry there. The organizer confirms the entries.")
+        """Вопросы игрока перед турниром: первый запуск, жеребьевка, взнос, отказ, напарник, парковка.
+        Вопрос выводится, только если на него есть точный ответ. Ответы организатора и ответы на вопросы читателей — поле faq: [[вопрос ×3], [ответ ×3]]."""
+        items = []
+        url, s = (t.get("reg") or {}).get("url") or "", dt(t["start"])
+        playon, live = "playon.uz" in url, t.get("status") in ("open", "closed")
+        if live and len(t["start"]) >= 16:
+            a = [f"{s.day} {MON[s.month - 1]} в {s:%H:%M}.", f"{s.day}-{MON_UZ[s.month - 1]}, soat {s:%H:%M} da.", f"{s.day} {MON_EN[s.month - 1]} at {s:%H:%M}."]
+            if playon:
+                a = [a[0] + " Кто выходит на корт первым, видно после жеребьевки.", a[1] + " Kortga kim birinchi chiqishi qur’adan keyin ma’lum bo‘ladi.",
+                     a[2] + " The draw shows who plays first."]
+            items.append((("Когда первый запуск?", "Birinchi o‘yinlar qachon?", "When do the first matches start?"), a))
+            if playon:
+                d = s - timedelta(hours=1)
+                link = lambda x: f'<a href="{self.esc(url)}" rel="noopener">{x}</a>'
+                items.append((("Когда жеребьевка?", "Qur’a qachon?", "When is the draw?"),
+                              (f"За час до начала, в {d:%H:%M}, если все места заняты. Сетка появится на {link('странице турнира')} в PlayOn.",
+                               f"Barcha joylar band bo‘lsa, boshlanishidan bir soat oldin, {d:%H:%M} da. To‘r PlayOn’dagi {link('turnir sahifasida')} chiqadi.",
+                               f"One hour before the start, at {d:%H:%M}, if all places are taken. The draw appears on the {link('tournament page')} on PlayOn.")))
+        items += [(q, a) for q, a in t.get("faq") or []]
+        if live and playon and t.get("fee") and t.get("pay"):
+            rules = lambda x: f'<a href="https://playon.uz/reglament" rel="noopener">{x}</a>'
+            c = t.get("contact") or {}
+            who = lambda x: f'<a href="{self.esc(c["url"])}" rel="noopener">{x}</a>' if c.get("url") else x
+            if t["pay"] == "org":
+                pay = (f"{who('Организатору')} лично. В PlayOn платить не нужно.", f"Shaxsan {who('tashkilotchiga')}. PlayOn’da to‘lash shart emas.",
+                       f"To the {who('organizer')} in person. You do not pay on PlayOn.")
+                back = ("Да. Если вы уже отдали взнос, его возвращает организатор.", "Ha. Badalni bergan bo‘lsangiz, uni tashkilotchi qaytaradi.",
+                        "Yes. If you have already paid, the organizer returns the fee.")
             else:
-                a = ("Нажмите «Записаться»: откроется Telegram организатора. Напишите имя и уровень игры.",
-                     "«Yozilish» tugmasini bosing: tashkilotchining Telegrami ochiladi. Ismingiz va o‘yin darajangizni yozing.",
-                     "Press “Sign up”: the organizer’s Telegram opens. Send your name and level.")
-            if self.reserve(t):
-                items.append((("Мест нет. Что дает резерв?", "Joy qolmagan. Zaxira nima beradi?", "The draw is full. What does the reserve list give me?"),
-                              ("Если кто-то откажется, организатор возьмет игроков из резерва.", "Kimdir voz kechsa, tashkilotchi zaxiradagi o‘yinchilarni oladi.",
-                               "If someone withdraws, the organizer takes players from the reserve list.")))
-            else:
-                items.append((("Как записаться?", "Qanday yozilish mumkin?", "How do I sign up?"), a))
-        if "NTRP" in level:
+                pay = ("В PlayOn: взнос списывают с кошелька, когда вы записываетесь. Из листа ожидания деньги не списывают, пока вы не в основном составе.",
+                       "PlayOn’da: yozilganingizda badal hamyondan yechiladi. Kutish ro‘yxatida turganingizda pul yechilmaydi.",
+                       "On PlayOn: the fee comes from your wallet when you sign up. Players on the waiting list do not pay until they get a place.")
+                back = (f"Да, не позднее чем за 24 часа до начала: взнос вернется на кошелек PlayOn. Позже — только через организатора. Так сказано в {rules('регламенте')}.",
+                        f"Ha, boshlanishidan kamida 24 soat oldin: badal PlayOn hamyoniga qaytadi. Keyinroq — faqat tashkilotchi orqali. Bu {rules('reglamentda')} yozilgan.",
+                        f"Yes, at least 24 hours before the start: the fee returns to your PlayOn wallet. Later, only through the organizer. See the {rules('rules')}.")
+            items += [(("Куда оплатить взнос?", "Badalni qayerga to‘layman?", "Where do I pay the entry fee?"), pay),
+                      (("Можно отказаться и вернуть взнос?", "Voz kechib, badalni qaytarib olsam bo‘ladimi?", "Can I withdraw and get the fee back?"), back)]
+        if t.get("status") == "open" and playon and t.get("unit") == "pairs" and not self.reserve(t):
+            items.append((("Нет напарника. Что делать?", "Sherigim yo‘q. Nima qilay?", "I have no partner. What can I do?"),
+                          ("Оставьте заявку в списке «Ищут напарника» на странице турнира в PlayOn. Там видно, кто еще ищет пару.",
+                           "PlayOn’dagi turnir sahifasida sherik izlayotganlar ro‘yxatiga ariza qoldiring. U yerda yana kim juft izlayotgani ko‘rinadi.",
+                           "Add your request to the partner list on the tournament page on PlayOn. It shows who else needs a partner.")))
+        if self.reserve(t):
+            items.append((("Мест нет. Что дает резерв?", "Joy qolmagan. Zaxira nima beradi?", "The draw is full. What does the reserve list give me?"),
+                          ("Если кто-то откажется, организатор возьмет игроков из резерва.", "Kimdir voz kechsa, tashkilotchi zaxiradagi o‘yinchilarni oladi.",
+                           "If someone withdraws, the organizer takes players from the reserve list.")))
+        if live and "parking" in ((self.by_id.get(t.get("court") or "") or {}).get("am") or []):
+            items.append((("Есть ли парковка?", "Avtoturargoh bormi?", "Is there parking?"), ("Да, парковка есть.", "Ha, avtoturargoh bor.", "Yes, there is parking.")))
+        level = t.get("level") or ""
+        if live and "NTRP" in level:
             a = ["NTRP — шкала уровня любителей. 1.0 — новичок, 7.0 — профессионал.", "NTRP — havaskorlar darajasi shkalasi. 1.0 — yangi boshlovchi, 7.0 — professional.",
                  "NTRP is a scale of playing level. 1.0 is a beginner, 7.0 is a professional."]
             if "пары до" in level:
                 x = level.split()[-1]
                 a = [a[0] + f" «Пары до {x}» — сумма уровней двух игроков не больше {x}.", a[1] + f" «Juftlik {x} gacha» — ikki o‘yinchi darajasining yig‘indisi {x} dan oshmaydi.",
                      a[2] + f" “Pairs up to {x}” means that the levels of the two players add up to {x} at most."]
-            a = [a[0] + " Не знаете свой уровень — спросите тренера.", a[1] + " Darajangizni bilmasangiz, murabbiydan so‘rang.", a[2] + " If you do not know your level, ask a coach."]
-            items.append((("Что такое NTRP?", "NTRP nima?", "What is NTRP?"), a))
-        words = [("плей-офф", ("Что такое плей-офф?", "Pley-off nima?", "What is a play-off?"),
-                  ("Игры на выбывание после групп: проиграл — выбыл.", "Guruhlardan keyingi o‘yinlar: yutqazgan chiqib ketadi.", "Knockout matches after the groups: the loser is out.")),
-                 ("утешительн", ("Что такое утешительная сетка?", "Tasalli to‘ri nima?", "What is a consolation draw?"),
-                  ("Отдельные игры для тех, кто не вышел в плей-офф. У них свой победитель.", "Pley-offga chiqmaganlar uchun alohida o‘yinlar. Ularning o‘z g‘olibi bo‘ladi.",
-                   "Separate matches for those who miss the play-off. They have their own winner.")),
-                 ("тай-брейк", ("Что такое тай-брейк?", "Tay-breyk nima?", "What is a tie-break?"),
-                  ("Короткая игра на очки. Она решает сет при равном счете.", "Ochkolar uchun qisqa o‘yin. Hisob teng bo‘lganda setni hal qiladi.", "A short game for points. It decides the set when the score is level."))]
-        items += [(q, a) for w, q, a in words if w in about]
-        name = self.esc(f"{h1(t)}, {day(dt(t['start']))}")
-        qa = "".join(f"<details><summary>{L(*q)}</summary><p>{L(*a)}</p></details>" for q, a in items)
-        return (f'<section class="sec" id="faq"><h2>{L("Вопросы и ответы", "Savol-javob", "Questions and answers")}</h2>' + (f'<div class="faq">{qa}</div>' if qa else "")
-                + f'<details class="rf"><summary class="btn btn-alt">{L("Задать вопрос", "Savol berish", "Ask a question")}</summary>'
-                f'<form class="rf-form" id="ask" action="{self.esc(self.REVIEW_URL)}" method="post" data-t="{t["id"]}" data-name="{name}">'
-                f'<label><span>{L("Ваш вопрос о турнире", "Turnir haqida savolingiz", "Your question about the tournament")}</span><textarea name="text" required minlength="5" maxlength="1000" rows="4"></textarea></label>'
+            a = [a[0] + " Свой уровень поможет определить тренер.", a[1] + " Darajangizni aniqlashga murabbiy yordam beradi.", a[2] + " A coach can help you find your level."]
+            items.append((("Как узнать свой NTRP?", "NTRP darajamni qanday bilaman?", "How do I find my NTRP level?"), a))
+        name = self.esc(f"{h1(t)}, {day(s)}")
+        row = lambda i, q, a, cls="": (f'<div class="qa{cls}"><h3><button type="button" id="q{i}" aria-expanded="false" aria-controls="a{i}"><span>{L(*q)}</span><i aria-hidden="true"></i></button></h3>'
+                                       f'<div class="qa-a" id="a{i}" role="region" aria-labelledby="q{i}"><div>{a}</div></div></div>')
+        form = (f'<form class="rf-form" id="ask" action="{self.esc(self.REVIEW_URL)}" method="post" data-t="{t["id"]}" data-name="{name}">'
+                f'<label><span>{L("Ваш вопрос о турнире", "Turnir haqida savolingiz", "Your question about the tournament")}</span><textarea name="text" required minlength="5" maxlength="1000" rows="3"></textarea></label>'
                 f'<label><span>{L("Telegram или телефон для ответа, по желанию", "Javob uchun Telegram yoki telefon, xohishga ko‘ra", "Telegram or phone for the reply, optional")}</span>'
                 '<input name="contact" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
                 '<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
-                f'<p><button class="btn" type="submit">{L("Отправить", "Yuborish", "Send")}</button></p>'
+                f'<button class="btn" type="submit">{L("Отправить", "Yuborish", "Send")}</button>'
                 f'<p class="note rf-err" role="alert" hidden>{L("Не получилось отправить. Попробуйте еще раз чуть позже.", "Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", "Couldn’t send. Please try again a little later.")}</p>'
-                f'<p class="note">{L("Вопрос получит редакция Tennis Daily. Полезные ответы появятся на этой странице.", "Savolni Tennis Daily tahririyati oladi. Foydali javoblar shu sahifada chiqadi.", "The Tennis Daily editors get your question. Useful answers will appear on this page.")}</p></form></details>'
-                f'<p class="ask-ok" role="status" tabindex="-1" hidden>{L("Спасибо! Вопрос отправлен.", "Rahmat! Savol yuborildi.", "Thank you! Your question is sent.")}</p>'
-                f"<script>{ASK_JS}</script></section>")
+                f'<p class="note">{L("Вопрос получит редакция Tennis Daily. Полезные ответы появятся на этой странице.", "Savolni Tennis Daily tahririyati oladi. Foydali javoblar shu sahifada chiqadi.", "The Tennis Daily editors get your question. Useful answers will appear on this page.")}</p></form>'
+                f'<p class="ask-ok" role="status" tabindex="-1" hidden>{L("Спасибо! Вопрос отправлен.", "Rahmat! Savol yuborildi.", "Thank you! Your question is sent.")}</p>')
+        rows = "".join(row(i, q, f"<p>{L(*a)}</p>") for i, (q, a) in enumerate(items))
+        rows += row(len(items), ("Задать свой вопрос", "O‘z savolingizni berish", "Ask your own question"), form, " qa-ask")
+        return (f'<section class="sec" id="faq"><h2>{L("Вопросы и ответы", "Savol-javob", "Questions and answers")}</h2>'
+                f'<div class="faq">{rows}</div><script>{ASK_JS}</script></section>')
 
     def posts(self, t):
         items = [(p, self.post_t.get(p) or [self.post_titles[p]] * 3) for p in t.get("posts", []) if p in self.post_titles]

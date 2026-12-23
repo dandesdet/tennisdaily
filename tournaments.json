@@ -93,7 +93,8 @@
    "about_en": "An amateur tournament at the Jaz Elite Palace hotel (16+), 7 nights. PlayOn takes entries for the men’s doubles on 28 January. The program also has singles and team events. The trip price covers the flight, hotel, meals and insurance. Ask the organizer for the price.",
    "posts": [
     "post-sharm-jan-26"
-   ]
+   ],
+   "pay": "org"
   },
   {
    "id": "meridian-masters-2027-01-17",
@@ -194,7 +195,8 @@
     "post-hidoyatov-masters-jan-17"
    ],
    "title_uz": "Masters turniri · Meridian",
-   "title_en": "Masters · Meridian"
+   "title_en": "Masters · Meridian",
+   "pay": "app"
   },
   {
    "id": "meridian-singles-2027-01-10",
@@ -298,7 +300,8 @@
    "level": "NTRP 4.0–4.5",
    "about": "Две группы по 4 игрока. Матч — один сет. Участники разыгрывают все места.",
    "about_uz": "4 o‘yinchidan ikki guruh. O‘yin bir setdan iborat. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi.",
-   "about_en": "Two groups of four. Each match is one set. Players compete for every place."
+   "about_en": "Two groups of four. Each match is one set. Players compete for every place.",
+   "pay": "app"
   },
   {
    "id": "meridian-masters-2027-01-03",
@@ -406,7 +409,8 @@
    "about_uz": "4 o‘yinchidan ikki guruh. O‘yin bir setdan iborat. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi.",
    "about_en": "Two groups of four. Each match is one set. Players compete for every place.",
    "title_uz": "Masters turniri · Meridian",
-   "title_en": "Masters · Meridian"
+   "title_en": "Masters · Meridian",
+   "pay": "app"
   },
   {
    "id": "yunusabad-new-year-mixed-2027-01-02",
@@ -545,6 +549,20 @@
    "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>, After Party New Year Tennis Mix. Sign up on your own: a draw on site decides the pairs. Groups come first, then a play-off. Each match is first to 4 games, with a deciding game at 3:3. Players get a Tennis Family calendar for 2027. Phone: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
    "posts": [
     "post-yunusabad-new-year-mixed-jan-2"
+   ],
+   "faq": [
+    [
+     [
+      "Когда жеребьевка?",
+      "Qur’a qachon?",
+      "When is the draw?"
+     ],
+     [
+      "На месте, перед первыми играми. Пары тоже составляют там.",
+      "Joyida, birinchi o‘yinlardan oldin. Juftliklar ham shu yerda tuziladi.",
+      "At the court, before the first matches. The pairs are also made there."
+     ]
+    ]
    ]
   },
   {
@@ -652,7 +670,8 @@
    "court": "meridian",
    "about": "Организатор отменил турнир. Следующий Мастерс этого уровня — <a href=\"/tournaments/meridian-masters-2027-01-17/\">17 января</a>.",
    "about_uz": "Tashkilotchi turnirni bekor qildi. Shu darajadagi keyingi Masters — <a href=\"/tournaments/meridian-masters-2027-01-17/\">17-yanvar</a>.",
-   "about_en": "The organizer cancelled the tournament. The next Masters at this level is on <a href=\"/tournaments/meridian-masters-2027-01-17/\">17 January</a>."
+   "about_en": "The organizer cancelled the tournament. The next Masters at this level is on <a href=\"/tournaments/meridian-masters-2027-01-17/\">17 January</a>.",
+   "pay": "app"
   },
   {
    "id": "rtshor-doubles-2026-12-27",
@@ -899,7 +918,8 @@
    ],
    "about": "Мужской парный турнир в <a href=\"/courts/olympic-reserve/\">РТШОР</a>. 4 группы по 4 пары: две лучшие выходят в плей-офф, остальные играют дополнительный турнир. Матч — один сет до 5, тай-брейк при 4:4. Состав подтверждает организатор.",
    "about_uz": "<a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabi</a>da erkaklar juftlik turniri. 4 juftdan 4 guruh: eng yaxshi ikkitasi pley-offga chiqadi, qolganlari qo‘shimcha turnir o‘ynaydi. O‘yin — 5 gacha bitta set, 4:4 da tay-breyk. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "Men’s doubles at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Four groups of four pairs: the top two reach the playoffs, the others play an extra tournament. Each match is one set to 5, tie-break at 4:4. The organizer confirms entries."
+   "about_en": "Men’s doubles at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Four groups of four pairs: the top two reach the playoffs, the others play an extra tournament. Each match is one set to 5, tie-break at 4:4. The organizer confirms entries.",
+   "pay": "org"
   },
   {
    "id": "rtshor-women-doubles-2026-12-27",
@@ -1181,7 +1201,8 @@
    "about": "Две группы по 4 игрока. Матч — один сет. Участники разыгрывают все места.",
    "about_uz": "4 o‘yinchidan ikki guruh. O‘yin bir setdan iborat. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi.",
    "about_en": "Two groups of four. Each match is one set. Players compete for every place.",
-   "level": "NTRP 4.0–4.5"
+   "level": "NTRP 4.0–4.5",
+   "pay": "app"
   },
   {
    "id": "meridian-mixed-2026-12-26",
@@ -1392,7 +1413,8 @@
    ],
    "about": "Турнир смешанных пар в <a href=\"/courts/meridian/\">Меридиане</a>. 4 группы по 4 пары, затем плей-офф. Матч — один сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Призы — за первые два места и за победу в утешительной сетке. Состав подтверждает организатор.",
    "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a> aralash juftliklar turniri. 4 juftdan 4 guruh, keyin pley-off. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Sovrinlar — birinchi ikki o‘rin va tasalli to‘ri g‘olibi uchun. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of four pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries."
+   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of four pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries.",
+   "pay": "org"
   },
   {
    "id": "evening-singles-2026-12-23",
@@ -1483,7 +1505,8 @@
    "cover": "img/evening-battle.webp",
    "about": "Одна группа, 6 игроков. Каждый играет с каждым. Матч — один сет до 5, тай-брейк при 4:4.",
    "about_uz": "Bitta guruh, 6 o‘yinchi. Har kim har kim bilan o‘ynaydi. O‘yin — 5 gacha bitta set, 4:4 da tay-breyk.",
-   "about_en": "One group of six. Everyone plays everyone. Each match is one set to 5, tie-break at 4:4."
+   "about_en": "One group of six. Everyone plays everyone. Each match is one set to 5, tie-break at 4:4.",
+   "pay": "org"
   },
   {
    "id": "rtshor-singles-2026-12-20",

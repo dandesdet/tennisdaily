@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 DATA = ROOT / "tournaments.json"
 MB_API = "https://api.matchball.kz/api/v2/tournaments/"
 TZ = timezone(timedelta(hours=5))
-AUTO = {"src", "start", "end", "fee", "limit", "unit", "reg", "status", "count", "entries", "groups", "brackets", "podium", "place"}
+AUTO = {"src", "start", "end", "fee", "pay", "limit", "unit", "reg", "status", "count", "entries", "groups", "brackets", "podium", "place"}
 UA = {"User-Agent": "Mozilla/5.0 (tournament import)", "Accept": "application/json, text/html"}
 
 
@@ -389,6 +389,8 @@ def playon(url, names):
         "limit": int(cnt.group(2)) * (2 if cnt.group(3) and not doubles else 1) if cnt and cnt.group(2) else None,
         "count": int(cnt.group(1)) if cnt else len(entries),
         "fee": (f"{price:,}".replace(",", " ") + (" сум за пару" if doubles else " сум")) if price else None,
+        # кому платят взнос: org — организатору лично, app — в PlayOn
+        "pay": ("org" if '"children":[" · ","организатору лично"]' in t else "app") if price else None,
         "place": (ld.get("location") or {}).get("name"),
         "reg": {"url": url},
         "status": status, "entries": entries, "groups": [], "brackets": brackets,

@@ -301,13 +301,18 @@ a.via:hover{color:var(--court)}
 .map-zoom-hint{display:none;position:absolute;bottom:28px;left:12px;max-width:calc(100% - 24px);padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;background:var(--paper);font-size:14px;pointer-events:none}
 .map-zoom-hint kbd{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-radius:var(--r-tiny);corner-shape:squircle;background:var(--soft);font:600 13px var(--body)}
 @media (any-pointer:fine){.map-zoom-hint{display:block}}
-.crows{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
-.crow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 16px;padding:16px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;align-content:start;min-width:0}
-.cth{grid-row:1/3;width:112px;height:84px;border-radius:var(--r-inner);corner-shape:squircle;object-fit:cover}
+/* Корты — вертикальные карточки с крупным фото, от 2 до 5 в ряд (--cols), как все сетки сайта */
+.crows{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:40px var(--gap)}
+.crow{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.cth{width:100%;aspect-ratio:4/3;margin-bottom:8px;border-radius:var(--r-img);corner-shape:squircle;object-fit:cover}
 .cth.none{background:var(--soft) url(img/ball.png) center/32px no-repeat}
 .crow b{font-weight:600;transition:color .15s}
 .crow:hover b{color:var(--court)}
-.crow .d{grid-column:2/-1;color:var(--muted)}
+.crow .ch-t{color:var(--muted)}
+.crow .ty{margin:4px 0 0}
+.crows-all{grid-column:1/-1;display:flex;justify-content:center;margin:0}
+.crows-all[hidden]{display:none}
+.crows-all .cta{border:0;cursor:pointer}
 
 .ty{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);background:var(--soft);border-radius:var(--pill);corner-shape:squircle;padding:2px 10px 2px 8px}
@@ -474,14 +479,12 @@ section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-del
 
 /* большие мониторы — больше колонок, шрифты те же */
 @media (min-width:1800px){
-  .crows{grid-template-columns:repeat(4,1fr)}
   .ev.big .ph img{height:760px}
   .cmap{height:760px}
 }
 @media (max-width:1280px){
   :root{--gut:40px}
   .mast h1{--mast-title-size:128px}
-  .crows{grid-template-columns:repeat(2,1fr)}
   .ev.big .ph img{height:520px}
 }
 @media (max-width:900px){
@@ -490,11 +493,11 @@ section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-del
   .mast h1{--mast-title-size:80px}
   .mast p{font-size:20px}
   .world,footer{grid-template-columns:1fr}
-  .crows{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-  .crow{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0;font-size:14px;line-height:1.3}
-  .crow .cth{grid-row:auto;width:100%;height:auto;aspect-ratio:4/3}
+  .crows{row-gap:28px}
+  .crow{font-size:14px;line-height:1.3}
   .crow b{overflow-wrap:anywhere}
-  .crow .d{display:none}
+  .crow .ty{gap:4px}
+  .crow .tg{padding:2px 8px 2px 6px;font-size:12px;gap:4px}
   section{padding-top:72px}
   .sh h2,.courts .ch h2{font-size:48px}
   .ev.big h3{font-size:40px}
@@ -538,13 +541,14 @@ html.standalone body{overscroll-behavior-y:contain}
 /* Спокойная кнопка: запись в резерв (яркая — только там, где есть места) и «Все корты». Та же — .btn-alt на внутренних страницах. */
 .cta-alt,.ev:has(.spots.reserve) [data-registration-action]{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
 .cta-alt:hover,.ev:has(.spots.reserve) [data-registration-action]:hover{background:var(--soft)}
-/* Главная на телефоне: по 6 кортов и клубов; тренеров на любой ширине 4. Полные списки — на своих страницах. */
+/* Главная на телефоне: 6 клубов; тренеров на любой ширине 4. Полные списки — на своих страницах. */
 .all-link{display:none}
 #coaches .all-link{display:block;margin:28px 0 0}
 @media (max-width:759px){
   .all-link,#coaches .all-link{display:block;grid-column:1/-1;margin:20px 0 0}
   .all-link .cta{display:flex;justify-content:center}
-  .cfoot-all,.crows.brief .crow[data-i]:nth-child(n+7),.club-grid>:nth-child(n+7){display:none}
+  .club-grid>:nth-child(n+7){display:none}
+  .crows-all .cta{width:100%;justify-content:center}
 }
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
 .vids{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -782,13 +786,13 @@ a.vplay{display:block}
   .coach-glass .coach-panel h3{font-size:17px}
   .coach-glass .coach-meta,.coach-glass .coach-where{font-size:12px}
   .coach-sub,.coach-bottom{display:none}
-  /* «Знаете ещё корты?» — строка во всю ширину под ссылкой на полный список */
-  .crows .court-suggestion{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:auto;margin:0;padding:12px 16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);font-size:16px;text-align:left}
-  .crows .court-suggestion{margin-top:12px}
-  .crows .court-suggestion .cth{display:none}
-  .crows .court-suggestion .court-suggestion-copy{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-  .crows .court-suggestion-action{flex:none;padding:6px 14px;font-size:14px}
 }
+/* «Знаете ещё корты?» — строка во всю ширину под кнопкой «Все N локаций» */
+.crows .court-suggestion{order:1;grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;aspect-ratio:auto;margin:0;padding:12px 16px;border:1px dashed #c9c9c4;border-radius:var(--r-card);corner-shape:squircle;background:var(--soft);font-size:16px;text-align:left}
+.crows .court-suggestion .cth{display:none}
+.crows .court-suggestion .court-suggestion-copy{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.crows .court-suggestion-action{flex:none;padding:6px 14px;font-size:14px}
+@media (min-width:760px){.crows .court-suggestion{justify-content:center}.crows .court-suggestion .court-suggestion-copy{flex:none;gap:8px 24px}}
 .coach-form textarea{min-height:96px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-small);corner-shape:squircle;font:inherit;font-weight:400;resize:vertical}
 .coach-form textarea:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 @media (max-width:620px){
@@ -1974,8 +1978,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
       </ul>
     </details>
     <p class="cnote" id="cnote" hidden></p>
-    <div class="crows brief" id="crows">
-      <p class="all-link"><a class="cta cta-alt" href="/courts/"><span id="crows-all"><span data-ru>Все корты</span><span data-uz>Barcha kortlar</span><span data-en>All courts</span></span>&nbsp;→</a></p>
+    <div class="crows" id="crows">
       <button type="button" class="crow court-suggestion" id="court-suggestion-open" aria-haspopup="dialog" aria-controls="court-suggestion-dialog">
         <span class="cth" aria-hidden="true">+</span>
         <span class="court-suggestion-copy">
@@ -1983,9 +1986,10 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
           <span class="court-suggestion-action"><span data-ru>Дайте знать</span><span data-uz>Bizga xabar bering</span><span data-en>Let us know</span></span>
         </span>
       </button>
+      <p class="crows-all" id="crows-more" hidden><button type="button" class="cta cta-alt" id="crows-all" aria-controls="crows"></button></p>
     </div>
-    <p class="cfoot" data-ru><span class="cfoot-all">Все корты списком: <a href="/courts/">теннисные корты Ташкента</a>. </span>Условия аренды и контакты указаны в карточках кортов. Онлайн-бронь: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, боты <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
-    <p class="cfoot" data-uz><span class="cfoot-all">Barcha kortlar ro‘yxati: <a href="/courts/">Toshkent tennis kortlari</a>. </span>Ijara shartlari va aloqa ma’lumotlari kort kartochkalarida. Onlayn bron: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a>, <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p><p class="cfoot" data-en><span class="cfoot-all">All courts as a list: <a href="/courts/">tennis courts in Tashkent</a>. </span>See each court card for rental details and contacts. Online booking: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, bots <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> and <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
+    <p class="cfoot" data-ru>Все корты списком: <a href="/courts/">теннисные корты Ташкента</a>. Условия аренды и контакты указаны в карточках кортов. Онлайн-бронь: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, боты <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> и <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
+    <p class="cfoot" data-uz>Barcha kortlar ro‘yxati: <a href="/courts/">Toshkent tennis kortlari</a>. Ijara shartlari va aloqa ma’lumotlari kort kartochkalarida. Onlayn bron: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a>, <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p><p class="cfoot" data-en>All courts as a list: <a href="/courts/">tennis courts in Tashkent</a>. See each court card for rental details and contacts. Online booking: <a href="https://playon.uz/korty-tashkent" target="_blank" rel="noopener">PlayOn</a>, <a href="https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis" target="_blank" rel="noopener">PlaySport</a>, bots <a href="https://t.me/tennis_plusbot" target="_blank" rel="noopener">@tennis_plusbot</a> and <a href="https://t.me/ace_club_courts_bot" target="_blank" rel="noopener">@ace_club_courts_bot</a>.</p>
   </div>
 </section>
 
@@ -2522,7 +2526,7 @@ const COURTS = [
   {id:'yunusabad', ru:'Юнусабад (у телебашни)', counts:{ho:2, co:2, xi:2, hd:2}, en:"Yunusabad (by the TV tower)", stEn:"open", dEn:"Two of the four outdoor hard courts are now under an air dome.", uz:'Yunusobod (teleminora)', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.346931,69.285143], dRu:'Два из четырёх уличных хардов накрыли надувным куполом.', dUz:'To‘rtta ochiq hard kortdan ikkitasi havo gumbazi bilan yopildi.', tel:'+998712347760', h:'09:00–23:00', bk:[{"u": "https://t.me/YunusobodSC", "k": "tg", "t": "@YunusobodSC"}, {u:'https://yunsc.uz/sport/tennis', k:'site'}, {u:'https://www.instagram.com/yunusabad.sc/', k:'ig', t:'@yunusabad.sc'}], t:[['h','d','img/courts/yunusabad-dome.webp', null, 'img/courts/yunusabad-dome.mp4'], ["c", "o",'img/courts/yunusabad-clay.webp'], ["h", "o",'img/courts/yunusabad-outdoor-hard.webp'], ['x','i','img/courts/yunusabad-indoor.webp']]},
   {id:'pakhtakor', ru:'Пахтакор · Tennis & Padel City', am:['changingRooms','shower','toilet','lockers','cafe','snackBar','vendingMachine','water','proShop','equipmentRental','coaching','airConditioning','massageChair','spectatorArea'], amSrc:['PlaySport, 28 ноября','PlaySport, 28-noyabr','PlaySport, 28 November'], counts:{co:7, ho:3}, en:"Pakhtakor · Tennis & Padel City", stEn:"open · online booking", dEn:"Islam Karimov 98A. 10 outdoor courts (7 clay, 3 hard) plus an indoor hall with clay and hard.", uz:'Paxtakor · Tennis & Padel City', st:'ok', stRu:'открыт · онлайн-бронь', stUz:'ochiq · onlayn bron', ll:[41.315683,69.263468], dRu:'Ислама Каримова, 98А. 10 открытых кортов (7 грунтовых и 3 хардовых) и крытый зал с грунтом и хардом.', dUz:'Islom Karimov, 98A. 10 ta ochiq kort (7 grunt, 3 hard) va yopiq zal: grunt va hard.', tel:'+998903331151', h:'07:00–02:00', bk:[{"u": "https://booking.playsport.uz/ru/clubs/tennis-padel-city?sport=tennis", "k": "playsport", "t": "PlaySport"}, {"u": "img/courts/pakhtakor-scheme.webp", "k": "scheme", "t": ""}, {u:'https://tennispadelcity.uz/', k:'photos'}, {u:'https://www.instagram.com/tennis_and_padelcityuz/', k:'ig', t:'@tennis_and_padelcityuz'}], t:[["c", "o",'img/courts/pakhtakor.webp'], ["h", "o",'img/courts/pakhtakor-hard-outdoor.webp'], ["c", "i",'img/courts/pakhtakor-clay-indoor.webp'], ["h", "i",'img/courts/pakhtakor-hard-indoor.webp']]},
   {id:'dinamo', ru:'Динамо (МВЭС)', en:"Dinamo (MVES)", stEn:"open", dEn:"Outdoor hard and clay courts, plus an indoor hall.", uz:'Dinamo (MVES)', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.332945,69.330479], dRu:'Открытые хардовые и грунтовые корты, есть зал.', dUz:'Ochiq hard va grunt kortlar hamda yopiq zal bor.', tel:'+998911351877', h:'07:00–23:00', bk:[], t:[['c','o','img/courts/dinamo.webp'], ['h','o','img/courts/dinamo-outdoor-hard.webp'], ['h','i','img/courts/dinamo-court-1.webp',['Корт № 1','1-kort','Court No. 1']], ['x','i','img/courts/dinamo-hall-2.webp',['Зал № 2','2-zal','Hall No. 2']]]},
-  {id:'ajou', ru:'AJOU · Ravshan court', counts:{hi:2}, pT:{hi:['250 000 сум в час.', 'Soatiga 250 000 so‘m.', '250,000 sum per hour.']}, en:"AJOU · Ravshan court", stEn:"badge needed to enter", dEn:"Asalobod 113A, by Ajou University. Two indoor hard courts, air conditioning and heating. Rental and groups via Tennis plus.", uz:'AJOU · Ravshan court', st:'up', stRu:'вход по бейджу', stUz:'kirish beyj orqali', since:'2026-11-06', ll:[41.279431,69.338145], dRu:'Асалобод, 113А, у университета Аджу. Два крытых хардовых корта, кондиционер и отопление. Аренда и группы — Tennis plus.', dUz:'Asalobod ko‘chasi, 113A, Ajou universiteti yonida, Yashnobod. Ikkita yopiq hard kort, konditsioner va isitish. Tennis plus.', access:['Постоянным игрокам нужен бейдж. Для разовой аренды уточните правила у Акмаля.','Doimiy o‘yinchilarga beyj kerak. Bir martalik ijara qoidalarini Akmaldan so‘rang.','Regular players need a badge. Ask Akmal about one-off bookings.'], tel:'+998900130140', h:'06:00–22:00', bk:[{"u": "https://t.me/tennis_plusbot", "k": "bot", "t": "@tennis_plusbot"}, {u:'https://www.instagram.com/tennis_plus_clubuz/', k:'ig', t:'@tennis_plus_clubuz'}], t:[["h", "i",'img/courts/ajou-indoor-hard.webp']],
+  {id:'ajou', ask:true, ru:'AJOU · Ravshan court', counts:{hi:2}, pT:{hi:['250 000 сум в час.', 'Soatiga 250 000 so‘m.', '250,000 sum per hour.']}, en:"AJOU · Ravshan court", stEn:"badge needed to enter", dEn:"Asalobod 113A, by Ajou University. Two indoor hard courts, air conditioning and heating. Rental and groups via Tennis plus.", uz:'AJOU · Ravshan court', st:'up', stRu:'вход по бейджу', stUz:'kirish beyj orqali', since:'2026-11-06', ll:[41.279431,69.338145], dRu:'Асалобод, 113А, у университета Аджу. Два крытых хардовых корта, кондиционер и отопление. Аренда и группы — Tennis plus.', dUz:'Asalobod ko‘chasi, 113A, Ajou universiteti yonida, Yashnobod. Ikkita yopiq hard kort, konditsioner va isitish. Tennis plus.', access:['Постоянным игрокам нужен бейдж. Для разовой аренды уточните правила у Акмаля.','Doimiy o‘yinchilarga beyj kerak. Bir martalik ijara qoidalarini Akmaldan so‘rang.','Regular players need a badge. Ask Akmal about one-off bookings.'], tel:'+998900130140', h:'06:00–22:00', bk:[{"u": "https://t.me/tennis_plusbot", "k": "bot", "t": "@tennis_plusbot"}, {u:'https://www.instagram.com/tennis_plus_clubuz/', k:'ig', t:'@tennis_plus_clubuz'}], t:[["h", "i",'img/courts/ajou-indoor-hard.webp']],
    videos:[
      ['https://www.youtube.com/shorts/iPalS-TlosY','Бэкхендщик против волейщика','Bekhend va vollei','Backhander vs volleyer'],
      ['https://www.youtube.com/shorts/1sYwySHxVy4','Владимир Ивко — Шерзод Гуламов','Vladimir Ivko — Sherzod Gulomov','Vladimir Ivko vs Sherzod Gulamov']
@@ -2549,7 +2553,7 @@ const COURTS = [
    dRu:'Улица Ирригатор, поселок Салар, Кибрайский район. 2 новых крытых хардовых корта с отоплением в одном зале. Бронь — у Ойбека Абдирахимова.',
    dUz:'Irrigator ko‘chasi, Salar shaharchasi, Qibray tumani. Bitta zalda isitiladigan 2 ta yangi yopiq hard kort. Bron — Oybek Abdirahimov orqali.',
    dEn:'Irrigator Street, Salar, Kibray district. 2 new heated indoor hard courts in one hall. Book with Oybek Abdirahimov.',
-   tel:'+998200178848', h:'06:00–23:00', bk:[{u:'https://t.me/oykin_0310', k:'tg', t:'@oykin_0310'}],
+   am:['changingRooms','parking'], amSrc:['PlayOn, 23 декабря','PlayOn, 23-dekabr','PlayOn, 23 December'], tel:'+998200178848', h:'06:00–23:00', bk:[{u:'https://t.me/oykin_0310', k:'tg', t:'@oykin_0310'}],
    t:[['h','i','img/courts/smash-salar.webp',['Оба корта','Ikkala kort','Both courts']],
       ['h','i','img/courts/smash-salar-baseline.webp',['Вид с задней линии','Orqa chiziqdan ko‘rinish','View from the baseline']],
       ['h','i','img/courts/smash-salar-right.webp',['Вид справа','O‘ng tomondan ko‘rinish','View from the right']],
@@ -2564,7 +2568,7 @@ const COURTS = [
    pT:{hi:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        src:['Данные корта на 19 ноября 2026', 'Kort ma’lumoti, 2026-yil 19-noyabr', 'Court’s figures as of 19 November 2026']}},
   {id:'cska', ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort.', h:'09:00–21:00', tel:'+998935646880', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-hall.webp']], bk:[]},
-  {id:'umid', ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Tennis Olympic Reserve School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments are sometimes held here (PlayOn).", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Иногда здесь проходят любительские турниры (PlayOn).', dUz:'«UMID» — Respublika tennis olimpiya zaxiralari maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Ba’zan havaskor turnirlar o‘tadi (PlayOn).', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
+  {id:'umid', ask:true, ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Tennis Olympic Reserve School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments are sometimes held here (PlayOn).", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Иногда здесь проходят любительские турниры (PlayOn).', dUz:'«UMID» — Respublika tennis olimpiya zaxiralari maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Ba’zan havaskor turnirlar o‘tadi (PlayOn).', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
   {id:'mdis', ru:'Сингапурский институт (MDIS)', short:['MDIS', 'MDIS', 'MDIS'], uz:'Singapur instituti (MDIS)', en:'Singapore Institute (MDIS)',
    ll:[41.269655,69.202787], access:['Доступ для гостей уточняйте у MDIS.','Mehmonlar uchun kirish tartibini MDIS’dan so‘rang.','Ask MDIS about guest access.'], tel:'+998781137702',
    dRu:'Чиланзар, проспект Бунёдкор, 28. Крытый теннисный корт в спортцентре института.',
@@ -2736,7 +2740,7 @@ const courtTypeKey = (surface, kind) => surface + (kind || '');
 // Покрытие и тип площадки из поиска («дутики», «грунт в зале») сужают варианты так же, как кнопка фильтра.
 const qKinds = q => q && (q.S.size || q.K.size);
 const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kind], i, all) =>
-  (!(filter.now || q?.now) || typeOpenNow(c, all[i])) &&
+  (!(filter.now || q?.now) || typeOpenNow(c, all[i])) && (filter !== CF || !onlyToday() || typeToday(c, all[i])) &&
   CourtPanel.kinds(surface, kind, filter) && (!q || CourtPanel.kinds(surface, kind, q)));
 // Сезон: пока действует SEASON_OFF (зима), первыми идут корты под крышей, за ними открытый хард, в конце — закрытые. На фото — тоже корт, где сейчас играют.
 const inSeason = (c, [s, k]) => !SEASON_OFF[s + (k || '')] && !(c.full || []).includes(s + (k || ''));
@@ -2772,7 +2776,7 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&cur
     const wet = (p, w) => p > 0 || w >= 51, {precipitation: p, weather_code: w} = d.current || {}, h = d.hourly || {};
     RAIN = wet(p, w);
     WET = RAIN || (h.precipitation || []).some((x, i) => wet(x, h.weather_code[i]));
-    if (WET && (CF.now || CQ?.now)) renderCourts();
+    if (WET) renderCourts();
     if (WET && courtDialog.open) courtDialog.refreshHours?.();
   }).catch(() => {});
 function typeOpenNow(c, v) {
@@ -2790,8 +2794,23 @@ function openNow(c) {
   if ((c.offDays || []).includes(new Date(Date.now() + 5 * 3600e3).getUTCDay())) return false;
   return ((c.t && c.t.length) ? c.t : [null]).some(v => typeOpenNow(c, v));
 }
+// Главная без поиска и фильтров показывает (списком и на карте) только корты, которые точно можно забронировать сегодня:
+// известны часы, до закрытия не меньше часа, есть телефон или бронь, покрытие не закрыто на зиму, на улице сухо.
+// ask: true — разовую аренду надо согласовать или ее нет. Остальные корты открывает кнопка «Все N локаций».
+let allCourts = false;
+const onlyToday = () => !allCourts && !CQ && !CourtPanel.active();
+function typeToday(c, v) {
+  const t = new Date(Date.now() + 5 * 3600e3), now = t.getUTCHours() * 60 + t.getUTCMinutes();
+  if (c.ask || c.far || (c.offDays || []).includes(t.getUTCDay()) || !inSeason(c, v) || (v[1] === 'o' && WET)) return false;
+  if (!c.tel && !(c.bk || []).some(b => ['bot', 'tg', 'playon', 'playsport'].includes(b.k))) return false;
+  const {closed, text} = courtHours(c, v), m = !closed && (text || '').match(/^(\d\d):(\d\d)–(\d\d):(\d\d)$/);
+  if (!m) return false;
+  const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+  return text === '00:00–24:00' || (b > a ? b : 1440 + b) - Math.max(now, a) >= 60;   // после полуночи часы продолжаются
+}
+const bookToday = c => (c.t || []).some(v => typeToday(c, v));
 // Покрытие, тип и «открыто сейчас» должны сойтись на одной и той же площадке
-const cMatch = c => qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || (c.h === '00:00–24:00' && c.st !== 'off')) &&
+const cMatch = c => (!onlyToday() || bookToday(c)) && qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || (c.h === '00:00–24:00' && c.st !== 'off')) &&
   (!(typed(CF) || qKinds(CQ)) || courtTypes(c).length > 0);
 // Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой в одну букву.
 // Слова о покрытии и типе площадки ищут один вариант корта («грунт в зале»), остальные — по названию и адресу.
@@ -2949,13 +2968,18 @@ const courtOrder = (a, b) => CourtPanel.compare(a, b) || (CourtPanel.st.sort ? 0
 function renderTotal() {
   const n = COURTS.length, k = COURTS.filter(c => courtRank(c) === 0).length;
   const ru = n % 10 === 1 && n % 100 !== 11 ? 'локация' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'локации' : 'локаций';
-  document.getElementById('ctotal').innerHTML = L_(`<b>${n} ${ru}</b> в Ташкенте и рядом.`, `Toshkentda va yaqinida <b>${n} ta joy</b>.`, `<b>${n} locations</b> in and near Tashkent.`)
-    + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
-  document.getElementById('crows-all').textContent = L_(`${n % 10 === 1 && n % 100 !== 11 ? 'Вся' : 'Все'} ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
+  const today = COURTS.filter(bookToday).length;
+  document.getElementById('ctotal').innerHTML = onlyToday()
+    ? L_(`Сегодня можно забронировать <b>${today} из ${n}</b>. Свободное время уточните при брони.`, `Bugun <b>${n} ta joydan ${today} tasini</b> bron qilish mumkin. Bo‘sh vaqtni bron qilishda aniqlang.`, `You can book <b>${today} of ${n}</b> today. Check the free time when you book.`)
+    : L_(`<b>${n} ${ru}</b> в Ташкенте и рядом.`, `Toshkentda va yaqinida <b>${n} ta joy</b>.`, `<b>${n} locations</b> in and near Tashkent.`)
+      + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
+  document.getElementById('crows-more').hidden = !!CQ || CourtPanel.active() || today === n;
+  document.getElementById('crows-all').textContent = allCourts ? L_('Только доступные сегодня', 'Faqat bugun bron qilinadigan', 'Only bookable today')
+    : L_(`${n % 10 === 1 && n % 100 !== 11 ? 'Вся' : 'Все'} ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
 }
 function renderNote() {
   const el = document.getElementById('cnote'); if (!el) return;
-  const priced = COURTS.filter(c => minPrice(c)).length;
+  const priced = COURTS.filter(c => cMatch(c) && minPrice(c)).length;
   const t = CQ?.geo ? (CQ.geo.near ? L_('Корты рядом с адресом: ', 'Manzil yaqinidagi kortlar: ', 'Courts near the address: ') : L_('В 3 км от адреса кортов нет, ближайшие к: ', 'Manzildan 3 km ichida kort yo‘q, eng yaqinlari: ', 'No courts within 3 km, nearest to: ')) + CQ.geo.label
     : CourtPanel.st.sort === 'price' ? L_(`Цена известна у ${priced} кортов, они первые. У остальных цена — в календаре брони.`, `Narx ${priced} ta kortda ma’lum, ular birinchi. Qolganlarida narx bron taqvimida.`, `Prices are known for ${priced} courts, listed first. For the rest, see the booking calendar.`)
     : '';
@@ -2993,9 +3017,7 @@ function geoLookup() {
   }, 700);
 }
 function applyCF() {
-  const found = COURTS.filter(cMatch), idle = !CQ && !CourtPanel.active();
-  // На телефоне без поиска, фильтра и сортировки видно 6 кортов, остальные — в /courts/.
-  document.getElementById('crows').classList.toggle('brief', idle && !CourtPanel.st.sort);
+  const found = COURTS.filter(cMatch);
   document.querySelectorAll('#crows .crow[data-i]').forEach(r => { r.hidden = !found.includes(COURTS[+r.dataset.i]); });
   if (!found.length) geoLookup();
   CourtPanel.render(found.length, CQ?.geoBusy);
@@ -3004,6 +3026,12 @@ function applyCF() {
 }
 CourtPanel.init({tx: a => L_(...a), apply: renderCourts, query: text => { CQ = parseQ(text); }, list: 'crows',
   hints: text => courtHints(text, a => L_(...a), cMatch), point: () => CQ?.pt, dist: kmTo, price: minPrice, share: shareCourtSearch});
+document.getElementById('crows-all').onclick = () => {
+  allCourts = !allCourts; renderCourts();
+  if (!allCourts) document.getElementById('crows').scrollIntoView({block: 'end'});
+};
+// Вкладка могла пролежать до вечера или до завтра: список «на сегодня» считаем заново.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && onlyToday()) renderCourts(); });
 const courtDialog = document.getElementById('court-dialog');
 const courtDialogBody = courtDialog.querySelector('.court-detail');
 const courtClose = courtDialog.querySelector('.share-close');
@@ -3240,13 +3268,13 @@ const courtThumb = p => 'img/thumbs/' + p.replace(/^\/?img\//, '').replace(/\.\w
 function renderCourts() {
   const list = [...COURTS].sort(courtOrder);
   const rows = document.getElementById('crows');
+  const hours = c => c.h && c.st !== 'off' ? `<span class="ch-t">${c.h === '00:00–24:00' ? L_('Круглосуточно', 'Kecha-kunduz', 'Open 24/7') : c.h}</span>` : '';
   rows.querySelectorAll('.crow[data-i]').forEach(row => row.remove());
   rows.insertAdjacentHTML('afterbegin', list.map(c => {
     const photo = courtPhoto(c);
     const variant = courtTypes(c).find(([, , image]) => image === photo);
     const label = variant?.[3] ? L_(...variant[3]) : variant ? courtTypeLabel(variant[0], variant[1]) : '';
-    return `<button type="button" class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${CourtPanel.extra(c)}
-    <span class="d">${typesHtml(c)}</span></button>`;
+    return `<button type="button" class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${CourtPanel.extra(c)}${hours(c)}${typesHtml(c)}</button>`;
   }).join(''));
   rows.querySelectorAll('.crow[data-i]').forEach(row => {
     row.onclick = () => openCourtDetails(COURTS[+row.dataset.i], row.querySelector('.cth')?.dataset.full);

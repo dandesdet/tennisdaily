@@ -254,9 +254,9 @@ def photos_of(c):
            ([c["img"]] if c.get("img") and (ROOT / c["img"]).exists() else [])
 
 
-# Превью для списка кортов на главной: строка показывает фото шириной 112 точек (на телефоне — полколонки),
-# поэтому вместо полного файла грузим копию шириной 560 точек. Путь: img/courts/x.webp → img/thumbs/courts/x.webp.
-THUMB_W = 560
+# Превью для карточек кортов на главной: фото в колонке до 330 точек, на экранах 2x — вдвое больше,
+# поэтому вместо полного файла грузим копию шириной 720 точек. Путь: img/courts/x.webp → img/thumbs/courts/x.webp.
+THUMB_W = 720
 
 
 def thumb_path(p):
@@ -782,6 +782,7 @@ def landing_page(all_courts):
         f'<meta http-equiv="refresh" content="0; url=/courts/"><a href="/courts/">Теннисные корты Ташкента</a>\n', encoding="utf-8")
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+<style>#cgrid .ph{{aspect-ratio:4/3}}</style>
 </head>
 <body>
 <main class="cat">
