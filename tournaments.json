@@ -9,6 +9,93 @@
  },
  "tournaments": [
   {
+   "id": "sharm-el-sheikh-2027-01-26",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmxswu7uh00bz01qnitqav219"
+   },
+   "start": "2027-01-26",
+   "end": "2027-02-02",
+   "unit": "players",
+   "limit": 32,
+   "count": 4,
+   "place": "Jaz Elite Palace",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmxswu7uh00bz01qnitqav219"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Турнир в Египте · Шарм-эль-Шейх",
+   "organizer": {
+    "n": "Абдукарим Мирзаев",
+    "ph": "av/mirzaev.webp"
+   },
+   "checked": "2026-12-23T17:57",
+   "keep": [
+    "start",
+    "end",
+    "fee",
+    "place"
+   ],
+   "title_uz": "Misrdagi turnir · Sharm ash-Shayx",
+   "title_en": "Tournament in Egypt · Sharm el-Sheikh",
+   "contact": {
+    "url": "https://t.me/qwerty2627",
+    "label": "Организатор"
+   },
+   "city": "Шарм-эль-Шейх",
+   "city_in": "Шарм-эль-Шейхе",
+   "country": "EG",
+   "cover": "img/sharm-jan-26.webp",
+   "level": "NTRP 2.0–5.0",
+   "about": "Любительский турнир в отеле Jaz Elite Palace (16+), 7 ночей. Запись на PlayOn — на мужские пары 28 января. В программе есть и одиночный, и командный турниры. В стоимость поездки входят перелет, отель, питание и страховка. Цену сообщает организатор.",
+   "about_uz": "Jaz Elite Palace mehmonxonasida (16+) havaskorlar turniri, 7 kecha. PlayOnda 28-yanvardagi erkaklar juftligiga yozilish ochiq. Dasturda yakkalik va jamoaviy turnirlar ham bor. Sayohat narxiga parvoz, mehmonxona, ovqat va sug‘urta kiradi. Narxni tashkilotchi aytadi.",
+   "about_en": "An amateur tournament at the Jaz Elite Palace hotel (16+), 7 nights. PlayOn takes entries for the men’s doubles on 28 January. The program also has singles and team events. The trip price covers the flight, hotel, meals and insurance. Ask the organizer for the price.",
+   "posts": [
+    "post-sharm-jan-26"
+   ]
+  },
+  {
    "id": "meridian-masters-2027-01-17",
    "src": {
     "kind": "playon",
@@ -646,7 +733,8 @@
     {
      "p": [
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       },
       {
        "n": "Абдулахад Турди"
@@ -1013,7 +1101,8 @@
     {
      "p": [
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -1417,7 +1506,8 @@
     {
      "p": [
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -2824,7 +2914,8 @@
        "ph": "av/latipov.webp"
       },
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -4797,7 +4888,8 @@
        "ph": "av/latipov.webp"
       },
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -6230,7 +6322,8 @@
        "ph": "av/latipov.webp"
       },
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -8089,7 +8182,8 @@
        "ph": "av/khabibullaev.webp"
       },
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       }
      ]
     },
@@ -8706,7 +8800,8 @@
     {
      "p": [
       {
-       "n": "Абдуллох Тошмирзаев"
+       "n": "Абдуллох Тошмирзаев",
+       "ph": "av/toshmirzaev.webp"
       },
       {
        "n": "Зафар Ахмадхужаев",

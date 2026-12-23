@@ -415,6 +415,8 @@ class Pages:
     def date_line(self, t):
         s, e = dt(t.get("start")), dt(t.get("end"))
         d3 = day3(s)
+        if e and len(t["start"]) == 10 and e.date() != s.date():  # несколько дней: «26 января — 2 февраля 2027»
+            return L(f"{s.day} {MON[s.month - 1]} — {day(e)}", f"{d3[1]} — {e.day}-{MON_UZ[e.month - 1]}", f"{s.day} {MON_EN[s.month - 1]} – {day3(e)[2]}")
         txt = [f"{WD[s.weekday()]}, {d3[0]}", f"{d3[1]}, {WD_UZ[s.weekday()].lower()}", f"{WD_EN[s.weekday()]}, {d3[2]}"]
         if len(t["start"]) >= 16:
             tm = f", {s:%H:%M}" + (f"–{e:%H:%M}" if e and e.date() == s.date() else "")
@@ -428,7 +430,7 @@ class Pages:
              "startDate": tz(t["start"]), "eventStatus": "https://schema.org/" + ("EventCancelled" if t.get("status") == "cancelled" else "EventScheduled"),
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": [image],
              "location": {"@type": "Place", "name": c.get("ru") or t.get("place"),
-                          "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"}}}
+                          "address": {"@type": "PostalAddress", "addressLocality": t.get("city", "Ташкент"), "addressCountry": t.get("country", "UZ")}}}
         if t.get("end"):
             d["endDate"] = tz(t["end"])
         if c.get("ll"):
@@ -450,7 +452,7 @@ class Pages:
     def description(self, t):
         s = dt(t["start"])
         c = self.by_id.get(t.get("court") or "", {})
-        bits = [f"Турнир по теннису в Ташкенте, {day(s)}" + (f", {c['ru']}" if c.get("ru") else "")]
+        bits = [f"Турнир по теннису в {t.get('city_in', 'Ташкенте')}, {day(s)}" + (f", {c['ru']}" if c.get("ru") else "")]
         if t.get("level"):
             bits.append(t["level"])
         champs = [q["n"] for p in t.get("podium", []) if p["place"] == 1 for q in t["entries"][p["e"]]["p"]]
