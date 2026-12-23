@@ -551,7 +551,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=15">
+<link rel="stylesheet" href="/styles/editorial.css?v=16">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -994,7 +994,8 @@ def landing_page(all_courts):
     const zoomed = () => {{ const z = map.getZoom(); lms.forEach(([el, mz]) => el.hidden = z < mz);
       document.getElementById('map').classList.toggle('zoomed', z >= DETAIL); groups.forEach(gr => gr.refresh()); }};
     map.addListener('zoom_changed', zoomed);
-    map.fitBounds(bounds, 40);
+    // CITY_VIEW, as in index.html: a phone opens on the city inside the ring road
+    if (innerWidth < 760) {{ map.setCenter({{lat: 41.3139, lng: 69.2634}}); map.setZoom(11); }} else map.fitBounds(bounds, 40);
     zoomed(); apply(); window.meReady();
   }};
   let meMark = null, meWatch = null, meLast = null, meTimer = 0;

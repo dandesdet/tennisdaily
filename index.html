@@ -889,7 +889,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=15">
+<link rel="stylesheet" href="/styles/editorial.css?v=16">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -2068,7 +2068,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
       <span class="post-share-label" data-ru>Закрыть фото</span><span class="post-share-label" data-uz>Suratni yopish</span><span class="post-share-label" data-en>Close photo</span>
     </button>
   </form>
-  <figure><img alt="" loading="lazy"><figcaption id="landmark-photo-title"></figcaption></figure>
+  <figure><img alt=""><figcaption id="landmark-photo-title"></figcaption></figure>
 </dialog>
 
 
@@ -2898,6 +2898,8 @@ function qBase(c, q) {
   if ((q.S.size || q.K.size) && !(c.t || []).some(([sf, k]) => (!q.S.size || q.S.has(sf)) && (!q.K.size || q.K.has(k)))) return false;
   return true;
 }
+// Телефон: сразу город внутри кольцевой, а не все корты до пригородов. То же в CITY_VIEW на /courts/ (build_courts_json.py).
+const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => innerWidth < 760 && CF !== '24h';
 const courtViewPoints = () => CF === '24h'
   ? COURTS.filter(c => cMatch(c)).map(c => c.ll)
   : COURTS.filter(c => !c.far).map(c => c.ll).concat(LANDMARKS.map(l => l.ll));
@@ -3414,6 +3416,7 @@ function initLeaflet() {
     };
   }));
   fitCourtView = () => {
+    if (cityView()) { map.setView(...CITY_VIEW); return; }
     const points = courtViewPoints();
     if (points.length) map.fitBounds(points, {padding: [40, 40], maxZoom:14});
   };
@@ -3534,6 +3537,7 @@ window.initGoogle = () => {
     };
   }));
   fitCourtView = () => {
+    if (cityView()) { map.setCenter({lat: CITY_VIEW[0][0], lng: CITY_VIEW[0][1]}); map.setZoom(CITY_VIEW[1]); return; }
     const points = courtViewPoints().map(([lat, lng]) => ({lat, lng}));
     if (points.length === 1) { map.setCenter(points[0]); map.setZoom(14); }
     else if (points.length) {
