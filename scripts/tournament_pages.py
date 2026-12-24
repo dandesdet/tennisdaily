@@ -157,7 +157,7 @@ CSS = """
 .t-list .win .fc>*+*{margin-left:-8px}
 .t-list .t-fill,.t-list .win{margin:auto 0 0;padding-top:10px}
 .mon{margin:56px 0 20px}
-.faq{display:grid;gap:8px}
+.faq{display:grid;gap:8px}.qa[hidden]{display:none}
 .qa{background:var(--soft);border-radius:var(--r-inner);corner-shape:squircle;transition:background .2s}
 .qa h3{margin:0;font:inherit}
 .qa button[aria-controls]{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:64px;padding:16px 24px;border:0;border-radius:inherit;corner-shape:squircle;background:none;color:var(--ink);font:600 18px/1.35 'Golos Text',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -168,6 +168,7 @@ CSS = """
 .qa-a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .32s}
 .qa.on .qa-a{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
 .qa-a>div{min-height:0;overflow:hidden}.qa-a>div>p{margin:0;padding:0 24px 24px;max-width:75ch}
+.qa-ask.sent h3{display:none}.ask-ok{display:grid;justify-items:center;gap:16px;padding:32px 24px;text-align:center}.ask-ok[hidden],.ask-ok .btn[hidden]{display:none}.ask-ok .btn{min-height:48px;padding-inline:28px;border:0;font:600 16px/1.2 'Golos Text',sans-serif;cursor:pointer}.ask-ok p{margin:0;font-weight:600;font-size:18px;outline:0}
 .qa-ask{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
 .faq .rf-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 12px;max-width:none;padding:4px 24px 24px}
 .faq .rf-form>:is(label:first-child,p){grid-column:1/-1}.faq .rf-form textarea{resize:vertical}.faq .rf-form[hidden]{display:none}
@@ -180,14 +181,23 @@ CSS = """
 """
 
 
-ASK_JS = """(()=>{const box=document.querySelector('.faq'),f=document.getElementById('ask'),ok=box.querySelector('.ask-ok'),b=f.querySelector('.btn'),er=f.querySelector('.rf-err');
+# После отправки вместо заголовка и формы — «Спасибо» и кнопка «Задать еще вопрос»: всего MAX вопросов с одного браузера.
+# Опубликованные из бота вопросы (questions.json) страница показывает сразу, до сборки.
+ASK_JS = """(()=>{const MAX=3,box=document.querySelector('.faq'),f=document.getElementById('ask'),row=f.closest('.qa'),ok=box.querySelector('.ask-ok'),more=ok.querySelector('.btn'),b=f.querySelector('.btn'),er=f.querySelector('.rf-err'),KEY='td-ask-'+f.dataset.t;
+let n=0;try{n=+localStorage.getItem(KEY)||0}catch{}
+if(n>=MAX)row.hidden=true;
 const set=(q,on)=>{q.classList.toggle('on',on);q.querySelector('button').setAttribute('aria-expanded',on)};
 box.addEventListener('click',e=>{const t=e.target.closest('button[aria-controls]');if(!t)return;const q=t.closest('.qa'),on=!q.classList.contains('on');
-box.querySelectorAll('.qa.on').forEach(x=>set(x,false));if(on){set(q,true);if(q.contains(f)&&!f.hidden)f.text.focus({preventScroll:true})}});
+box.querySelectorAll('.qa.on:not(.sent)').forEach(x=>set(x,false));if(on){set(q,true);if(q.contains(f))f.text.focus({preventScroll:true})}});
 const chk=()=>{b.disabled=f.text.value.trim().length<5};f.addEventListener('input',chk);chk();
+const sent=on=>{row.classList.toggle('sent',on);f.hidden=on;ok.hidden=!on};
+more.addEventListener('click',()=>{box.querySelectorAll('.qa.on').forEach(x=>x!==row&&set(x,false));sent(false);f.text.focus({preventScroll:true})});
 f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;er.hidden=true;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'question',t:f.dataset.t,name:f.dataset.name,text:f.text.value.trim(),contact:f.contact.value.trim(),site:f.site.value})});
-if(!r.ok)throw 0;f.reset();f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true})}catch{er.hidden=false}chk()})})();"""
+if(!r.ok)throw 0;n++;try{localStorage.setItem(KEY,n)}catch{}f.text.value='';more.hidden=n>=MAX;sent(true);ok.querySelector('p').focus({preventScroll:true})}catch{er.hidden=false}chk()});
+fetch('/questions.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(all=>all.filter(x=>x.t===f.dataset.t).forEach(x=>{
+const d=document.createElement('div');d.className='qa';d.innerHTML=`<h3><button type="button" id="q-${x.id}" aria-expanded="false" aria-controls="a-${x.id}"><span></span><i aria-hidden="true"></i></button></h3><div class="qa-a" id="a-${x.id}" role="region" aria-labelledby="q-${x.id}"><div><p style="white-space:pre-line"></p></div></div>`;
+d.querySelector('span').textContent=x.q;d.querySelector('p').textContent=x.a;row.before(d)}))})();"""
 
 
 def plural(n, forms):
@@ -482,7 +492,8 @@ class Pages:
                 f'<button class="btn" type="submit">{L("Отправить", "Yuborish", "Send")}</button>'
                 f'<p class="note rf-err" role="alert" hidden>{L("Не получилось отправить. Попробуйте еще раз чуть позже.", "Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", "Couldn’t send. Please try again a little later.")}</p>'
                 f'<p class="note">{L("Вопрос получит редакция Tennis Daily. Полезные ответы появятся на этой странице.", "Savolni Tennis Daily tahririyati oladi. Foydali javoblar shu sahifada chiqadi.", "The Tennis Daily editors get your question. Useful answers will appear on this page.")}</p></form>'
-                f'<p class="ask-ok" role="status" tabindex="-1" hidden>{L("Спасибо! Вопрос отправлен.", "Rahmat! Savol yuborildi.", "Thank you! Your question is sent.")}</p>')
+                f'<div class="ask-ok" hidden><p role="status" tabindex="-1">{L("Спасибо! Вопрос отправлен.", "Rahmat! Savol yuborildi.", "Thank you! Your question is sent.")}</p>'
+                f'<button class="btn" type="button">{L("Задать еще вопрос", "Yana savol berish", "Ask another question")}</button></div>')
         rows = "".join(row(i, q, f"<p>{L(*a)}</p>") for i, (q, a) in enumerate(items))
         rows += row(len(items), ("Задать свой вопрос", "O‘z savolingizni berish", "Ask your own question"), form, " qa-ask")
         return (f'<section class="sec" id="faq"><h2>{L("Вопросы и ответы", "Savol-javob", "Questions and answers")}</h2>'

@@ -13,7 +13,22 @@ export default {
       const up = await req.json(), q = up.callback_query, m = up.message;
       // Ответ редактора на серию обложек: сохраняем, читает scripts/covers.py --comments
       if (m && String(m.from?.id) === String(env.CHAT_ID) && String(m.chat.id) === String(env.CHAT_ID)) {
-        const text = m.text || m.caption, last = await env.REVIEWS.get('covers_last');
+        const text = m.text || m.caption, qid = m.reply_to_message && await env.REVIEWS.get(`q_reply:${m.reply_to_message.message_id}`);
+        if (qid) { // ответ на вопрос о турнире: публикуем вопрос вместе с ним
+          const r = await env.REVIEWS.get(qid, 'json');
+          let note;
+          if (!r) note = 'Этот вопрос уже обработан';
+          else if (!text) note = 'Нужен ответ текстом';
+          else try {
+            await commitList('questions.json', `Question about ${r.t}`, list => list.some(x => x.id === qid) || list.push({id: qid, t: r.t, q: r.text, a: text.trim().slice(0, 1000), d: new Date().toISOString().slice(0, 10)}), env);
+            await env.REVIEWS.delete(qid);
+            await tg('editMessageText', {chat_id: m.chat.id, message_id: r.mid, text: `${r.msg}\n\nОпубликован на сайте`, disable_web_page_preview: true});
+            note = `Опубликовано, на сайте через минуту: https://tennisdaily.uz/tournaments/${r.t}/#faq`;
+          } catch (e) { note = 'Не получилось опубликовать: ' + e.message + '. Ответьте на то же сообщение еще раз.'; }
+          await tg('sendMessage', {chat_id: m.chat.id, text: note, reply_to_message_id: m.message_id, disable_web_page_preview: true});
+          return new Response('ok');
+        }
+        const last = await env.REVIEWS.get('covers_last');
         if (!last || !text || text.startsWith('/')) return new Response('ok');
         await env.REVIEWS.put(`cover_note:${last}:${m.message_id}`, text.slice(0, 2000), {expirationTtl: 60 * 60 * 24 * 60});
         await tg('sendMessage', {chat_id: m.chat.id, text: 'Записал', reply_to_message_id: m.message_id});
@@ -22,6 +37,18 @@ export default {
       if (!q || String(q.from.id) !== String(env.CHAT_ID)) return new Response('ok');
       const [act, id, n] = String(q.data).split(':');
       const r = await env.REVIEWS.get(id, 'json');
+      if (act === 'qa' || act === 'qn') { // вопрос о турнире: «Опубликовать» просит ответ, публикация — после него
+        if (r && act === 'qa') {
+          const ask = await tg('sendMessage', {chat_id: q.message.chat.id, text: `Напишите ответ. Он выйдет на сайте вместе с вопросом:\n\n${r.text}`,
+            reply_to_message_id: r.mid, reply_markup: {force_reply: true, input_field_placeholder: 'Ответ на вопрос'}, disable_web_page_preview: true});
+          if (ask.ok) await env.REVIEWS.put(`q_reply:${(await ask.json()).result.message_id}`, id, {expirationTtl: 60 * 60 * 24 * 30});
+        } else if (r) {
+          await env.REVIEWS.delete(id);
+          await tg('editMessageText', {chat_id: q.message.chat.id, message_id: q.message.message_id, text: `${r.msg}\n\nОтклонен`, disable_web_page_preview: true});
+        }
+        await tg('answerCallbackQuery', {callback_query_id: q.id, text: !r ? 'Этот вопрос уже обработан' : act === 'qa' ? 'Напишите ответ' : 'Отклонен'});
+        return new Response('ok');
+      }
       let note, done = false;
       if (!r) note = 'Этот отзыв уже обработан';
       else if (act === 'ph') { // кнопка «Фото N»: публиковать это фото или нет; сам отзыв ждёт «Опубликовать»
@@ -86,7 +113,7 @@ export default {
       const ph = await tg('sendPhoto', fd);
       if (!ph.ok) return reply(502, false, (await ph.json().catch(() => ({}))).description);
       const text = ['Новый тренер для Tennis Daily', `Имя: ${v('name')}`, `Где тренирует: ${v('where')}`, v('price') && `Цена за час: ${v('price')}`,
-                    `Контакт: ${v('contact')}`, v('social') && `Соцсети: ${v('social')}`, v('about') && `О себе: ${v('about')}`].filter(Boolean).join('\n');
+                    `Контакт: ${reach(v('contact'))}`, v('social') && `Соцсети: ${v('social')}`, v('about') && `О себе: ${v('about')}`].filter(Boolean).join('\n');
       const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text, disable_web_page_preview: true, reply_to_message_id: (await ph.json()).result.message_id});
       return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
     }
@@ -104,18 +131,24 @@ export default {
         const ph = await tg('sendPhoto', fd);
         if (ph.ok) reply_to_message_id = (await ph.json()).result.message_id;
       }
-      const extra = [link && `Источник: ${link}`, contact && `Контакт: ${contact}`].filter(Boolean).join('\n');
+      const extra = [link && `Источник: ${link}`, contact && `Контакт: ${reach(contact)}`].filter(Boolean).join('\n');
       const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text: `Новость для Tennis Daily\n\n${text}${extra ? '\n\n' + extra : ''}`, disable_web_page_preview: true, reply_to_message_id});
       return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
     }
 
-    // «Задать вопрос» на странице турнира: приходит редакции в Telegram; ответ — в поле faq турнира (tournaments.json).
+    // «Задать вопрос» на странице турнира: приходит редакции в Telegram с кнопками.
+    // «Опубликовать» → ответ редактора → запись в questions.json; страница турнира читает ее сразу, перевод делает ежедневное обновление (AGENTS.md).
     if (d.kind === 'question') {
       const t = s(d.t, 80), text = s(d.text, 1000), contact = s(d.contact, 120);
       if (!/^[a-z0-9-]+$/.test(t) || text.length < 5) return reply(400, false);
-      const res = await tg('sendMessage', {chat_id: env.CHAT_ID, disable_web_page_preview: true,
-        text: `Вопрос о турнире: ${s(d.name, 160) || t}\nhttps://tennisdaily.uz/tournaments/${t}/#faq\n\n${text}${contact ? `\n\nКонтакт: ${contact}` : ''}`});
-      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+      const have = await asked(t), id = crypto.randomUUID().slice(0, 8);
+      const msg = `Вопрос о турнире: ${s(d.name, 160) || t}\nhttps://tennisdaily.uz/tournaments/${t}/#faq\n\n${text}${contact ? `\n\nКонтакт: ${reach(contact)}` : ''}` +
+                  (have.length ? `\n\nУже есть на странице:\n${have.map(x => '— ' + x).join('\n')}` : '');
+      const res = await tg('sendMessage', {chat_id: env.CHAT_ID, disable_web_page_preview: true, text: msg,
+        reply_markup: {inline_keyboard: [[{text: 'Опубликовать', callback_data: `qa:${id}`}, {text: 'Отклонить', callback_data: `qn:${id}`}]]}});
+      if (!res.ok) return reply(502, false, (await res.json().catch(() => ({}))).description);
+      await env.REVIEWS.put(id, JSON.stringify({t, text, msg, mid: (await res.json()).result.message_id}), {expirationTtl: 60 * 60 * 24 * 30});
+      return reply(200, true);
     }
 
     const coach = s(d.coach, 60), coachName = s(d.coachName, 80), name = s(d.name, 80), when = s(d.when, 80), text = s(d.text, 2000);
@@ -163,6 +196,25 @@ export default {
   }
 };
 
+// Контакт, который Telegram сам делает ссылкой: ник — «@ник», телефон — номер и чат t.me/+номер. Остальное — как написано.
+function reach(c) {
+  const nick = c.match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/)?@?([A-Za-z]\w{3,31})\/?$/);
+  if (nick) return '@' + nick[1];
+  if (!/^\+?[\d\s()-]{9,20}$/.test(c)) return c;
+  const n = c.replace(/\D/g, ''), full = n.length === 9 ? '998' + n : n;
+  return `+${full} · https://t.me/+${full}`;
+}
+
+// Вопросы, которые уже есть на странице турнира: редактор видит повтор
+async function asked(t) {
+  try {
+    const [page, all] = await Promise.all([fetch(`https://tennisdaily.uz/tournaments/${t}/`).then(r => r.ok ? r.text() : ''),
+      fetch('https://tennisdaily.uz/questions.json').then(r => r.ok ? r.json() : [])]);
+    const own = [...page.matchAll(/id="q\d+"[^>]*><span>(?:<span data-ru>)?([^<]+)/g)].map(m => m[1].replace(/&nbsp;|\u00a0/g, ' ')).slice(0, -1);   // последняя строка — сама форма
+    return [...own, ...all.filter(x => x.t === t).map(x => x.q.slice(0, 200))].slice(0, 15);
+  } catch { return []; }
+}
+
 // Кнопки модерации. У отзыва с фото — по кнопке на каждое: нажатие убирает фото из публикации или возвращает его.
 function keyboard(id, r) {
   const skip = r.skip || [];
@@ -171,29 +223,34 @@ function keyboard(id, r) {
     [{text: 'Опубликовать', callback_data: `ok:${id}`}, {text: 'Отклонить', callback_data: `no:${id}`}]]};
 }
 
+const github = (env, path, init = {}) => fetch(`https://api.github.com/repos/dandesdet/tennisdaily/contents/${path}`, {...init,
+  headers: {Authorization: `Bearer ${env.GH_TOKEN}`, 'User-Agent': 'tennisdaily-reviews', Accept: 'application/vnd.github+json'}});
+
+// Дописать запись в JSON-список и закоммитить в main
+async function commitList(file, message, add, env) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const cur = await github(env, file);
+    if (!cur.ok) throw new Error(`${file}, GitHub ${cur.status}`);
+    const j = await cur.json();
+    const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+    add(list);
+    const bytes = new TextEncoder().encode(JSON.stringify(list, null, 1) + '\n');
+    const put = await github(env, file, {method: 'PUT', body: JSON.stringify({message, content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')), sha: j.sha})});
+    if (put.ok) return;
+    if (put.status !== 409) throw new Error(`${file}, GitHub ${put.status}`);
+  }
+  throw new Error(`${file} занят, попробуйте еще раз`);
+}
+
 // Одобренный отзыв: выбранные фото в img/reviews/, запись в reviews.json — оба коммитом в main через GitHub API.
 async function publish(id, r, env) {
-  const gh = (path, init = {}) => fetch(`https://api.github.com/repos/dandesdet/tennisdaily/contents/${path}`, {...init,
-    headers: {Authorization: `Bearer ${env.GH_TOKEN}`, 'User-Agent': 'tennisdaily-reviews', Accept: 'application/vnd.github+json'}});
   const ph = [];
   for (const [i, p] of r.photos.filter((_, k) => !(r.skip || []).includes(k)).entries()) {
     const path = `img/reviews/${id}-${i + 1}.jpg`;
-    const res = await gh(path, {method: 'PUT', body: JSON.stringify({message: `Review photo ${id}-${i + 1}`, content: p.split(',')[1]})});
+    const res = await github(env, path, {method: 'PUT', body: JSON.stringify({message: `Review photo ${id}-${i + 1}`, content: p.split(',')[1]})});
     if (!res.ok && res.status !== 422) throw new Error(`фото, GitHub ${res.status}`);
     ph.push(path);
   }
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const cur = await gh('reviews.json');
-    if (!cur.ok) throw new Error(`reviews.json, GitHub ${cur.status}`);
-    const j = await cur.json();
-    const list = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
-    if (!list.some(x => x.id === id)) list.push({id, coach: r.coach, t: r.text, n: r.name, ...(r.ig && {ig: r.ig}), ...(r.when && {w: r.when}),
-      ...(r.rating && {r: r.rating}), ...(ph.length && {ph}), d: new Date().toISOString().slice(0, 10)});
-    const bytes = new TextEncoder().encode(JSON.stringify(list, null, 1) + '\n');
-    const put = await gh('reviews.json', {method: 'PUT', body: JSON.stringify({message: `Review of ${r.coach} by ${r.name}`,
-      content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')), sha: j.sha})});
-    if (put.ok) return;
-    if (put.status !== 409) throw new Error(`reviews.json, GitHub ${put.status}`);
-  }
-  throw new Error('reviews.json занят, попробуйте ещё раз');
+  await commitList('reviews.json', `Review of ${r.coach} by ${r.name}`, list => list.some(x => x.id === id) || list.push({id, coach: r.coach, t: r.text, n: r.name,
+    ...(r.ig && {ig: r.ig}), ...(r.when && {w: r.when}), ...(r.rating && {r: r.rating}), ...(ph.length && {ph}), d: new Date().toISOString().slice(0, 10)}), env);
 }
