@@ -715,11 +715,11 @@ class Pages:
                   "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>") if up else ""
         blocks += f'<p class="t-arch"><a href="/tournaments/archive/">{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")} →</a></p>'
         self.listing("tournaments/", up, f"<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>",
-                     L("Ближайшие любительские турниры Ташкента: запись, участники и свободные места.", "Toshkentdagi yaqin havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar va bo‘sh joylar.",
-                       "Upcoming amateur tournaments in Tashkent: sign-up, players and open spots."),
-                     ("Теннисные турниры в Ташкенте: расписание и запись · Tennis Daily", "Toshkentdagi tennis turnirlari: jadval va ro‘yxatga olish · Tennis Daily",
-                      "Tennis tournaments in Tashkent: schedule and sign-up · Tennis Daily"),
-                     "Ближайшие любительские теннисные турниры Ташкента: запись, участники и свободные места.", blocks)
+                     L("Ближайшие любительские турниры Узбекистана: запись, участники и свободные места.", "O‘zbekistondagi yaqin havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar va bo‘sh joylar.",
+                       "Upcoming amateur tournaments in Uzbekistan: sign-up, players and open spots."),
+                     ("Теннисные турниры в Узбекистане: расписание и запись · Tennis Daily", "O‘zbekistondagi tennis turnirlari: jadval va ro‘yxatga olish · Tennis Daily",
+                      "Tennis tournaments in Uzbekistan: schedule and sign-up · Tennis Daily"),
+                     "Ближайшие любительские теннисные турниры Узбекистана: запись, участники и свободные места.", blocks)
         months = {}
         for t in past:
             s = dt(t["start"])
@@ -727,11 +727,11 @@ class Pages:
         blocks = "".join(f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>' for (y, m), ts in months.items())
         self.listing("tournaments/archive/", past,
                      f'<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a></p>\n<h1>{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")}</h1>',
-                     L("Прошедшие любительские турниры Ташкента: участники, сетки, счёт и победители.", "Toshkentda o‘tgan havaskorlar turnirlari: ishtirokchilar, to‘rlar, hisob va g‘oliblar.",
-                       "Past amateur tournaments in Tashkent: players, draws, scores and winners."),
-                     ("Архив теннисных турниров Ташкента: сетки и победители · Tennis Daily", "Toshkent tennis turnirlari arxivi: to‘rlar va g‘oliblar · Tennis Daily",
-                      "Tashkent tennis tournament archive: draws and winners · Tennis Daily"),
-                     "Прошедшие любительские теннисные турниры Ташкента: участники, сетки, счёт и победители.", blocks)
+                     L("Прошедшие любительские турниры Узбекистана: участники, сетки, счёт и победители.", "O‘zbekistonda o‘tgan havaskorlar turnirlari: ishtirokchilar, to‘rlar, hisob va g‘oliblar.",
+                       "Past amateur tournaments in Uzbekistan: players, draws, scores and winners."),
+                     ("Архив теннисных турниров Узбекистана: сетки и победители · Tennis Daily", "O‘zbekiston tennis turnirlari arxivi: to‘rlar va g‘oliblar · Tennis Daily",
+                      "Uzbekistan tennis tournament archive: draws and winners · Tennis Daily"),
+                     "Прошедшие любительские теннисные турниры Узбекистана: участники, сетки, счёт и победители.", blocks)
 
     @staticmethod
     def who_plays(t):

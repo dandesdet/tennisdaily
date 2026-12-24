@@ -1,0 +1,10 @@
+# Посещаемость tennisdaily.uz: npx wrangler deploy -c worker/stats.toml
+name = "tennisdaily-stats"
+main = "stats.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tennisdaily-stats"
+database_id = "e1d74b70-9bce-4878-96b1-7ea1df13e14d"
+migrations_dir = "migrations"

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'},1500)},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tennis Daily — теннис в Ташкенте: корты, бронь, турниры</title>
-<meta name="description" content="Все теннисные корты Ташкента на карте: где поиграть, какие корты открыты сейчас, часы, цены и бронь. Турниры и итоги любительского тенниса.">
+<title>Tennis Daily — большой теннис в Узбекистане: корты, турниры, тренеры</title>
+<meta name="description" content="Большой теннис в Узбекистане. Теннисные корты Ташкента, Самарканда, Бухары и других городов на карте: часы, цены и бронь. Турниры, итоги, клубы и тренеры.">
 <link rel="canonical" href="https://tennisdaily.uz/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tennis Daily","url":"https://tennisdaily.uz/","inLanguage":["uz","ru","en"],"description":"Любительский теннис Ташкента: корты, бронь, турниры и итоги."}</script>
-<meta property="og:title" content="Tennis Daily — любительский теннис Ташкента">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tennis Daily","url":"https://tennisdaily.uz/","inLanguage":["uz","ru","en"],"description":"Большой теннис в Узбекистане: корты, бронь, турниры, итоги, клубы и тренеры."}</script>
+<meta property="og:title" content="Tennis Daily — большой теннис в Узбекистане">
 <meta property="og:description" content="Турниры, итоги и корты. Обновляется каждый день.">
 <meta property="og:image" content="https://tennisdaily.uz/img/og-site.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,11 +61,6 @@ img{display:block;max-width:100%}
 /* верх */
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);grid-template-areas:"date nav langs";align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .date{grid-area:date;font-weight:500;color:var(--muted);white-space:nowrap}
-/* Дата занимает место, только пока меню помещается в одну строку: полная → «Сб, 5 дек» → нет (fitTop) */
-.date-mid{display:none}
-.top[data-date=mid] .date-long{display:none}.top[data-date=mid] .date-mid{display:inline}
-.top[data-date=none] .date{display:none}
-.top[data-date=none]:not(.two){grid-template-columns:auto minmax(max-content,1fr);grid-template-areas:"nav langs"}
 .top-r{grid-area:langs;justify-self:end;display:flex;align-items:center;gap:4px}
 .langs{display:flex;gap:4px}
 .langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px var(--body);color:var(--muted);padding:6px 12px;border-radius:var(--pill);corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}
@@ -570,8 +565,11 @@ html.standalone body{overscroll-behavior-y:contain}
 .totop{position:fixed;right:20px;bottom:20px;z-index:40;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,background .15s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--court)}.totop:active{transform:scale(.94)}
 .totop svg{width:22px;height:22px}
-/* счётчик посещений — строка в подвале */
+/* счётчик посещений: левый нижний угол, по центру кнопки «наверх» */
+.visits{position:fixed;left:20px;bottom:30px;z-index:40;display:inline-flex;align-items:center;gap:6px;height:32px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:var(--pill);corner-shape:squircle;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font:500 13px/1 var(--body);font-variant-numeric:tabular-nums}
 .visits[hidden]{display:none}
+.visits svg{width:16px;height:16px;flex:none}
+.visits .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* бегущая строка: видно, что дальше есть ещё — край затухает, следующий пункт выглядывает */
 .ticker{gap:32px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
 .ticker.end{-webkit-mask-image:none;mask-image:none}
@@ -853,7 +851,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=28">
+<link rel="stylesheet" href="/styles/editorial.css?v=29">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -867,7 +865,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 
 <div class="head at-mast" id="head">
 <div class="top">
-  <div class="date" id="today"></div>
+  <div class="date" id="today"><button type="button" class="city-btn" data-city-btn aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="city-n">Ташкент</span><svg class="city-v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
   <nav class="section-nav" aria-label="Tennis Daily">
     <a href="#soon"><span data-ru>Турниры</span><span data-uz>Turnirlar</span><span data-en>Tournaments</span></a>
     <a href="#results"><span data-ru>Результаты</span><span data-uz>Natijalar</span><span data-en>Results</span></a>
@@ -879,21 +877,11 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
   </nav>
   <div class="top-r"><button type="button" class="ss-open" id="ssOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="post-share-label"><span data-ru>Поиск по сайту</span><span data-uz>Saytdan qidirish</span><span data-en>Search the site</span></span></button>
   <div class="langs" role="group" aria-label="Язык"><button type="button" data-set="uz" aria-pressed="true">UZ</button><button type="button" data-set="ru" aria-pressed="false">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div></div>
-<script>
-// Дата в шапке — всегда сегодняшняя (по Ташкенту)
-(() => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 300) * 6e4);
-  const ruD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'], ruS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'], ruM=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  const uzD=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'], uzS=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'], uzSM=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'], uzM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-  const enD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enM=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const w=d.getDay(), n=d.getDate(), m=d.getMonth(), y=d.getFullYear();
-  const day = String(n).padStart(2, '0'), month = String(m + 1).padStart(2, '0');
-  document.getElementById('today').innerHTML = `<time datetime="${y}-${month}-${day}"><span class="date-long"><span data-ru>${ruD[w]}, ${n} ${ruM[m]} ${y}</span><span data-uz>${uzD[w]}, ${n}-${uzM[m]} ${y}</span><span data-en>${enD[w]}, ${n} ${enM[m]} ${y}</span></span><span class="date-mid"><span data-ru>${ruS[w]}, ${n} ${ruM[m].slice(0, 3)}</span><span data-uz>${uzS[w]}, ${n}-${uzSM[m]}</span><span data-en>${enD[w].slice(0, 3)}, ${enM[m].slice(0, 3)} ${n}</span></span></time>`;
-})();
-
-</script>
 </div>
 
 </div>
+<script src="/scripts/city.js?v=1"></script>
+<script>City.paint()</script>
 <script src="/scripts/site-header.js?v=5"></script>
 <script>
 // Шапка: уезжает вместе с прокруткой вниз, выезжает при прокрутке вверх — язык всегда под рукой
@@ -934,8 +922,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 <header class="mast">
   <div class="mast-copy">
     <h1 aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</h1>
-    <p data-ru>Теннис в Ташкенте: турниры, корты, тренеры и контакты для брони.</p>
-    <p data-uz>Toshkentda tennis: turnirlar, kortlar, murabbiylar va bron uchun aloqa ma’lumotlari.</p><p data-en>Tennis in Tashkent: tournaments, courts, coaches and booking contacts.</p>
+    <p data-ru>Большой теннис в Узбекистане: турниры, корты, тренеры и контакты для брони.</p>
+    <p data-uz>O‘zbekistonda katta tennis: turnirlar, kortlar, murabbiylar va bron uchun aloqa ma’lumotlari.</p><p data-en>Tennis in Uzbekistan: tournaments, courts, coaches and booking contacts.</p>
 
   </div>
   <div class="issue"><p class="tg-day"><span data-ru>Обновления каждый день</span><span data-uz>Har kuni yangilanadi</span><span data-en>Updated every day</span></p><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></div>
@@ -1956,7 +1944,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
 <!-- ====== COURTS ====== -->
 <section id="courts">
   <div class="courts">
-    <div class="ch"><h2 data-ru>Где сыграть в Ташкенте</h2><h2 data-uz>Toshkentda qayerda o‘ynash mumkin</h2><h2 data-en>Where to play in Tashkent</h2><p class="ctotal" id="ctotal"></p></div>
+    <div class="ch"><h2 data-ru data-where>Где сыграть в Ташкенте</h2><h2 data-uz data-where>Toshkentda qayerda o‘ynash mumkin</h2><h2 data-en data-where>Where to play in Tashkent</h2><p class="ctotal" id="ctotal"></p></div>
     <!-- court-panel: эту же разметку берет /courts/ (scripts/build_courts_json.py), поведение — scripts/court-panel.js -->
     <div class="cpanel" id="cpanel" role="search">
       <div class="cp-row">
@@ -2049,8 +2037,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · ©&nbsp;2026&nbsp;tennisdaily.uz</p>
-    <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
-    <p class="visits" id="visits" hidden><span data-ru>Посещений сайта:</span><span data-uz>Saytga tashriflar:</span><span data-en>Site visits:</span> <span id="visits-n"></span></p></div>
+    <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
 </footer>
 </div>
 
@@ -2464,9 +2451,10 @@ function ytFrame(id, title) {
 </script>
 <script src="post/index.js"></script>
 <script src="/search.js" defer></script>
+<script src="/scripts/stat.js?v=1" defer></script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="/scripts/court-panel.js?v=3"></script>
+<script src="/scripts/court-panel.js?v=4"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script>
 const COURTS = [
@@ -2594,6 +2582,17 @@ const COURTS = [
   {id:'tens', ru:'TENS.Club', uz:'TENS.Club', en:"TENS.Club", st:'off', stRu:'скоро откроется', stUz:'tez orada ochiladi', stEn:"opening soon", since:'2026-11-26', ll:[41.262904,69.209849], dRu:'Чиланзар, рядом с ТРЦ Golden Life. Крытый хард теннисного клуба TENS.Club, раньше — Avenir. Корт готов, осталось установить отопление — после этого откроется бронь. Тренировки для детей и взрослых любого уровня, индивидуально и в группах.', dUz:'Chilonzor, Golden Life savdo markazi yonida. TENS.Club tennis klubining yopiq hardi, avvalgi nomi — Avenir. Kort tayyor, faqat isitish tizimini o‘rnatish qoldi — shundan so‘ng bron ochiladi. Bolalar va kattalar uchun har qanday darajada, yakka va guruhda mashg‘ulotlar.', dEn:"Chilanzar, near Golden Life mall. The indoor hard court of the TENS.Club tennis club, formerly Avenir. The court is ready; once the heating is installed, bookings will open. Training for children and adults of any level, private and group.", h:'06:00–23:00', tel:'+998999993975', bk:[{u:'https://www.instagram.com/tens.court.club/', k:'ig', t:'@tens.court.club'}], t:[['h','i','img/courts/tens.webp']]},
   {id:'center-court', hide:true, ru:'Корт у сквера Амира Темура', uz:'Amir Temur xiyoboni yonidagi kort', en:"Court near Amir Temur Square", st:'ok', stRu:'открыт', stUz:'ochiq', stEn:"open", ll:[41.312124,69.2831], dRu:'Теннисный корт в центре, к востоку от сквера. Оплата наличными и картой. По данным 2ГИС на 25 ноября 2026.', dUz:'Markazdagi tennis korti, xiyobonning sharq tomonida. Naqd va karta orqali to‘lov. 2GIS ma’lumoti, 2026-yil 25-noyabr.', dEn:"Tennis court in the centre, east of the square. Cash and card. 2GIS data as of 25 November 2026.", h:'10:00–20:00', bk:[], t:[['x',null]]},
   {id:'humson', ru:'Хумсон Булок', en:"Humson Buloq", stEn:"out of town", dEn:"Sanatorium in the mountains of Bostanliq district, about 80 km from Tashkent.", uz:'Humson Buloq', st:'ok', stRu:'за городом', stUz:'shahar tashqarisida', far:true, ll:[41.658372,69.955048], dRu:'Санаторий в горах Бостанлыкского района, около 80 км от Ташкента.', dUz:'Bo‘stonliq tumani tog‘laridagi sanatoriy, Toshkentdan taxminan 80 km.', day:true, access:['Чтобы поиграть, забронируйте топчан по телефону. Ракетки и мячи берите свои.','O‘ynash uchun telefon orqali topchan band qiling. Raketka va to‘plarni o‘zingiz olib keling.','To play, book a topchan by phone. Bring your own rackets and balls.'], tel:'+998933996000', bk:[{u:'https://en.humsonbuloq.uz', k:'resort'}], t:[["k","o",'img/courts/humson.webp']]},
+  // city: корт не в Ташкенте (ключ из scripts/city.js). Число кортов — по снимку со спутника 24.12.2026
+  {id:'samarkand-dinamo', city:'samarkand', ru:'Динамо', uz:'Dinamo', en:'Dinamo', st:'ok', since:'2026-12-24', ll:[39.6548,66.9472], dRu:'Сиабская улица, 46. Открытые корты: грунт и хард.', dUz:'Siyob ko‘chasi, 46. Ochiq kortlar: grunt va hard.', dEn:'46 Siyob Street. Outdoor clay and hard courts.', bk:[], t:[['c','o','img/courts/samarkand-dinamo.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']],['h','o','img/courts/samarkand-dinamo.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'bukhara-dilkusho', city:'bukhara', ru:'Дилкушо', uz:'Dilkusho', en:'Dilkusho', st:'ok', since:'2026-12-24', ll:[39.7839,64.4302], dRu:'Улица Чулпон. Шесть открытых кортов и трибуны. Ракетку дают на месте.', dUz:'Cho‘lpon ko‘chasi. Oltita ochiq kort va tribunalar. Raketka joyida beriladi.', dEn:'Cholpon Street. Six outdoor courts with stands. You can borrow a racket there.', bk:[], counts:{ho:6}, t:[['h','o','img/courts/bukhara-dilkusho.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'bukhara-humo', city:'bukhara', ru:'Хумо', uz:'Xumo', en:'Humo', st:'ok', since:'2026-12-24', ll:[39.7633,64.4161], dRu:'Улица Мухаммада Икбола, 16, спорткомплекс «Хумо». Четыре открытых корта.', dUz:'Muhammad Iqbol ko‘chasi, 16, «Xumo» sport majmuasi. To‘rtta ochiq kort.', dEn:'16 Muhammad Iqbol Street, Humo sports complex. Four outdoor courts.', tel:'+998652235173', bk:[], counts:{ho:4}, t:[['h','o','img/courts/bukhara-humo.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'namangan-dostlik', city:'namangan', ru:'Дустлик', uz:'Do‘stlik', en:'Dostlik', st:'off', stRu:'на реконструкции', stUz:'rekonstruksiyada', stEn:'under reconstruction', since:'2026-12-24', ll:[41.0015,71.6021], dRu:'Проспект Дустлик, Давлатабадский район. Восемь открытых кортов. Идет реконструкция.', dUz:'Do‘stlik shoh ko‘chasi, Davlatobod tumani. Sakkizta ochiq kort. Rekonstruksiya ketmoqda.', dEn:'Dostlik Avenue, Davlatabad district. Eight outdoor courts. The site is under reconstruction.', bk:[], counts:{ho:8}, t:[['h','o','img/courts/namangan-dostlik.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'andijan-stadium', city:'andijan', ru:'Корты у стадиона', uz:'Stadion yonidagi kortlar', en:'Courts by the stadium', st:'ok', since:'2026-12-24', ll:[40.7478,72.3508], dRu:'Рядом со стадионом. Одиннадцать открытых кортов, один — с трибунами.', dUz:'Stadion yonida. O‘n bitta ochiq kort, bittasi tribunali.', dEn:'Next to the stadium. Eleven outdoor courts, one with stands.', bk:[], counts:{ho:11}, t:[['h','o','img/courts/andijan-stadium.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'andijan-furkat', city:'andijan', ru:'Корты на улице Фурката', uz:'Furqat ko‘chasidagi kortlar', en:'Courts on Furkat Street', st:'ok', since:'2026-12-24', ll:[40.7449,72.33603], dRu:'Первый микрорайон, у улицы Фурката. Четыре открытых корта.', dUz:'1-kichik daha, Furqat ko‘chasi yonida. To‘rtta ochiq kort.', dEn:'First microdistrict, near Furkat Street. Four outdoor courts.', tel:'+998742260667', bk:[], counts:{ho:4}, t:[['h','o','img/courts/andijan-furkat.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'fergana-istiqlol', city:'fergana', ru:'Истиклол', uz:'Istiqlol', en:'Istiklol', st:'ok', since:'2026-12-24', ll:[40.3669,71.7809], dRu:'Угол улиц Хасанова и Алишера Навои. Восемь открытых кортов, центральный — с трибунами.', dUz:'Hasanov va Alisher Navoiy ko‘chalari kesishmasi. Sakkizta ochiq kort, markaziysi tribunali.', dEn:'Corner of Khasanov and Alisher Navoi streets. Eight outdoor courts. The centre court has stands.', tel:'+998732267828', bk:[], counts:{ho:8}, t:[['h','o','img/courts/fergana-istiqlol.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'karshi-geolog', city:'karshi', ru:'Корты у стадиона «Геолог»', uz:'«Geolog» stadioni yonidagi kortlar', en:'Courts by Geolog Stadium', st:'ok', since:'2026-12-24', ll:[38.84614,65.78433], dRu:'Рядом со стадионом «Геолог». Шесть открытых кортов.', dUz:'«Geolog» stadioni yonida. Oltita ochiq kort.', dEn:'Next to Geolog Stadium. Six outdoor courts.', bk:[], counts:{ho:6}, t:[['h','o','img/courts/karshi-geolog.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'navoi-sogdiana', city:'navoi', ru:'Корты у стадиона «Согдиана»', uz:'«Sug‘diyona» stadioni yonidagi kortlar', en:'Courts by Sogdiana Stadium', st:'ok', since:'2026-12-24', ll:[40.0966,65.3764], dRu:'Между стадионом «Согдиана» и бассейном «Дельфин». Два открытых корта.', dUz:'«Sug‘diyona» stadioni va «Delfin» basseyni orasida. Ikkita ochiq kort.', dEn:'Between Sogdiana Stadium and the Delfin pool. Two outdoor courts.', bk:[], counts:{ho:2}, t:[['h','o','img/courts/navoi-sogdiana.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]},
+  {id:'nukus-turan', city:'nukus', ru:'Туран', uz:'Turan', en:'Turan', st:'ok', since:'2026-12-24', ll:[42.459,59.59805], dRu:'Улица Туран Ойпаты, 31/7. Четыре открытых корта.', dUz:'Turan Oypati ko‘chasi, 31/7. To‘rtta ochiq kort.', dEn:'31/7 Turan Oypati Street. Four outdoor courts.', tel:'+998907342808', bk:[], counts:{ho:4}, t:[['h','o','img/courts/nukus-turan.webp',['Снимок со спутника · Google','Sun’iy yo‘ldosh surati · Google','Satellite image · Google']]]}
 ];
 COURTS.splice(0, COURTS.length, ...COURTS.filter(c => !c.hide));
 const TODAY = new Date('2026-11-07'), FRESH = 10; // дней, пока изменение считается новостью
@@ -2736,7 +2735,7 @@ const courtTypes = (c, filter = CF, q = CQ) => (c.t || []).filter(([surface, kin
   (!(filter.now || q?.now) || typeOpenNow(c, all[i])) && (filter !== CF || !onlyToday() || typeToday(c, all[i])) &&
   CourtPanel.kinds(surface, kind, filter) && (!q || CourtPanel.kinds(surface, kind, q)));
 // Сезон: пока действует SEASON_OFF (зима), первыми идут корты под крышей, за ними открытый хард, в конце — закрытые. На фото — тоже корт, где сейчас играют.
-const inSeason = (c, [s, k]) => !SEASON_OFF[s + (k || '')] && !(c.full || []).includes(s + (k || ''));
+const inSeason = (c, [s, k]) => !(SEASON_OFF[s + (k || '')] && !c.city) && !(c.full || []).includes(s + (k || ''));
 const covered = ([, k]) => 'idr'.includes(k || '-');
 const winter = () => Object.keys(SEASON_OFF).length > 0;
 const courtRank = c => {
@@ -2749,7 +2748,7 @@ const courtPhoto = c => {
   return (winter() && now.find(covered) || now[0] || ts[0])?.[2];
 };
 // Open right now by Tashkent time: any court type whose hours cover this minute (closures, days off and winter clay included).
-// Дождь или снег в Ташкенте (Open-Meteo): сейчас (RAIN), за последние 3 часа или в ближайший час (WET) — корты на улице мокрые,
+// Дождь или снег в выбранном городе (Open-Meteo): сейчас (RAIN), за последние 3 часа или в ближайший час (WET) — корты на улице мокрые,
 // в «Открыто сейчас» их не показываем. Модель часто «заканчивает» дождь раньше, поэтому одного текущего значения мало.
 let WET = false, RAIN = false;
 // Сегодня от рассвета до заката по Ташкенту в точке ll — часы кортов без фонарей (day:true). Формулы SunCalc.
@@ -2764,14 +2763,19 @@ function sunHours([lat, lng]) {
   const hm = j => { const t = new Date((j + 0.5 - 2440588) * 864e5 + 5 * 3600e3); return String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); };
   return hm(rise) + '–' + hm(set);
 }
-fetch('https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
+function weather() {
+  const city = City.id, was = WET; WET = RAIN = false;
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + City.ll[0] + '&longitude=' + City.ll[1] + '&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
   .then(r => r.json()).then(d => {
+    if (city !== City.id) return;
     const wet = (p, w) => p > 0 || w >= 51, {precipitation: p, weather_code: w} = d.current || {}, h = d.hourly || {};
     RAIN = wet(p, w);
     WET = RAIN || (h.precipitation || []).some((x, i) => wet(x, h.weather_code[i]));
-    if (WET) renderCourts();
+    if (WET || was) renderCourts();
     if (WET && courtDialog.open) courtDialog.refreshHours?.();
   }).catch(() => {});
+}
+weather();
 function typeOpenNow(c, v) {
   const t = new Date(Date.now() + 5 * 3600e3), now = t.getUTCHours() * 60 + t.getUTCMinutes();
   if (v && v[1] === 'o' && WET) return false;
@@ -2791,7 +2795,7 @@ function openNow(c) {
 // есть телефон или бронь, покрытие не закрыто на зиму. Открытые корты — только в теплый сезон и в сухую погоду. Время суток и неизвестные часы корт не прячут.
 // ask: true — аренды нет. Остальные корты открывает кнопка «Все N локаций».
 let allCourts = false;
-const onlyToday = () => !allCourts && !CQ && !CourtPanel.active();
+const onlyToday = () => City.home && !allCourts && !CQ && !CourtPanel.active();
 function typeToday(c, v) {
   const day = new Date(Date.now() + 5 * 3600e3).getUTCDay();
   if (c.ask || c.far || c.st === 'off' || (c.offDays || []).includes(day) || !inSeason(c, v) || (v[1] === 'o' && (WET || winter()))) return false;
@@ -2799,7 +2803,7 @@ function typeToday(c, v) {
 }
 const bookToday = c => (c.t || []).some(v => typeToday(c, v));
 // Покрытие, тип и «открыто сейчас» должны сойтись на одной и той же площадке
-const cMatch = c => (!onlyToday() || bookToday(c)) && qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || (c.h === '00:00–24:00' && c.st !== 'off')) &&
+const cMatch = c => City.has(c) && (!onlyToday() || bookToday(c)) && qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || (c.h === '00:00–24:00' && c.st !== 'off')) &&
   (!(typed(CF) || qKinds(CQ)) || courtTypes(c).length > 0);
 // Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой в одну букву.
 // Слова о покрытии и типе площадки ищут один вариант корта («грунт в зале»), остальные — по названию и адресу.
@@ -2840,11 +2844,11 @@ function parseQ(text) {
     if (k === 'o' && now && /^(otkryt|ochiq)/.test(w)) return;   // «открыто сейчас» — про часы, а не про улицу
     if (k) { [...k].forEach(x => q.K.add(x)); return; }
     const a = Object.keys(Q_AREA).find(a => stemHit(w, Q_AREA[a]));
-    if (a && !(a === 'c' && plov) && !COURTS.some(c => qWords([c.ru, c.uz, c.en].join(' ')).map(qFold).includes(qFold(w)))) { q.A.add(a); return; }
+    if (a && !(a === 'c' && plov) && !COURTS.some(c => City.has(c) && qWords([c.ru, c.uz, c.en].join(' ')).map(qFold).includes(qFold(w)))) { q.A.add(a); return; }
     q.text.push(qFold(w));
   });
   // Нечёткие совпадения (опечатка, другое окончание) — только если точных нет: «учкун» не должен находить «uchun»
-  q.fuzzy = !COURTS.some(c => qBase(c, q) && qText(c, q, false));
+  q.fuzzy = !COURTS.some(c => City.has(c) && qBase(c, q) && qText(c, q, false));
   q.pt = q.text.map(t => Q_LAND.find(l => landHit(l, t, q.fuzzy))).find(Boolean)?.ll;   // от ориентира считаем расстояние
   return q;
 }
@@ -2889,11 +2893,10 @@ const qNear = (c, t, fuzzy) => c.ll && Q_LAND.some(l => landHit(l, t, fuzzy) && 
 const qText = (c, q, fuzzy) => q.text.every(t => qHay(c).some(w => wordHit(t, w, fuzzy)) || qNear(c, t, fuzzy));
 const qMatch = c => !CQ || (qBase(c, CQ) && (CQ.geo ? CQ.geo.ids.has(c.id) : qText(c, CQ, CQ.fuzzy)));
 // Части города от сквера Амира Темура: «в центре» — 3 км, «на юге» — южнее на 2 км и дальше
-const Q_C = [41.311287, 69.279758];
 const Q_AREA = {c: ['tsentr', 'markaz', 'center', 'centre'], s: ['yug', 'yuzh', 'south', 'janub'], n: ['sever', 'north', 'shimol'],
   w: ['zapad', 'west', 'garb', 'gharb'], e: ['vostok', 'vostoch', 'east', 'sharq']};
-const inArea = (c, a) => c.ll && (a === 'c' ? kmTo(c.ll, Q_C) < 3 : a === 's' ? c.ll[0] < Q_C[0] - .02 : a === 'n' ? c.ll[0] > Q_C[0] + .02
-  : a === 'w' ? c.ll[1] < Q_C[1] - .03 : c.ll[1] > Q_C[1] + .03);
+const inArea = (c, a) => c.ll && (a === 'c' ? kmTo(c.ll, City.ll) < 3 : a === 's' ? c.ll[0] < City.ll[0] - .02 : a === 'n' ? c.ll[0] > City.ll[0] + .02
+  : a === 'w' ? c.ll[1] < City.ll[1] - .03 : c.ll[1] > City.ll[1] + .03);
 function qBase(c, q) {
   if (q.now && !openNow(c)) return false;
   if (q.h24 && !(c.h === '00:00–24:00' && c.st !== 'off')) return false;
@@ -2923,7 +2926,7 @@ function courtHints(text, tx, match) {
   const keep = CQ, exact = find(false), out = [];
   for (const {h} of exact.length ? exact : find(true)) {
     const t = tx(h.n); CQ = parseQ(t);
-    if (!COURTS.some(qMatch)) continue;   // рядом нет ни одного корта
+    if (h.c && !City.has(h.c) || !COURTS.some(c => City.has(c) && qMatch(c))) continue;   // рядом нет ни одного корта
     out.push({t, court: !!h.c, n: COURTS.filter(match).length});
     if (out.length === 6) break;
   }
@@ -2931,10 +2934,10 @@ function courtHints(text, tx, match) {
   return out;
 }
 // Телефон: сразу город внутри кольцевой, а не все корты до пригородов. То же в CITY_VIEW на /courts/ (build_courts_json.py).
-const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => innerWidth < 760 && !CQ && !CourtPanel.active();
+const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerWidth < 760 && !CQ && !CourtPanel.active();
 // Без поиска и фильтров карта показывает весь город, с ними — найденные корты (дальние за городом — только если других нет).
 const courtViewPoints = () => {
-  if (!CQ && !CourtPanel.active()) return COURTS.filter(c => !c.far).map(c => c.ll).concat(LANDMARKS.map(l => l.ll));
+  if (!CQ && !CourtPanel.active()) return COURTS.filter(c => City.has(c) && !c.far).map(c => c.ll).concat(City.home ? LANDMARKS.map(l => l.ll) : []);
   const found = COURTS.filter(c => c.ll && cMatch(c)), near = found.filter(c => !c.far);
   return (near.length ? near : found).flatMap(({ll: [a, b]}) => [[a - .012, b - .016], [a + .012, b + .016]]);   // поля вокруг: один корт не должен занять всю карту
 };
@@ -2955,14 +2958,15 @@ const minPrice = c => {
 const courtOrder = (a, b) => CourtPanel.compare(a, b) || (CourtPanel.st.sort ? 0 : courtRank(a) - courtRank(b)) || fresh(b) - fresh(a);
 // Сколько локаций всего: под заголовком раздела и на кнопке списка
 function renderTotal() {
-  const n = COURTS.length, k = COURTS.filter(c => courtRank(c) === 0).length;
+  const list = COURTS.filter(City.has), n = list.length, k = list.filter(c => courtRank(c) === 0).length;
   const ru = n % 10 === 1 && n % 100 !== 11 ? 'локация' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'локации' : 'локаций';
-  const today = COURTS.filter(bookToday).length;
+  const today = list.filter(bookToday).length;
+  document.getElementById('ctotal').hidden = !City.home;   // в другом городе число уже стоит в панели
   document.getElementById('ctotal').innerHTML = onlyToday()
     ? L_(`Сегодня ${winter() ? 'под крышей' : 'работают и'} принимают бронь <b>${today} из ${n}</b>. Свободное время уточните при брони.`, `Bugun <b>${n} ta joydan ${today} tasi</b> ${winter() ? 'tom ostida' : 'ishlaydi va'} bron qabul qiladi. Bo‘sh vaqtni bron qilishda aniqlang.`, `<b>${today} of ${n}</b> ${winter() ? 'take bookings under a roof today' : 'are open today and take bookings'}. Check the free time when you book.`)
     : L_(`<b>${n} ${ru}</b> в Ташкенте и рядом.`, `Toshkentda va yaqinida <b>${n} ta joy</b>.`, `<b>${n} locations</b> in and near Tashkent.`)
       + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
-  document.getElementById('crows-more').hidden = !!CQ || CourtPanel.active() || today === n;
+  document.getElementById('crows-more').hidden = !City.home || !!CQ || CourtPanel.active() || today === n;
   document.getElementById('crows-all').textContent = allCourts ? L_('Только доступные сегодня', 'Faqat bugun bron qilinadigan', 'Only bookable today')
     : L_(`${n % 10 === 1 && n % 100 !== 11 ? 'Вся' : 'Все'} ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
 }
@@ -2976,8 +2980,8 @@ function renderNote() {
 }
 // Same share dialog as posts and court cards.
 function shareCourtSearch() {
-  const u = new URL(location.href); u.searchParams.delete('court'); u.hash = 'courts';
-  openShare(u.href, L_('Теннисные корты Ташкента', 'Toshkent tennis kortlari', 'Tennis courts in Tashkent'), document.getElementById('cfindShare'));
+  const u = new URL(location.href); u.searchParams.delete('court'); if (!City.home) u.searchParams.set('city', City.id); u.hash = 'courts';
+  openShare(u.href, L_(`Теннисные корты ${City.at}`, `${City.at} tennis kortlari`, `Tennis courts ${City.at}`), document.getElementById('cfindShare'));
 }
 // Адрес: если в названиях и ориентирах ничего нет, ищем место в OpenStreetMap и показываем корты в 3 км от него.
 const geoCache = {};
@@ -2989,7 +2993,7 @@ function geoLookup() {
     let r = geoCache[text];
     if (r === undefined) {
       try {
-        const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=uz&viewbox=69.1,41.42,69.5,41.18&bounded=1&accept-language=' + L_('ru', 'uz', 'en') + '&q=' + encodeURIComponent(text);
+        const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=uz&viewbox=' + [City.ll[1] - .2, City.ll[0] + .12, City.ll[1] + .2, City.ll[0] - .12].join() + '&bounded=1&accept-language=' + L_('ru', 'uz', 'en') + '&q=' + encodeURIComponent(text);
         const [hit] = await (await fetch(u)).json();
         r = geoCache[text] = hit ? {ll: [+hit.lat, +hit.lon], label: hit.name || hit.display_name.split(',').slice(0, 2).join(',')} : null;
       } catch (e) { r = null; }
@@ -2997,7 +3001,7 @@ function geoLookup() {
     q.geoBusy = false;
     if (CQ !== q) return;
     if (r) {
-      const all = COURTS.filter(c => c.ll && qBase(c, q)).sort((a, b) => kmTo(a.ll, r.ll) - kmTo(b.ll, r.ll));
+      const all = COURTS.filter(c => City.has(c) && c.ll && qBase(c, q)).sort((a, b) => kmTo(a.ll, r.ll) - kmTo(b.ll, r.ll));
       const near = all.filter(c => kmTo(c.ll, r.ll) < 3);
       q.geo = {...r, near: near.length > 0, ids: new Set((near.length ? near : all.slice(0, 3)).map(c => c.id))};
       q.pt = r.ll;
@@ -3014,7 +3018,18 @@ function applyCF() {
   refitMap(found);
 }
 CourtPanel.init({tx: a => L_(...a), apply: renderCourts, query: text => { CQ = parseQ(text); }, list: 'crows',
-  hints: text => courtHints(text, a => L_(...a), cMatch), point: () => CQ?.pt, dist: kmTo, price: minPrice, share: shareCourtSearch});
+  hints: text => courtHints(text, a => L_(...a), cMatch), point: () => CQ?.pt, dist: kmTo, price: minPrice, share: shareCourtSearch,
+  pool: () => COURTS.filter(City.has).map(c => ({t: (c.t || []).map(([s, k]) => s + (k || '')), h: !!(c.h || c.day), h24: c.h === '00:00–24:00', p: !!minPrice(c)}))});
+// Город выбран в шапке, в панели или определен по сети: корты, карта, погода и клубы — этого города. Раздел, где в городе пусто, прячем вместе с пунктом меню.
+function showCity() {
+  const t = [`Где сыграть ${City.atAll(0)}`, `${City.atAll(1)} qayerda o‘ynash mumkin`, `Where to play ${City.atAll(2)}`];
+  document.querySelectorAll('[data-where]').forEach((h, i) => { h.textContent = t[i]; });
+  document.querySelectorAll('.cfoot').forEach(p => { p.style.display = City.home ? '' : 'none'; });
+  const show = (id, on) => { document.getElementById(id).hidden = !on; document.querySelectorAll(`.section-nav a[href="#${id}"]`).forEach(a => { a.style.display = on ? '' : 'none'; }); };
+  show('clubs', CLUBS.some(clubHere)); show('coaches', COACHES.some(coachHere));
+  document.getElementById('club-map-all')?.toggleAttribute('hidden', !City.home);
+}
+document.addEventListener('citychange', () => { allCourts = false; HINTS = null; CourtPanel.reset(); renderCourts(); renderClubs(); renderCoaches(); showCity(); if (map) fitCourtView(); weather(); });
 document.getElementById('crows-all').onclick = () => {
   allCourts = !allCourts; renderCourts();
   if (!allCourts) document.getElementById('crows').scrollIntoView({block: 'end'});
@@ -3028,6 +3043,7 @@ courtClose.onclick = () => courtDialog.close();
 let courtMiniMap = null;
 // Tashkent within the ring road: the court mini map opens on the whole city.
 const CITY_BOUNDS = [{lat: 41.235, lng: 69.155}, {lat: 41.395, lng: 69.385}];
+const boundsOf = c => c.city ? [{lat: c.ll[0] - .03, lng: c.ll[1] - .04}, {lat: c.ll[0] + .03, lng: c.ll[1] + .04}] : CITY_BOUNDS;
 courtDialog.addEventListener('close', () => {
   if (!courtDialog.open) { courtMiniMap?.remove(); courtMiniMap = null; courtDialogBody.replaceChildren(); openCourt = null; setCourtParam(''); }
 });
@@ -3047,7 +3063,7 @@ const SEASON_OFF = {co: ['Грунт на улице закрыт на зиму'
 function courtHours(court, variant) {
   if (court.st === 'off') return {closed: court.stRu ? L_(court.stRu, court.stUz, court.stEn) : L_('Закрыт', 'Yopiq', 'Closed')};
   const key = variant ? variant[0] + (variant[1] || '') : '';
-  if (SEASON_OFF[key]) return {closed: L_(...SEASON_OFF[key])};
+  if (SEASON_OFF[key] && !court.city) return {closed: L_(...SEASON_OFF[key])};
   return {text: (court.hT && court.hT[key]) || court.h || (court.day && court.ll ? sunHours(court.ll) : ''), disc: (court.discT && court.discT[key]) || court.disc || [], price: court.pT && court.pT[key], src: court.pT && court.pT.src};
 }
 function hoursBoard(court, variant, label) {
@@ -3172,13 +3188,13 @@ function drawCourtMiniMap(el, court, tries = 0) {
   if (window.google?.maps?.Map) {
     const g = google.maps, pos = {lat: court.ll[0], lng: court.ll[1]};
     const m = new g.Map(el, {center: pos, zoom: 11, gestureHandling: 'cooperative', disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE_POI}); mapControls(g, m);
-    const city = new g.LatLngBounds(CITY_BOUNDS[0], CITY_BOUNDS[1]); city.extend(pos); m.fitBounds(city, 0);
+    const city = new g.LatLngBounds(...boundsOf(court)); city.extend(pos); m.fitBounds(city, 0);
     g.event.addListenerOnce(m, 'idle', () => m.panToBounds(new g.LatLngBounds(pos, pos), 24));
     new g.Marker({position: pos, map: m, clickable: false, icon: {path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#1E4D3A', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2}});
     return;
   }
   if (GMAPS_KEY && tries < 30) { setTimeout(() => drawCourtMiniMap(el, court, tries + 1), 200); return; }
-  courtMiniMap = L.map(el, {scrollWheelZoom: false}).fitBounds(L.latLngBounds([[CITY_BOUNDS[0].lat, CITY_BOUNDS[0].lng], [CITY_BOUNDS[1].lat, CITY_BOUNDS[1].lng]]).extend(court.ll));
+  courtMiniMap = L.map(el, {scrollWheelZoom: false}).fitBounds(L.latLngBounds(boundsOf(court)).extend(court.ll));
   courtMiniMap.attributionControl.setPrefix(false);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(courtMiniMap);
@@ -3702,11 +3718,13 @@ const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
 // Число на кнопках «Все … тренеров» и «Все … клубов», как у кортов
 const allCount = (id, n, ru, uz, en) => { document.getElementById(id).textContent =
   L_(`Все ${n} ${ru[{one: 0, few: 1}[new Intl.PluralRules('ru').select(n)] ?? 2]}`, `Barcha ${n} ta ${uz}`, `All ${n} ${en}`); };
+const clubHere = c => (c.city ? c.city[1][2].toLowerCase() : 'tashkent') === City.id;
+const coachHere = c => City.has(COURTS.find(x => x.id === c.courts[0]) || {});   // город тренера — город его первого корта
 function renderClubs() {
   allCount('clubs-all', CLUBS.length, ['клуб', 'клуба', 'клубов'], 'klub', 'clubs');
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
-  grid.innerHTML = CLUBS.filter(c => !c.city).map(c => `<article class="club-card" id="club-${c.id}">
+  grid.innerHTML = CLUBS.filter(clubHere).map(c => `<article class="club-card" id="club-${c.id}">
       <a class="club-logo club-logo-link${c.logo_fit === 'cover' ? ' logo-cover' : ''}" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.alt ? L_(...c.alt) : clubName(c)}" loading="lazy" width="320" height="320"></a>
       <div class="club-copy"><h3><a href="clubs/${c.id}/">${clubName(c)}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
   const all = document.getElementById('club-map-all');
@@ -3933,7 +3951,7 @@ function renderCoaches() {
   allCount('coaches-all', COACHES.length, ['тренер', 'тренера', 'тренеров'], 'murabbiy', 'coaches');
   const grid = document.getElementById('coach-real'); if (!grid) return;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  grid.innerHTML = coachSorted(COACHES).slice(0, 8).map(c => {
+  grid.innerHTML = coachSorted(COACHES.filter(coachHere)).slice(0, 8).map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
     // Карточка как в макете: фото на всю карточку, сверху стеклянная панель; вся карточка — ссылка на страницу тренера.
@@ -4010,7 +4028,7 @@ const set = l => {
   document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
   try { localStorage.setItem('td-lang', l); } catch (e) {}
   document.querySelectorAll('[data-l]').forEach(e => { const m = JSON.parse(e.dataset.l); for (const a in m) e.setAttribute(a, L_(...m[a])); });
-  renderCourts(); renderSources(); renderClubs(); renderCoaches(); document.dispatchEvent(new Event('langchange'));
+  renderCourts(); renderSources(); renderClubs(); renderCoaches(); document.dispatchEvent(new Event('langchange')); showCity();
 };
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => set(b.dataset.set));
 let saved = null; try { saved = localStorage.getItem('td-lang'); } catch (e) {}
@@ -4030,7 +4048,7 @@ if (/^#(club|coach)-[a-z0-9-]+$/.test(location.hash)) {   // #club-… с дру
 }
 { const id = new URLSearchParams(location.search).get('court');
   const c = id && /^[a-z0-9-]{1,40}$/.test(id) && COURTS.find(x => x.id === id);
-  if (c) { document.getElementById('courts')?.scrollIntoView({block: 'start'}); openCourtDetails(c); } else if (id) setCourtParam(''); }
+  if (c) { City.set(c.city || 'tashkent', false); document.getElementById('courts')?.scrollIntoView({block: 'start'}); openCourtDetails(c); } else if (id) setCourtParam(''); }
 
 const shareDialog = document.getElementById('share-dialog');
 const shareTrack = document.getElementById('share-track');
@@ -4166,6 +4184,7 @@ document.querySelectorAll('.ev, .mini, .res, .nw').forEach(card => {
 });
 
 </script>
+<p class="visits" id="visits" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl" data-ru>Посещений сайта:</span><span class="lbl" data-uz>Saytga tashriflar:</span><span class="lbl" data-en>Site visits:</span><span id="visits-n"></span></p>
 <script>
 // счётчик посещений (Supabase, проект Tennis Match Covers): +1 один раз за сессию и только на tennisdaily.uz
 (() => {

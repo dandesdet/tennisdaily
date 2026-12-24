@@ -271,6 +271,106 @@
    "lon": 69.955048
   },
   {
+   "id": "samarkand-dinamo",
+   "name": {
+    "ru": "Динамо",
+    "uz": "Dinamo",
+    "en": "Dinamo"
+   },
+   "lat": 39.6548,
+   "lon": 66.9472
+  },
+  {
+   "id": "bukhara-dilkusho",
+   "name": {
+    "ru": "Дилкушо",
+    "uz": "Dilkusho",
+    "en": "Dilkusho"
+   },
+   "lat": 39.7839,
+   "lon": 64.4302
+  },
+  {
+   "id": "bukhara-humo",
+   "name": {
+    "ru": "Хумо",
+    "uz": "Xumo",
+    "en": "Humo"
+   },
+   "lat": 39.7633,
+   "lon": 64.4161
+  },
+  {
+   "id": "namangan-dostlik",
+   "name": {
+    "ru": "Дустлик",
+    "uz": "Do‘stlik",
+    "en": "Dostlik"
+   },
+   "lat": 41.0015,
+   "lon": 71.6021
+  },
+  {
+   "id": "andijan-stadium",
+   "name": {
+    "ru": "Корты у стадиона",
+    "uz": "Stadion yonidagi kortlar",
+    "en": "Courts by the stadium"
+   },
+   "lat": 40.7478,
+   "lon": 72.3508
+  },
+  {
+   "id": "andijan-furkat",
+   "name": {
+    "ru": "Корты на улице Фурката",
+    "uz": "Furqat ko‘chasidagi kortlar",
+    "en": "Courts on Furkat Street"
+   },
+   "lat": 40.7449,
+   "lon": 72.33603
+  },
+  {
+   "id": "fergana-istiqlol",
+   "name": {
+    "ru": "Истиклол",
+    "uz": "Istiqlol",
+    "en": "Istiklol"
+   },
+   "lat": 40.3669,
+   "lon": 71.7809
+  },
+  {
+   "id": "karshi-geolog",
+   "name": {
+    "ru": "Корты у стадиона «Геолог»",
+    "uz": "«Geolog» stadioni yonidagi kortlar",
+    "en": "Courts by Geolog Stadium"
+   },
+   "lat": 38.84614,
+   "lon": 65.78433
+  },
+  {
+   "id": "navoi-sogdiana",
+   "name": {
+    "ru": "Корты у стадиона «Согдиана»",
+    "uz": "«Sug‘diyona» stadioni yonidagi kortlar",
+    "en": "Courts by Sogdiana Stadium"
+   },
+   "lat": 40.0966,
+   "lon": 65.3764
+  },
+  {
+   "id": "nukus-turan",
+   "name": {
+    "ru": "Туран",
+    "uz": "Turan",
+    "en": "Turan"
+   },
+   "lat": 42.459,
+   "lon": 59.59805
+  },
+  {
    "id": "str-di-sport",
    "name": {
     "ru": "Di Sport, сервисный центр",
