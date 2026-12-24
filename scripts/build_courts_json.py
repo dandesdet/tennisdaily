@@ -523,7 +523,7 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=12">
+<link rel="stylesheet" href="/styles/site-header.css?v=13">
 <link rel="stylesheet" href="/styles/editorial.css?v=27">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
@@ -536,7 +536,7 @@ def head(title, desc, url, image):
 
 
 def _fresh(sec):
-    """Newest card date (data-d) in a section of the main page: the menu hides «Результаты»/«Новости» once the main page has archived them all."""
+    """Newest card date (data-d) in a section of the main page: the menu hides «Результаты»/«Видео»/«Новости» once the main page has archived them all."""
     i = html.find(f'<section id="{sec}">')
     if i < 0:
         return ""
@@ -545,10 +545,11 @@ def _fresh(sec):
     return max(ds) if ds else ""
 
 
-# The same menu as on the main page. «Результаты» and «Новости» lead to sections of the main page, which keeps
-# results from yesterday on and news for 7 days (Tashkent time); after that the section is gone and the link goes too.
+# The same menu as on the main page. «Результаты», «Видео» and «Новости» lead to sections of the main page, which keeps
+# results from yesterday on, videos and news for 7 days (Tashkent time); after that the section is gone and the link goes too.
 NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a>'
        f'<a href="/#results" data-fresh="{_fresh("results")}" data-keep="1">{L("Результаты", "Natijalar", "Results")}</a>'
+       f'<a href="/#video" data-fresh="{_fresh("video")}" data-keep="7">{L("Видео", "Video", "Video")}</a>'
        f'<a href="/#news" data-fresh="{_fresh("news")}" data-keep="7">{L("Новости", "Yangiliklar", "News")}</a>'
        f'<a aria-current="page" href="/courts/">{L("Корты", "Kortlar", "Courts")}</a><a href="/clubs/">{L("Клубы", "Klublar", "Clubs")}</a>'
        f'<a href="/trainers/">{L("Тренеры", "Murabbiylar", "Coaches")}</a></nav>\n')
