@@ -70,7 +70,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "keep": [
     "start",
     "end",
@@ -86,7 +86,8 @@
    "city": "Шарм-эль-Шейх",
    "city_in": "Шарм-эль-Шейхе",
    "country": "EG",
-   "cover": "img/sharm-men-jan-26.webp", "cover_whole": true,
+   "cover": "img/sharm-men-jan-26.webp",
+   "cover_whole": true,
    "level": "NTRP 2.0–5.0",
    "about": "Любительский турнир в отеле Jaz Elite Palace (16+), 7 ночей. Запись на PlayOn — на мужские пары 28 января. В программе есть и одиночный, и командный турниры. В стоимость поездки входят перелет, отель, питание и страховка. Цену сообщает организатор.",
    "about_uz": "Jaz Elite Palace mehmonxonasida (16+) havaskorlar turniri, 7 kecha. PlayOnda 28-yanvardagi erkaklar juftligiga yozilish ochiq. Dasturda yakkalik va jamoaviy turnirlar ham bor. Sayohat narxiga parvoz, mehmonxona, ovqat va sug‘urta kiradi. Narxni tashkilotchi aytadi.",
@@ -184,7 +185,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -294,7 +295,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "court": "meridian",
    "cover": "img/tahir_meridian.webp",
    "level": "NTRP 4.0–4.5",
@@ -401,7 +402,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "court": "meridian",
    "cover": "img/meridian_ev.webp",
    "level": "NTRP 4.0–4.5",
@@ -541,7 +542,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-23T18:38",
+   "checked": "2026-12-24T10:43",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -661,7 +662,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -903,7 +904,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -1008,7 +1009,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-23T18:38",
+   "checked": "2026-12-24T10:43",
    "posts": [
     "post-rtshor-women-doubles-dec-27"
    ],
@@ -1195,7 +1196,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "court": "smash-salar",
    "cover": "img/courts/smash-salar.webp",
    "about": "Две группы по 4 игрока. Матч — один сет. Участники разыгрывают все места.",
@@ -1397,7 +1398,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
@@ -1432,7 +1433,7 @@
    "reg": {
     "url": "https://playon.uz/tournaments/cmxx1qyus004101ktwtznsw0m"
    },
-   "status": "closed",
+   "status": "done",
    "entries": [
     {
      "p": [
@@ -1486,15 +1487,65 @@
      ]
     }
    ],
-   "groups": [],
+   "groups": [
+    {
+     "name": "Группа A",
+     "rows": [
+      {
+       "e": 2,
+       "place": 1,
+       "w": 4
+      },
+      {
+       "e": 4,
+       "place": 2,
+       "w": 4
+      },
+      {
+       "e": 0,
+       "place": 3,
+       "w": 4
+      },
+      {
+       "e": 3,
+       "place": 4,
+       "w": 1
+      },
+      {
+       "e": 1,
+       "place": 5,
+       "w": 1
+      },
+      {
+       "e": 5,
+       "place": 6,
+       "w": 1
+      }
+     ],
+     "matches": []
+    }
+   ],
    "brackets": [],
-   "podium": [],
+   "podium": [
+    {
+     "place": 1,
+     "e": 2
+    },
+    {
+     "place": 2,
+     "e": 4
+    },
+    {
+     "place": 3,
+     "e": 0
+    }
+   ],
    "title": "Вечерний баттл, мужская одиночка",
    "organizer": {
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-23T18:39",
+   "checked": "2026-12-24T10:40",
    "title_uz": "Kechki battl, erkaklar yakkalik bahsi",
    "title_en": "Evening battle, men’s singles",
    "contact": {
@@ -1506,7 +1557,10 @@
    "about": "Одна группа, 6 игроков. Каждый играет с каждым. Матч — один сет до 5, тай-брейк при 4:4.",
    "about_uz": "Bitta guruh, 6 o‘yinchi. Har kim har kim bilan o‘ynaydi. O‘yin — 5 gacha bitta set, 4:4 da tay-breyk.",
    "about_en": "One group of six. Everyone plays everyone. Each match is one set to 5, tie-break at 4:4.",
-   "pay": "org"
+   "pay": "org",
+   "posts": [
+    "post-evening-singles-dec-23-results"
+   ]
   },
   {
    "id": "rtshor-singles-2026-12-20",

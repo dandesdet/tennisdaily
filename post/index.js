@@ -24,6 +24,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-dream-cup-match-video",
   "post-dream-cup-rally-video",
   "post-early-morning-four-sets",
+  "post-evening-singles-dec-23-results",
   "post-farkhodov-academy-dec-2",
   "post-fc-masters-doubles-dec-12",
   "post-forehand-trace-ajou",
