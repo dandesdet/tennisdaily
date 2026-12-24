@@ -11,15 +11,17 @@
     // en
     'a','an','the','and','or','but','of','in','on','at','to','by','for','with','from','vs','no','not',
   ];
-  const RE = new RegExp(`(?<![\\p{L}\\d'’‘\`-])(${WORDS.join('|')}) +(?=[\\p{L}\\d«„"(])`, 'giu');
+  const RE = new RegExp(`(?<![\\p{L}\\d'’‘\`-])(${WORDS.join('|')}) +(?=[\\p{L}\\d«„"(])(?!\\p{L}{16})`, 'giu'); // слово от 16 букв не привязываем: в узкой карточке оно рвалось бы посередине
   // Смысловые части не рвутся: «Level 2», «35 лет», «20 декабря», «200 000», имена из PHRASES.
-  const UNITS = 'лет год\\w* месяц\\w* недел\\w* дн\\w* день час\\w* минут\\w* раза? корт\\w* мест\\w* человек\\w* участник\\w* команд\\w* детей сум тыс млн км м января февраля марта апреля мая июня июля августа сентября октября ноября декабря yil\\w* yosh\\w* oy kun\\w* soat\\w* daqiqa\\w* kort\\w* kishi ta so‘m years? months? weeks? days? hours? minutes? courts? spots? players? teams? km january february march april may june july august september october november december'.replace(/\\w/g, '\\p{L}').split(' ').join('|');
+  const UNITS = 'лет год\\w* месяц\\w* недел\\w* дн\\w* день час\\w* минут\\w* раза? корт\\w* крыт\\w* открыт\\w* теннисн\\w* хардов\\w* грунтов\\w* мест\\w* человек\\w* участник\\w* команд\\w* детей сум тыс млн км м января февраля марта апреля мая июня июля августа сентября октября ноября декабря yil\\w* yosh\\w* oy kun\\w* soat\\w* daqiqa\\w* kort\\w* kishi ta so‘m years? months? weeks? days? hours? minutes? courts? spots? players? teams? km january february march april may june july august september october november december'.replace(/\\w/g, '\\p{L}').split(' ').join('|');
   const PHRASES = /(?<!\p{L})(?:Tennis Plus|Start Tennis|Play Tennis|Tennis Family|Fight Club|Ace Club|ITF Level|ITF CBI|Мастер спорта|мастера спорта|Кубок Дэвиса|Кубка Дэвиса|Кубке Дэвиса|Sport ustasi|Master of Sport|Davis Cup)(?!\p{L})/giu;
   const UNIT = new RegExp(`(\\d\\+?) +(?=(?:${UNITS})(?!\\p{L}))`, 'giu');
   const TAIL = /(?<=\p{L}) +(?=\d[\d–]*(?:\s*$|[.,;:!?)]))|(?<=(?<!\p{L})(?:Level|№)) +(?=\d)|(?<=\d) +(?=\d{3}(?!\d))/giu;
   // Уровень «NTRP 2.5–4.0» не рвется: после тире стоит невидимый соединитель U+2060.
   const NTRP = /(NTRP) +(?=\d)|(?<=NTRP[ \u00a0]\d\.\d–)(?=\d)/g;
-  const glue = t => t.replace(NTRP, (m, w) => w ? w + '\u00a0' : '\u2060').replace(PHRASES, m => m.replace(/ /g, '\u00a0')).replace(UNIT, '$1\u00a0').replace(TAIL, '\u00a0');
+  // Часы «06:00–23:00» — так же.
+  const TIME = /(?<=\d:\d\d–)(?=\d\d?:\d\d)/g;
+  const glue = t => t.replace(TIME, '\u2060').replace(NTRP, (m, w) => w ? w + '\u00a0' : '\u2060').replace(PHRASES, m => m.replace(/ /g, '\u00a0')).replace(UNIT, '$1\u00a0').replace(TAIL, '\u00a0');
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;
   const fix = node => {
     const t = node.nodeValue;

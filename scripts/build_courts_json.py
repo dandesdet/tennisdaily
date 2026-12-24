@@ -454,7 +454,10 @@ def link_html(u, n):
     cls = ' class="ig"' if "instagram.com/" in u else ""
     if cls:  # «@» не нужен: иконка уже говорит, что это Instagram
         n = n.removeprefix("@") if isinstance(n, str) else tuple(x.removeprefix("@") for x in n)
-    return f'<a{cls} href="{esc(u)}" rel="noopener">{Lt(n) if isinstance(n, (tuple, list)) else esc(n)}</a>'
+    t = Lt(n) if isinstance(n, (tuple, list)) else esc(n)
+    if not cls and isinstance(n, str) and len(n) > 18:  # длинное имя переносится после «_», а не посреди слова
+        t = t.replace("_", "_<wbr>")
+    return f'<a{cls} href="{esc(u)}" rel="noopener">{t}</a>'
 
 
 def rows_dl(rows):

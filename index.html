@@ -921,7 +921,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 })();
 </script>
 
-<script src="scripts/typo.js?v=3" defer></script>
+<script src="scripts/typo.js?v=4" defer></script>
 
 <header class="mast">
   <div class="mast-copy">
@@ -2975,7 +2975,7 @@ function renderNote() {
   const el = document.getElementById('cnote'); if (!el) return;
   const priced = COURTS.filter(c => cMatch(c) && minPrice(c)).length;
   const t = CQ?.geo ? (CQ.geo.near ? L_('Корты рядом с адресом: ', 'Manzil yaqinidagi kortlar: ', 'Courts near the address: ') : L_('В 3 км от адреса кортов нет, ближайшие к: ', 'Manzildan 3 km ichida kort yo‘q, eng yaqinlari: ', 'No courts within 3 km, nearest to: ')) + CQ.geo.label
-    : CourtPanel.st.sort === 'price' ? L_(`Цена известна у ${priced} кортов, они первые. У остальных цена — в календаре брони.`, `Narx ${priced} ta kortda ma’lum, ular birinchi. Qolganlarida narx bron taqvimida.`, `Prices are known for ${priced} courts, listed first. For the rest, see the booking calendar.`)
+    : CourtPanel.st.sort === 'price' ? L_(`Цена известна у ${priced} кортов, они первые. У остальных уточните при брони.`, `Narx ${priced} ta kortda ma’lum, ular birinchi. Qolganlarida narxni bron paytida aniqlang.`, `Prices are known for ${priced} courts, listed first. For the rest, ask when you book.`)
     : '';
   el.textContent = t; el.hidden = !t;
 }
