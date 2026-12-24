@@ -635,7 +635,7 @@ class Pages:
         if poster and (ROOT / poster).exists():
             cover_html = f'<div class="t-cover t-poster"><img src="/{poster}"{alt3(*self.h1_3(t))}></div>'
         elif cover and (ROOT / cover).exists():
-            cover_html = (f'<div class="t-cover{" t-wide" if t.get("cover_whole") else ""}"><img src="/{cover}"{alt3(*self.h1_3(t))}><div class="t-date"><small>{self.wd2(s)}</small>'
+            cover_html = (f'<div class="t-cover{" t-wide" if t.get("cover_whole") or cover.endswith("-logo.webp") else ""}"><img src="/{cover}"{alt3(*self.h1_3(t))}><div class="t-date"><small>{self.wd2(s)}</small>'
                           f'<b>{s.day}</b><small>{self.mon3(s)}</small></div></div>')
         about = f'<p class="about">{L(t["about"], t.get("about_uz") or t["about"], t.get("about_en") or t["about"])}</p>' if t.get("about") else ""
         src = ""

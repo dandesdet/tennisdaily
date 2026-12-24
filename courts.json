@@ -1,6 +1,16 @@
 {
  "courts": [
   {
+   "id": "turin",
+   "name": {
+    "ru": "Туринский политех",
+    "uz": "Turin politexnikasi",
+    "en": "Turin Polytechnic"
+   },
+   "lat": 41.350545,
+   "lon": 69.222192
+  },
+  {
    "id": "tennisplus-yunusabad",
    "name": {
     "ru": "Юнусабад · школа №122",

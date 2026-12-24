@@ -360,7 +360,7 @@ const Q_DIST = {
   ser: 'Сергелийский район Сергели Sergeli tumani Sergeli district',
   bek: 'Бектемирский район Бектемир Bektemir tumani Bektemir district'
 };
-const COURT_DIST = {'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
+const COURT_DIST = {turin: 'al', 'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
   yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', cska: 'mu', umid: 'mu', 'center-court': 'mu',
   msu: 'mir', 'transport-university': 'mir', lokomotiv: 'mir',
   pakhtakor: 'sh', hadra: 'sh', ipakchi: 'sh', ajou: 'ya', 'ace-club': 'ya', 'olympic-village': 'ya',
@@ -399,7 +399,7 @@ function qBase(c, q) {
 }
 // Подсказки под полем: районы, ориентиры и корты. Сначала совпадения с начала названия, потом внутри него, в конце — по адресу;
 // опечатки и окончания — только если точных нет. Число кортов считает поиск страницы, поэтому оно равно результату после выбора.
-const DIST_N = {yun: ['Юнусабадский район', 'Yunusobod tumani', 'Yunusabad district'], mu: ['Мирзо-Улугбекский район', 'Mirzo Ulug‘bek tumani', 'Mirzo-Ulugbek district'],
+const DIST_N = {al: ['Алмазарский район', 'Olmazor tumani', 'Almazar district'], yun: ['Юнусабадский район', 'Yunusobod tumani', 'Yunusabad district'], mu: ['Мирзо-Улугбекский район', 'Mirzo Ulug‘bek tumani', 'Mirzo-Ulugbek district'],
   mir: ['Мирабадский район', 'Mirobod tumani', 'Mirabad district'], sh: ['Шайхантахурский район', 'Shayxontohur tumani', 'Shaykhantakhur district'],
   ya: ['Яшнабадский район', 'Yashnobod tumani', 'Yashnabad district'], ch: ['Чиланзарский район', 'Chilonzor tumani', 'Chilanzar district'],
   bo: ['Бостанлыкский район', 'Bo‘stonliq tumani', 'Bostanliq district'], ser: ['Сергелийский район', 'Sergeli tumani', 'Sergeli district'], bek: ['Бектемирский район', 'Bektemir tumani', 'Bektemir district']};
