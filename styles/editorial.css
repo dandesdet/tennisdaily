@@ -192,7 +192,9 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 @media(max-width:1099px){.coach-rail .coach-grid{--w:calc((100cqw - 2 * var(--gap)) / 2.5)}}
 @media(max-width:600px){.coach-rail .coach-grid{--w:max(42vw,148px)}}
 .coach-rail .coach-glass{flex:0 0 var(--w);scroll-snap-align:start}
-.rail-go{position:absolute;z-index:2;top:calc(28% - 24px);right:12px;display:grid;place-items:center;width:48px;height:48px;padding:0 0 3px;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;font:400 30px/1 var(--body);opacity:0;transition:opacity .2s,background .2s}
+/* Стрелки галерей и ленты: одна нарисованная стрелка по центру круга */
+.chev{display:block;width:24px;height:24px}
+.rail-go{position:absolute;z-index:2;top:calc(28% - 24px);right:12px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
 .rail-go[data-step="-1"]{right:auto;left:12px}.rail-go[hidden]{display:none}
 .coach-rail:hover .rail-go{opacity:1}.rail-go:hover{background:rgba(17,17,17,.56)}.coach-rail .rail-go:active{opacity:.6}
 @media(hover:none){.rail-go{display:none}}

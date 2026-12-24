@@ -153,7 +153,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .rf-btn input{position:absolute;width:1px;height:1px;opacity:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .gal{position:relative}.gal figure{margin:0}.gal figure[hidden]{display:none}.gal figcaption{margin-top:8px;color:var(--muted)}
-.gal .nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:var(--ink);font:400 26px/1 'Golos Text',sans-serif;cursor:pointer;box-shadow:0 1px 6px #0003}
+.gal .nav{position:absolute;top:calc(50% - 40px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fffd;color:var(--ink);cursor:pointer;box-shadow:0 1px 6px #0003}
 .gal .nav:hover{background:#fff}.gal .prev{left:12px}.gal .next{right:12px}
 .thumbs{display:flex;gap:8px;margin:12px 0 0;padding:0;list-style:none;overflow-x:auto}
 .thumbs li{flex:none}.thumbs button{width:112px;padding:0;border:2px solid transparent;border-radius:var(--r-inner);corner-shape:squircle;background:none;cursor:pointer;overflow:hidden}
@@ -524,7 +524,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=27">
+<link rel="stylesheet" href="/styles/editorial.css?v=28">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -638,8 +638,8 @@ def court_page(c):
                        for i, (src, lab) in enumerate(items))
         thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}"{alt3(*lab)} loading="lazy"></button></li>'
                          for i, (src, lab) in enumerate(items))
-        pic = ((COURT_VIDEO_CSS if vids else "") + f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}>‹</button>'
-               f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}>›</button></div><ul class="thumbs">{thumbs}</ul>')
+        pic = ((COURT_VIDEO_CSS if vids else "") + f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>'
+               f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
         # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
         one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
@@ -682,11 +682,19 @@ def court_panel():
     return re.sub(r"\n\s+", "", src[a:b]).strip()
 
 
-def coach_add_css():
+def court_add():
+    """Плашка «Знаете ещё корты?» и окно «Предложить корт»: те же, что на главной, берутся из index.html."""
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    a = src.index('<button type="button" class="crow court-suggestion"'); b = src.index("</button>", a) + len("</button>")
+    c = src.index('<dialog class="court-dialog court-suggestion-dialog" id="court-suggestion-dialog"'); d = src.index("</dialog>", c) + len("</dialog>")
+    return tuple(re.sub(r"\n\s+", "", x) for x in (src[a:b], src[c:d]))
+
+
+def coach_add_css(*more):
     """Стили окна с формой — те же правила, что у «Предложить новость» на главной; берутся из index.html, второй копии нет."""
     css = (ROOT / "index.html").read_text(encoding="utf-8").split("</style>")[0]
     want = (".post-share-label{", ".share-close{", ".share-close svg", ".share-close,", ".share-close:hover", ".court-dialog{", ".court-dialog::backdrop", ".court-dialog-head", ".court-dialog :is(",
-            ".coach-level,.coach-timezone", ".coach-slot,.coach-submit", ".coach-form", ".coach-submit{", ".court-suggestion-dialog{", "#coach-add-dialog", ".ca-photo{")
+            ".coach-level,.coach-timezone", ".coach-slot,.coach-submit", ".coach-form", ".coach-submit{", ".court-suggestion-dialog{", "#coach-add-dialog", ".ca-photo{") + more
     rules = [r for r in css.splitlines() if r.startswith(want)]
     missing = [w for w in want if not any(r.startswith(w) for r in rules)]
     if missing:
@@ -796,7 +804,9 @@ def landing_page(all_courts):
         f'<meta http-equiv="refresh" content="0; url=/courts/"><a href="/courts/">Теннисные корты Ташкента</a>\n', encoding="utf-8")
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
-<style>#cgrid .ph{{aspect-ratio:4/3}}</style>
+<style>#cgrid .ph{{aspect-ratio:4/3}}
+{coach_add_css(".crow,.crow-open{", ".crow-open{width", ":is(.crow-open,button.crow):hover b", ".crow b{", ".court-suggestion-", ".court-suggestion:hover", ".crows .court-suggestion", "@media (max-width:759px){.crows .court-suggestion")}
+</style>
 </head>
 <body>
 <main class="cat">
@@ -815,13 +825,15 @@ def landing_page(all_courts):
 <p>{L(BOOK_HOW[0], BOOK_HOW[1], BOOK_HOW[2])}</p>
 <h2>{L("Все корты", "Barcha kortlar", "All courts")}</h2>
 <p class="note" id="cnote" hidden></p>
-<ul class="grid" id="cgrid">{"".join(items)}</ul>
+<ul class="grid" id="cgrid">{"".join(items)}<li class="crows">{court_add()[0]}</li></ul>
 </div>
+{court_add()[1]}
 <p>{L('<a href="/courts/cemetery/">Кладбище кортов</a>: какие корты снесли или закрыли', '<a href="/courts/cemetery/">Kortlar qabristoni</a>: qaysi kortlar buzilgan yoki yopilgan', '<a href="/courts/cemetery/">Court graveyard</a>: courts that were demolished or closed')}</p>
-<p class="note">{L("Цены публикуем только с источником и датой проверки. Знаете ещё корт или видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Yana kort bilsangiz yoki xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. Know another court or see a mistake? Write to ")}{TG_DM}.</p>
+<p class="note">{L("Цены публикуем только с источником и датой проверки. Видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. See a mistake? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
-<script src="/scripts/court-panel.js?v=2"></script>
+<script src="/scripts/court-panel.js?v=3"></script>
+<script src="/scripts/court-add.js?v=1"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script>
 (() => {{
@@ -888,7 +900,7 @@ def landing_page(all_courts):
     const found = F.filter(match);
     cards.sort((a, b) => CourtPanel.compare(byId.get(a.dataset.id), byId.get(b.dataset.id)) || rank.get(a.dataset.id) - rank.get(b.dataset.id));
     const grid = document.getElementById('cgrid');
-    if (cards.some((li, i) => grid.children[i] !== li)) grid.append(...cards);
+    if (cards.some((li, i) => grid.children[i] !== li)) grid.prepend(...cards);   // плашка «Знаете ещё корты?» остается последней
     cards.forEach(li => {{
       const c = byId.get(li.dataset.id), ok = found.includes(c), km = ok ? CourtPanel.extra(c) : '';
       li.hidden = !ok; if (ok) cardTypes(li);

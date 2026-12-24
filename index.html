@@ -303,13 +303,16 @@ a.via:hover{color:var(--court)}
 @media (any-pointer:fine){.map-zoom-hint{display:block}}
 /* Корты — вертикальные карточки с крупным фото, от 2 до 5 в ряд (--cols), как все сетки сайта */
 .crows{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:40px var(--gap)}
-.crow{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.crow,.crow-open{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;min-width:0}
+.crow-open{width:100%}:is(.crow-open,button.crow){cursor:pointer}
 .cth{width:100%;aspect-ratio:4/3;margin-bottom:8px;border-radius:var(--r-img);corner-shape:squircle;object-fit:cover}
 .cth.none{background:var(--soft) url(img/ball.png) center/32px no-repeat}
 .crow b{font-weight:600;transition:color .15s}
-.crow:hover b{color:var(--court)}
+:is(.crow-open,button.crow):hover b{color:var(--court)}
 .crow .ch-t{color:var(--muted)}
 .crow .ty{margin:4px 0 0}
+a.tg{position:relative;text-decoration:none;transition:background .15s,color .15s}a.tg::after{content:"";position:absolute;inset:-8px -2px} /* площадь нажатия больше плашки */
+a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.6}
 .crows-all{grid-column:1/-1;margin:0}
 .crows-all[hidden]{display:none}
 .crows-all .cta{border:0;cursor:pointer}
@@ -337,7 +340,7 @@ a.via:hover{color:var(--court)}
 .court-preview>b,.court-preview img{cursor:pointer}.court-preview .court-more{display:block;margin-top:10px;font:600 15px/1.2 var(--body);cursor:pointer}
 .court-photos{position:relative;margin-top:8px}
 .court-carousel .pp-img{object-position:center 58%}
-.court-carousel button{position:absolute;top:calc(31.25cqw - 20px);display:grid;place-items:center;width:40px;height:40px;padding:0 0 2px;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;font:400 26px/1 var(--body);opacity:0;transition:opacity .2s,background .2s}
+.court-carousel button{position:absolute;top:calc(31.25cqw - 20px);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(17,17,17,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
 .court-carousel{container-type:inline-size}
 /* Стрелки — только когда нужны: при наведении на фото, с клавиатуры и на сенсорных экранах */
 .court-carousel:hover button,.court-carousel button:focus-visible{opacity:1}
@@ -378,7 +381,7 @@ a.via:hover{color:var(--court)}
 .court-type-slide[data-surface="c"] .court-type-placeholder{background:#f5e6dd}
 .court-type-slide[data-surface="h"] .court-type-placeholder{background:#e6edf5}
 .court-type-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
-.court-type-thumbs{display:flex;gap:8px;margin-right:auto;overflow-x:auto;scrollbar-width:none;padding:2px}
+.court-type-thumbs{display:flex;gap:8px;margin:-6px auto -6px -6px;overflow-x:auto;scrollbar-width:none;padding:6px} /* запас под обводку: overflow ее обрезает */
 .court-type-thumbs button{flex:none;width:56px;height:42px;padding:0;border:0;border-radius:var(--r-small);corner-shape:squircle;overflow:hidden;cursor:pointer;opacity:.6;outline:2px solid transparent;outline-offset:1px;transition:opacity .15s}
 .court-type-thumbs button:hover{opacity:.85}
 .court-type-thumbs button[aria-current="true"]{opacity:1;outline-color:var(--ink)}
@@ -397,7 +400,7 @@ a.via:hover{color:var(--court)}
 .hb.unknown .hb-bar{background:repeating-linear-gradient(135deg,#dfe2dc 0 6px,#eceeea 6px 12px)}
 .hb-price{margin:4px 0 0!important;color:var(--ink)!important}.hb-price small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 .hb-scale{display:flex;justify-content:space-between;font:500 12px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
-.court-type-controls>button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:500 24px/1 var(--body);cursor:pointer}
+.court-type-controls>button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}
 .court-type-controls>button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){
   .court-type-track{overflow-x:auto;overscroll-behavior-x:contain}
@@ -425,7 +428,7 @@ a.via:hover{color:var(--court)}
 .court-videos button{border:0;padding:3px 0;background:none;color:var(--court);font:inherit;text-align:left;cursor:pointer}
 .court-videos button:hover{text-decoration:underline}
 .court-videos iframe{display:block;width:100%;aspect-ratio:16/9;margin-top:8px;border:0;border-radius:var(--r-inner);corner-shape:squircle}
-.court-dialog :is(button,a):focus-visible,.crow:focus-visible{outline:2px solid var(--court);outline-offset:3px}
+.court-dialog :is(button,a):focus-visible,:is(.crow,.crow-open):focus-visible{outline:2px solid var(--court);outline-offset:3px}
 @media(max-width:640px){
   .court-dialog-head{padding:16px 16px 12px}
   .court-detail{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
@@ -850,7 +853,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=27">
+<link rel="stylesheet" href="/styles/editorial.css?v=28">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -2019,8 +2022,8 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   <!-- Лента первых восьми; поиск, фильтры и сортировка — в каталоге /trainers/. -->
   <div class="coach-rail">
     <div class="coach-grid coach-real" id="coach-real"></div>
-    <button type="button" class="rail-go" data-step="-1" tabindex="-1" aria-hidden="true" hidden>‹</button>
-    <button type="button" class="rail-go" data-step="1" tabindex="-1" aria-hidden="true" hidden>›</button>
+    <button type="button" class="rail-go" data-step="-1" tabindex="-1" aria-hidden="true" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button type="button" class="rail-go" data-step="1" tabindex="-1" aria-hidden="true" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
   <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span id="coaches-all"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span></span>&nbsp;→</a></p>
 </section>
@@ -2463,7 +2466,7 @@ function ytFrame(id, title) {
 <script src="/search.js" defer></script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="/scripts/court-panel.js?v=2"></script>
+<script src="/scripts/court-panel.js?v=3"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script>
 const COURTS = [
@@ -2661,7 +2664,8 @@ const typesHtml = (c, filter = CF, showCounts = false) => {
   const types = new Map(courtTypes(c, filter).map(([sf, k]) => [courtTypeKey(sf, k), [sf, k]]));
   return types.size ? `<span class="ty">${[...types.values()].map(([sf, k]) => {
     const label = [courtTypeLabel(sf, k), showCounts && courtCountLabel(c, sf, k)].filter(Boolean).join(' · ');
-    return `<span class="tg ${sf}">${label}</span>`;
+    // Плашка в списке — ссылка на все корты этого вида; в подписи на карте — просто текст
+    return showCounts ? `<span class="tg ${sf}">${label}</span>` : `<a class="tg ${sf}" href="/?f=${[sf, k].filter(Boolean).join('-')}#crows">${label}</a>`;
   }).join('')}</span>` : '';
 };
 function courtGallery(c, filter) {
@@ -2678,8 +2682,8 @@ function courtGallery(c, filter) {
   const gallery = document.createElement('div');
   gallery.className = multiple ? 'court-photos court-carousel' : 'court-photos';
   const controls = multiple ? `
-    <button type="button" data-step="-1" aria-label="${L_('Предыдущее фото', 'Oldingi surat', 'Previous photo')}">‹</button>
-    <button type="button" data-step="1" aria-label="${L_('Следующее фото', 'Keyingi surat', 'Next photo')}">›</button>
+    <button type="button" data-step="-1" aria-label="${L_('Предыдущее фото', 'Oldingi surat', 'Previous photo')}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button type="button" data-step="1" aria-label="${L_('Следующее фото', 'Keyingi surat', 'Next photo')}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <span class="court-slide-count" aria-live="polite">1 / ${photos.length}</span>` : '';
   gallery.innerHTML = images + controls;
   if (multiple) {
@@ -3115,8 +3119,8 @@ function courtTypeCarousel(court) {
       <div class="court-type-controls">
         <div class="court-type-thumbs">${variants.map(([surface, kind, image], i) =>
           `<button type="button" class="${surface}" aria-label="${courtTypeLabel(surface, kind)}" aria-current="${i === 0}">${image ? `<img src="${image}" alt="${courtTypeLabel(surface, kind)}" loading="lazy">` : ''}</button>`).join('')}</div>
-        <button type="button" aria-label="${L_('Предыдущий корт', 'Oldingi kort', 'Previous court')}" disabled>‹</button>
-        <button type="button" aria-label="${L_('Следующий корт', 'Keyingi kort', 'Next court')}">›</button>
+        <button type="button" aria-label="${L_('Предыдущий корт', 'Oldingi kort', 'Previous court')}" disabled><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" aria-label="${L_('Следующий корт', 'Keyingi kort', 'Next court')}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>`);
     const track = gallery.querySelector('.court-type-track');
     const slides = [...track.children];
@@ -3261,10 +3265,14 @@ function renderCourts() {
     const photo = courtPhoto(c);
     const variant = courtTypes(c).find(([, , image]) => image === photo);
     const label = variant?.[3] ? L_(...variant[3]) : variant ? courtTypeLabel(variant[0], variant[1]) : '';
-    return `<button type="button" class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${CourtPanel.extra(c)}${hours(c)}${typesHtml(c)}</button>`;
+    return `<div class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}"><button type="button" class="crow-open" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${CourtPanel.extra(c)}${hours(c)}</button>${typesHtml(c)}</div>`;
   }).join(''));
   rows.querySelectorAll('.crow[data-i]').forEach(row => {
-    row.onclick = () => openCourtDetails(COURTS[+row.dataset.i], row.querySelector('.cth')?.dataset.full);
+    row.querySelector('.crow-open').onclick = () => openCourtDetails(COURTS[+row.dataset.i], row.querySelector('.cth')?.dataset.full);
+    row.querySelectorAll('a.tg').forEach(a => a.onclick = e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // новая вкладка
+      e.preventDefault(); CourtPanel.only(new URL(a.href).searchParams.get('f').split('-'));
+    });
   });
   applyCF(); renderNote(); renderTotal();
   landmarkLabels.forEach((label, i) => {
@@ -4267,37 +4275,7 @@ document.querySelectorAll('#video .vids').forEach(v => {
   v.remove();
 });
 </script>
-<script>
-(() => {
-  const dialog = document.getElementById('court-suggestion-dialog');
-  const form = dialog.querySelector('.coach-form');
-  const name = document.getElementById('suggested-court-name');
-  const location = document.getElementById('suggested-court-location');
-  const details = document.getElementById('suggested-court-details');
-  const labels = {
-    ru: ['Предложение для карты Tennis Daily', 'Корт', 'Адрес или ссылка', 'Подробности', 'Введите название корта.'],
-    uz: ['Tennis Daily xaritasi uchun taklif', 'Kort', 'Manzil yoki havola', 'Tafsilotlar', 'Kort nomini kiriting.'],
-    en: ['Tennis Daily court suggestion', 'Court', 'Address or link', 'Details', 'Enter the court name.'],
-  };
-  document.getElementById('court-suggestion-open').addEventListener('click', () => dialog.showModal());
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  name.addEventListener('input', () => name.setCustomValidity(''));
-  form.addEventListener('submit', event => {
-    const [heading, courtLabel, locationLabel, detailsLabel, missingName] = labels[document.documentElement.lang] || labels.uz;
-    const courtName = name.value.trim();
-    if (!courtName) {
-      event.preventDefault();
-      name.setCustomValidity(missingName);
-      name.reportValidity();
-      return;
-    }
-    const lines = [heading, `${courtLabel}: ${courtName}`];
-    if (location.value.trim()) lines.push(`${locationLabel}: ${location.value.trim()}`);
-    if (details.value.trim()) lines.push(`${detailsLabel}: ${details.value.trim()}`);
-    form.elements.namedItem('text').value = lines.join('\n');
-  });
-})();
-</script>
+<script src="/scripts/court-add.js?v=1"></script>
 <script>
 (() => {
   // Форма тренера живет на /trainers/; старая ссылка /#add-coach ведет туда.

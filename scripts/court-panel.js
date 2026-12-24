@@ -29,15 +29,24 @@ const CourtPanel = (() => {
   const extra = c => { const p = from(), t = st.sort === 'price' ? o.price(c) && sum(o.price(c)) : p && c.ll?.length && km(o.dist(c.ll, p));
     return t ? `<span class="ckm">${t}</span>` : ''; };
 
+  let topTimer = 0;
+  function toTop() {
+    const list = $(o.list).getBoundingClientRect().top, edge = $('cpanel').getBoundingClientRect();
+    if ($('cpanel').classList.contains('stuck') && list < edge.bottom) scrollBy({top: list - edge.bottom - 8, behavior: 'instant'});
+  }
   function change() {
     clearInterval(timer);
     if (f.now) timer = setInterval(o.apply, 60e3);   // «Открыто сейчас» меняется вместе с часами
     o.apply();
     // Панель прилипла, список уже прокручен: показываем результат с начала
-    const list = $(o.list).getBoundingClientRect().top, edge = $('cpanel').getBoundingClientRect();
-    if ($('cpanel').classList.contains('stuck') && list < edge.bottom) scrollBy({top: list - edge.bottom - 8, behavior: 'instant'});
+    toTop(); clearTimeout(topTimer); topTimer = setTimeout(toTop, 400);   // второй раз — когда выехала шапка
   }
   function reset() { keys().forEach(k => put(k, false)); $('csearch').value = ''; o.query(''); change(); }
+  // Плашка вида корта в списке: остаются только эти фильтры, поиск очищен
+  function only(ks) {
+    keys().forEach(k => put(k, false)); ks.forEach(k => put(k, true)); $('csearch').value = ''; o.query(''); change();
+    $('cfilt').querySelector('[aria-pressed="true"]')?.focus({preventScroll: true});
+  }
   function setSort(s) {
     st.sort = st.sort === s ? '' : s; st.fail = false;
     if (st.sort === 'near' && !st.me) {
@@ -155,5 +164,5 @@ const CourtPanel = (() => {
     place(); phone.addEventListener('change', place);
     stick();
   }
-  return {f, st, kinds, active, compare, extra, render, restore, init, keys};
+  return {f, st, kinds, active, compare, extra, render, restore, init, keys, only};
 })();

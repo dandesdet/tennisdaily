@@ -18,23 +18,41 @@
   const SUF = /^(da|dagi|dan|ga|ning|lar|lari|s|a|ya|u|yu|e|y|i|om|em|oy|ey|ov|ev)$/;
   const wordHit = (q, w, fuzzy = true) => w.startsWith(q) || (w.length > 2 && q.startsWith(w) && SUF.test(q.slice(w.length)) && (w.length > 3 || /^d/.test(q.slice(w.length)))) || prefixLen(q, w) >= Math.max(5, Math.ceil(q.length * .75)) ||
     (fuzzy && q.length >= 4 && (lev1(q, w.slice(0, q.length)) || lev1(q, w)));
-  const css = `.ss-dialog{width:min(760px,calc(100% - 24px));max-width:none;max-height:80vh;margin:10vh auto auto;padding:20px 24px 24px;border:0;border-radius:var(--r-inner,12px);corner-shape:squircle;background:var(--paper,#fff);color:var(--ink,#111);box-shadow:0 12px 40px #0004;display:none;flex-direction:column;font:inherit}
-.ss-dialog[open]{display:flex}.ss-dialog::backdrop{background:#0007}
-.ss-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.ss-head h2{font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;letter-spacing:normal;margin:0}
-.ss-close{display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px 0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.ss-close:hover{background:var(--soft,#F4F4F0)}.ss-close svg{width:20px;height:20px}
-.ss-close:focus-visible,.ss-res a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}
-.ss-field{display:flex;align-items:center;gap:12px;min-height:72px;margin-top:4px;padding:0 24px;border-radius:999px;background:var(--soft,#F4F4F0)}.ss-field:focus-within{box-shadow:inset 0 0 0 2px var(--court,#1E4D3A)}
-.ss-field input{flex:1;min-width:0;border:0;background:none;font-family:inherit;font-size:24px;font-weight:400;line-height:1.3;color:inherit;outline:0}.ss-field input::-webkit-search-cancel-button{display:none}.ss-field svg{flex:none;color:var(--muted,#4F4F4F)}
-.ss-res{overflow-y:auto;margin:12px -8px 0;padding:0 8px}.ss-res:empty{display:none}
-.ss-res h3{margin:16px 0 4px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:normal;color:var(--muted,#4F4F4F)}
-.ss-res a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;margin:0 -8px;border-radius:8px;color:inherit;text-decoration:none}.ss-res a:hover{background:var(--soft,#F4F4F0)}
-.ss-res img,.ss-res i{flex:none;width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--soft,#F4F4F0)}
-.ss-res b{display:block;font-weight:600}.ss-res small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted,#4F4F4F);font-size:13px}.ss-empty{margin:16px 0 4px;color:var(--muted,#4F4F4F)}
-.ss-tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ss-tips[hidden]{display:none}
+  // Появление — как у Spotlight: строка на всю ширину садится на место, от нее отделяется кнопка, снизу раскрывается окно.
+  // Скругления — те же, что у шапки и карточек (--r-card), внутри окна — концентричные.
+  const css = `.ss-dialog{--r:var(--r-card,24px);--p:12px;width:min(760px,calc(100% - 24px));max-width:none;max-height:80vh;max-height:80dvh;margin:10vh auto auto;padding:0;border:0;background:none;color:var(--ink,#111);overflow:visible;display:none;flex-direction:column;gap:8px;font:inherit}
+.ss-dialog[open]{display:flex}.ss-dialog::backdrop{background:rgba(17,17,17,.16)}
+.ss-title{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ss-bar{--h:64px;flex:none;display:flex;gap:8px;height:var(--h)}
+.ss-field{position:relative;z-index:1;flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 20px;cursor:text}
+.ss-field::before,.ss-close,.ss-box{border-radius:var(--r);corner-shape:squircle;background:var(--paper,#fff);box-shadow:0 0 0 1px rgba(17,17,17,.06),0 12px 40px rgba(17,17,17,.2)}
+.ss-field::before{content:"";position:absolute;inset:0}.ss-field>*{position:relative}
+.ss-field input{flex:1;min-width:0;padding:0;border:0;background:none;font-family:inherit;font-size:24px;font-weight:400;line-height:1.3;color:inherit;outline:0}.ss-field input::-webkit-search-cancel-button{display:none}.ss-field svg{flex:none;color:var(--muted,#4F4F4F)}
+.ss-close{flex:none;display:grid;place-items:center;width:var(--h);height:var(--h);padding:0;border:0;color:inherit;cursor:pointer}.ss-close:hover{color:var(--court,#1E4D3A)}.ss-close:active svg{opacity:.6}.ss-close svg{width:20px;height:20px}
+.ss-close:focus-visible,.ss-res a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}.ss-res a:focus-visible{outline-offset:-2px}.ss-res h3:first-child{margin-top:4px}
+.ss-box{min-height:0;display:flex;flex-direction:column;padding:var(--p);transform-origin:top}
+@media(prefers-reduced-motion:no-preference){
+.ss-dialog[open]::backdrop{animation:ss-fade .2s both}
+.ss-dialog[open] .ss-bar{animation:ss-land .22s cubic-bezier(.2,.8,.2,1) both}
+.ss-dialog[open] .ss-field::before{animation:ss-split .32s .1s cubic-bezier(.3,1.25,.5,1) both}
+.ss-dialog[open] .ss-close{animation:ss-bud .32s .1s cubic-bezier(.3,1.25,.5,1) both}
+.ss-dialog[open] .ss-close svg{animation:ss-fade .16s .3s both}
+.ss-dialog[open] .ss-box{animation:ss-drop .28s .16s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes ss-fade{from{opacity:0}}
+@keyframes ss-land{from{opacity:0;transform:scale(1.05)}}
+@keyframes ss-split{from{right:calc(-8px - var(--h))}}
+@keyframes ss-bud{0%{transform:translateX(calc(-8px - var(--h)));box-shadow:none}50%{box-shadow:none}}
+@keyframes ss-drop{0%{opacity:0;transform:translateY(-16px) scaleY(.9)}35%{opacity:1}}
+.ss-res{overflow-y:auto;overscroll-behavior:contain;border-radius:calc(var(--r) - var(--p))}.ss-res:empty{display:none}
+.ss-res h3{margin:16px 8px 4px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:normal;color:var(--muted,#4F4F4F)}
+.ss-res a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;border-radius:calc(var(--r) - var(--p));corner-shape:squircle;color:inherit;text-decoration:none}.ss-res a:hover{background:var(--soft,#F4F4F0)}
+.ss-res img,.ss-res i{flex:none;width:44px;height:44px;border-radius:6px;corner-shape:squircle;object-fit:cover;background:var(--soft,#F4F4F0)}
+.ss-res a{border-bottom:0!important}.ss-res b{display:block;width:fit-content;font-weight:600;border-bottom:var(--hair,1px) solid color-mix(in srgb,currentColor 20%,transparent)}.ss-res small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted,#4F4F4F);font-size:13px}.ss-empty{margin:4px 8px 12px;color:var(--muted,#4F4F4F)}
+.ss-tips{display:flex;flex-wrap:wrap;gap:8px;order:1}.ss-tips[hidden]{display:none}
 .ss-tips button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft,#F4F4F0);color:inherit;font:inherit;font-size:16px;cursor:pointer;transition:background .15s,color .15s}
 .ss-tips button:hover{background:var(--ink,#111);color:#fff}.ss-tips button:active{transform:scale(.97)}.ss-tips button:focus-visible,.ss-res .ss-ct a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}
-.ss-ct{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px 56px}.ss-res .ss-ct a{min-height:44px;margin:0;padding:8px 16px;border-radius:999px;background:var(--court-soft,#E1ECE4);color:var(--court,#1E4D3A);font-weight:600;white-space:nowrap}.ss-res .ss-ct a:hover{background:var(--court,#1E4D3A);color:#fff}
-@media(max-width:520px){.ss-dialog{padding:16px 16px 20px;margin-top:12px;max-height:calc(100dvh - 24px)}.ss-field{min-height:60px;padding:0 18px}.ss-field input{font-size:18px}.ss-ct{margin-left:0}}`;
+.ss-ct{display:flex;flex-wrap:wrap;gap:8px;margin:0 8px 12px 64px}.ss-res .ss-ct a{min-height:44px;margin:0;padding:8px 16px;border-radius:999px;background:var(--court-soft,#E1ECE4);color:var(--court,#1E4D3A);font-weight:600;white-space:nowrap}.ss-res .ss-ct a:hover{background:var(--court,#1E4D3A);color:#fff}
+@media(max-width:520px){.ss-dialog{margin-top:12px;max-height:calc(100dvh - 24px)}.ss-bar{--h:56px}.ss-field{padding:0 16px;gap:10px}.ss-field input{font-size:17px}.ss-ct{margin-left:8px}}`;
   const LANGS = ['ru', 'uz', 'en'];
   const li = () => Math.max(0, LANGS.indexOf(document.documentElement.lang));
   const T = (...v) => v[li()] ?? v[0];
@@ -42,8 +60,8 @@
   const ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
   const dlg = document.createElement('dialog'); dlg.className = 'ss-dialog'; dlg.setAttribute('aria-labelledby', 'ss-title');
-  dlg.innerHTML = `<div class="ss-head"><h2 id="ss-title"></h2><button type="button" class="ss-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-<label class="ss-field">${ICON}<input type="search" autocomplete="off" enterkeyhint="go"></label><div class="ss-tips"></div><div class="ss-res" aria-live="polite"></div>`;
+  dlg.innerHTML = `<h2 id="ss-title" class="ss-title"></h2><div class="ss-bar"><label class="ss-field">${ICON}<input type="search" autocomplete="off" enterkeyhint="go" autofocus></label><button type="button" class="ss-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<div class="ss-box"><div class="ss-tips"></div><div class="ss-res" aria-live="polite"></div></div>`;
   document.body.append(dlg);
   const input = dlg.querySelector('input'), res = dlg.querySelector('.ss-res'), title = dlg.querySelector('h2'), tips = dlg.querySelector('.ss-tips'), close = dlg.querySelector('.ss-close');
   let opener = null, DATA = null, INDEX = null;
