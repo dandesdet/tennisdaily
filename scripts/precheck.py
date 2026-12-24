@@ -67,6 +67,10 @@ def empty_alts(site):
     return [m[:110] for m in bad]
 
 
+def video_without_shade(site):
+    return re.findall(r'<article class="vid wide" id="([^"]+)"(?![^>]*--shade:)', site)
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -75,6 +79,7 @@ def main():
     errors += [f'TEASER mention\t{m}: Telegram сделает из этого ссылку на чужой или несуществующий ник, оберните в <a href>' for m in teaser_bad_mentions()]
     errors += [f'SEARCH stale\t{x}: запустите scripts/build_courts_json.py' for x in search_stale(site)]
     errors += [f'COACH social proof\t{x}: соцсеть не доказательство, уберите ссылку или найдите официальный источник' for x in coach_social_proof(site)]
+    errors += [f'VIDEO without shade\t{x}: запустите scripts/video_shade.py' for x in video_without_shade(site)]
     errors += [f'EMPTY alt\t{x}: опишите картинку на трех языках (alt + data-l)' for x in empty_alts(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
