@@ -865,6 +865,7 @@ def landing_page(all_courts, city=None):
 <script src="/scripts/court-panel.js?v=4"></script>
 <script src="/scripts/court-add.js?v=1"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
+<script src="/scripts/map-cluster.js?v=1"></script>
 <script>
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
@@ -929,8 +930,15 @@ def landing_page(all_courts, city=None):
   const esc = v => String(v).replace(/[&<>"]/g, ch => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}})[ch]);
   const COURTS = F;
 {SEARCH_JS}
-  let groups = [], map = null, shownIds = null, fitTimer = 0;
+  let groups = [], clusters = null, clustered = new Set(), lmShow = () => {{}}, map = null, shownIds = null, fitTimer = 0;
   const cards = [...document.querySelectorAll('.grid li[data-id]')], rank = new Map(cards.map((li, i) => [li.dataset.id, i])), byId = new Map(F.map(c => [c.id, c]));
+  // На карте страны близкие корты собраны в кластеры (scripts/map-cluster.js), как на главной
+  const refreshMarks = () => {{
+    if (!groups.length) return;
+    clusters ||= CourtClusters(map);
+    clustered = clusters.update(F.filter(c => c.ll.length && match(c)));
+    lmShow(); groups.forEach(g => g.refresh());
+  }};
   const apply = () => {{
     const found = F.filter(match);
     cards.sort((a, b) => CourtPanel.compare(byId.get(a.dataset.id), byId.get(b.dataset.id)) || rank.get(a.dataset.id) - rank.get(b.dataset.id));
@@ -946,7 +954,7 @@ def landing_page(all_courts, city=None):
     CourtPanel.render(found.length);
     const note = document.getElementById('cnote'), priced = F.filter(c => City.has(c) && c.p).length; note.hidden = CourtPanel.st.sort !== 'price';
     note.textContent = TX(PRICE_NOTE).replace('%', priced);
-    groups.forEach(g => g.refresh());
+    refreshMarks();
     const ids = CQ || CourtPanel.active() ? found.map(c => c.id).join() || shownIds : '';
     if (ids !== shownIds) {{ const first = shownIds === null; shownIds = ids; clearTimeout(fitTimer); if (!first || ids) fitTimer = setTimeout(fit, 300); }}
   }};
@@ -958,7 +966,7 @@ def landing_page(all_courts, city=None):
     const found = idle ? all : all.filter(match), near = found.filter(c => !c.far), list = near.length ? near : found, b = new google.maps.LatLngBounds();
     const da = idle && City.home ? 0 : .012, db = idle && City.home ? 0 : .016;   // один корт не должен занять всю карту
     list.forEach(c => {{ b.extend({{lat: c.ll[0] - da, lng: c.ll[1] - db}}); b.extend({{lat: c.ll[0] + da, lng: c.ll[1] + db}}); }});
-    if (list.length) map.fitBounds(b, 40);
+    if (list.length) map.fitBounds(b, City.id === 'uz' && innerWidth < 760 ? 20 : 40);
   }};
   const PRICE_NOTE = {json.dumps(price_note(), ensure_ascii=False)};
   CourtPanel.init({{tx: TX, apply, query: text => {{ CQ = parseQ(text); }}, list: 'cgrid', hints: text => courtHints(text, TX, match), point: () => CQ?.pt, dist: kmTo, price: c => c.p,
@@ -1010,7 +1018,7 @@ def landing_page(all_courts, city=None):
         }}}};
       }});
       return {{refresh: () => {{
-        const ok = fc ? match(fc) : true, now = fc ? typesOf(fc) : [];
+        const ok = fc ? match(fc) && !clustered.has(fc) : true, now = fc ? typesOf(fc) : [];
         const vis = entries.filter(e => ok && (!now.length || now.includes(e.type[0] + e.type[1])));
         const compact = map.getZoom() < DETAIL;
         const mixed = compact && vis.length > 1 && vis.some(e => e.type[0] !== vis[0].type[0]);
@@ -1037,8 +1045,8 @@ def landing_page(all_courts, city=None):
       ov.onRemove = () => el.remove(); ov.setMap(map);
       return [el, l.z];
     }});
-    const zoomed = () => {{ const z = map.getZoom(); lms.forEach(([el, mz]) => el.hidden = z < mz);
-      document.getElementById('map').classList.toggle('zoomed', z >= DETAIL); groups.forEach(gr => gr.refresh()); }};
+    const zoomed = () => {{ document.getElementById('map').classList.toggle('zoomed', map.getZoom() >= DETAIL); refreshMarks(); }};
+    lmShow = () => {{ const z = map.getZoom(), on = clusters.landmarks(); lms.forEach(([el, mz]) => el.hidden = !on || z < mz); }};
     map.addListener('zoom_changed', zoomed);
     fit();
     zoomed(); apply(); window.meReady();

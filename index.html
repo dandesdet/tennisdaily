@@ -430,6 +430,7 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 }
 .court-dot{display:block;width:100%;height:100%;border:2px solid #fff;border-radius:50%;background:var(--dot-color);box-shadow:0 1px 4px #0005;transition:transform .15s}
 .court-marker:hover .court-dot,.court-marker:focus-visible .court-dot{transform:scale(1.22)}
+.court-cluster{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#285A47;color:#fff;font:600 14px/1 var(--body);box-shadow:0 1px 4px #0005}
 .court-marker-type{margin:6px 0 0}
 .court-map-label{pointer-events:none;color:var(--ink)!important;font:600 12px var(--body)!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.court-map-label{background:none;border:0;box-shadow:none;padding:0}
@@ -2456,6 +2457,7 @@ function ytFrame(id, title) {
 <script src="vendor/leaflet.js"></script>
 <script src="/scripts/court-panel.js?v=4"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
+<script src="/scripts/map-cluster.js?v=1"></script>
 <script>
 const COURTS = [
   {id:'matonat', hide:true, full:['xi'], ru:'Матонат (Буревестник)', uz:'Matonat (Burevestnik)', en:'Matonat (Burevestnik)', counts:{co:4, xi:2},
@@ -3020,7 +3022,7 @@ function applyCF() {
   document.querySelectorAll('#crows .crow[data-i]').forEach(r => { r.hidden = !found.includes(COURTS[+r.dataset.i]); });
   if (!found.length) geoLookup();
   CourtPanel.render(found.length, CQ?.geoBusy);
-  marks.forEach(group => group.refresh());
+  refreshMarks();
   refitMap(found);
 }
 CourtPanel.init({tx: a => L_(...a), apply: renderCourts, query: text => { CQ = parseQ(text); }, list: 'crows',
@@ -3313,10 +3315,19 @@ const COURT_DETAIL_ZOOM = 14;
 const updateCourtLabelVisibility = () =>
   document.getElementById('cmap').classList.toggle('court-labels-visible', map.getZoom() >= COURT_DETAIL_ZOOM);
 
-function refreshMapDetail() {
+// На карте страны близкие корты собраны в кластеры (scripts/map-cluster.js), остальные — точками
+let clusters = null, clustered = new Set();
+function refreshMarks() {
+  if (!map || !marks.length) return;
+  clusters ||= CourtClusters(map);
+  clustered = clusters.update(COURTS.filter(c => c.ll && cMatch(c)));
   updateLandmarkVisibility();
-  updateCourtLabelVisibility();
   marks.forEach(group => group.refresh());
+}
+
+function refreshMapDetail() {
+  updateCourtLabelVisibility();
+  refreshMarks();
 }
 
 function courtMarkerGroup(court, createMarker) {
@@ -3334,7 +3345,7 @@ function courtMarkerGroup(court, createMarker) {
   return {
     focus: () => entries.find(matches)?.marker.focus(),
     refresh: () => {
-      const visible = entries.filter(matches);
+      const visible = clustered.has(court) ? [] : entries.filter(matches);
       const compact = map.getZoom() < COURT_DETAIL_ZOOM;
       const grouped = compact && visible.length > 1;
       const mixed = grouped && visible.some(entry => entry.type.surface !== visible[0].type.surface);
@@ -3391,7 +3402,7 @@ function initLeaflet() {
   fitCourtView = () => {
     if (cityView()) { map.setView(...CITY_VIEW); return; }
     const points = courtViewPoints();
-    if (points.length) map.fitBounds(points, {padding: [40, 40], maxZoom:14});
+    if (points.length) map.fitBounds(points, {padding: City.id === 'uz' && innerWidth < 760 ? [20, 20] : [40, 40], maxZoom:14});
   };
   map.createPane('landmarks').style.zIndex = 625;
   landmarkLabels = LANDMARKS.map(l => {
@@ -3450,8 +3461,8 @@ function bindLandmarkPhoto(el, landmark) {
   return el.querySelector('.lm-label');
 }
 function updateLandmarkVisibility() {
-  const zoom = map.getZoom();
-  landmarkLabels.forEach((label, i) => { label.parentElement.hidden = zoom < (LANDMARKS[i].minZoom ?? 0); });
+  const zoom = map.getZoom(), off = clusters && !clusters.landmarks();
+  landmarkLabels.forEach((label, i) => { label.parentElement.hidden = off || zoom < (LANDMARKS[i].minZoom ?? 0); });
 }
 window.initGoogle = () => {
   const g = google.maps;
@@ -3507,7 +3518,7 @@ window.initGoogle = () => {
     else if (points.length) {
       const bounds = new g.LatLngBounds();
       points.forEach(point => bounds.extend(point));
-      map.fitBounds(bounds, 40);
+      map.fitBounds(bounds, City.id === 'uz' && innerWidth < 760 ? 20 : 40);   // телефон: страна крупнее, Ташкент отдельно от Ферганской долины
     }
   };
   landmarkLabels = LANDMARKS.map(l => {
@@ -3531,7 +3542,7 @@ window.initGoogle = () => {
   fitCourtView(); updateLandmarkVisibility(); updateCourtLabelVisibility(); applyCF();
 };
 // если ключ не сработал (API не включён, домен не разрешён) — молча возвращаемся к OpenStreetMap
-window.gm_authFailure = () => { const el = document.getElementById('cmap'); el.innerHTML = ''; el.className = 'cmap'; initLeaflet(); renderCourts(); };
+window.gm_authFailure = () => { const el = document.getElementById('cmap'); el.innerHTML = ''; el.className = 'cmap'; clusters = null; initLeaflet(); renderCourts(); };
 function initMap() {
   if (!GMAPS_KEY) return initLeaflet();
   const sc = document.createElement('script');

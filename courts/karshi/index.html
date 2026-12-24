@@ -222,6 +222,7 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 <script src="/scripts/court-panel.js?v=4"></script>
 <script src="/scripts/court-add.js?v=1"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
+<script src="/scripts/map-cluster.js?v=1"></script>
 <script>
 (() => {
   const P = [{"id": "karshi-geolog", "n": ["Корты у стадиона «Геолог»", "«Geolog» stadioni yonidagi kortlar", "Courts by Geolog Stadium"], "s": ["Корты у стадиона «Геолог»", "Корты у стадиона «Геолог»", "Корты у стадиона «Геолог»"], "ll": [38.84614, 65.78433], "far": false, "t": [["h", "o", "/img/courts/karshi-geolog.webp"]], "cnt": {"ho": 6}, "img": "/img/courts/karshi-geolog.webp"}];
@@ -429,8 +430,15 @@ function courtHints(text, tx, match) {
 // Телефон: сразу город внутри кольцевой, а не все корты до пригородов. То же в CITY_VIEW на /courts/ (build_courts_json.py).
 const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerWidth < 760 && !CQ && !CourtPanel.active();
 // Без поиска и фильтров карта показывает весь город, с ними — найденные корты (дальние за городом — только если других нет).
-  let groups = [], map = null, shownIds = null, fitTimer = 0;
+  let groups = [], clusters = null, clustered = new Set(), lmShow = () => {}, map = null, shownIds = null, fitTimer = 0;
   const cards = [...document.querySelectorAll('.grid li[data-id]')], rank = new Map(cards.map((li, i) => [li.dataset.id, i])), byId = new Map(F.map(c => [c.id, c]));
+  // На карте страны близкие корты собраны в кластеры (scripts/map-cluster.js), как на главной
+  const refreshMarks = () => {
+    if (!groups.length) return;
+    clusters ||= CourtClusters(map);
+    clustered = clusters.update(F.filter(c => c.ll.length && match(c)));
+    lmShow(); groups.forEach(g => g.refresh());
+  };
   const apply = () => {
     const found = F.filter(match);
     cards.sort((a, b) => CourtPanel.compare(byId.get(a.dataset.id), byId.get(b.dataset.id)) || rank.get(a.dataset.id) - rank.get(b.dataset.id));
@@ -446,7 +454,7 @@ const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerW
     CourtPanel.render(found.length);
     const note = document.getElementById('cnote'), priced = F.filter(c => City.has(c) && c.p).length; note.hidden = CourtPanel.st.sort !== 'price';
     note.textContent = TX(PRICE_NOTE).replace('%', priced);
-    groups.forEach(g => g.refresh());
+    refreshMarks();
     const ids = CQ || CourtPanel.active() ? found.map(c => c.id).join() || shownIds : '';
     if (ids !== shownIds) { const first = shownIds === null; shownIds = ids; clearTimeout(fitTimer); if (!first || ids) fitTimer = setTimeout(fit, 300); }
   };
@@ -458,7 +466,7 @@ const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerW
     const found = idle ? all : all.filter(match), near = found.filter(c => !c.far), list = near.length ? near : found, b = new google.maps.LatLngBounds();
     const da = idle && City.home ? 0 : .012, db = idle && City.home ? 0 : .016;   // один корт не должен занять всю карту
     list.forEach(c => { b.extend({lat: c.ll[0] - da, lng: c.ll[1] - db}); b.extend({lat: c.ll[0] + da, lng: c.ll[1] + db}); });
-    if (list.length) map.fitBounds(b, 40);
+    if (list.length) map.fitBounds(b, City.id === 'uz' && innerWidth < 760 ? 20 : 40);
   };
   const PRICE_NOTE = ["Цена известна у % кортов, они первые. У остальных уточните при брони.", "Narx % ta kortda ma’lum, ular birinchi. Qolganlarida narxni bron paytida aniqlang.", "Prices are known for % courts, listed first. For the rest, ask when you book."];
   CourtPanel.init({tx: TX, apply, query: text => { CQ = parseQ(text); }, list: 'cgrid', hints: text => courtHints(text, TX, match), point: () => CQ?.pt, dist: kmTo, price: c => c.p,
@@ -510,7 +518,7 @@ const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerW
         }};
       });
       return {refresh: () => {
-        const ok = fc ? match(fc) : true, now = fc ? typesOf(fc) : [];
+        const ok = fc ? match(fc) && !clustered.has(fc) : true, now = fc ? typesOf(fc) : [];
         const vis = entries.filter(e => ok && (!now.length || now.includes(e.type[0] + e.type[1])));
         const compact = map.getZoom() < DETAIL;
         const mixed = compact && vis.length > 1 && vis.some(e => e.type[0] !== vis[0].type[0]);
@@ -537,8 +545,8 @@ const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerW
       ov.onRemove = () => el.remove(); ov.setMap(map);
       return [el, l.z];
     });
-    const zoomed = () => { const z = map.getZoom(); lms.forEach(([el, mz]) => el.hidden = z < mz);
-      document.getElementById('map').classList.toggle('zoomed', z >= DETAIL); groups.forEach(gr => gr.refresh()); };
+    const zoomed = () => { document.getElementById('map').classList.toggle('zoomed', map.getZoom() >= DETAIL); refreshMarks(); };
+    lmShow = () => { const z = map.getZoom(), on = clusters.landmarks(); lms.forEach(([el, mz]) => el.hidden = !on || z < mz); };
     map.addListener('zoom_changed', zoomed);
     fit();
     zoomed(); apply(); window.meReady();
