@@ -1,0 +1,29 @@
+# Сторож: раз в день открывает живой сайт и смотрит, когда в последний раз сверялись места на турнирах.
+# Сайт не отвечает или сверке больше 26 часов — запуск падает, и GitHub пишет владельцу на почту.
+# Не зависит от Мака и лимитов Claude.
+name: Site freshness
+on:
+  schedule:
+    - cron: '0 10 * * *' # 15:00 в Ташкенте, после утреннего обновления
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the live site
+        run: |
+          curl -fsS --retry 3 --retry-all-errors --max-time 30 "https://tennisdaily.uz/?v=$GITHUB_RUN_ID" -o page.html
+          python3 - <<'PY'
+          import re, sys
+          from datetime import datetime, timedelta
+          page = open('page.html', encoding='utf-8').read()
+          marks = re.findall(r'data-checked="(\d{4}-\d\d-\d\dT\d\d:\d\d)"', page)
+          if not marks:
+              sys.exit('::error::На главной нет ни одной отметки о сверке')
+          last = datetime.fromisoformat(max(marks))
+          hours = (datetime.utcnow() + timedelta(hours=5) - last).total_seconds() / 3600
+          print(f'Последняя сверка {last:%d.%m %H:%M}, {hours:.0f} ч назад')
+          if hours > 26:
+              sys.exit(f'::error::Сайт не обновлялся {hours:.0f} ч: проверьте Мак и лимит Claude')
+          PY
