@@ -880,7 +880,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 </div>
 
 </div>
-<script src="/scripts/city.js?v=1"></script>
+<script src="/scripts/city.js?v=2"></script>
 <script>City.paint()</script>
 <script src="/scripts/site-header.js?v=5"></script>
 <script>
@@ -2765,6 +2765,7 @@ function sunHours([lat, lng]) {
 }
 function weather() {
   const city = City.id, was = WET; WET = RAIN = false;
+  if (city === 'uz') { if (was) renderCourts(); return; }   // у страны нет одной погоды
   fetch('https://api.open-meteo.com/v1/forecast?latitude=' + City.ll[0] + '&longitude=' + City.ll[1] + '&current=precipitation,weather_code&hourly=precipitation,weather_code&past_hours=3&forecast_hours=1&timezone=Asia%2FTashkent')
   .then(r => r.json()).then(d => {
     if (city !== City.id) return;
@@ -2955,7 +2956,7 @@ const minPrice = c => {
     .flatMap(([, t]) => [...t[0].matchAll(/(\d{1,3}(?:[ \u00a0]\d{3})+) сум/g)].map(m => +m[1].replace(/\D/g, '')));
   return (c._p = v.length ? Math.min(...v) : null);
 };
-const courtOrder = (a, b) => CourtPanel.compare(a, b) || (CourtPanel.st.sort ? 0 : courtRank(a) - courtRank(b)) || fresh(b) - fresh(a);
+const courtOrder = (a, b) => CourtPanel.compare(a, b) || (CourtPanel.st.sort ? 0 : (City.id === 'uz' ? !!a.city - !!b.city : 0) || courtRank(a) - courtRank(b)) || fresh(b) - fresh(a);
 // Сколько локаций всего: под заголовком раздела и на кнопке списка
 function renderTotal() {
   const list = COURTS.filter(City.has), n = list.length, k = list.filter(c => courtRank(c) === 0).length;
@@ -2993,7 +2994,7 @@ function geoLookup() {
     let r = geoCache[text];
     if (r === undefined) {
       try {
-        const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=uz&viewbox=' + [City.ll[1] - .2, City.ll[0] + .12, City.ll[1] + .2, City.ll[0] - .12].join() + '&bounded=1&accept-language=' + L_('ru', 'uz', 'en') + '&q=' + encodeURIComponent(text);
+        const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=uz&viewbox=' + (City.id === 'uz' ? [55.9, 45.6, 73.2, 37.1] : [City.ll[1] - .2, City.ll[0] + .12, City.ll[1] + .2, City.ll[0] - .12]).join() + '&bounded=1&accept-language=' + L_('ru', 'uz', 'en') + '&q=' + encodeURIComponent(text);
         const [hit] = await (await fetch(u)).json();
         r = geoCache[text] = hit ? {ll: [+hit.lat, +hit.lon], label: hit.name || hit.display_name.split(',').slice(0, 2).join(',')} : null;
       } catch (e) { r = null; }
@@ -3281,7 +3282,7 @@ function renderCourts() {
     const photo = courtPhoto(c);
     const variant = courtTypes(c).find(([, , image]) => image === photo);
     const label = variant?.[3] ? L_(...variant[3]) : variant ? courtTypeLabel(variant[0], variant[1]) : '';
-    return `<div class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}"><button type="button" class="crow-open" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${CourtPanel.extra(c)}${hours(c)}</button>${typesHtml(c)}</div>`;
+    return `<div class="crow${fresh(c) ? ' changed' : ''}" data-i="${COURTS.indexOf(c)}"><button type="button" class="crow-open" aria-haspopup="dialog" aria-controls="court-dialog">${photo ? `<img class="cth" src="${courtThumb(photo)}" data-full="${photo}" onerror="this.onerror=null;this.src=this.dataset.full" alt="${courtPhotoAlt(c, label)}" loading="lazy">` : '<span class="cth none"></span>'}<b>${c[lang] || c.uz}</b>${City.id === 'uz' ? `<span class="ch-t">${L_(...City.LIST[c.city || 'tashkent'].n)}</span>` : ''}${CourtPanel.extra(c)}${hours(c)}</button>${typesHtml(c)}</div>`;
   }).join(''));
   rows.querySelectorAll('.crow[data-i]').forEach(row => {
     row.querySelector('.crow-open').onclick = () => openCourtDetails(COURTS[+row.dataset.i], row.querySelector('.cth')?.dataset.full);
@@ -3718,7 +3719,7 @@ const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
 // Число на кнопках «Все … тренеров» и «Все … клубов», как у кортов
 const allCount = (id, n, ru, uz, en) => { document.getElementById(id).textContent =
   L_(`Все ${n} ${ru[{one: 0, few: 1}[new Intl.PluralRules('ru').select(n)] ?? 2]}`, `Barcha ${n} ta ${uz}`, `All ${n} ${en}`); };
-const clubHere = c => (c.city ? c.city[1][2].toLowerCase() : 'tashkent') === City.id;
+const clubHere = c => City.id === 'uz' || (c.city ? c.city[1][2].toLowerCase() : 'tashkent') === City.id;
 const coachHere = c => City.has(COURTS.find(x => x.id === c.courts[0]) || {});   // город тренера — город его первого корта
 function renderClubs() {
   allCount('clubs-all', CLUBS.length, ['клуб', 'клуба', 'клубов'], 'klub', 'clubs');

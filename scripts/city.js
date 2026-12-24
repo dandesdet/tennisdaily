@@ -1,4 +1,4 @@
-// Город: один переключатель на главную (шапка и панель кортов) и страницы кортов. Кнопка — любой [data-city-btn], меню общее.
+// Город или вся страна (uz): один переключатель на главную (шапка и панель кортов) и страницы кортов. Кнопка — любой [data-city-btn], меню общее.
 // На /courts/<город>/ город задает адрес страницы, /courts/ — вся страна. Выбор в меню там открывает страницу другого города.
 // Ссылки «Корты» (/courts/) на всех страницах ведут на город человека; data-all оставляет ссылку на всю страну.
 // Первый визит: город подсказывает адрес сети через Worker (worker/stats.js, /geo), разрешение не нужно. Выбор человека хранится в localStorage («td-city») и важнее.
@@ -16,13 +16,13 @@ const City = (() => {
     "nukus": {"n": ["Нукус", "Nukus", "Nukus"], "in": ["в Нукусе", "Nukusda", "in Nukus"], "ll": [42.4600, 59.6166]}
   };
   const ALL = {"n": ["Весь Узбекистан", "Butun O‘zbekiston", "All Uzbekistan"], "in": ["в Узбекистане", "O‘zbekistonda", "in Uzbekistan"], "ll": [41.3113, 69.2798]};
-  const at = k => LIST[k] || ALL, path = location.pathname.match(/^\/courts\/(?:([a-z]+)\/)?(?:index\.html)?$/);
+  const at = k => LIST[k] || ALL, ok = k => !!LIST[k] || k === 'uz', path = location.pathname.match(/^\/courts\/(?:([a-z]+)\/)?(?:index\.html)?$/);
   const page = path && (path[1] ? LIST[path[1]] && path[1] : 'uz');   // страница кортов: ключ города или uz
   const KEY = 'td-city', GEO = 'https://tennisdaily-stats.danya2a01.workers.dev/geo';
   const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } }, put = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
   const L = a => a[Math.max(0, ['ru', 'uz', 'en'].indexOf(document.documentElement.lang))];
   const asked = new URLSearchParams(location.search).get('city');
-  let moved = false, id = page || (LIST[asked] ? asked : LIST[get(localStorage, KEY)] ? get(localStorage, KEY) : 'tashkent');
+  let moved = false, id = page || (ok(asked) ? asked : ok(get(localStorage, KEY)) ? get(localStorage, KEY) : 'tashkent');
 
   // Ближайший город из списка, не дальше 100 км
   const near = ll => { const km = c => Math.hypot(c[0] - ll[0], (c[1] - ll[1]) * Math.cos(ll[0] * Math.PI / 180)) * 111;
@@ -31,11 +31,11 @@ const City = (() => {
     document.querySelectorAll('[data-city-btn]').forEach(b => { b.querySelector('.city-n').textContent = L(at(id).n);
       b.setAttribute('aria-label', `${L(['Город', 'Shahar', 'City'])}: ${L(at(id).n)}`); });
     document.documentElement.dataset.city = id;
-    if (id !== 'uz') document.querySelectorAll('a[href="/courts/"]:not([data-all]),a[data-courts]').forEach(a => { a.dataset.courts = ''; a.setAttribute('href', `/courts/${id}/`); });
+    document.querySelectorAll('a[href="/courts/"]:not([data-all]),a[data-courts]').forEach(a => { a.dataset.courts = ''; a.setAttribute('href', id === 'uz' ? '/courts/' : `/courts/${id}/`); });
   }
   function set(k, keep = true, query = '') {
-    if (!LIST[k] && !(page && k === 'uz')) return;
-    if (keep && k !== 'uz') put(localStorage, KEY, k);
+    if (!ok(k)) return;
+    if (keep && !(page && k === 'uz')) put(localStorage, KEY, k);
     moved = true;
     if (k === id) return;
     if (page) { location.href = (k === 'uz' ? '/courts/' : `/courts/${k}/`) + query; return; }
@@ -59,7 +59,7 @@ const City = (() => {
         if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); } else if (e.key === 'Tab') close();
       });
     }
-    menu.innerHTML = [...(page ? [['uz', ALL]] : []), ...Object.entries(LIST)].map(([k, c]) => `<button type="button" role="menuitemradio" data-city="${k}" aria-checked="${k === id}">${L(c.n)}</button>`).join('');
+    menu.innerHTML = [['uz', ALL], ...Object.entries(LIST)].map(([k, c]) => `<button type="button" role="menuitemradio" data-city="${k}" aria-checked="${k === id}">${L(c.n)}</button>`).join('');
     opener = btn; menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
     menu.querySelector('[aria-checked="true"]').focus({preventScroll: true});
   }
@@ -72,7 +72,7 @@ const City = (() => {
   document.addEventListener('langchange', () => { close(); paint(); });
 
   // Город по сети спрашиваем раз за вкладку и только без выбора человека; из-за рубежа и при ошибке остается Ташкент
-  if (!page && !LIST[asked] && !LIST[get(localStorage, KEY)]) {
+  if (!page && !ok(asked) && !ok(get(localStorage, KEY))) {
     const use = ll => { const k = Array.isArray(ll) && near(ll); if (k && !moved) set(k, false); };
     const ready = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f();
     const saved = get(sessionStorage, 'td-geo');
