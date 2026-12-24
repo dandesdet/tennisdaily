@@ -682,6 +682,19 @@ def court_panel():
     return re.sub(r"\n\s+", "", src[a:b]).strip()
 
 
+def coach_add_css():
+    """Стили окна с формой — те же правила, что у «Предложить новость» на главной; берутся из index.html, второй копии нет."""
+    css = (ROOT / "index.html").read_text(encoding="utf-8").split("</style>")[0]
+    want = (".post-share-label{", ".share-close{", ".share-close svg", ".share-close,", ".share-close:hover", ".court-dialog{", ".court-dialog::backdrop", ".court-dialog-head", ".court-dialog :is(",
+            ".coach-level,.coach-timezone", ".coach-slot,.coach-submit", ".coach-form", ".coach-submit{", ".court-suggestion-dialog{", "#coach-add-dialog", ".ca-photo{")
+    rules = [r for r in css.splitlines() if r.startswith(want)]
+    missing = [w for w in want if not any(r.startswith(w) for r in rules)]
+    if missing:
+        raise SystemExit(f"coach_add_css: в index.html нет правил {missing}")
+    return (":root{--paper:#fff;--court-soft:#E1ECE4;--r-small:8px;--pill:999px;--serif:\"Literata\",Georgia,serif;--body:\"Golos Text\",-apple-system,sans-serif}\n"
+            + "\n".join(rules) + "\n#coach-add-dialog [hidden]{display:none}\n@media(max-width:640px){.court-dialog-head{padding:16px 16px 12px}}@media(max-width:620px){.coach-form{padding:16px}}")
+
+
 def price_note():
     """Строка о ценах под сортировкой «Дешевле» — та же, что renderNote на главной; % — число кортов с ценой."""
     src = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1568,6 +1581,9 @@ def trainers_landing(trainers, by_id):
         '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
 <link rel="preload" as="script" href="/scripts/coach-filter.js?v=4">
 <script>if(/[?&](q|place|for|fmt|speaks|visit|sort)=/.test(location.search))document.documentElement.classList.add('cf-wait')</script>
+<style>
+{coach_add_css()}
+</style>
 </head>
 <body>
 <main class="cat">
@@ -1577,9 +1593,11 @@ def trainers_landing(trainers, by_id):
 {coach_tools(trainers, places, data, by_id)}
 <div class="cf-list">
 <div class="cf-empty" id="coach-empty" hidden><h2>{L("Никого не нашлось", "Hech kim topilmadi", "No coaches found")}</h2><p>{L("Измените запрос или фильтры.", "So‘rov yoki filtrlarni o‘zgartiring.", "Change the search or the filters.")}</p><button type="button" class="btn btn-alt cf-reset">{L("Сбросить всё", "Tozalash", "Reset all")}</button></div>
-<ul class="grid coach-cat">{"".join(items)}<li class="coach-add-li"><a class="card coach-add" href="/#add-coach"><span class="coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
+<ul class="grid coach-cat">{"".join(items)}<li class="coach-add-li"><a class="card coach-add" href="#add-coach" aria-haspopup="dialog"><span class="coach-add-ph" aria-hidden="true">+</span><h3>{L("Вы тренер?", "Murabbiymisiz?", "Are you a coach?")}</h3><span class="coach-add-btn">{L("Добавить себя", "O‘zingizni qo‘shing", "Add yourself")}</span></a></li></ul>
 </div>
 <script src="/scripts/coach-filter.js?v=4" onerror="document.documentElement.classList.remove('cf-wait')"></script>
+{COACH_ADD}
+<script src="/scripts/coach-add.js?v=1"></script>
 {'<p><a href="/trainers/fergana/">Тренеры в Фергане</a></p>' if FERGANA else ''}
 {FOOT}
 </main>
@@ -1587,6 +1605,32 @@ def trainers_landing(trainers, by_id):
 </html>
 """, encoding="utf-8")
 
+
+# Окно «Добавить тренера»: только на /trainers/, поведение в scripts/coach-add.js.
+COACH_ADD = """<dialog class="court-dialog court-suggestion-dialog" id="coach-add-dialog" aria-labelledby="coach-add-title">
+  <div class="court-dialog-head">
+    <h2 id="coach-add-title"><span data-ru>Добавить тренера</span><span data-uz>Murabbiy qo‘shish</span><span data-en>Add a coach</span></h2>
+    <form method="dialog">
+      <button type="submit" class="share-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        <span class="post-share-label" data-ru>Закрыть</span><span class="post-share-label" data-uz>Yopish</span><span class="post-share-label" data-en>Close</span>
+      </button>
+    </form>
+  </div>
+  <form class="coach-form" action="https://delicate-cloud-ab08.danya2a01.workers.dev/" method="post" novalidate>
+    <label class="ca-photo"><span data-ru>Фото</span><span data-uz>Surat</span><span data-en>Photo</span><input id="coach-add-photo" type="file" accept="image/*" required><img alt="Выбранное фото" data-l='{"alt": ["Выбранное фото", "Tanlangan surat", "Selected photo"]}' hidden><b class="ca-pick"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span data-ru>Выбрать фото</span><span data-uz>Surat tanlash</span><span data-en>Choose a photo</span></b></label>
+    <label><span data-ru>Имя и фамилия</span><span data-uz>Ism va familiya</span><span data-en>Full name</span><input id="coach-add-name" type="text" required maxlength="80" autocomplete="name"></label>
+    <label><span data-ru>Где тренируете</span><span data-uz>Qayerda mashg‘ulot o‘tkazasiz</span><span data-en>Where you coach</span><input id="coach-add-where" type="text" required maxlength="200"></label>
+    <label><span data-ru>Цена за час</span><span data-uz>Bir soat narxi</span><span data-en>Price per hour</span><input id="coach-add-price" type="text" maxlength="60"></label>
+    <label><span data-ru>Telegram или телефон</span><span data-uz>Telegram yoki telefon</span><span data-en>Telegram or phone</span><input id="coach-add-contact" type="text" required maxlength="80"></label>
+    <label><span data-ru>Соцсети</span><span data-uz>Ijtimoiy tarmoqlar</span><span data-en>Social media</span><input id="coach-add-social" type="text" maxlength="200" placeholder="Instagram, YouTube"></label>
+    <label><span data-ru>О себе</span><span data-uz>O‘zingiz haqingizda</span><span data-en>About you</span><textarea id="coach-add-about" maxlength="900"></textarea></label>
+    <p class="coach-timezone"><span data-ru>Заявка придёт в редакцию, мы свяжемся с вами по указанному контакту.</span><span data-uz>Ariza tahririyatga keladi, ko‘rsatilgan aloqa orqali siz bilan bog‘lanamiz.</span><span data-en>Your application goes to the editors; we will reach you via the contact you gave.</span></p>
+    <p class="ca-err" hidden><span data-ru>Не получилось отправить. Попробуйте ещё раз или напишите <a href="https://t.me/dandesdet">@dandesdet</a>.</span><span data-uz>Yuborib bo‘lmadi. Qayta urinib ko‘ring yoki <a href="https://t.me/dandesdet">@dandesdet</a> ga yozing.</span><span data-en>Couldn’t send. Try again or message <a href="https://t.me/dandesdet">@dandesdet</a>.</span></p>
+    <button type="submit" class="coach-submit"><span data-ru>Отправить заявку</span><span data-uz>Arizani yuborish</span><span data-en>Send application</span></button>
+  </form>
+  <p class="ca-done" hidden><span data-ru>Спасибо! Заявка в редакции, скоро свяжемся.</span><span data-uz>Rahmat! Ariza tahririyatda, tez orada bog‘lanamiz.</span><span data-en>Thank you! The editors have your application and will be in touch soon.</span></p>
+</dialog>"""
 
 NAV_T = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/trainers/">', '<a aria-current="page" href="/trainers/">')
 NAV_C = NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace('<a href="/clubs/">', '<a aria-current="page" href="/clubs/">')
