@@ -70,7 +70,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "keep": [
     "start",
     "end",
@@ -185,7 +185,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -295,7 +295,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -402,7 +402,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -542,7 +542,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-24T10:43",
+   "checked": "2026-12-24T18:39",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -662,7 +662,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -723,6 +723,19 @@
       },
       {
        "n": "Ойбек Кодиров"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Михаил Лим",
+       "av": "https://playon.uz/api/uploads/avatars/b137c11840d16a193d0f161faf4775d6.jpg",
+       "ph": "av/lim.webp"
+      },
+      {
+       "n": "Бобур Азимов",
+       "ph": "av/azimov.webp"
       }
      ]
     },
@@ -803,19 +816,6 @@
        "n": "Гайрат Рахматуллаев",
        "av": "https://playon.uz/api/uploads/avatars/755e8b6c0be0b3d54b153d0db767738b.jpg",
        "ph": "av/rakhmatullaev.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Миррауф Адилов",
-       "ph": "av/adilov.webp"
-      },
-      {
-       "n": "Абдукарим Мирзаев",
-       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
-       "ph": "av/mirzaev.webp"
       }
      ]
     },
@@ -904,7 +904,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -953,14 +953,10 @@
       {
        "n": "Елена Ким",
        "ph": "av/kim.webp"
-      }
-     ]
-    },
-    {
-     "p": [
+      },
       {
-       "n": "Юлия Хан",
-       "ph": "av/khan-yuliya.webp"
+       "n": "Зилола Расулова",
+       "ph": "av/rasulova.webp"
       }
      ]
     },
@@ -995,6 +991,21 @@
       {
        "n": "Ирина Цой",
        "ph": "av/soy.webp"
+      },
+      {
+       "n": "Диана Галиева"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Гулсанам Азимова",
+       "ph": "av/azimova.webp"
+      },
+      {
+       "n": "Озода Файзуллаева",
+       "ph": "av/fayzullaeva.webp"
       }
      ]
     }
@@ -1009,7 +1020,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-24T10:43",
+   "checked": "2026-12-24T18:39",
    "posts": [
     "post-rtshor-women-doubles-dec-27"
    ],
@@ -1111,13 +1122,13 @@
    "end": "2026-12-26T21:00",
    "unit": "players",
    "limit": 8,
-   "count": 8,
+   "count": 7,
    "fee": "400 000 сум",
    "place": "Smash Tennis Academy",
    "reg": {
     "url": "https://playon.uz/tournaments/cmxw2hpoq03l501paqna0ovj7"
    },
-   "status": "closed",
+   "status": "cancelled",
    "entries": [
     {
      "p": [
@@ -1174,15 +1185,6 @@
     {
      "p": [
       {
-       "n": "Алишер Хакимов",
-       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
-       "ph": "av/khakimov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
        "n": "Абдулбосит Халилжонов"
       }
      ]
@@ -1196,12 +1198,12 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
-   "about": "Две группы по 4 игрока. Матч — один сет. Участники разыгрывают все места.",
-   "about_uz": "4 o‘yinchidan ikki guruh. O‘yin bir setdan iborat. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi.",
-   "about_en": "Two groups of four. Each match is one set. Players compete for every place.",
+   "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
+   "about_uz": "Tashkilotchi turnirni bekor qildi. Onlayn to‘langan badallar PlayOn hamyoniga qaytarildi.",
+   "about_en": "The organizer cancelled the tournament. Fees paid online are back in the PlayOn wallet.",
    "level": "NTRP 4.0–4.5",
    "pay": "app"
   },
@@ -1214,8 +1216,8 @@
    "start": "2026-12-26T16:00",
    "end": "2026-12-26T22:00",
    "unit": "pairs",
-   "limit": 16,
-   "count": 13,
+   "limit": 12,
+   "count": 12,
    "fee": "750 000 сум за пару",
    "place": "Меридиан",
    "reg": {
@@ -1283,7 +1285,9 @@
        "ph": "av/rozieva.webp"
       },
       {
-       "n": "Искандар Бахромов"
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
       }
      ]
     },
@@ -1309,20 +1313,6 @@
       {
        "n": "Нодир Хайдаров",
        "ph": "av/khaydarov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Джамолиддинхужа Абдужаббаров",
-       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
-       "ph": "av/abdujabbarov.webp"
-      },
-      {
-       "n": "Полина Птухина",
-       "av": "https://playon.uz/api/uploads/avatars/b54141e3a7cfc64d75cfad3585aedb1f.jpg",
-       "ph": "av/ptukhina.webp"
       }
      ]
     },
@@ -1398,7 +1388,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T10:40",
+   "checked": "2026-12-24T18:35",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
@@ -1412,9 +1402,9 @@
    "posts": [
     "post-meridian-mixed-dec-26"
    ],
-   "about": "Турнир смешанных пар в <a href=\"/courts/meridian/\">Меридиане</a>. 4 группы по 4 пары, затем плей-офф. Матч — один сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Призы — за первые два места и за победу в утешительной сетке. Состав подтверждает организатор.",
-   "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a> aralash juftliklar turniri. 4 juftdan 4 guruh, keyin pley-off. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Sovrinlar — birinchi ikki o‘rin va tasalli to‘ri g‘olibi uchun. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of four pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries.",
+   "about": "Турнир смешанных пар в <a href=\"/courts/meridian/\">Меридиане</a>. 4 группы по 3 пары, затем плей-офф. Матч — один сет до 6, тай-брейк при 5:5. Во взнос входят корты, мячи и еда. Призы — за первые два места и за победу в утешительной сетке. Состав подтверждает организатор.",
+   "about_uz": "<a href=\"/courts/meridian/\">Meridianda</a> aralash juftliklar turniri. 3 juftdan 4 guruh, keyin pley-off. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Badalga kortlar, to‘plar va ovqat kiradi. Sovrinlar — birinchi ikki o‘rin va tasalli to‘ri g‘olibi uchun. Tarkibni tashkilotchi tasdiqlaydi.",
+   "about_en": "Mixed doubles at <a href=\"/courts/meridian/\">Meridian</a>. Four groups of three pairs, then playoffs. Each match is one set to 6, tie-break at 5:5. The fee covers courts, balls and food. Prizes go to the top two pairs and the consolation winners. The organizer confirms entries.",
    "pay": "org"
   },
   {
