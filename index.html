@@ -597,8 +597,11 @@ a.vplay{display:block}
 :is(.reel,.vid.wide) .vplay img{position:absolute;inset:0}
 :is(.reel,.vid.wide) .vplay .pl{display:none}
 :is(.reel>.vid,.vids>.vid.wide)::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
-/* Короткое, цвета нижней полосы обложки: --shade пишет scripts/video_shade.py */
-.vids>.vid.wide::before{--s:var(--shade,17 17 17);height:108px;background:linear-gradient(rgb(var(--s)/0),rgb(var(--s)/.64) 24%,rgb(var(--s)/.82) 48%,rgb(var(--s)/.95))}
+/* Плавное, цвета нижней полосы обложки (--shade пишет scripts/video_shade.py), под текстом — размытие. Обрезаны сама обложка и тень, а не карточка: внутри обрезанного сквиркла Chrome теряет маску размытия. Цвет — поверх размытия: иначе в углах светится белая страница */
+.vids>.vid.wide{overflow:visible}.vids>.vid.wide>:is(.vplay,.post-media){border-radius:var(--r-card);corner-shape:squircle;overflow:hidden}
+.vids>.vid.wide::before,.vids>.vid.wide::after{content:"";position:absolute;inset:auto 0 0;z-index:0;border-radius:0 0 var(--r-card) var(--r-card);corner-shape:squircle;pointer-events:none}
+.vids>.vid.wide::after{--s:var(--shade,17 17 17);height:150px;background:linear-gradient(rgb(var(--s)/0),rgb(var(--s)/.05) 12%,rgb(var(--s)/.2) 26%,rgb(var(--s)/.52) 43%,rgb(var(--s)/.72) 58%,rgb(var(--s)/.82) 76%,rgb(var(--s)/.88))}
+.vids>.vid.wide::before{background:none;--m:linear-gradient(transparent,rgba(0,0,0,.2) 25%,rgba(0,0,0,.75) 60%,#000 80%);height:104px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:var(--m);mask-image:var(--m)}
 :is(.reel>.vid,.vids>.vid.wide)>:is(h3,p){position:relative;z-index:1;pointer-events:none}
 :is(.reel>.vid,.vids>.vid.wide)>h3{font:600 18px/1.25 var(--body);color:#fff}
 :is(.reel>.vid,.vids>.vid.wide)>p.muted{font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
@@ -614,7 +617,7 @@ a.vplay{display:block}
 @media (max-width:600px){
   .reel>.vid{padding:0}
   :is(.reel>.vid,.vids>.vid.wide)>:is(h3,p),:is(.reel,.vids>.vid.wide) .post-share{display:none}
-  :is(.reel>.vid,.vids>.vid.wide)::before,.reel .vplay::after{display:none}
+  :is(.reel>.vid,.vids>.vid.wide)::before,.vids>.vid.wide::after,.reel .vplay::after{display:none}
 }
 /* Вертикальная лента: один экран — один ролик. Свайп работает нативно, без перехвата движения пальца. */
 .res .pic.wide img{aspect-ratio:auto}
