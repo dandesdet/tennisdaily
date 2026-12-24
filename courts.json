@@ -151,6 +151,16 @@
    "lon": 69.34641
   },
   {
+   "id": "farkhodov",
+   "name": {
+    "ru": "Академия Фарходова",
+    "uz": "Farxodov akademiyasi",
+    "en": "Farkhodov Academy"
+   },
+   "lat": 41.391611,
+   "lon": 69.351194
+  },
+  {
    "id": "ace-club",
    "name": {
     "ru": "Ace club",

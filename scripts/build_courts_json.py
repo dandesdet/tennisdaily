@@ -603,7 +603,7 @@ def court_page(c):
     title = (f"Теннисный корт «{name}» {ct['in'][0]} — часы, цены, бронь · Tennis Daily",
              f"«{name3_[1]}» tennis korti, {ct['n'][1]} — ish vaqti, narxlar, bron · Tennis Daily",
              f"{name3_[2]} tennis court, {ct['n'][2]} — hours, prices, booking · Tennis Daily")
-    if c.get("city"):  # часов и цен там пока нет: обещаем только то, что есть
+    if c.get("city") or not c.get("t"):  # часов и цен там пока нет (другой город, стройка): обещаем только то, что есть
         title = (f"Теннисные корты «{name}» {ct['in'][0]} · Tennis Daily", f"«{name3_[1]}» tennis kortlari, {ct['n'][1]} · Tennis Daily", f"{name3_[2]} tennis courts, {ct['n'][2]} · Tennis Daily")
     url = f"{SITE}courts/{cid}/"
     rows = [(("Город", "Shahar", "City"), f'<a href="/courts/{c.get("city") or "tashkent"}/">{Lt(ct["n"])}</a>')]
@@ -660,8 +660,8 @@ def court_page(c):
     elif items:
         # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
         one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
-        cap = "" if one_type and items[0][1] != GENERAL_VIEW else f"<figcaption>{Lt(items[0][1])}</figcaption>"
-        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}"{court_alt(c)}>{cap}</figure>'
+        cap = "" if one_type and (items[0][1] != GENERAL_VIEW or not c.get("t")) else f"<figcaption>{Lt(items[0][1])}</figcaption>"
+        pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}"{alt3(*c["imgAlt"]) if c.get("imgAlt") else court_alt(c)}>{cap}</figure>'
     else:
         pic = ""
     status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
@@ -678,7 +678,7 @@ def court_page(c):
 <dl>{dl}</dl>
 <p><a class="btn" href="/?court={cid}">{L("Открыть на карте Tennis Daily", "Tennis Daily xaritasida ochish", "Open on the Tennis Daily map")}</a></p>
 {club_trainers(tr)}
-<p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.") + " " if c.get("tel") or links else ""}{note_edit("корте", "Kort", "court")}</p>
+<p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.") + " " if (c.get("tel") or links) and not closed else ""}{note_edit("корте", "Kort", "court")}</p>
 {FOOT}
 </main>
 </body>
