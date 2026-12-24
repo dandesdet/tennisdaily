@@ -10,6 +10,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-ajou-secret-santa-dec-27",
   "post-ajou-serve-volley-dec-11",
   "post-albert-alisher-mgu-video",
+  "post-aleksandr-daniyar-dec-20-video",
   "post-autumn-cup-final-video",
   "post-autumn-cup-group-video",
   "post-autumn-cup-net-save",
