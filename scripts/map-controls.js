@@ -20,6 +20,9 @@ function mapControls(g, map) {
   // На весь экран карту двигают одним пальцем и колесом, без Ctrl
   function setFull(on) {
     const c = map.getCenter();
+    // iPhone не умеет requestFullscreen: popover кладет карту в верхний слой, поверх шапки и остального сайта
+    if (on && !document.fullscreenElement) { box.popover = 'manual'; box.showPopover(); }
+    if (!on) box.removeAttribute('popover');
     box.classList.toggle('map-full', on);
     map.setOptions({gestureHandling: on ? 'greedy' : 'cooperative'});
     requestAnimationFrame(() => map.setCenter(c)); label();
@@ -34,5 +37,5 @@ function mapControls(g, map) {
   document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === box; if (on !== full()) setFull(on); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && full() && !document.fullscreenElement) { e.preventDefault(); setFull(false); } });
   document.addEventListener('langchange', label); label();
-  map.controls[P.TOP_LEFT].push(sat); map.controls[P.TOP_RIGHT].push(exp); map.controls[P.RIGHT_BOTTOM].push(zoom);
+  map.controls[P.TOP_LEFT].push(sat); if (box.requestFullscreen || box.showPopover) map.controls[P.TOP_RIGHT].push(exp); map.controls[P.RIGHT_BOTTOM].push(zoom);
 }

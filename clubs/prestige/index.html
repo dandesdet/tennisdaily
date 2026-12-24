@@ -128,7 +128,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] [data-ru],html[lang="en"] [data-ru]{display:none!important}.langs{display:flex;gap:4px}.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px 'Golos Text',sans-serif;color:var(--muted);padding:6px 12px;border-radius:999px;corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}.langs button:hover{color:var(--ink);background:var(--soft)}.langs button:active{transform:scale(.96)}.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}@media(max-width:520px){.langs{gap:0}.langs button{min-width:40px;padding:6px 8px}}
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=26">
+<link rel="stylesheet" href="/styles/editorial.css?v=27">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -157,7 +157,7 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 
 <div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте" data-l='{"aria-label": ["Корты клуба на карте", "Klub kortlari xaritada", "The club’s courts on the map"]}'></div>
 <style>.club-map{height:360px;margin:24px 0}.club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:#1c99eb;transition:transform .15s}.club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}</style>
-<script src="/scripts/map-controls.js"></script>
+<script src="/scripts/map-controls.js?v=2"></script>
 <script>
 const LI=()=>Math.max(0,['ru','uz','en'].indexOf(document.documentElement.lang)),TX=a=>Array.isArray(a)?(a[LI()]??a[0]):a;
 window.initMap = () => {

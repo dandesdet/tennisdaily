@@ -403,7 +403,7 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
 :is(.map-sat,.map-exp,.map-zoom button):active{background:#000}
 :is(.map-sat,.map-exp,.map-zoom button):focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .me-btn{right:64px;height:40px;min-height:40px;max-width:calc(100% - 76px)}
-.map-full{position:fixed!important;inset:0;z-index:9999;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important}
+.map-full{position:fixed!important;inset:0;z-index:9999;width:100%!important;height:100%!important;max-width:none;max-height:none;margin:0!important;padding:0;border:0;overflow:hidden;border-radius:0!important}
 .map-full :is(#cmap,#map){height:100%!important;margin:0;border:0;border-radius:0!important}
 .map-full .map-zoom-hint{display:none}
 .court-mini-map .map-zoom{opacity:0;transition:opacity .15s}

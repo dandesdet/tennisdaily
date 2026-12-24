@@ -524,7 +524,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=12">
-<link rel="stylesheet" href="/styles/editorial.css?v=26">
+<link rel="stylesheet" href="/styles/editorial.css?v=27">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -808,7 +808,7 @@ def landing_page(all_courts):
 {FOOT}
 </main>
 <script src="/scripts/court-panel.js?v=2"></script>
-<script src="/scripts/map-controls.js"></script>
+<script src="/scripts/map-controls.js?v=2"></script>
 <script>
 (() => {{
   const P = {json.dumps(pts, ensure_ascii=False)};
@@ -1706,7 +1706,7 @@ def club_map(k, courts):
     pts += [{"id": "", "n": list(p["n"]), "ll": p["ll"]} for p in k.get("pts", [])]
     return f"""<div class="map club-map" id="map" role="img" aria-label="Корты клуба на карте"{attr(aria_label=["Корты клуба на карте", "Klub kortlari xaritada", "The club’s courts on the map"])}></div>
 <style>.club-map{{height:360px;margin:24px 0}}.club-pin{{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;background:{k["bg"]};transition:transform .15s}}.club-pin:hover,.club-pin:focus-visible{{transform:scale(1.15)}}.club-pin img{{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}}</style>
-<script src="/scripts/map-controls.js"></script>
+<script src="/scripts/map-controls.js?v=2"></script>
 <script>
 {JS_LANG}
 window.initMap = () => {{
@@ -2167,7 +2167,7 @@ def stringing_page(by_id):
 <p class="note">{L("Знаете ещё мастера или изменилась цена? Напишите ", "Yana usta bilasizmi yoki narx o‘zgardimi? Yozing: ", "Know another stringer or has a price changed? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
-<script src="/scripts/map-controls.js"></script>
+<script src="/scripts/map-controls.js?v=2"></script>
 <script>
 {JS_LANG}
 window.initMap = () => {{
