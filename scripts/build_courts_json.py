@@ -661,7 +661,7 @@ def court_page(c):
 <dl>{dl}</dl>
 <p><a class="btn" href="/?court={cid}">{L("Открыть на карте Tennis Daily", "Tennis Daily xaritasida ochish", "Open on the Tennis Daily map")}</a></p>
 {club_trainers(tr)}
-<p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.")} {note_edit("корте", "Kort", "court")}</p>
+<p class="note">{L("Свободное время уточняйте по телефону или в онлайн-календаре брони.", "Bo‘sh vaqtni telefon yoki onlayn bron kalendari orqali aniqlang.", "Check free slots by phone or in the online booking calendar.") + " " if c.get("tel") or links else ""}{note_edit("корте", "Kort", "court")}</p>
 {FOOT}
 </main>
 </body>

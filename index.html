@@ -2557,7 +2557,7 @@ const COURTS = [
    t:[['c','o','img/courts/ipak.webp'], ['h','i','img/courts/ipakchi-indoor.webp']],
    pT:{hi:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        src:['Данные корта на 19 ноября 2026', 'Kort ma’lumoti, 2026-yil 19-noyabr', 'Court’s figures as of 19 November 2026']}},
-  {id:'cska', ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort.', h:'09:00–21:00', tel:'+998935646880', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-hall.webp']], bk:[]},
+  {id:'cska', full:['hi'], ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court. The indoor court is closed to private bookings.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард. Крытый корт закрыт для брони частными лицами.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort. Yopiq kortni jismoniy shaxslar bron qila olmaydi.', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-hall.webp']], bk:[]},
   {id:'umid', ask:true, ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Tennis Olympic Reserve School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments are sometimes held here (PlayOn).", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Иногда здесь проходят любительские турниры (PlayOn).', dUz:'«UMID» — Respublika tennis olimpiya zaxiralari maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Ba’zan havaskor turnirlar o‘tadi (PlayOn).', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
   {id:'mdis', ru:'Сингапурский институт (MDIS)', short:['MDIS', 'MDIS', 'MDIS'], uz:'Singapur instituti (MDIS)', en:'Singapore Institute (MDIS)',
    ll:[41.269655,69.202787], access:['Доступ для гостей уточняйте у MDIS.','Mehmonlar uchun kirish tartibini MDIS’dan so‘rang.','Ask MDIS about guest access.'], tel:'+998781137702',
@@ -2638,7 +2638,6 @@ function bookHtml(c) {
     : `<a href="${b.u}" target="_blank" rel="noopener">${L_(...BK[b.k])}${b.t && !/^play/.test(b.k) ? ' · ' + b.t : ''}</a>`);
   if (links.length && c.tel) links.push(`<a href="tel:${c.tel}">${L_('Тел.', 'Tel.', 'Tel.')} ${fmtTel(c.tel)}</a>`);
   else if (c.tel) links.push(`<a href="tel:${c.tel}">${L_('Позвонить', 'Qo‘ng‘iroq qilish', 'Call')} ${fmtTel(c.tel)}</a>`);
-  if (!links.length) return `<p class="muted">${L_('Не указаны', 'Ko‘rsatilmagan', 'Not listed')}</p>`;
   return `<div class="bk">${links.join('')}</div>`;
 }
 
@@ -3229,8 +3228,8 @@ function openCourtDetails(court, startImage) {
     <div><h3>${L_('Условия входа', 'Kirish shartlari', 'Entry requirements')}</h3><p>${L_(...court.access)}</p></div>` : ''}${court.am?.length ? `
     <div><h3>${L_('Удобства', 'Qulayliklar', 'Amenities')}</h3>${amenitiesHtml(court)}</div>` : ''}
     <div class="court-hours">${hoursBoard(court, variants[0], typeLabel(variants[0]))}</div>${court.price ? `
-    <div><h3>${L_('Стоимость', 'Narxi', 'Price')}</h3><p>${L_(...court.price)}</p></div>` : ''}
-    <div><h3>${L_('Бронь и контакты', 'Bron va aloqa', 'Booking and contacts')}</h3>${bookHtml(court)}</div>${court.schools?.length ? `
+    <div><h3>${L_('Стоимость', 'Narxi', 'Price')}</h3><p>${L_(...court.price)}</p></div>` : ''}${court.tel || court.bk?.length ? `
+    <div><h3>${L_('Бронь и контакты', 'Bron va aloqa', 'Booking and contacts')}</h3>${bookHtml(court)}</div>` : ''}${court.schools?.length ? `
     <div><h3>${L_('Школы и тренировки', 'Maktablar va mashg‘ulotlar', 'Schools and coaching')}</h3>${schoolsHtml(court)}</div>` : ''}
     ${hasLL(court) ? `<div><h3>${L_('Локация', 'Joylashuv', 'Location')}</h3>${locHtml(court)}</div>` : ''}`;
   let shown = 0;
