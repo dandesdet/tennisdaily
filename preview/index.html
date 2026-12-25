@@ -603,6 +603,7 @@ a.vplay{display:block}
 /* Лента играет сама: плеер под обложкой, обложка уходит, когда ролик пошел (класс on). Плеер не ловит касания — их ловит карточка. */
 .reel .vplay iframe{pointer-events:none;transition:transform .3s}.reel .vplay img{z-index:1;transition:transform .3s,opacity .25s}
 .shv.shv[data-tap] :focus-visible{outline:none}
+.shv-frame iframe{transition:opacity .25s}
 .reel .vplay.on img{opacity:0}.reel .vplay:hover iframe{transform:scale(1.03)}
 :is(.reel>.vid,.vids>.vid.wide)::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
 /* Плавное, цвета нижней полосы обложки (--shade пишет scripts/video_shade.py), под текстом — размытие. Обрезаны сама обложка и тень, а не карточка: внутри обрезанного сквиркла Chrome теряет маску размытия. Цвет — поверх размытия: иначе в углах светится белая страница */
@@ -2324,6 +2325,7 @@ function ytFrame(id, title) {
     return fr;
   });
   let cur = -1, muted = false, opener, wasPlaying = false, settle, quiet, hover;
+  const REVEAL = 3000;
   const labelToggle = fr => fr.querySelector('.shv-toggle').setAttribute('aria-label', fr.classList.contains('paused') ? T('Продолжить','Davom ettirish','Play') : T('Пауза','Pauza','Pause'));
   const syncSound = () => {
     sound.setAttribute('aria-pressed',String(muted));
@@ -2339,6 +2341,17 @@ function ytFrame(id, title) {
     if (!dlg.open || muted || !fr.dataset.live || fr.classList.contains('paused') || document.hidden || fr.dataset.st === '1') return;
     if (fr.dataset.st === undefined || fr.dataset.st === '3') { quiet = setTimeout(check,400,fr); return; }   // еще грузится
     muted = true; syncSound(); play(fr);
+  };
+  // Первые секунды YouTube держит поверх ролика свою кнопку паузы с затемнением и сам убирает ее через 2–3 с (пользователь, 25 декабря).
+  // Поэтому плеер показываем через REVEAL мс после старта: до этого видна обложка, звук идет сразу. Дальше — без задержки.
+  const reveal = el => {
+    if (el.dataset.shown) { el.classList.add('on'); return; }
+    if (el.dataset.wait) return;
+    el.dataset.wait = 1;
+    setTimeout(() => {
+      delete el.dataset.wait;
+      if (el.dataset.st === '1' && el.querySelector('iframe')) { el.dataset.shown = 1; el.classList.add('on'); }
+    }, REVEAL);
   };
   const player = (fr, live) => {
     fr.toggleAttribute('data-live',live);
@@ -2366,7 +2379,7 @@ function ytFrame(id, title) {
   };
   const drop = fr => {
     fr.querySelector('iframe')?.remove(); fr.classList.remove('on','paused');
-    ['live','ready','seek','dur','st','api','loaded'].forEach(k => delete fr.dataset[k]);
+    ['live','ready','seek','dur','st','api','loaded','shown','wait'].forEach(k => delete fr.dataset[k]);
   };
   const go = i => {
     i = Math.max(0,Math.min(frames.length-1,i));
@@ -2395,7 +2408,7 @@ function ytFrame(id, title) {
     }
     if (st === 1) {
       if (fr.classList.contains('paused') || document.hidden) { cmd(f,'pauseVideo'); return; }
-      fr.classList.add('on');
+      reveal(fr);
     }
     if (info.currentTime < 1) delete fr.dataset.seek;
     if (!fr.classList.contains('paused') && (st === 0 || info.currentTime > Number(fr.dataset.dur)-.5 && !fr.dataset.seek)) {
@@ -2468,7 +2481,7 @@ function ytFrame(id, title) {
 
   // Лента играет сама, как Suggested reels в Instagram (пользователь, 25 декабря): без звука, по кругу и только то, что в кадре
   // (видно не меньше 60% карточки). Плееры грузятся по одному после загрузки страницы; обложка уходит, только когда ролик
-  // правда пошел. Ушла карточка из кадра — пауза и снова обложка; дальние плееры выгружаем, чтобы телефону хватило памяти.
+  // правда пошел и YouTube убрал свою кнопку (reveal). Ушла карточка из кадра — пауза и снова обложка; дальние плееры выгружаем, чтобы телефону хватило памяти.
   // Нажатие по-прежнему открывает окно просмотра со звуком; пока оно открыто, лента стоит.
   // «Уменьшить движение», экономия трафика и медленная сеть — остаются обложки.
   const net = navigator.connection;
@@ -2479,7 +2492,7 @@ function ytFrame(id, title) {
     const live = card => inView.has(card) && !dlg.open && !document.hidden;
     const pause = card => { const b = btn(card); b.classList.remove('on'); if (b.dataset.api) cmd(b.querySelector('iframe'),'pauseVideo'); };
     const resume = card => { const b = btn(card); if (b.dataset.api) { cmd(b.querySelector('iframe'),'playVideo'); } else if (!b.querySelector('iframe') && !pending.includes(card)) { pending.push(card); pump(); } };
-    const unload = card => { const b = btn(card); b.querySelector('iframe')?.remove(); b.classList.remove('on'); ['api','st','dur','seek'].forEach(k => delete b.dataset[k]); };
+    const unload = card => { const b = btn(card); b.querySelector('iframe')?.remove(); b.classList.remove('on'); ['api','st','dur','seek','shown','wait'].forEach(k => delete b.dataset[k]); };
     const pump = () => {
       if (!ready || busy) return;
       while (pending.length && !live(pending[0])) pending.shift();
@@ -2513,7 +2526,7 @@ function ytFrame(id, title) {
       }
       if (info.duration) b.dataset.dur = info.duration;
       if (typeof st === 'number') b.dataset.st = st;
-      if (st === 1) { if (live(card)) b.classList.add('on'); else { b.classList.remove('on'); cmd(f,'pauseVideo'); } }
+      if (st === 1) { if (live(card)) reveal(b); else { b.classList.remove('on'); cmd(f,'pauseVideo'); } }
       // по кругу: перематываем за полсекунды до конца, чтобы YouTube не показал свою заставку конца ролика
       if (info.currentTime < 1) delete b.dataset.seek;
       if (live(card) && !b.dataset.seek && (st === 0 || info.currentTime > Number(b.dataset.dur) - .5)) { b.dataset.seek = 1; cmd(f,'seekTo',[0,true]); cmd(f,'playVideo'); }
