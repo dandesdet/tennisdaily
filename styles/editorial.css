@@ -391,6 +391,8 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
  .cpanel:not(.stuck) .cp-toast{top:calc(100% + 118px)}
  .cp-meta{margin:0 0 8px}.cp-share{order:1;display:none}.cp-share.on{display:grid}.cp-sort{order:2;margin-left:auto}.cp-share.on~.cp-sort svg{display:none}
 }
+/* Узкий телефон: число кортов и сортировка в одну строку не входят */
+@media(max-width:359px){.cp-meta{flex-wrap:wrap}.cp-sort{flex-basis:100%;margin-left:0}}
 
 /* Контролы карты: scripts/map-controls.js. Темное стекло, белые знаки, одинаковые на всех картах */
 .map-sat,.map-exp,.map-zoom{margin:12px;border:0;background:rgba(38,38,38,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
