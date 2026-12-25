@@ -2,7 +2,10 @@
 // Текст из форм не читаем, только поля поиска. ?nostat выключает запись в этом браузере (для редакции).
 (() => {
   const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
-  if (new URLSearchParams(location.search).has('nostat')) ls('td-nostat', '1');
+  if (new URLSearchParams(location.search).has('nostat') && !ls('td-nostat')) {
+    ls('td-nostat', '1');
+    if (!navigator.webdriver) setTimeout(() => alert(ls('td-nostat') ? 'Готово: ваши визиты из этого браузера больше не считаются.' : 'Не получилось: браузер не сохраняет настройки. Откройте ссылку не в приватном окне.'), 500);
+  }
   const URL_ = location.hostname === 'tennisdaily.uz' ? 'https://tennisdaily-stats.danya2a01.workers.dev/' : location.hostname === '127.0.0.1' && ls('td-stat-url');
   if (!URL_ || ls('td-nostat') || navigator.globalPrivacyControl || (navigator.webdriver && location.hostname === 'tennisdaily.uz')) return;
   let v; try { v = JSON.parse(sessionStorage.getItem('td-stat')); } catch (e) {}

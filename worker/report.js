@@ -1,10 +1,10 @@
 // Утренний отчет о посещениях в бот редакции: вызывает scheduled() в reviews.js, данные собирает stats.js.
 // «Вчера» — сутки по Ташкенту. По понедельникам — еще итоги недели и подсказки, что улучшить.
 const DAY = 864e5, TZ = 18e6;
-// Визиты из городов дата-центров — это роботы (Council Bluffs — Google), в отчет не берем
-const ROBOTS = "('Council Bluffs', 'Ashburn', 'Boardman', 'The Dalles', 'Mountain View')";
-const SESSIONS = `(SELECT * FROM sessions WHERE COALESCE(city, '') NOT IN ${ROBOTS})`;
-const EVENTS = `(SELECT * FROM events WHERE s NOT IN (SELECT s FROM sessions WHERE city IN ${ROBOTS}))`;
+// Не считаем роботов (города дата-центров: Council Bluffs — Google) и редакцию (/preview/ видел только редактор).
+// Браузеры редактора молчат сами после ?nostat (scripts/stat.js).
+const SKIP = `(SELECT s FROM sessions WHERE city IN ('Council Bluffs', 'Ashburn', 'Boardman', 'The Dalles', 'Mountain View') UNION SELECT s FROM events WHERE path LIKE '/preview/%')`;
+const SESSIONS = `(SELECT * FROM sessions WHERE s NOT IN ${SKIP})`, EVENTS = `(SELECT * FROM events WHERE s NOT IN ${SKIP})`;
 const esc = v => String(v ?? '').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[c]);
 const word = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
 const visits = n => `${n} ${word(n, 'визит', 'визита', 'визитов')}`;
@@ -90,7 +90,7 @@ export async function dailyReport(DB, now = Date.now()) {
     const start = first ? Math.ceil((first + TZ) / DAY) * DAY - TZ : y, days = Math.min(7, Math.round((y - start) / DAY)), cmp = [];
     if (first < y) cmp.push(`позавчера ${await count(y - DAY, y)}`);
     if (days >= 3) cmp.push(`в среднем за ${days} ${word(days, 'день', 'дня', 'дней')} — ${Math.round(await count(y - days * DAY, y) / days)}`);
-    out.push(`${head}\n\n${visits(p.n)}${cmp.length ? ` (${cmp.join(', ')})` : ''}\nВпервые — ${p.fresh}, с телефона — ${p.phone}${await body(p)}`);
+    out.push(`${head}\n\n${visits(p.n)}${cmp.length ? ` (${cmp.join(', ')})` : ''}\nВпервые — ${p.fresh}, с телефона — ${p.phone}${await body(p)}\n\n<a href="https://tennisdaily.uz/?nostat">Не считать это устройство</a>`);
   }
   if (new Date(today + TZ).getUTCDay() === 1) {
     const from = today - 7 * DAY, w = await period(DB, from, today), before = first < from ? await count(from - 7 * DAY, from) : 0;
