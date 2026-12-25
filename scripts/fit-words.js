@@ -2,6 +2,7 @@
 (() => {
   const fit = () => document.querySelectorAll('h1,h2,h3').forEach(h => {
     if (h.closest('.coach-panel')) return; // у карточек тренеров свой подбор — coach-cards.js
+    if (h.closest('.vid.wide')) return; // одна строка с многоточием, кегль у всех карточек один
     h.style.fontSize = '';
     if (!h.clientWidth || h.scrollWidth <= h.clientWidth) return;
     h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth * 10) / 10 + 'px';

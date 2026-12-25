@@ -607,6 +607,8 @@ a.vplay{display:block}
 :is(.reel>.vid,.vids>.vid.wide)>:is(h3,p){position:relative;z-index:1;pointer-events:none}
 :is(.reel>.vid,.vids>.vid.wide)>h3{font:600 18px/1.25 var(--body);color:#fff}
 :is(.reel>.vid,.vids>.vid.wide)>p.muted{font:400 14px/1.35 var(--body);color:rgba(255,255,255,.78)}
+/* Подпись горизонтального видео: заголовок и строка под ним — по одной строке, лишнее под многоточие */
+.vids>.vid.wide{min-width:0}.vids>.vid.wide>:is(h3,p.muted){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vids>.vid.wide>p.muted{padding-bottom:3px;margin-bottom:-3px}
 .reel>.vid>.ct{margin:auto 0 0 -8px;font:600 14px/1.3 var(--body)}
 :is(.reel>.vid,.vids>.vid.wide)>p a,:is(.reel>.vid,.vids>.vid.wide)>p a:visited{color:inherit;text-decoration-color:currentColor;pointer-events:auto}.reel>.vid>.ct a,.reel>.vid>.ct a:visited{color:#fff}:is(.reel>.vid,.vids>.vid.wide)>p a:hover{color:#fff}.reel>.vid>.ct a:hover{color:rgba(255,255,255,.72)}
 /* значок «смотреть» в углу — только когда нужен: при наведении, с клавиатуры и на сенсорных экранах */
@@ -854,7 +856,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 <link rel="stylesheet" href="/styles/site-header.css?v=13">
 <link rel="stylesheet" href="/styles/editorial.css?v=29">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
-<script src="/scripts/fit-words.js?v=1" defer></script>
+<script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
