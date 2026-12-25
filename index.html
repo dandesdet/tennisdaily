@@ -458,7 +458,9 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .gm-style-iw-chr button{background:#fff!important;border-radius:50%;margin:6px!important;width:32px!important;height:32px!important}
 .gm-style-iw-chr button span{margin:4px!important}
 
-footer{margin-top:120px;padding:40px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+/* шаг до подвала тот же, что между секциями */
+body footer{margin-top:96px}@media(max-width:900px){body footer{margin-top:64px}}
+footer{padding:40px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 footer h4{font:500 24px var(--serif);margin:0 0 10px}
 footer p{margin:0 0 8px;color:var(--muted);max-width:620px}
 footer a{font-weight:600;text-decoration:none;color:var(--court)}
@@ -2216,10 +2218,8 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
     // Короткие ролики: на главной всегда не меньше REEL_MIN самых свежих, даже старше недели (пользователь, 25 декабря); в архиве — остальные
     const pinned = new Set(id === 'video' ? [...sec.querySelectorAll('.reel > article[data-d]')].sort((x, y) => y.dataset.d.localeCompare(x.dataset.d)).slice(0, REEL_MIN) : []);
     arts.forEach(a => { if (a.id !== sharedPost && (day(a.dataset.d) < from && !pinned.has(a)) !== ARCH) a.remove(); });
-    if (arts.length && !sec.querySelector('article[data-d]')) {
-      if (id === 'results' && !ARCH) { document.getElementById('res-h')?.remove(); sec.querySelector('.results')?.remove(); }
-      else sec.remove();
-    }
+    // пустой раздел убираем целиком: его отступ удвоил бы расстояние между соседними
+    if (arts.length && !sec.querySelector('article')) sec.remove();
   }
   // строка ленты, чья карточка ушла в архив, вела бы в никуда
   if (!ARCH) document.querySelectorAll('.ticker a[href^="#post-"]').forEach(a => { if (!document.getElementById(a.hash.slice(1))) a.remove(); });
