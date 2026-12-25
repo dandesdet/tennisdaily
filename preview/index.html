@@ -529,6 +529,7 @@ footer .tg-btn{margin:8px 0 40px}
 .a2hs ol+ol{margin-top:12px}html.ios .a2hs .a2hs-and,html.android .a2hs .a2hs-ios{display:none}
 .a2hs-link{display:block;margin-top:20px;text-align:right;font:600 16px/1.3 var(--body);color:var(--ink);text-decoration:none}.a2hs-link:hover{color:var(--court)}@media (max-width:900px){.a2hs-link{width:100%;text-align:center}}html.standalone .a2hs-link{display:none!important}
 .a2hs-btn{margin-top:16px}html.standalone .a2hs,html.standalone .a2hs-h{display:none}
+.a2hs-dialog .a2hs{margin:8px 0 0}.a2hs-dialog .a2hs-app{margin-top:8px}
 .a2hs-btn[hidden]{display:none}
 .ptr{position:fixed;left:50%;top:0;width:44px;height:44px;margin-left:-22px;z-index:51;pointer-events:none;background:url(img/ball.png) center/contain no-repeat;will-change:transform}
 html.standalone body{overscroll-behavior-y:contain}
@@ -2039,15 +2040,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   <div><h4 class="tg-h" data-ru>Обновления каждый день — в Telegram</h4><h4 class="tg-h" data-uz>Har kuni yangiliklar — Telegramda</h4><h4 class="tg-h" data-en>Daily updates on Telegram</h4>
     <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></p>
     <h4 class="a2hs-h" data-ru>Tennis Daily на рабочем столе</h4><h4 class="a2hs-h" data-uz>Tennis Daily ish stolida</h4><h4 class="a2hs-h" data-en>Tennis Daily on your home screen</h4>
-    <div class="a2hs" id="a2hs">
-      <div class="a2hs-app"><img src="/img/apple-touch-icon.png" alt="Значок Tennis Daily" data-l='{"alt": ["Значок Tennis Daily", "Tennis Daily belgisi", "Tennis Daily icon"]}' width="60" height="60" loading="lazy"><span>Tennis Daily</span></div>
-      <ol class="a2hs-all">
-        <li data-ru>Откройте tennisdaily.uz в браузере телефона</li><li data-uz>tennisdaily.uz saytini telefon brauzerida oching</li><li data-en>Open tennisdaily.uz in your phone’s browser</li>
-        <li data-ru>Откройте меню браузера: «Поделиться» <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> на iPhone или <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg> на Android</li><li data-uz>Brauzer menyusini oching: iPhone’da «Ulashish» <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>, Android’da <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li><li data-en>Open the browser menu: Share <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> on iPhone or <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg> on Android</li>
-        <li data-ru>Выберите «На экран „Домой“», «Добавить на главный экран» или «Установить приложение» — название зависит от браузера</li><li data-uz>«Bosh ekranga», «Bosh ekranga qo‘shish» yoki «Ilovani o‘rnatish»ni tanlang — nomi brauzerga bog‘liq</li><li data-en>Choose “Add to Home Screen” or “Install app” — the wording depends on the browser</li>
-      </ol>
-      <button type="button" class="tg-btn a2hs-btn" hidden><span data-ru>Добавить на рабочий стол</span><span data-uz>Ish stoliga qo‘shish</span><span data-en>Add to home screen</span></button>
-    </div>
+    <p class="a2hs-h"><a href="#a2hs" id="a2hs-open" aria-haspopup="dialog"><span data-ru>Как добавить</span><span data-uz>Qanday qo‘shiladi</span><span data-en>How to add it</span>&nbsp;→</a></p>
     <h4 data-ru>Есть новость?</h4><h4 data-uz>Yangilik bormi?</h4><h4 data-en>Got news?</h4>
     <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
@@ -2141,6 +2134,40 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   </div>
 </dialog>
 
+<dialog class="share-dialog a2hs-dialog" id="a2hs" aria-labelledby="a2hs-title">
+  <div class="share-head">
+    <h2 id="a2hs-title"><span data-ru>Tennis Daily на рабочем столе</span><span data-uz>Tennis Daily ish stolida</span><span data-en>Tennis Daily on your home screen</span></h2>
+    <button type="button" class="share-close" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      <span class="post-share-label"><span data-ru>Закрыть</span><span data-uz>Yopish</span><span data-en>Close</span></span>
+    </button>
+  </div>
+  <div class="a2hs">
+      <div class="a2hs-app"><img src="/img/apple-touch-icon.png" alt="Значок Tennis Daily" data-l='{"alt": ["Значок Tennis Daily", "Tennis Daily belgisi", "Tennis Daily icon"]}' width="60" height="60" loading="lazy"><span>Tennis Daily</span></div>
+      <ol class="a2hs-all">
+        <li data-ru>Откройте tennisdaily.uz в браузере телефона</li><li data-uz>tennisdaily.uz saytini telefon brauzerida oching</li><li data-en>Open tennisdaily.uz in your phone’s browser</li>
+        <li data-ru>Откройте меню браузера: «Поделиться» <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> на iPhone или <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg> на Android</li><li data-uz>Brauzer menyusini oching: iPhone’da «Ulashish» <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>, Android’da <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></li><li data-en>Open the browser menu: Share <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> on iPhone or <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg> on Android</li>
+        <li data-ru>Выберите «На экран „Домой“», «Добавить на главный экран» или «Установить приложение» — название зависит от браузера</li><li data-uz>«Bosh ekranga», «Bosh ekranga qo‘shish» yoki «Ilovani o‘rnatish»ni tanlang — nomi brauzerga bog‘liq</li><li data-en>Choose “Add to Home Screen” or “Install app” — the wording depends on the browser</li>
+      </ol>
+      <button type="button" class="tg-btn a2hs-btn" hidden><span data-ru>Добавить на рабочий стол</span><span data-uz>Ish stoliga qo‘shish</span><span data-en>Add to home screen</span></button>
+    </div>
+</dialog>
+<script>
+// Инструкция «на рабочий стол» — в окне (пользователь, 25 декабря). Где браузер ставит в одно нажатие (кнопка .a2hs-btn видна) — ставим сразу.
+// Окно закрывается крестиком, Esc и нажатием мимо окна.
+(() => {
+  const dlg = document.getElementById('a2hs'), open = document.getElementById('a2hs-open'); if (!dlg || !open) return;
+  open.addEventListener('click', e => {
+    e.preventDefault();
+    const btn = dlg.querySelector('.a2hs-btn');
+    if (btn && !btn.hidden) { btn.click(); return; }
+    dlg.showModal();
+  });
+  dlg.querySelector('.share-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => open.focus({preventScroll: true}));
+})();
+</script>
 <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
   <div class="share-head">
     <h2 id="share-title"><span data-ru>Поделиться</span><span data-uz>Ulashish</span><span data-en>Share</span></h2>
