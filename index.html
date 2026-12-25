@@ -603,6 +603,7 @@ a.vplay{display:block}
 .reel .vplay iframe{pointer-events:none;transition:transform .3s}.reel .vplay img{z-index:1;transition:transform .3s,opacity .25s}
 .shv.shv[data-tap] :focus-visible{outline:none}
 .shv-frame iframe{transition:opacity .25s}
+.shv-sound[hidden]{display:none}
 .shv-end{display:grid;place-content:center;justify-items:center;gap:24px;width:calc(var(--frame-h,100dvh) * 9 / 16);max-width:100%;height:100%;padding:24px;text-align:center;color:#fff}
 .shv-end h2{margin:0;font:500 32px/1.15 var(--serif);color:#fff}
 .shv-end p{display:grid;gap:12px;width:min(280px,100%);margin:0}
@@ -2427,7 +2428,7 @@ function ytFrame(id, title) {
     if (i === END) {   // последний слайд: ролик перед ним стоит, но остается загруженным — вернуться к нему можно без ожидания
       frames.forEach((fr,k) => { if (k !== END - 1) drop(fr); });
       player(frames[END - 1],false);
-      arrows[0].hidden = false; arrows[1].hidden = true;
+      arrows[0].hidden = false; arrows[1].hidden = true; sound.hidden = true;   // на последнем слайде звука нет — и кнопки нет
       frames.forEach(fr => { fr.querySelector('.shv-toggle').tabIndex = -1; });
       status.textContent = T('Больше роликов','Ko‘proq videolar','More videos');
       return;
@@ -2435,7 +2436,7 @@ function ytFrame(id, title) {
     frames.forEach((fr,k) => { if (k !== i && k !== i+1) drop(fr); });
     player(frames[i],true);
     if (frames[i+1]) player(frames[i+1],false);
-    arrows[0].hidden = i === 0; arrows[1].hidden = false;
+    arrows[0].hidden = i === 0; arrows[1].hidden = false; sound.hidden = false;
     frames.forEach((fr,k) => { fr.querySelector('.shv-toggle').tabIndex = k === i ? 0 : -1; });
     status.textContent = `${i+1} / ${frames.length}: ${title(cards[i])}`;
   };
