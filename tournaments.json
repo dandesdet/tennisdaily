@@ -70,7 +70,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "keep": [
     "start",
     "end",
@@ -185,7 +185,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -295,7 +295,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -402,7 +402,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -542,7 +542,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-25T10:38",
+   "checked": "2026-12-25T18:38",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -695,17 +695,6 @@
     {
      "p": [
       {
-       "n": "Абдуллох Ахмедходжаев"
-      },
-      {
-       "n": "Зафар Ахмадхужаев",
-       "ph": "av/akhmadkhujaev.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
        "n": "Артём Кащей",
        "ph": "av/kashey.webp"
       },
@@ -713,6 +702,47 @@
        "n": "Хамдам Таджиев",
        "av": "https://playon.uz/api/uploads/avatars/21e8f5320c53136bfb21676885cf8b2e.jpg",
        "ph": "av/tadjiev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      },
+      {
+       "n": "Родион Ким",
+       "av": "https://playon.uz/api/uploads/avatars/018ca5413671a6e229458e3a4725b844.png",
+       "ph": "av/kim-rodion.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Владимир Ивко",
+       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
+       "ph": "av/ivko.webp"
+      },
+      {
+       "n": "Бахтиер Ашурматов",
+       "ph": "av/ashurmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Рахматжон Закиров",
+       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
+       "ph": "av/zakirov.webp"
+      },
+      {
+       "n": "Даврон Раззоков",
+       "av": "https://playon.uz/api/uploads/avatars/2119a975176727394536b0b0ced10ef8.jpg",
+       "ph": "av/razzokov.webp"
       }
      ]
     },
@@ -750,6 +780,16 @@
        "n": "Сарвар Исабоев",
        "av": "https://playon.uz/api/uploads/avatars/5c4729033f67178f81ad36cee0953ea6.jpg",
        "ph": "av/isaboev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Фахриддин Назаров"
+      },
+      {
+       "n": "Жамолиддин Назаров"
       }
      ]
     },
@@ -794,20 +834,6 @@
     {
      "p": [
       {
-       "n": "Тахир Хидоятов",
-       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
-       "ph": "av/khidoyatov.webp"
-      },
-      {
-       "n": "Родион Ким",
-       "av": "https://playon.uz/api/uploads/avatars/018ca5413671a6e229458e3a4725b844.png",
-       "ph": "av/kim-rodion.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
        "n": "Джамолиддинхужа Абдужаббаров",
        "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
        "ph": "av/abdujabbarov.webp"
@@ -822,13 +848,11 @@
     {
      "p": [
       {
-       "n": "Владимир Ивко",
-       "av": "https://playon.uz/api/uploads/avatars/73c22155c9f75b537daf303f38dd1ef4.jpg",
-       "ph": "av/ivko.webp"
+       "n": "Абдуллох Ахмедходжаев"
       },
       {
-       "n": "Бахтиер Ашурматов",
-       "ph": "av/ashurmatov.webp"
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
       }
      ]
     },
@@ -868,32 +892,6 @@
        "ph": "av/fetisov.webp"
       }
      ]
-    },
-    {
-     "p": [
-      {
-       "n": "Азиз Туйчиев",
-       "av": "https://playon.uz/api/uploads/avatars/d4127757576b698776c553fc38f03446.jpg",
-       "ph": "av/tuychiev.webp"
-      },
-      {
-       "n": "Азиз Хамидов"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Рахматжон Закиров",
-       "av": "https://playon.uz/api/uploads/avatars/659743e3ac1a8e12b459bfeea93ed1de.jpg",
-       "ph": "av/zakirov.webp"
-      },
-      {
-       "n": "Даврон Раззоков",
-       "av": "https://playon.uz/api/uploads/avatars/2119a975176727394536b0b0ced10ef8.jpg",
-       "ph": "av/razzokov.webp"
-      }
-     ]
     }
    ],
    "groups": [],
@@ -904,7 +902,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -1371,7 +1369,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-25T10:35",
+   "checked": "2026-12-25T18:35",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
