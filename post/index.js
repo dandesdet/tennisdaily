@@ -45,6 +45,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-hidoyatov-singles-nov-22-results",
   "post-intricate-rally-ajou",
   "post-ivko-gulamov",
+  "post-jahongir-daniyar-mgu-video",
   "post-kadyrov-nizaev-video",
   "post-karimkhodjaev-doubles",
   "post-karimkhodjaev-doubles-dec-10",
