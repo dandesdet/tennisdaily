@@ -70,7 +70,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "keep": [
     "start",
     "end",
@@ -185,7 +185,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -295,7 +295,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -402,7 +402,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -542,7 +542,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-24T18:39",
+   "checked": "2026-12-25T10:38",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -904,7 +904,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -926,7 +926,7 @@
    "id": "rtshor-women-doubles-2026-12-27",
    "start": "2026-12-27T10:00",
    "end": null,
-   "count": 7,
+   "count": 5,
    "unit": "pairs",
    "limit": 8,
    "fee": "350 000 сум с игрока",
@@ -957,21 +957,6 @@
       {
        "n": "Зилола Расулова",
        "ph": "av/rasulova.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Олеся Грущак",
-       "ph": "av/grushak.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Камила Абдукадырова"
       }
      ]
     },
@@ -1020,7 +1005,7 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-24T18:39",
+   "checked": "2026-12-25T10:38",
    "posts": [
     "post-rtshor-women-doubles-dec-27"
    ],
@@ -1030,9 +1015,9 @@
    "cover": "img/universal-women-dec-27-cover-v2.webp",
    "poster": "img/universal-women-dec-27.webp",
    "venue": "hd",
-   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит последний женский парный турнир года в <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Записаться можно и без напарницы.",
-   "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabi</a>da yilning so‘nggi ayollar juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Sheriksiz ham yozilish mumkin.",
-   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds the last women’s doubles tournament of the year at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. You can sign up without a partner."
+   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит последний женский парный турнир года в <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Записаться можно и без напарницы. Турнир состоится, если запишутся 6 пар.",
+   "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabi</a>da yilning so‘nggi ayollar juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Sheriksiz ham yozilish mumkin. 6 juft yozilsa, turnir bo‘lib o‘tadi.",
+   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds the last women’s doubles tournament of the year at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. You can sign up without a partner. The tournament goes ahead if 6 pairs sign up."
   },
   {
    "id": "ajou-secret-santa-2026-12-27",
@@ -1388,7 +1373,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-24T18:35",
+   "checked": "2026-12-25T10:35",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
