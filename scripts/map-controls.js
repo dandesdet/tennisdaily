@@ -8,6 +8,7 @@ function mapControls(g, map) {
 
   const sat = btn('map-sat', () => { map.setMapTypeId(map.getMapTypeId() === 'hybrid' ? 'roadmap' : 'hybrid'); label(); });
   const exp = btn('map-exp', () => {
+    if (!full()) small = [div.clientWidth, div.clientHeight];
     if (document.fullscreenElement) document.exitFullscreen();
     else if (!full() && box.requestFullscreen) box.requestFullscreen().catch(() => setFull(true));
     else setFull(!full());
@@ -17,6 +18,14 @@ function mapControls(g, map) {
   plus.innerHTML = svg('M10 4.5v11M4.5 10h11'); minus.innerHTML = svg('M4.5 10h11');
   zoom.append(plus, minus);
 
+  // На весь экран карта вписывает то же место крупнее: город или страна заполняют экран.
+  // fit — что карта показывает сама (последний fitBounds). Человек сдвинул или приблизил — fit пуст, увеличиваем то, что он видит.
+  let small = null, gain = 0, fit = null, pad = 0, fitting = false, back = null;
+  const fitTo = map.fitBounds.bind(map);
+  map.fitBounds = (b, p) => { fit = b; pad = p; fitting = true; fitTo(b, p); };
+  map.addListener('dragstart', () => { fit = null; });
+  map.addListener('zoom_changed', () => { if (!fitting) fit = null; });
+  map.addListener('idle', () => { fitting = false; if (full() && fit && back) gain = map.getZoom() - back[0]; });
   // На весь экран карту двигают одним пальцем и колесом, без Ctrl
   function setFull(on) {
     const c = map.getCenter();
@@ -24,8 +33,20 @@ function mapControls(g, map) {
     if (on && !document.fullscreenElement) { box.popover = 'manual'; box.showPopover(); }
     if (!on) box.removeAttribute('popover');
     box.classList.toggle('map-full', on);
-    map.setOptions({gestureHandling: on ? 'greedy' : 'cooperative'});
-    requestAnimationFrame(() => map.setCenter(c)); label();
+    map.setOptions({gestureHandling: on ? 'greedy' : 'cooperative', isFractionalZoomEnabled: on});
+    requestAnimationFrame(() => {
+      const z = map.getZoom();
+      if (on) {
+        back = [z, c, fit]; gain = 0;
+        if (fit) { fitting = true; fitTo(fit, Math.min(div.clientWidth, div.clientHeight) * .06); return; }
+        if (small) gain = Math.max(0, Math.log2(Math.min(div.clientWidth / small[0], div.clientHeight / small[1])));
+        map.setZoom(z + gain); map.setCenter(c);
+      } else {
+        fitting = !!fit;
+        if (fit && fit !== back[2]) fitTo(fit, pad);   // пока карта была развернута, сменили город или фильтр
+        else { map.setZoom(fit ? back[0] : Math.round(z - gain)); map.setCenter(fit ? back[1] : c); }
+      }
+    }); label();
   }
   function label() {
     sat.textContent = map.getMapTypeId() === 'hybrid' ? t('Карта', 'Xarita', 'Map') : t('Спутник', 'Sputnik', 'Satellite');
