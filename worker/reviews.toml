@@ -1,0 +1,17 @@
+# Бот редакции: отзывы, вопросы, обложки и утренний отчет о посещениях.
+# Выложить: npx wrangler deploy -c worker/reviews.toml --keep-vars   (BOT_TOKEN, CHAT_ID и GH_TOKEN хранятся в Cloudflare)
+name = "delicate-cloud-ab08"
+main = "reviews.js"
+compatibility_date = "2026-12-05"
+
+[triggers]
+crons = ["0 4 * * *"]   # 9:00 по Ташкенту
+
+[[kv_namespaces]]
+binding = "REVIEWS"
+id = "31ca43b4e93743c7a705fab4d419b1df"
+
+[[d1_databases]]
+binding = "STATS"
+database_name = "tennisdaily-stats"
+database_id = "e1d74b70-9bce-4878-96b1-7ea1df13e14d"

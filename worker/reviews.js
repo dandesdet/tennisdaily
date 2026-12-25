@@ -1,4 +1,16 @@
+import {dailyReport} from './report.js';
+
 export default {
+  // Каждый день в 9:00 по Ташкенту (worker/reviews.toml): отчет о посещениях. Сбой тоже приходит в бот.
+  async scheduled(event, env) {
+    let messages;
+    try { messages = await dailyReport(env.STATS, event.scheduledTime); } catch (e) { messages = [`Отчет о посещениях не собрался: ${String(e.message).replace(/[&<>]/g, ' ')}`]; }
+    for (const text of messages) {
+      const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({chat_id: env.CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true})});
+      if (!res.ok) throw new Error('Telegram ' + res.status);
+    }
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     const tg = (method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, body instanceof FormData
