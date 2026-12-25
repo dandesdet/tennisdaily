@@ -602,6 +602,7 @@ a.vplay{display:block}
 :is(.reel,.vid.wide) .vplay .pl{display:none}
 /* Лента играет сама: плеер под обложкой, обложка уходит, когда ролик пошел (класс on). Плеер не ловит касания — их ловит карточка. */
 .reel .vplay iframe{pointer-events:none;transition:transform .3s}.reel .vplay img{z-index:1;transition:transform .3s,opacity .25s}
+.shv.shv[data-tap] :focus-visible{outline:none}
 .reel .vplay.on img{opacity:0}.reel .vplay:hover iframe{transform:scale(1.03)}
 :is(.reel>.vid,.vids>.vid.wide)::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
 /* Плавное, цвета нижней полосы обложки (--shade пишет scripts/video_shade.py), под текстом — размытие. Обрезаны сама обложка и тень, а не карточка: внутри обрезанного сквиркла Chrome теряет маску размытия. Цвет — поверх размытия: иначе в углах светится белая страница */
@@ -2434,6 +2435,7 @@ function ytFrame(id, title) {
     opener?.focus({preventScroll:true});
   });
   track.addEventListener('click',e => { if (!e.target.closest('.shv-frame')) dlg.close(); });
+  dlg.addEventListener('keydown',() => dlg.removeAttribute('data-tap'));
   document.addEventListener('visibilitychange',() => {
     const fr = frames[cur]; if (!dlg.open || !fr) return;
     if (document.hidden) { wasPlaying = !fr.classList.contains('paused'); cmd(fr.querySelector('iframe'),'pauseVideo'); }
@@ -2455,6 +2457,7 @@ function ytFrame(id, title) {
       if (e.target.closest('a,.post-share')) return;
       opener = button; label(); syncSound();
       arrows.forEach(a => a.setAttribute('aria-label',+a.dataset.step < 0 ? T('Предыдущий ролик','Oldingi video','Previous video') : T('Следующий ролик','Keyingi video','Next video')));
+      dlg.toggleAttribute('data-tap', e.detail > 0);   // открыли касанием или мышью — рамку фокуса у крестика не рисуем, с клавиатуры — рисуем
       wide.forEach(stop); dlg.showModal();
       track.scrollTo({top:k*track.clientHeight,behavior:'instant'}); go(k);
       [150,300,450,600,750,900].forEach(t => setTimeout(() => { if (cur === k && frames[k].dataset.st !== '1') play(frames[k],true); },t));   // пока действует нажатие
