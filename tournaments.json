@@ -934,7 +934,7 @@
    "reg": {
     "url": "https://t.me/universaltennisuz"
    },
-   "status": "open",
+   "status": "cancelled",
    "entries": [
     {
      "p": [
@@ -1005,19 +1005,17 @@
     "n": "Universal Tennis",
     "ph": "img/groups/universal-tennis.webp"
    },
-   "checked": "2026-12-25T10:38",
-   "posts": [
-    "post-rtshor-women-doubles-dec-27"
-   ],
+   "checked": "2026-12-25T18:17",
+   "posts": [],
    "level": "NTRP пары до 8.0",
    "court": "olympic-reserve",
    "club": "universal-tennis",
    "cover": "img/universal-women-dec-27-cover-v2.webp",
    "poster": "img/universal-women-dec-27.webp",
    "venue": "hd",
-   "about": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> проводит последний женский парный турнир года в <a href=\"/courts/olympic-reserve/\">РТШОР</a>. Организатор — Малика Оразалиева. Записаться можно и без напарницы. Турнир состоится, если запишутся 6 пар.",
-   "about_uz": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> <a href=\"/courts/olympic-reserve/\">Olimpiya zaxirasi maktabi</a>da yilning so‘nggi ayollar juftlik turnirini o‘tkazadi. Tashkilotchi — Malika Orazaliyeva. Sheriksiz ham yozilish mumkin. 6 juft yozilsa, turnir bo‘lib o‘tadi.",
-   "about_en": "<a href=\"/clubs/universal-tennis/\">Universal Tennis</a> holds the last women’s doubles tournament of the year at the <a href=\"/courts/olympic-reserve/\">Olympic Reserve School</a>. Organizer: Malika Orazalieva. You can sign up without a partner. The tournament goes ahead if 6 pairs sign up."
+   "about": "Организатор отменил турнир: пар набралось меньше шести.",
+   "about_uz": "Tashkilotchi turnirni bekor qildi: oltita juft yig‘ilmadi.",
+   "about_en": "The organizer cancelled the tournament: fewer than six pairs signed up."
   },
   {
    "id": "ajou-secret-santa-2026-12-27",
