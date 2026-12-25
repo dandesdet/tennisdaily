@@ -121,6 +121,16 @@
    "lon": 69.330479
   },
   {
+   "id": "dinamo-stadium",
+   "name": {
+    "ru": "Динамо · стадион",
+    "uz": "Dinamo · stadion",
+    "en": "Dinamo · stadium"
+   },
+   "lat": 41.321547,
+   "lon": 69.307098
+  },
+  {
    "id": "ajou",
    "name": {
     "ru": "AJOU · Ravshan court",
