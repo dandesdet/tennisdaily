@@ -595,8 +595,8 @@ a.vplay{display:block}
 :is(.reel,.vid.wide) .vplay{height:100%;aspect-ratio:auto;border-radius:0}
 :is(.reel,.vid.wide) .vplay img{position:absolute;inset:0}
 :is(.reel,.vid.wide) .vplay .pl{display:none}
-/* Лента играет сама: плеер под обложкой, обложка уходит, когда ролик пошел (класс on). Плеер не ловит касания — их ловит карточка. */
-.reel .vplay iframe{pointer-events:none;transition:transform .3s}.reel .vplay img{z-index:1;transition:transform .3s,opacity .25s}
+/* Лента играет сама: живая обложка под картинкой, картинка уходит, когда отрезок пошел (класс on). Касания ловит карточка. */
+.reel .vplay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .3s}.reel .vplay img{z-index:1;transition:transform .3s,opacity .25s}
 .shv.shv[data-tap] :focus-visible{outline:none}
 .shv-frame iframe{transition:opacity .25s}
 .shv-sound[hidden]{display:none}
@@ -605,7 +605,7 @@ a.vplay{display:block}
 .shv-end p{display:grid;gap:12px;width:min(280px,100%);margin:0}
 .shv-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--pill);corner-shape:squircle;background:#fff;color:#111;font:600 16px/1 var(--body);text-decoration:none;transition:background .15s,transform .1s}
 .shv-go:visited{color:#111}.shv-go:hover{background:#e6e6e6}.shv-go:active{transform:scale(.97)}.shv-go svg{width:22px;height:22px;flex:none}
-.reel .vplay.on img{opacity:0}.reel .vplay:hover iframe{transform:scale(1.03)}
+.reel .vplay.on img{opacity:0}.reel .vplay:hover video{transform:scale(1.03)}
 :is(.reel>.vid,.vids>.vid.wide)::before{content:"";position:absolute;inset:auto 0 0;z-index:0;height:60%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45) 45%,rgba(0,0,0,.78));pointer-events:none}
 /* Плавное, цвета нижней полосы обложки (--shade пишет scripts/video_shade.py), под текстом — размытие. Обрезаны сама обложка и тень, а не карточка: внутри обрезанного сквиркла Chrome теряет маску размытия. Цвет — поверх размытия: иначе в углах светится белая страница */
 .vids>.vid.wide{overflow:visible}.vids>.vid.wide>:is(.vplay,.post-media){border-radius:var(--r-card);corner-shape:squircle;overflow:hidden}
@@ -2533,68 +2533,39 @@ function ytFrame(id, title) {
   });
   new MutationObserver(() => cards.forEach(card => card.querySelector('.vplay').setAttribute('aria-label',title(card)))).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
-  // Лента играет сама, как Suggested reels в Instagram (пользователь, 25 декабря): без звука, по кругу и только то, что в кадре
-  // (видно не меньше 60% карточки). Плееры грузятся по одному после загрузки страницы; обложка уходит, только когда ролик
-  // правда пошел и YouTube убрал свою кнопку (reveal). Ушла карточка из кадра — пауза и снова обложка; дальние плееры выгружаем, чтобы телефону хватило памяти.
-  // Нажатие по-прежнему открывает окно просмотра со звуком; пока оно открыто, лента стоит.
+  // Лента играет сама, как в Shorts и Reels (пользователь, 26 декабря): живые обложки — легкие отрезки без звука со своего сайта (video/live/<id>.mp4,
+  // scripts/live_covers.py), а не плеер YouTube: он рисует поверх свою паузу и название. Играет только то, что в кадре (видно не меньше 60% карточки);
+  // обложка уходит, когда отрезок правда пошел. Нажатие открывает окно просмотра: полный ролик со звуком в плеере YouTube.
   // «Уменьшить движение», экономия трафика и медленная сеть — остаются обложки.
   const net = navigator.connection;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !net?.saveData && !/2g/.test(net?.effectiveType || '')) {
-    const KEEP = matchMedia('(max-width:600px)').matches ? 3 : 7, inView = new Set(), seenAt = new Map(), pending = [];
-    let busy = null, ready = false;
+    const KEEP = 8, inView = new Set(), loaded = [];   // дальние отрезки выгружаем, чтобы телефону хватило памяти
     const btn = card => card.querySelector('.vplay');
-    const live = card => inView.has(card) && !dlg.open && !document.hidden;
-    const pause = card => { const b = btn(card); b.classList.remove('on'); if (b.dataset.api) cmd(b.querySelector('iframe'),'pauseVideo'); };
-    const resume = card => { const b = btn(card); if (b.dataset.api) { cmd(b.querySelector('iframe'),'playVideo'); } else if (!b.querySelector('iframe') && !pending.includes(card)) { pending.push(card); pump(); } };
-    const unload = card => { const b = btn(card); b.querySelector('iframe')?.remove(); b.classList.remove('on'); ['api','st','dur','seek','shown','wait'].forEach(k => delete b.dataset[k]); };
-    const pump = () => {
-      if (!ready || busy) return;
-      while (pending.length && !live(pending[0])) pending.shift();
-      const card = pending.shift(); if (!card) return;
-      const b = btn(card), f = document.createElement('iframe');
-      const params = new URLSearchParams({autoplay:'1',mute:'1',controls:'0',disablekb:'1',fs:'0',iv_load_policy:'3',playsinline:'1',rel:'0',enablejsapi:'1',origin:location.origin});
-      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?${params}`;
-      f.title = 'YouTube'; f.tabIndex = -1; f.setAttribute('aria-hidden','true'); f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allow = 'autoplay; encrypted-media';
-      const done = () => { if (busy === card) { busy = null; pump(); } };
-      f.addEventListener('load', () => {
-        [0,300,900,1800,3500].forEach(t => setTimeout(() => { if (!b.dataset.api && b.querySelector('iframe') === f) f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:b.dataset.id}), 'https://www.youtube-nocookie.com'); },t));
-      });
-      busy = card; setTimeout(done,4000);   // плеер молчит — не держим очередь
-      b.prepend(f);
-      // загруженных плееров не больше KEEP (телефон 3, компьютер 7): выгружаем те, что дольше всех вне кадра
-      const loaded = cards.filter(c => btn(c).querySelector('iframe') && !inView.has(c)).sort((x, y) => (seenAt.get(x) || 0) - (seenAt.get(y) || 0));
-      while (cards.filter(c => btn(c).querySelector('iframe')).length > KEEP && loaded.length) unload(loaded.shift());
-    };
-    addEventListener('message', e => {
-      if (e.origin !== 'https://www.youtube-nocookie.com') return;
-      const card = cards.find(c => btn(c).querySelector('iframe')?.contentWindow === e.source); if (!card) return;
-      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
-      if (!d) return;
-      const b = btn(card), f = b.querySelector('iframe'), info = d.event === 'infoDelivery' && d.info || {};
-      const st = d.event === 'onStateChange' ? d.info : info.playerState;
-      if (!b.dataset.api) {
-        b.dataset.api = 1; cmd(f,'addEventListener',['onStateChange']); cmd(f,'mute');
-        cmd(f,live(card) ? 'playVideo' : 'pauseVideo');
-        if (busy === card) { busy = null; pump(); }
+    const pause = card => btn(card).querySelector('video')?.pause();
+    const resume = card => {
+      if (!inView.has(card) || dlg.open || document.hidden) return;
+      const b = btn(card); let v = b.querySelector('video');
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = v.loop = v.playsInline = true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.tabIndex = -1; v.setAttribute('aria-hidden','true');
+        v.addEventListener('playing', () => b.classList.add('on'));
+        v.src = `/video/live/${b.dataset.id}.mp4`; b.prepend(v);
       }
-      if (info.duration) b.dataset.dur = info.duration;
-      if (typeof st === 'number') b.dataset.st = st;
-      if (st === 1) { if (live(card)) reveal(b); else { b.classList.remove('on'); cmd(f,'pauseVideo'); } }
-      // по кругу: перематываем за полсекунды до конца, чтобы YouTube не показал свою заставку конца ролика
-      if (info.currentTime < 1) delete b.dataset.seek;
-      if (live(card) && !b.dataset.seek && (st === 0 || info.currentTime > Number(b.dataset.dur) - .5)) { b.dataset.seek = 1; cmd(f,'seekTo',[0,true]); cmd(f,'playVideo'); }
-    });
+      if (loaded.includes(card)) loaded.splice(loaded.indexOf(card),1);
+      loaded.push(card);
+      v.play().catch(() => {});   // энергосбережение на iPhone запрещает автозапуск — остается обложка
+      for (const c of loaded.filter(c => !inView.has(c)).slice(0, Math.max(0, loaded.length - KEEP))) {
+        const o = btn(c), x = o.querySelector('video'); o.classList.remove('on'); x.removeAttribute('src'); x.load(); x.remove(); loaded.splice(loaded.indexOf(c),1);
+      }
+    };
     const rio = new IntersectionObserver(es => es.forEach(e => {
-      const card = e.target;
-      if (e.intersectionRatio >= .6) { inView.add(card); seenAt.set(card, performance.now()); if (live(card)) resume(card); }
-      else if (inView.delete(card)) pause(card);
+      if (e.intersectionRatio >= .6) { inView.add(e.target); resume(e.target); } else if (inView.delete(e.target)) pause(e.target);
     }), {threshold: [0, .6, 1]});
-    const begin = () => { ready = true; cards.forEach(c => rio.observe(c)); };
+    const begin = () => cards.forEach(c => rio.observe(c));
     if (document.readyState === 'complete') begin(); else addEventListener('load', begin, {once: true});
-    const all = on => inView.forEach(card => on ? resume(card) : pause(card));
-    new MutationObserver(() => all(!dlg.open)).observe(dlg, {attributes: true, attributeFilter: ['open']});
-    document.addEventListener('visibilitychange', () => all(!document.hidden && !dlg.open));
+    const all = () => inView.forEach(card => dlg.open || document.hidden ? pause(card) : resume(card));
+    new MutationObserver(all).observe(dlg, {attributes: true, attributeFilter: ['open']});
+    document.addEventListener('visibilitychange', all);
   }
 
 })();

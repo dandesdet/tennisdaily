@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fast_images  # noqa: E402
+import live_covers  # noqa: E402
 from youtube_new import broken_covers  # noqa: E402
 
 
@@ -83,6 +84,7 @@ def main():
     errors += [f'VIDEO without shade\t{x}: запустите scripts/video_shade.py' for x in video_without_shade(site)]
     errors += [f'EMPTY alt\t{x}: опишите картинку на трех языках (alt + data-l)' for x in empty_alts(site)]
     errors += [f'HEAVY image\t{x}: запустите scripts/build_courts_json.py' for x in fast_images.stale()]
+    errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:
