@@ -10,6 +10,7 @@
 .nw>div,.club-copy,.coach-panel{min-width:0}
 .nw h3{hyphens:none;overflow-wrap:normal;text-wrap:balance}
 :is(.nw,.cfoot,.note,footer) :is(p,a){overflow-wrap:anywhere}
+footer a[href$="sitemap/"]{white-space:nowrap}
 .spots{width:fit-content;max-width:100%}
 .spots::before{flex:none}
 .via{max-width:100%;white-space:normal}

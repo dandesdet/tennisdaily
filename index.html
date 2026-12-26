@@ -1641,7 +1641,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
         <p class="ct"><a class="cta" href="https://t.me/universaltennisuz" target="_blank" rel="noopener"><span data-ru>Записаться</span><span data-uz>Yozilish</span><span data-en>Sign up</span></a></p>
       </div>
     </article>
-    <article class="ev" id="post-hidoyatov-masters-dec-27" data-d="2026-12-27" data-start="2026-12-27T16:00" data-end="2026-12-27T21:00" data-registration-until="2026-12-07T17:26" data-checked="2026-12-07T17:26">
+    <article class="ev" id="post-hidoyatov-masters-dec-27" data-d="2026-12-27" data-cancelled data-start="2026-12-27T16:00" data-end="2026-12-27T21:00" data-registration-until="2026-12-07T17:26" data-checked="2026-12-07T17:26">
       <div class="ph"><a class="ph-link" href="/tournaments/meridian-masters-2026-12-27/" tabindex="-1" aria-hidden="true"><img src="img/meridian_ev.webp" alt="Корты Меридиан" data-l='{"alt": ["Корты Меридиан", "Meridian kortlari", "Meridian courts"]}' loading="lazy"></a><div class="when"><small data-ru>вс</small><small data-uz>ya</small><small data-en>Sun</small><b>27</b><small data-ru>дек</small><small data-uz>dek</small><small data-en>Dec</small></div></div>
       <div class="bd">
         <span class="via"><img src="av/khidoyatov.webp" alt="Тахир Хидоятов" data-l='{"alt": ["Тахир Хидоятов", "Tohir Hidoyatov", "Tahir Khidoyatov"]}' loading="lazy"><span data-ru>Тахир Хидоятов</span><span data-uz>Tohir Hidoyatov</span><span data-en>Tahir Khidoyatov</span></span>
@@ -2226,6 +2226,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   });
   if (!ARCH) return;
   const rh = document.querySelectorAll('#res-h h2'); ['Итоги', 'Natijalar', 'Results'].forEach((t, i) => rh[i] && (rh[i].textContent = t));
+  const sh = document.querySelectorAll('#soon .sh h2'); ['Прошедшие турниры', 'O‘tgan turnirlar', 'Past tournaments'].forEach((t, i) => sh[i] && (sh[i].textContent = t));
   document.querySelectorAll('.league, .ticker, .arch-link').forEach(e => e.remove());
   const bar = document.createElement('div'); bar.className = 'arch-bar';
   bar.innerHTML = '<span data-ru>Архив — всё, что старше недели</span><span data-uz>Arxiv — bir haftadan eskisi</span><span data-en>Archive — everything older than a week</span><a href="./"><span data-ru>← Свежий выпуск</span><span data-uz>← Yangi son</span><span data-en>← Latest issue</span></a>';
@@ -4411,7 +4412,7 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
   const tick = () => {
     const now = Date.now();
     document.querySelectorAll('#soon article[data-start]').forEach(a => {
-      const st = Date.parse(a.dataset.start + ':00+05:00'), en = Date.parse(a.dataset.end + ':00+05:00');
+      const st = Date.parse(a.dataset.start + ':00+05:00'), en = Date.parse((a.dataset.end || a.dataset.start.slice(0, 10) + 'T23:59') + ':00+05:00');
       // на главной начавшийся турнир не показываем; в архиве и по прямой ссылке на пост он остаётся с меткой
       if (now >= st && !arch && a.id !== shared) { a.remove(); return; }
       // турнир начался — места и кнопку записи не показываем; ссылка на турнир остаётся в заголовке и на фото
@@ -4438,8 +4439,8 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
         badge = document.createElement('span');
         const ct = a.querySelector('.ct'); ct ? ct.before(badge) : a.querySelector('h3')?.after(badge);
       }
-      badge.className = 'live' + (done ? ' done' : '');
-      badge.innerHTML = done ? L('Завершился — итоги скоро', 'Yakunlandi — natijalar tez orada', 'Finished — results soon') : L('Уже идёт', 'Hozir bo‘lyapti', 'On now');
+      badge.className = 'live' + (done || 'cancelled' in a.dataset ? ' done' : '');
+      badge.innerHTML = 'cancelled' in a.dataset ? L('Отменён', 'Bekor qilingan', 'Cancelled') : now >= en + 2 * 864e5 ? L('Завершился', 'Yakunlandi', 'Finished') : done ? L('Завершился — итоги скоро', 'Yakunlandi — natijalar tez orada', 'Finished — results soon') : L('Уже идёт', 'Hozir bo‘lyapti', 'On now');
     });
     // анонсов не осталось — убираем раздел и ссылки на него
     const soon = document.getElementById('soon');
