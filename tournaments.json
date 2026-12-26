@@ -5,7 +5,8 @@
   "Ахмедов Сухроб": "Сухроб Ахмедов",
   "Абдцлхафиз Турсунов": "Абдулхафиз Турсунов",
   "Ойбек Қодиров": "Ойбек Кодиров",
-  "Раззоков Даврон": "Даврон Раззоков"
+  "Раззоков Даврон": "Даврон Раззоков",
+  "Шахриёр Шукруллаев": "Шахриер Шукруллаев"
  },
  "tournaments": [
   {
@@ -70,7 +71,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "keep": [
     "start",
     "end",
@@ -185,7 +186,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -295,7 +296,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -402,7 +403,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -542,7 +543,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-26T10:39",
+   "checked": "2026-12-26T18:38",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -662,7 +663,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -695,19 +696,6 @@
     {
      "p": [
       {
-       "n": "Артём Кащей",
-       "ph": "av/kashey.webp"
-      },
-      {
-       "n": "Хамдам Таджиев",
-       "av": "https://playon.uz/api/uploads/avatars/21e8f5320c53136bfb21676885cf8b2e.jpg",
-       "ph": "av/tadjiev.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
        "n": "Тахир Хидоятов",
        "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
        "ph": "av/khidoyatov.webp"
@@ -729,6 +717,20 @@
       {
        "n": "Бахтиер Ашурматов",
        "ph": "av/ashurmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шахриер Шукруллаев",
+       "av": "https://playon.uz/api/uploads/avatars/068fba8b72524866901e504d7c7d074c.jpg",
+       "ph": "av/shukrullaev.webp"
+      },
+      {
+       "n": "Хамдам Таджиев",
+       "av": "https://playon.uz/api/uploads/avatars/21e8f5320c53136bfb21676885cf8b2e.jpg",
+       "ph": "av/tadjiev.webp"
       }
      ]
     },
@@ -875,7 +877,8 @@
        "ph": "av/latipov.webp"
       },
       {
-       "n": "Саиданвархон Саидакбаров"
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
       }
      ]
     },
@@ -902,7 +905,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -1179,7 +1182,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
    "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
@@ -1369,7 +1372,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T10:36",
+   "checked": "2026-12-26T18:39",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
