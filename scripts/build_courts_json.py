@@ -2332,6 +2332,20 @@ def search_index(all_courts):
     roof = {"i": "крытый крытые зал indoor yopiq", "d": "крытый крытые купол indoor yopiq gumbaz", "r": "крытый крытые навес covered ayvon", "o": "открытый открытые outdoor ochiq"}
     who = {"kids": "детский дети детей ребенок kids children bolalar", "women": "женский женщин женщины women ayollar", "men": "мужской мужчин мужчины men erkaklar", "adults": "взрослый взрослые adults kattalar"}
     names = {c["id"]: " ".join(filter(None, [c.get("ru"), c.get("uz"), c.get("en"), dist.get(court_dist.get(c["id"], ""))])) for c in all_courts}
+    season_off = js_obj("SEASON_OFF")
+
+    def price3(c):
+        """Цена для ответов на «сколько стоит», «РТШОР цена»: как minPrice в index.html (без src и закрытых на сезон покрытий)."""
+        pt = [v for k, v in (c.get("pT") or {}).items() if k != "src" and k not in season_off]
+        nums = [int(re.sub(r"\D", "", m)) for t in pt for m in re.findall(r"(\d{1,3}(?:[ \u00a0]\d{3})+) сум", t[0])]
+        if not nums:
+            return None, None
+        texts = {tuple(t) for t in pt}
+        if len(texts) == 1:
+            return list(next(iter(texts))), min(nums)
+        n = min(nums)
+        return [f"От {n:,} сум в час.".replace(",", " "), f"Soatiga {n:,} so‘mdan.".replace(",", " "), f"From {n:,} sum per hour."], n
+
     courts = []
     for c in all_courts:
         types = []
@@ -2344,6 +2358,11 @@ def search_index(all_courts):
                        "s": [", ".join(([city_of(c)["n"][i]] if c.get("city") else []) + [t[i] for t in types]) for i in range(3)], "img": absu(img),
                        "k": " ".join(filter(None, [c["id"], *(city_of(c)["n"] if c.get("city") else []), alias.get(c["id"]), dist.get(court_dist.get(c["id"], "")), *(c.get("short") or []), c.get("dRu"), c.get("dUz"), c.get("dEn"), *sorted({roof[t[1]] for t in c.get("t", []) if len(t) > 1 and t[1] in roof})])),
                        "c": tels(c.get("tel")) + book([(b["u"], b["k"], b.get("t")) for b in c.get("bk", [])]), "off": int(c.get("st") == "off")})
+        pr, pm = price3(c)
+        if pr:   # «сколько стоит»: цена и минимум для сортировки
+            courts[-1].update(p=pr, pm=pm)
+        if c.get("h") == "00:00–24:00":   # «24/7», «круглосуточно»: как фильтр 24/7 в панели кортов
+            courts[-1]["h24"] = 1
     clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("mark") or k.get("logo", "")),
               "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),

@@ -8,3 +8,9 @@ binding = "DB"
 database_name = "tennisdaily-stats"
 database_id = "e1d74b70-9bce-4878-96b1-7ea1df13e14d"
 migrations_dir = "migrations"
+
+# Лимит частоты приема (worker/stats.js, tooMany): 60 отправок в минуту на хэш адреса посетителя. Сами адреса не хранятся.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

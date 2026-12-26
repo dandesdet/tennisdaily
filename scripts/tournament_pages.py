@@ -111,6 +111,7 @@ CSS = """
 .chk{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 .sec{margin:72px 0 0}.sec>h2{margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.sec>h2 small{font:400 16px 'Golos Text',sans-serif;color:var(--muted)}
 .about{max-width:760px;font-size:18px;margin:0 0 20px}
+.t-hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.t-hero .fact{background:var(--soft);border-radius:999px;corner-shape:squircle;padding:6px 14px;font-weight:500}
 .pod{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:24px;align-items:end}
 .pod-c{text-align:center;padding:28px 16px 24px;border-radius:var(--r-img);corner-shape:squircle;background:var(--soft)}
 .pod-c.p1{padding-top:40px;padding-bottom:32px}
@@ -399,10 +400,9 @@ class Pages:
         return f'<section class="sec"><h2>{head}</h2><ul class="ppl">{items}</ul></section>'
 
     def facts(self, t):
-        rows = [(L(*a), Le(*f(t[k]))) for a, k, f in ((("Уровень", "Daraja", "Level"), "level", level3), (("Взнос", "Badal", "Entry fee"), "fee", fee3)) if t.get(k)]
-        if not rows:
-            return ""
-        return f'<section class="sec"><h2>{L("Условия", "Shartlar", "Terms")}</h2><dl>' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl></section>"
+        """Уровень и взнос — плашками под датой, как в карточке на главной: на телефоне цена видна до кнопки записи."""
+        pills = [Le(*f(t[k])) for k, f in (("level", level3), ("fee", fee3)) if t.get(k)]
+        return '<div class="facts">' + "".join(f'<span class="fact">{x}</span>' for x in pills) + "</div>" if pills else ""
 
     @staticmethod
     def reserve(t):
@@ -665,11 +665,11 @@ class Pages:
 {status}
 <h1>{Le(*hh)}</h1>
 <p class="t-meta">{''.join(meta)}</p>
-{about}{cta}
+{self.facts(t)}{about}{cta}
 </div>
 {cover_html}
 </div>
-{self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.facts(t)}{self.place(t)}{self.faq(t) if upcoming else ""}{self.posts(t)}
+{self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.place(t)}{self.faq(t) if upcoming else ""}{self.posts(t)}
 {src}"""
         (folder / "index.html").write_text(self.head(title, self.description(t), url, image) + self.ld(t, url, image, upcoming)
                                            + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n{body}\n{self.FOOT}\n</main>\n</body>\n</html>\n",

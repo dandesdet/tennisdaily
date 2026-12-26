@@ -64,8 +64,9 @@
 <div class="ss-box"><div class="ss-tips"></div><div class="ss-res" aria-live="polite"></div></div>`;
   document.body.append(dlg);
   const input = dlg.querySelector('input'), res = dlg.querySelector('.ss-res'), title = dlg.querySelector('h2'), tips = dlg.querySelector('.ss-tips'), close = dlg.querySelector('.ss-close');
-  let opener = null, DATA = null, INDEX = null;
+  let opener = null, DATA = null, INDEX = null, DATA_PAGES = [];
   const load = () => DATA || (DATA = fetch('/search.json').then(r => r.json()).then(d => {
+    DATA_PAGES = d.pages || [];
     // «Ёшлик» пишут и через «е»: слово с «yo» ищется и как «e»
     const hay = (...t) => qWords(t.flat().filter(Boolean).join(' ')).flatMap(w => w.includes('yo') ? [w, w.replace(/yo/g, 'e')] : [w]).map(qFold);
     INDEX = [...d.courts.map(x => ({g: 0, x, h: hay(x.n, x.k), n: hay(x.n, x.id)})), ...d.clubs.map(x => ({g: 1, x, h: hay(x.n, x.s, x.k)})),
@@ -89,7 +90,7 @@
     ['Chilonzordagi kortlar', 'Uchqunda murabbiy', 'AJOUda bron', 'Uchqun telefoni', 'Erkaklar turnirlari', 'Aralash turnirlar', 'Bolalar murabbiyi', 'Yopiq kortlar', 'Raketkaga tor tortish'],
     ['Courts in Chilanzar', 'Coach at Uchqun', 'Book AJOU', 'Uchqun phone', 'Men’s tournaments', 'Mixed tournaments', 'Kids coach', 'Indoor courts', 'Restring a racket']];
   // Слово-намерение говорит, что искать, остальные слова — где и для кого
-  const STOP = /^(na|v|vo|dlya|u|po|s|i|gde|kak|in|at|for|the|a|to|of|on|uchun|qayerda|kaki[a-z]*|est|qanday|bor|what|are|is|there|tashkent.*|toshkent.*)$/;
+  const STOP = /^(na|v|vo|dlya|u|po|s|i|gde|kak|in|at|for|the|a|to|of|on|uchun|qayerda|kaki[a-z]*|est|qanday|bor|what|are|is|there|how|mne|mojno|tashkent.*|toshkent.*)$/;
   const INTENT = [['contact', /^(bron|zabron|telefon|phone|nomer|kontakt|contact|book|pozvon|svyaz|aloqa)/], ['coach', /^(trener|murabbiy|coach|trenir)/], ['tour', /^(turnir|tournament)/], ['court', /^(kort|court)/], ['club', /^(klub|club)/]];
   // Слова о времени у турниров — не название, а отбор по дате: «текущие», «ближайшие», «прошедшие»
   const SOON = /^(idut|budut|tekush|seychas|seichas|blija|predstoya|budush|aktualn|skoro|segodnya|joriy|hozir|yaqin|bugun|kelgusi|kelayotgan|current|now|upcoming|next|nearest|soon|today)/, PAST = /^(proshed|proshl|zaversh|otgan|past|previous|finished)/;
@@ -98,7 +99,31 @@
     const now = today(), up = e => e.x.t >= now;
     return [...list.filter(up).sort((a, b) => a.x.t.localeCompare(b.x.t)), ...list.filter(e => !up(e)).sort((a, b) => b.x.t.localeCompare(a.x.t))];
   };
-  const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w))).map(qFold);   // без слов-намерений и предлогов
+  // Вопросы о часах и цене ведут к списку кортов с нужным фильтром: «24/7», «круглосуточно», «открыто сейчас», «сколько стоит», «РТШОР цена», «где поиграть»
+  const H24 = /24\s*[\/хx]\s*7|24\s*(час|ч(?![а-я])|soat|hour|h\b)|круглосуточ|kecha.?kunduz|round.?the.?clock|non.?stop|нон.?стоп/i, H24W = /^(24|7|chas|ch|soat|hours?|h|kruglosutoch.*|kecha|kunduz|round|the|clock|nonstop|non|stop)$/;
+  const OPEN = /^(otkryt|rabota|open|ochiq|ishla)/, NOW = /^(seychas|seichas|now|hozir)/;
+  const PRICE = /^(tseny?$|tsen[auey]$|tsenoy$|tsenni|stoim|stoit|pochy?[eo]m|narx|narh|qancha|price|prices|cost|much|tarif|prays|deshev|arzon|cheap)/, PRICE_W = /^(skolk|turadi)/, PLAY = /^(poigr|sygr|igrat|arend|oynash|oynay|play|rent)$|^(poigr|sygr|arend)/;
+  const topic = (text, raw) => {
+    const words = raw.filter(w => !STOP.test(w));
+    if (words.some(w => /^(turnir|tournament|trener|murabbiy|coach)/.test(w))) return null;   // «сколько стоит турнир» — к турнирам
+    const kind = H24.test(text) ? 'h24' : words.some(w => NOW.test(w)) && words.some(w => OPEN.test(w)) ? 'now' : words.some(w => PRICE.test(w)) ? 'price' : words.some(w => PLAY.test(w)) ? 'play' : '';
+    if (!kind) return null;
+    const rest = words.filter(w => !INTENT.some(([, re]) => re.test(w)) && !OPEN.test(w) && !NOW.test(w) && !PRICE.test(w) && !PRICE_W.test(w) && !PLAY.test(w) && !(kind === 'h24' && H24W.test(w)) && !/^(kort|court)/.test(w)).map(qFold);
+    const by = (list, fuzzy) => list.filter(e => rest.every(w => e.h.some(h => wordHit(w, h, fuzzy))));
+    let pool = INDEX.filter(e => e.g === 0 && !e.x.off);
+    if (kind === 'h24') pool = pool.filter(e => e.x.h24);
+    if (kind === 'price') pool = pool.filter(e => e.x.p);
+    if (kind === 'play') pool = pool.filter(e => e.x.c?.length);
+    let list = by(pool, false); if (!list.length) list = by(pool, true);
+    if (kind === 'price') list.sort((a, b) => a.x.pm - b.x.pm);
+    if (rest.length && !list.length) return null;
+    const LINK = {h24: ['/courts/?f=24h', ['Корты 24/7', '24/7 kortlar', 'Courts open 24/7'], ['Открыты круглосуточно', 'Kecha-kunduz ochiq', 'Open around the clock']],
+      now: ['/courts/?f=now', ['Корты, открытые сейчас', 'Hozir ochiq kortlar', 'Courts open now'], ['Список по часам работы на сегодня', 'Bugungi ish vaqti bo‘yicha ro‘yxat', 'Listed by today’s opening hours']],
+      price: ['/courts/?sort=price', ['Корты по цене', 'Kortlar narx bo‘yicha', 'Courts by price'], ['Сначала дешевле', 'Avval arzonroq', 'Cheapest first']],
+      play: ['/courts/', ['Корты', 'Kortlar', 'Courts'], ['Адреса, фото, карта и бронь', 'Manzillar, suratlar, xarita va bron', 'Addresses, photos, map and booking']]}[kind];
+    return {kind, list: kind === 'now' ? [] : list.slice(0, rest.length ? 8 : 6), link: rest.length && kind !== 'now' ? null : LINK};
+  };
+  const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w)) && !PRICE.test(w) && !PRICE_W.test(w)).map(qFold);   // без слов-намерений и предлогов
   function ask(raw) {
     const words = raw.filter(w => !STOP.test(w)), hit = INTENT.find(([, re]) => words.some(w => re.test(w)));
     if (!hit) return null;
@@ -119,6 +144,13 @@
     const raw = qWords(input.value), words = raw.map(qFold);
     tips.hidden = !!words.length;
     if (!words.length || !INDEX) { res.innerHTML = ''; return; }
+    const t = topic(input.value.toLowerCase(), raw);
+    if (t) {
+      const img = (DATA_PAGES.find(x => x.url === '/courts/') || {}).img;
+      const link = t.link ? `<a href="${t.link[0]}">${pic(img, T(...t.link[1]))}<span><b>${esc(T(...t.link[1]))}</b><small>${esc(T(...t.link[2]))}</small></span></a>` : '';
+      res.innerHTML = link + (t.list.length ? `<h3>${T(...GROUPS[0])}</h3>` + t.list.map(e => t.kind === 'price' ? row(e).replace(/<small>.*?<\/small>/, `<small>${esc(name(e.x.p))}</small>`) : row(e)).join('') : '');
+      return;
+    }
     const a = ask(raw);
     if (a) {
       const part = (i, h) => { const l = a.list.filter(e => e.g === i); return l.length ? `<h3>${h}</h3>` + l.map(e => row(e) + (a.kind === 'contact' ? contacts(e.x) : '')).join('') : ''; };

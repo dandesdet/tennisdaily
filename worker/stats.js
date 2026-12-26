@@ -2,16 +2,32 @@
 //   GET  /geo — страна и примерные координаты сети посетителя: по ним scripts/city.js выбирает город. Ничего не записывает.
 //   POST /    — события страницы от scripts/stat.js. IP не сохраняем; номер визита случайный и живет, пока открыта вкладка.
 //   GET  /    — отчет для редакции. Вход по личной ссылке /in/<STATS_KEY>, дальше — cookie.
-const ORIGINS = ['https://tennisdaily.uz', 'http://127.0.0.1:8788', 'http://127.0.0.1:8931'];
+// Принимаем только с сайта. Локальный просмотр — только если в настройках Worker задан DEV_ORIGINS (через запятую), на боевом его нет.
+const ORIGINS = ['https://tennisdaily.uz'];
 const TYPES = ['view', 'click', 'search', 'nofind', 'leave'];
+// Лимит частоты: 60 отправок в минуту с одного адреса (страница шлет пачку раз в 5 с; у мобильных сетей один адрес на многих).
+// Адрес не сохраняется: в счетчик идет его хэш, в базу — ничего. Счетчик — привязка LIMIT (stats.toml), без нее — память копии Worker.
+const PER_MIN = 60, seen = new Map();
+async function tooMany(req, env) {
+  const ip = req.headers.get('CF-Connecting-IP') || '';
+  if (!ip) return false;
+  const key = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('td-stats:' + ip)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+  if (env.LIMIT?.limit) { try { return !(await env.LIMIT.limit({key})).success; } catch { /* привязка недоступна — считаем сами */ } }
+  const now = Date.now(), m = Math.floor(now / 6e4), v = seen.get(key);
+  if (seen.size > 5000) for (const [k, x] of seen) if (x.m < m) seen.delete(k);
+  if (!v || v.m !== m) { seen.set(key, {m, n: 1}); return false; }
+  return ++v.n > PER_MIN;
+}
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), origin = req.headers.get('Origin') || '', ok = ORIGINS.includes(origin), cf = req.cf || {};
+    const dev = String(env.DEV_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
+    const url = new URL(req.url), origin = req.headers.get('Origin') || '', ok = ORIGINS.includes(origin) || dev.includes(origin), cf = req.cf || {};
     const cors = ok ? {'Access-Control-Allow-Origin': origin, Vary: 'Origin'} : {};
     if (url.pathname === '/geo') return Response.json({country: cf.country || null, lat: cf.latitude ? +cf.latitude : null, lon: cf.longitude ? +cf.longitude : null}, {headers: {...cors, 'Cache-Control': 'no-store'}});
     if (req.method === 'POST') {
       if (!ok) return new Response(null, {status: 403});
+      if (await tooMany(req, env)) return new Response(null, {status: 429, headers: cors});
       return new Response(null, {status: await save(req, env, cf) ? 204 : 400, headers: cors});
     }
     if (req.method !== 'GET') return new Response(null, {status: 405});
