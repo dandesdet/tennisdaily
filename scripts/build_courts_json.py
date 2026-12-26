@@ -100,11 +100,9 @@ main{max-width:1240px;margin:0 auto;padding:20px 20px 64px}main.narrow{max-width
 .section-nav{grid-area:nav;justify-self:center;max-width:100%;display:flex;gap:4px;overflow-x:auto}
 .section-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--ink)}
 .section-nav a:hover,.section-nav a[aria-current]{color:var(--court);background:#E1ECE4}
-footer{margin-top:120px;padding:40px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
-footer h4{font:500 24px 'Literata',Georgia,serif;margin:0 0 10px}footer p{margin:0 0 8px;color:var(--muted)}footer a{font-weight:600;text-decoration:none;color:var(--link)}
 .tg-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px 0 24px;margin:8px 0 0;border-radius:999px;corner-shape:squircle;background:var(--ball);color:var(--ink)!important;font:600 18px/1 'Golos Text',sans-serif;text-decoration:none;box-shadow:0 0 0 1px #A9B82C inset,0 6px 16px rgba(169,184,44,.35)}
 .tg-btn svg{width:22px;height:22px}
-@media(max-width:760px){footer{grid-template-columns:1fr;gap:24px}.section-nav a{padding:0 14px}}@media(max-width:520px){.section-nav{gap:0;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav a{flex:1 0 auto;padding:0 4px;font-size:14px}}
+@media(max-width:760px){.section-nav a{padding:0 14px}}@media(max-width:520px){.section-nav{gap:0;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav a{flex:1 0 auto;padding:0 4px;font-size:14px}}
 h1{font:500 clamp(36px,6vw,64px)/1.05 'Literata',Georgia,serif;margin:32px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:none}
 h2{font:500 clamp(26px,3vw,36px)/1.15 'Literata',Georgia,serif;margin:48px 0 12px}
 h3{font:500 22px/1.2 'Literata',Georgia,serif;margin:0 0 6px}h3 a{color:var(--ink);text-decoration:none}
@@ -535,8 +533,8 @@ def head(title, desc, url, image):
 {img}<link rel="canonical" href="{url}">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
-<link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=30">
+<link rel="stylesheet" href="/styles/site-header.css?v=14">
+<link rel="stylesheet" href="/styles/editorial.css?v=31">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -566,7 +564,7 @@ NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/#video">{L
        f'<a href="/#news" data-fresh="{_fresh("news")}" data-keep="7">{L("Новости", "Yangiliklar", "News")}</a>'
        f'<a aria-current="page" href="/courts/">{L("Корты", "Kortlar", "Courts")}</a><a href="/clubs/">{L("Клубы", "Klublar", "Clubs")}</a>'
        f'<a href="/trainers/">{L("Тренеры", "Murabbiylar", "Coaches")}</a></nav>\n')
-TOP = """<div class="head">
+TOP = """<div class="head flat">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">""" + L("Поиск по сайту", "Saytdan qidirish", "Search the site") + """</span></button>""" + LANG_BUTTONS + """</span></div>
 </div>
 <script src="/scripts/city.js?v=2"></script>
@@ -576,14 +574,10 @@ TOP = """<div class="head">
 """ + SWITCH_JS + """
 <script src="/search.js" defer></script>
 <script src="/scripts/stat.js?v=1" defer></script>
-<script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16)};addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
+<script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16);h.classList.toggle("flat",off>=scrollY-4)};put();addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
 """
-FOOT = f"""<footer>
-<div><h4>{L("Обновления каждый день — в Telegram", "Har kuni yangiliklar — Telegramda", "Daily updates on Telegram")}</h4>
-<p><a class="tg-btn" href="https://t.me/tennisdaily_uz" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg>{L("Подписывайтесь", "Obuna bo‘ling", "Subscribe")}</a></p></div>
-<div><h4>{L("Есть новость?", "Yangilik bormi?", "Got news?")}</h4><p>{L("Турнир, новый корт, итоги — пишите: ", "Turnir, yangi kort, natija — yozing: ", "A tournament, a new court, results — write to ")}{TG_DM}</p>
-<p><a href="https://www.youtube.com/@dandesdet" rel="noopener">YouTube</a>&nbsp;· <a href="/?archive">{L("Архив", "Arxiv", "Archive")}</a>&nbsp;· <a href="/courts/">{L("Все корты", "Barcha kortlar", "All courts")}</a>&nbsp;· <a href="/sitemap/">{L("Карта сайта", "Sayt xaritasi", "Site map")}</a>&nbsp;· ©&nbsp;2026&nbsp;tennisdaily.uz</p></div>
-</footer>"""
+# One footer for the whole site: the markup is in index.html between the «footer» comments.
+FOOT = html[html.index('<footer class="foot">'):html.index("<!-- /footer -->")].rstrip()
 
 
 DOT = {"h": "#2F6DB5", "c": "#C2683A", "k": "#4F7A4A", "x": "#77746D"}  # as COURT_DOT_COLORS in index.html

@@ -154,7 +154,7 @@ a.sg:active{transform:scale(.98)}
 .sg b{display:block;font-weight:600;line-height:1.2}
 .sg small{display:block;color:var(--muted);font-size:14px;line-height:1.2}
 
-.ticker{display:flex;gap:40px;overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);white-space:nowrap;scrollbar-width:none}
+.ticker{display:flex;gap:40px;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding-inline:calc(var(--gut) - 8px);border-top:1px solid var(--ink);white-space:nowrap;scrollbar-width:none} /* от края до края окна */
 .ticker::-webkit-scrollbar{display:none}
 .ticker a{display:flex;align-items:center;min-height:52px;padding:8px;border-radius:var(--r-small);corner-shape:squircle;text-decoration:none;font-weight:600;transition:color .15s}
 .ticker a:focus-visible{outline-offset:-2px}
@@ -460,12 +460,6 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .gm-style-iw-chr button span{margin:4px!important}
 
 /* шаг до подвала тот же, что между секциями */
-body footer{margin-top:96px}@media(max-width:900px){body footer{margin-top:64px}}
-footer{padding:40px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
-footer h4{font:500 24px var(--serif);margin:0 0 10px}
-footer p{margin:0 0 8px;color:var(--muted);max-width:620px}
-footer a{font-weight:600;text-decoration:none;color:var(--link)}
-footer a:hover{color:var(--clay)}
 
 .lb{width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--r-img);corner-shape:squircle;background:var(--ink);color:var(--paper)}
 .lb::backdrop{background:#000c}
@@ -494,7 +488,7 @@ section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-del
   .mast{grid-template-columns:1fr;gap:16px}.issue{text-align:left;display:flex;gap:8px;align-items:baseline}.issue b{font-size:32px}
   .mast h1{--mast-title-size:80px}
   .mast p{font-size:20px}
-  .world,footer{grid-template-columns:1fr}
+  .world{grid-template-columns:1fr}
   .crows{row-gap:28px}
   .crow{font-size:14px;line-height:1.3}
   .crow b{overflow-wrap:anywhere}
@@ -521,9 +515,8 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 .tg-btn svg{width:22px;height:22px;flex:none}
 .tg-btn:hover{background:#D0E03A}.tg-btn:active{transform:scale(.97)}
 .issue .tg-btn{display:flex;width:max-content;margin-left:auto}.issue .tg-day{width:100%;margin:0 0 12px;font-size:16px}
-footer .tg-btn{margin:8px 0 40px}
 .tg-note{display:block;margin-top:8px;font:400 16px/1.3 var(--body);color:var(--muted)}
-@media (max-width:900px){.issue{flex-wrap:wrap}.issue .tg-day{margin-bottom:4px}.issue .tg-btn{margin:12px 0 0;width:100%;justify-content:center}.issue footer .tg-btn{margin:8px 0 40px}
+@media (max-width:900px){.issue{flex-wrap:wrap}.issue .tg-day{margin-bottom:4px}.issue .tg-btn{margin:12px 0 0;width:100%;justify-content:center}
 .tg-note{display:none}}
 .a2hs{margin:8px 0 40px}.a2hs ol{margin:0;padding-left:24px;font:400 16px/1.6 var(--body)}.a2hs .ic{display:inline-block;min-width:20px;text-align:center;font-weight:600}
 .a2hs .os{display:block;margin-left:-24px;font-weight:600}html.ios .a2hs .os,html.android .a2hs .os{display:none}
@@ -581,7 +574,7 @@ html.standalone body{overscroll-behavior-y:contain}
 .ticker a{scroll-snap-align:start;flex:0 0 auto}
 @media (max-width:700px){.ticker{gap:24px}.ticker a{white-space:normal;max-width:68vw;line-height:1.35}}
 /* бегущая строка: JS оборачивает пункты в .tt и дублирует их; пауза под курсором и при фокусе */
-.ticker.run{overflow:hidden;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.ticker.run{overflow:hidden;padding-inline:0;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gut),#000 calc(100% - var(--gut)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gut),#000 calc(100% - var(--gut)),transparent)}
 .ticker.run .tt{display:flex;gap:inherit;flex:none}
 .ticker.run a{white-space:nowrap;max-width:none}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 18px/1.2 var(--body);color:#C62828}
@@ -825,14 +818,13 @@ a.vplay{display:block}
 }
 
 /* Самостоятельные ссылки получают свой размер, ссылки в абзацах остаются в тексте. */
-:is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src,.footer-links) a[href],
+:is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src) a[href],
 a:is(.via,.dm,.a2hs-link){display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:4px 8px;vertical-align:middle;border-radius:var(--r-small);corner-shape:squircle}
 :is(.ct,.bk) a[href]{column-gap:4px}
 a.via{width:fit-content}
 a.a2hs-link{display:flex;justify-content:flex-end}
 a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-radius:var(--pill)}
 :is(.cfoot,.map-photo-credits li) a[href],
-footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-radius:var(--r-tiny);corner-shape:squircle;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media (max-width:900px){a.a2hs-link{justify-content:center}}
 
 /* ближайшие турниры — как итоги: равные карточки в две колонки 50/50, обложка 16:9 сверху */
@@ -868,8 +860,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
 :root{--visited:#6E8379}
 </style>
-<link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=30">
+<link rel="stylesheet" href="/styles/site-header.css?v=14">
+<link rel="stylesheet" href="/styles/editorial.css?v=31">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -881,7 +873,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 <body>
 <div class="wrap">
 
-<div class="head at-mast" id="head">
+<div class="head flat at-mast" id="head">
 <div class="top">
   <div class="date" id="today"><button type="button" class="city-btn" data-city-btn aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="city-n">Ташкент</span><svg class="city-v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
   <nav class="section-nav" aria-label="Tennis Daily">
@@ -918,7 +910,8 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
   // Шапка прицеплена к прокрутке: уезжает в потолок ровно на столько, на сколько прокрутили вниз, и так же выезжает при прокрутке вверх.
   // Остановились на полпути — мягко доезжает до ближайшего края.
   let off = 0, idle;
-  const put = () => { head.style.transform = off ? `translateY(${-off}px)` : ''; head.classList.toggle('away', off >= head.offsetHeight + 16); };
+  const put = () => { head.style.transform = off ? `translateY(${-off}px)` : ''; head.classList.toggle('away', off >= head.offsetHeight + 16); head.classList.toggle('flat', off >= scrollY - 4); };
+  put();
   addEventListener('scroll', () => {
     const y = scrollY, d = y - last;
     slim(y);
@@ -2030,21 +2023,41 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span id="coaches-all"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span></span>&nbsp;→</a></p>
 </section>
 
-<footer>
+<div class="foot-extra">
   <div class="src-strip" id="sources">
     <h4 data-ru>Источники</h4><h4 data-uz>Manbalar</h4><h4 data-en>Sources</h4>
     <div class="srcs" id="srcs"></div>
   </div>
-  <div><h4 class="tg-h" data-ru>Обновления каждый день — в Telegram</h4><h4 class="tg-h" data-uz>Har kuni yangiliklar — Telegramda</h4><h4 class="tg-h" data-en>Daily updates on Telegram</h4>
-    <p><a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a></p>
+  <div>
     <h4 class="a2hs-h" data-ru>Tennis Daily на рабочем столе</h4><h4 class="a2hs-h" data-uz>Tennis Daily ish stolida</h4><h4 class="a2hs-h" data-en>Tennis Daily on your home screen</h4>
     <p class="a2hs-h"><a href="#a2hs" id="a2hs-open" aria-haspopup="dialog"><span data-ru>Как добавить</span><span data-uz>Qanday qo‘shiladi</span><span data-en>How to add it</span>&nbsp;→</a></p>
-    <h4 data-ru>Есть новость?</h4><h4 data-uz>Yangilik bormi?</h4><h4 data-en>Got news?</h4>
-    <p data-ru>Турнир, новый корт, итоги — пишите: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
-    <p data-uz>Turnir, yangi kort, natija — yozing: <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p><p data-en>A tournament, a new court, results — write to <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
-    <p class="footer-links"><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a> · <a href="sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a> · ©&nbsp;2026&nbsp;tennisdaily.uz</p>
     <p><span data-ru>Данные о погоде</span><span data-uz>Ob-havo ma’lumotlari</span><span data-en>Weather data</span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
+</div>
+
+<!-- footer: этот же подвал сборка ставит на все страницы (scripts/build_courts_json.py), стили — «Подвал» в styles/editorial.css -->
+<footer class="foot">
+  <div>
+    <a class="foot-logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>
+    <p><span data-ru>Обновления каждый день — в Telegram</span><span data-uz>Har kuni yangiliklar — Telegramda</span><span data-en>Daily updates on Telegram</span></p>
+    <a class="tg-btn" href="https://t.me/tennisdaily_uz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.6 14.1l8.9-5.6c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.5-4.8Z" fill="currentColor"/></svg><span data-ru>Подписывайтесь</span><span data-uz>Obuna bo‘ling</span><span data-en>Subscribe</span></a>
+  </div>
+  <nav class="foot-nav" aria-label="Tennis Daily">
+    <a href="/tournaments/"><span data-ru>Турниры</span><span data-uz>Turnirlar</span><span data-en>Tournaments</span></a>
+    <a href="/courts/"><span data-ru>Корты</span><span data-uz>Kortlar</span><span data-en>Courts</span></a>
+    <a href="/clubs/"><span data-ru>Клубы</span><span data-uz>Klublar</span><span data-en>Clubs</span></a>
+    <a href="/trainers/"><span data-ru>Тренеры</span><span data-uz>Murabbiylar</span><span data-en>Coaches</span></a>
+    <a href="/#video"><span data-ru>Видео</span><span data-uz>Video</span><span data-en>Video</span></a>
+    <a href="/?archive"><span data-ru>Архив</span><span data-uz>Arxiv</span><span data-en>Archive</span></a>
+    <a href="/sitemap/"><span data-ru>Карта сайта</span><span data-uz>Sayt xaritasi</span><span data-en>Site map</span></a>
+  </nav>
+  <div>
+    <h4><span data-ru>Есть новость?</span><span data-uz>Yangilik bormi?</span><span data-en>Got news?</span></h4>
+    <p><span data-ru>Турнир, новый корт, итоги — пишите:</span><span data-uz>Turnir, yangi kort, natija — yozing:</span><span data-en>A tournament, a new court, results — write to</span> <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
+    <p><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/daniyartennis/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="foot-c">©&nbsp;2026&nbsp;tennisdaily.uz</p>
+  </div>
 </footer>
+<!-- /footer -->
 </div>
 
 <dialog class="lb" id="landmark-photo" aria-labelledby="landmark-photo-title">

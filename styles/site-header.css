@@ -5,15 +5,27 @@
 @media(min-width:1000px){.head .section-nav a{padding-inline:clamp(10px,1.25vw,20px)}}
 @media(max-width:520px){.head,main .head{width:calc(100vw - 16px);margin-inline:calc((100% - (100vw - 16px))/2);padding-inline:12px}.bar .logo{font-size:23px}}
 
+/* Планшет и компьютер. Вверху страницы шапка плоская: без тени и скруглений, снизу линия (класс flat ставит скрипт прокрутки).
+   При прокрутке вверх из середины страницы она выезжает плашкой. Содержимое шапки стоит на одном месте в обоих видах, логотип — по левому краю страницы. */
+@media(min-width:760px){
+ .head,main .head{padding-inline:24px}
+ main .head{margin-block:-12px 12px}
+ .wrap>.head{width:auto;margin-inline:calc(16px - var(--gut))} /* главная: по полям страницы, полоса прокрутки не сдвигает край */
+ .head.flat{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+ .head.flat::before{content:"";position:absolute;inset:-8px -16px;border-bottom:1px solid var(--line);pointer-events:none}
+}
+@media(min-width:760px) and (max-width:900px){.wrap>.head{margin-inline:calc(8px - var(--gut));padding-inline:12px}.wrap>.head.flat::before{inset-inline:-8px}}
+@media(min-width:1281px){.head,main .head{padding-inline:48px}}
+
 /* Общее раскрывающееся меню на главной и внутренних страницах. */
 .head.nav-ready :is(.top,.bar){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"brand nav actions";gap:8px 16px;min-height:60px;padding-block:8px;border:0}
 .header-brand{grid-area:brand;display:flex;align-items:center;gap:8px;min-width:0}
 .head .header-brand .logo{font:500 26px/1 'Literata',Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
-.head .logo .i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.head .logo .b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--ball);vertical-align:.02em;margin:0 .02em;position:relative}
-.head .logo .b::before,.head .logo .b::after{content:"";position:absolute;top:10%;bottom:10%;width:46%;border:.045em solid #fff;border-radius:50%}
-.head .logo .b::before{left:-26%;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
-.head .logo .b::after{right:-26%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+:is(.head .logo,.foot-logo) .i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(.head .logo,.foot-logo) .b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--ball);vertical-align:.02em;margin:0 .02em;position:relative}
+:is(.head .logo,.foot-logo) .b::before,:is(.head .logo,.foot-logo) .b::after{content:"";position:absolute;top:10%;bottom:10%;width:46%;border:.045em solid #fff;border-radius:50%}
+:is(.head .logo,.foot-logo) .b::before{left:-26%;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+:is(.head .logo,.foot-logo) .b::after{right:-26%;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
 .nav-toggle{flex:none;display:none;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:8px;corner-shape:squircle;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* Две черточки складываются в крестик */
 .nav-toggle::before,.nav-toggle::after{content:"";position:absolute;left:12px;top:21px;width:20px;height:2px;border-radius:1px;background:currentColor;transform:translateY(-4px);transition:transform .32s cubic-bezier(.4,0,.2,1)}
