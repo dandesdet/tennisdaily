@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 from PIL import Image, ImageOps
+import fast_images
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://tennisdaily.uz/"
@@ -161,3 +162,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    fast_images.run()

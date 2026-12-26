@@ -16,6 +16,7 @@ from html import escape
 from PIL import Image, ImageOps
 from typo import nb
 from i18n import L, Le, Lt, alt3, attr, head_script, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
+import fast_images
 import tournament_pages
 from pathlib import Path
 
@@ -258,26 +259,11 @@ def photos_of(c):
            ([c["img"]] if c.get("img") and (ROOT / c["img"]).exists() else [])
 
 
-# Превью для карточек кортов на главной: фото в колонке до 330 точек, на экранах 2x — вдвое больше,
-# поэтому вместо полного файла грузим копию шириной 720 точек. Путь: img/courts/x.webp → img/thumbs/courts/x.webp.
-THUMB_W = 720
-
-
-def thumb_path(p):
-    return "img/thumbs/" + re.sub(r"\.\w+$", ".webp", p[4:] if p.startswith("img/") else p)
-
-
 def court_thumbs(c):
+    """Копии, пути к которым собирает скрипт на странице (courtThumb и courtBig в index.html)."""
     for p in photos_of(c):
-        src, out = ROOT / p, ROOT / thumb_path(p)
-        if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
-            continue
-        out.parent.mkdir(parents=True, exist_ok=True)
-        with Image.open(src) as im:
-            im = ImageOps.exif_transpose(im).convert("RGB")
-            if im.width > THUMB_W:
-                im = im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS)
-            im.save(out, "WEBP", quality=80, method=6)
+        fast_images.copy(p, "t", force=True)
+        fast_images.copy(p, "l", force=True)
 
 
 NUM_RU = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
@@ -520,7 +506,7 @@ def head(title, desc, url, image):
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'}},1500)}},true)</script>
+<script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{{if(i.srcset)i.removeAttribute('srcset');if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'}},1500)}},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {head_script(titles)}
@@ -670,7 +656,7 @@ def court_page(c):
             return (f'<div class="court-video" data-video="/{vids[src]}">{img}<button type="button" class="court-play" aria-label="Смотреть видео"{attr(aria_label=["Смотреть видео", "Videoni ko‘rish", "Watch video"])}>'
                     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>')
 
-        figs = "".join(f'<figure{" hidden" if i else ""}>' + with_play(src, f'<img class="ph" src="/{src}"{court_alt(c, lab)}{" loading=\"lazy\"" if i else ""}>') + f'<figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
+        figs = "".join(f'<figure{" hidden" if i else ""}>' + with_play(src, f'<img class="ph" data-w="l" src="/{src}"{court_alt(c, lab)}{" loading=\"lazy\"" if i else ""}>') + f'<figcaption>{Lt(lab)} · {L(f"{i + 1} из {len(items)}", f"{i + 1} / {len(items)}", f"{i + 1} of {len(items)}")}</figcaption></figure>'
                        for i, (src, lab) in enumerate(items))
         thumbs = "".join(f'<li><button type="button" aria-label="{esc(lab[0])}"{attr(aria_label=list(lab))} aria-current="{str(i == 0).lower()}"><img src="/{src}"{alt3(*lab)} loading="lazy"></button></li>'
                          for i, (src, lab) in enumerate(items))
@@ -933,7 +919,8 @@ def landing_page(all_courts, city=None):
         : [keys.map(k => c.sub[k].tx[i]).join(', '), c.sub[keys[0]]?.h[i]].filter(Boolean).join(' · ');
       return t.charAt(0).toUpperCase() + t.slice(1); }};
     if (meta) meta.innerHTML = part ? ['ru', 'uz', 'en'].map((l, i) => `<span data-${{l}}>${{esc(sel(i))}}</span>`).join('') : meta.dataset.full;
-    if (ph) ph.src = (part && keys.map(k => c.sub[k].ph).find(Boolean)) || ph.dataset.full;
+    if (ph) {{ if (!('set' in ph.dataset)) ph.dataset.set = ph.getAttribute('srcset') || ''; const alt = part && keys.map(k => c.sub[k].ph).find(Boolean);
+      ph.srcset = alt ? alt.replace('/img/', '/img/thumbs/').replace(/\.\w+$/, '.webp') : ph.dataset.set; ph.src = alt || ph.dataset.full; }}
   }};
   const weather = () => {{
   if (City.id === 'uz') return;   // у страны нет одной погоды
@@ -2395,7 +2382,7 @@ def search_index(all_courts):
             courts[-1]["h24"] = 1
     clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("mark") or k.get("logo", "")),
               "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
-    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), **({"f": face_frame(t["photo"])} if t.get("photo") else {}), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(fast_images.crop(t["photo"], t["id"], face_frame(t["photo"])) if t.get("photo") else ""), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
     posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
@@ -2406,13 +2393,18 @@ def search_index(all_courts):
               "s": ["Фергана", "Farg‘ona", "Fergana"], "img": "/" + FERGANA[0]["photo"],
               "k": "фергана фаргона farg'ona fargona fergana тренер тренеры murabbiy coach " + " ".join(x["n"] for x in FERGANA)}] if FERGANA else []),
              {"url": "/courts/cemetery/", "n": ["Кладбище кортов", "Kortlar qabristoni", "Court graveyard"],
-              "s": ["Снесённые и закрытые корты", "Buzilgan va yopilgan kortlar", "Demolished and closed courts"], "img": "/img/og-site.jpg",
+              "s": ["Снесённые и закрытые корты", "Buzilgan va yopilgan kortlar", "Demolished and closed courts"], "img": "/img/cemetery/matonat-courts-1-4.webp",
               "k": "кладбище снесли снос снесённые закрыли закрытые бывшие корты buzildi qabriston demolished closed graveyard "
                    + " ".join(x["n"] for _, xs in CEMETERY for x in xs)}]
     first = lambda k: next((photos_of(c)[0] for c in all_courts if (c.get("city") or "tashkent") == (k or "tashkent") and photos_of(c)), "img/og-site.jpg")
     pages += [{"url": f"/courts/{k}/" if k else "/courts/", "n": [f"Корты {v['in'][0]}", f"{v['in'][1]} kortlar", f"Courts {v['in'][2]}"], "s": ["Адреса, фото и карта", "Manzillar, suratlar va xarita", "Addresses, photos and a map"],
                "img": "/" + first(k), "k": "корты теннис tennis kortlari courts " + " ".join(v["n"])} for k, v in [(None, COUNTRY), *CITIES.items()]]
     pages += T_SEARCH
+    fast_images.covers(html)
+    for x in (*courts, *clubs, *posts, *pages):   # в поиске картинка до 230 точек: берем копию 480
+        yt = fast_images.YT.match(x["img"])
+        c = fast_images.cover(x["img"]) if yt else x["img"]
+        x["img"] = absu(fast_images.copy(c, "s")) if c else x["img"]
     (ROOT / "search.json").write_text(json.dumps({"courts": courts, "clubs": clubs, "coaches": coaches, "posts": posts, "pages": pages}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -2484,4 +2476,9 @@ courts += [{"id": f'club-{k["id"]}-{i + 1}', "name": dict(zip(("ru", "uz", "en")
            for k in CLUBS for i, p in enumerate(k.get("pts", []))]
 out = ROOT / "courts.json"
 out.write_text(json.dumps({"courts": courts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+for t in TRAINERS:   # карточки тренеров на главной собирает скрипт
+    if t.get("photo"):
+        fast_images.copy(t["photo"], "t", force=True)
+        fast_images.copy(t["photo"], "l", force=True)
+fast_images.run()
 print(f"Wrote {len(courts)} courts to {out.name} and {len(seen)} pages to courts/")

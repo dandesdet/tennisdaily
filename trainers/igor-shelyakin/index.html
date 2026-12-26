@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'},1500)},true)</script>
+<script>document.documentElement.classList.add('js');/* Картинка не загрузилась (например, во время публикации сайта) — через 1,5 с пробуем ещё раз, один раз; если её onerror уже сменил src, не мешаем */addEventListener('error',e=>{const i=e.target,s=i.src;if(i.tagName!=='IMG'||!s||s.startsWith('data:')||i.dataset.retry===s)return;i.dataset.retry=s;setTimeout(()=>{if(i.srcset)i.removeAttribute('srcset');if(i.src===s)i.dataset.retry=i.src=s+(s.includes('?')?'&':'?')+'retry=1'},1500)},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Игорь Шелякин — тренер по теннису в Ташкенте · Tennis Daily</title>
 <script>{const A=['uz','ru','en'],T={"ru": "Игорь Шелякин — тренер по теннису в Ташкенте · Tennis Daily", "uz": "Igor Shelyakin — Toshkentdagi tennis murabbiyi · Tennis Daily", "en": "Igor Shelyakin, tennis coach in Tashkent · Tennis Daily"};let l;try{l=localStorage.getItem('td-lang')}catch(e){}const q=new URLSearchParams(location.search).get('lang');if(A.includes(q)){l=q;try{localStorage.setItem('td-lang',q)}catch(e){}}if(!A.includes(l))l='uz';document.documentElement.lang=l;window.TD_T=T;document.title=T[l]}</script>
@@ -161,7 +161,7 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 
 <h1 class="coach-name"><span data-ru>Игорь <span class="ver-w">Шелякин<span class="ver" role="img" aria-label="Проверенный профиль" tabindex="0"></span></span></span><span data-uz>Igor <span class="ver-w">Shelyakin<span class="ver" role="img" aria-label="Tasdiqlangan profil" tabindex="0"></span></span></span><span data-en>Igor <span class="ver-w">Shelyakin<span class="ver" role="img" aria-label="Verified profile" tabindex="0"></span></span></span></h1>
 <p class="lead"><span data-ru>Тренер ITF Level 3 · Основатель и главный тренер <a href="/clubs/smart-tennis/">Smart Tennis School</a></span><span data-uz>ITF Level 3 murabbiyi · <a href="/clubs/smart-tennis/">Smart Tennis School</a> asoschisi va bosh murabbiyi</span><span data-en>ITF Level 3 coach · Founder and head coach of <a href="/clubs/smart-tennis/">Smart Tennis School</a></span></p>
-<img class="ph coach-portrait" decoding="sync" src="/img/coaches/igor-shelyakin.webp" alt="Игорь Шелякин, тренер по теннису, Ташкент" data-l='{"alt": ["Игорь Шелякин, тренер по теннису, Ташкент", "Igor Shelyakin, tennis murabbiyi, Toshkent", "Igor Shelyakin, tennis coach, Tashkent"]}' style="object-position:50% 50%">
+<img class="ph coach-portrait" decoding="sync" src="/img/coaches/igor-shelyakin.webp" alt="Игорь Шелякин, тренер по теннису, Ташкент" data-l='{"alt": ["Игорь Шелякин, тренер по теннису, Ташкент", "Igor Shelyakin, tennis murabbiyi, Toshkent", "Igor Shelyakin, tennis coach, Tashkent"]}' style="object-position:50% 50%" srcset="/img/l/coaches/igor-shelyakin.webp">
 <div class="coach-prof">
 <section>
 <h2><span data-ru>О тренере</span><span data-uz>Murabbiy haqida</span><span data-en>About the coach</span></h2>

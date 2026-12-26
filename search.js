@@ -49,7 +49,7 @@
 .ss-g{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px 20px;padding:8px}.ss-g:is(.ss-g1,.ss-g2){--n:4}.ss-g.ss-has-ct{--n:3}
 .ss-g .ss-a{display:block;border:0!important;border-radius:var(--r-small,8px);color:inherit;text-decoration:none;font-size:17px;line-height:1.3}
 .ss-ph{display:block;position:relative;aspect-ratio:4/3;margin-bottom:12px;overflow:hidden;border-radius:calc(var(--r) - var(--p));corner-shape:squircle}.ss-g1 .ss-ph{aspect-ratio:1}.ss-g2 .ss-ph{aspect-ratio:3/4}.ss-g5 .ss-ph{aspect-ratio:16/9}
-.ss-ph img,.ss-ph i{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .15s}.ss-ph i,.ss-g1 .ss-ph{background:var(--soft,#F4F4F0)}.ss-g1 .ss-ph{border:1px solid rgba(17,17,17,.1)}.ss-g1 .ss-ph img{object-fit:contain}.ss-ph img.ss-f{position:absolute;height:auto}
+.ss-ph img,.ss-ph i{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .15s}.ss-ph i,.ss-g1 .ss-ph{background:var(--soft,#F4F4F0)}.ss-g1 .ss-ph{border:1px solid rgba(17,17,17,.1)}.ss-g1 .ss-ph img{object-fit:contain}.ss-ph:not(.ok){background:var(--soft,#F4F4F0)}
 .ss-a b{display:block;font-weight:600}.ss-a small{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;color:var(--muted,#4F4F4F);font-size:16px}
 .ss-a:hover b{color:var(--clay,#B5432A)}.ss-a:active{opacity:.6}.ss-empty{margin:4px 8px 12px;color:var(--muted,#4F4F4F)}
 .ss-tips{display:flex;flex-wrap:wrap;gap:8px;order:1}.ss-tips[hidden]{display:none}
@@ -79,8 +79,8 @@
   const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts'], ['Страницы', 'Sahifalar', 'Pages'], ['Турниры', 'Turnirlar', 'Tournaments']];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const date = d => { const n = +d.slice(8), m = +d.slice(5, 7) - 1, y = d.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + d.slice(0, 4); return T(`${n} ${MON[0][m]}`, `${n}-${MON[1][m]}`, `${n} ${MON[2][m]}`) + y; };
-  const pic = (src, alt, f) => `<span class="ss-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${f ? ` class="ss-f" style="width:${f[0]}%;left:${f[1]}%;top:${f[2]}%"` : ''}>` : '<i></i>'}</span>`;
-  const card = (attr, img, b, small, f) => `<a class="ss-a" ${attr}>${pic(img, b, f)}<b>${esc(b)}</b><small>${esc(small)}</small></a>`;
+  const pic = (src, alt) => `<span class="ss-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : '<i></i>'}</span>`;
+  const card = (attr, img, b, small) => `<a class="ss-a" ${attr}>${pic(img, b)}<b>${esc(b)}</b><small>${esc(small)}</small></a>`;
   // Сетка карточек одного вида; g — номер из GROUPS
   const grid = (g, cards, ct) => `<div class="ss-g ss-g${g}${ct ? ' ss-has-ct' : ''}">${cards.map(c => `<div>${c}</div>`).join('')}</div>`;
   // Заголовок нужен, только когда в выдаче есть и корты, и клубы, и тренеры: один вид понятен по фото
@@ -92,7 +92,7 @@
       return card(`href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}`, x.img, name(x.n), date(x.d));
     }
     const href = g === 4 ? x.url : ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
-    return card(`href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}`, x.img, name(x.n), small || name(x.s), x.f);
+    return card(`href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}`, x.img, name(x.n), small || name(x.s));
   }
   // Плашки: готовые запросы, на каждый из которых есть ответ
   const TIPS = [['Корты на Чиланзаре', 'Тренер на Учкуне', 'Бронь на AJOU', 'Телефон Учкуна', 'Турниры для мужчин', 'Микст-турниры', 'Детский тренер', 'Крытые корты', 'Где натянуть струны'],
@@ -179,7 +179,17 @@
   }
   // Слова не переносятся: имя с длинным словом чуть уменьшается, как в scripts/fit-words.js
   const fit = () => res.querySelectorAll('.ss-a b').forEach(b => { b.style.fontSize = ''; if (b.scrollWidth > b.clientWidth) b.style.fontSize = Math.floor(parseFloat(getComputedStyle(b).fontSize) * b.clientWidth / b.scrollWidth * 10) / 10 + 'px'; });
-  new MutationObserver(fit).observe(res, {childList: true});
+  // Каждая буква перерисовывает выдачу: уже загруженную картинку берем готовой, а не качаем заново. Первые восемь грузим сразу, без ожидания прокрутки
+  const POOL = new Map(), ok = img => img.parentElement?.classList.toggle('ok', img.complete && !!img.naturalWidth);
+  const reuse = () => res.querySelectorAll('.ss-ph img').forEach((img, i) => {
+    const old = POOL.get(img.src);
+    if (old && old !== img && !old.isConnected) { old.alt = img.alt; img.replaceWith(old); img = old; }
+    else if (!old) { POOL.set(img.src, img); img.addEventListener('load', () => ok(img)); }
+    else img.addEventListener('load', () => ok(img));
+    if (i < 8) img.loading = 'eager';
+    ok(img);
+  });
+  new MutationObserver(() => { reuse(); fit(); }).observe(res, {childList: true});
   new ResizeObserver(fit).observe(res);
   input.addEventListener('input', run);
   tips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { input.value = b.textContent; input.focus(); load()?.then(run); run(); res.scrollTop = 0; } });
@@ -207,7 +217,7 @@
   dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); } });
   dlg.addEventListener('close', () => opener?.focus({preventScroll: true}));
   dlg.addEventListener('click', e => { if (e.target !== dlg) return; const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
-  document.querySelectorAll('.ss-open').forEach(b => { b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', () => open(b)); });
+  document.querySelectorAll('.ss-open').forEach(b => { b.addEventListener('pointerenter', load, {once: true}); b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', () => open(b)); });
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]')) return;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !e.target.closest('input, textarea, select, [contenteditable]'))) { e.preventDefault(); open(document.querySelector('.ss-open')); }
