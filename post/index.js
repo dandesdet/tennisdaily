@@ -96,6 +96,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-precision-work-ajou",
   "post-ranay-rescue",
   "post-rare-fun-fail-ajou",
+  "post-ravshan-daily-match-dec-25-video",
   "post-razors-edge",
   "post-reel-05-indoor-hard",
   "post-reel-06-ravshan-doubles",
