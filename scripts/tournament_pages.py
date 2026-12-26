@@ -100,14 +100,14 @@ CSS = """
 .crumbs{margin:28px 0 0;font-size:15px;color:var(--muted)}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--clay)}
 .t-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:16px 0 0}
 .t-hero h1{margin:12px 0}.t-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--muted);margin:0 0 20px}
-.t-meta a{color:var(--ink)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.t-meta a{color:var(--link)}.t-org{display:inline-flex;align-items:center;gap:8px}.t-org img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .t-status{display:inline-block;padding:4px 12px;border-radius:999px;corner-shape:squircle;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink)}
 .t-status.live{background:#E1ECE4;color:var(--court)}
 .t-cover{position:relative}.t-cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);corner-shape:squircle}:is(.t-cover.t-poster,.t-cover.t-wide) img{aspect-ratio:auto}
 .t-fill{max-width:440px;margin:0 0 20px}.t-fill .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
 .t-fill .bar2{height:8px;border-radius:99px;corner-shape:squircle;background:var(--line);overflow:hidden}.t-fill .bar2 i{display:block;height:100%;background:var(--court)}
 .t-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.t-cta .btn{min-height:56px;padding:0 28px;font-size:18px}
-.t-dm{font-weight:600;color:var(--court);text-decoration:none}.t-dm::after{content:' →'}
+.t-dm{font-weight:600;color:var(--link);text-decoration:none}.t-dm::after{content:' →'}
 .chk{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 .sec{margin:72px 0 0}.sec>h2{margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.sec>h2 small{font:400 16px 'Golos Text',sans-serif;color:var(--muted)}
 .about{max-width:760px;font-size:18px;margin:0 0 20px}
@@ -140,7 +140,7 @@ CSS = """
 .fc{display:flex;flex:none}.ppl .fc>*{width:96px;height:96px;border-radius:50%;border:3px solid var(--soft);object-fit:cover;background:#fff;display:grid;place-items:center;font:600 26px 'Golos Text',sans-serif;color:var(--muted)}
 .ppl .fc>*+*{margin-left:-16px}.ppl li>span:last-child{font-size:15px;line-height:1.35;min-width:0;text-wrap:balance}
 .ppl li.free{min-height:120px;background:none;border:1px dashed #C9C9C3;justify-content:center}
-.ppl li.free a{font-weight:600;color:var(--court);text-decoration:none}.ppl li.free a:hover{color:var(--clay)}
+.ppl li.free a{font-weight:600;color:var(--link);text-decoration:none}.ppl li.free a:hover{color:var(--clay)}
 .ppl .n{position:absolute;top:12px;left:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .place{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;color:inherit;text-decoration:none}
 .place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-inner);corner-shape:squircle}.place:hover h3{color:var(--court)}.place p{margin:0}

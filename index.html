@@ -52,6 +52,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
+:where(p,li,dd,td,figcaption) a:not([class]):where(:not(.vid a,.coach-glass a,nav a,h2 a,h3 a)),.via>a:not([class]){color:var(--link)}
 a[href]{cursor:pointer}
 a[href]:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 img{display:block;max-width:100%}
@@ -208,7 +209,7 @@ a.via:hover{color:var(--court)}
 .world .mini.trip{grid-template-columns:240px 1fr;border-top:0;padding-top:0}
 .world :is(.mini.trip>img,.mini.trip>.post-media>img){width:240px;height:180px}
 .ct{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;font-weight:600}
-.ct a{color:var(--court);text-decoration:none;transition:color .15s}
+.ct a{color:var(--court);text-decoration:none;transition:color .15s}.ct a:where(:not([class])){color:var(--link)}
 .ct a::after{content:' →'}
 .ct a:hover{color:var(--clay)}
 .mini.trip .ct{margin-top:8px}
@@ -231,7 +232,7 @@ a.via:hover{color:var(--court)}
 .res.clip{position:relative;overflow:hidden;max-height:var(--h)}.res.clip>*{flex-shrink:0}
 .res.clip::after{content:'';position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(255,255,255,0),var(--paper) 70%);pointer-events:none}
 .res .more{display:none}
-.res.clip .more{display:inline-flex;align-items:center;position:absolute;left:0;bottom:0;z-index:1;min-height:44px;padding:0;border:0;background:none;color:var(--court);font:600 16px/1.2 var(--body);cursor:pointer}
+.res.clip .more{display:inline-flex;align-items:center;position:absolute;left:0;bottom:0;z-index:1;min-height:44px;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.2 var(--body);cursor:pointer}
 .res.clip .more::after{content:' ↓';white-space:pre}
 .res.clip.open{max-height:none}.res.clip.open::after{display:none}.res.clip.open .more{position:static;align-self:flex-start}.res.clip.open .more::after{content:' ↑'}
 
@@ -317,14 +318,14 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .tg::before{content:"";width:10px;height:10px;border-radius:50%;background:#B9B3A6}
 .tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}
 .bk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-weight:600}
-.bk a{color:var(--court);text-decoration:none;transition:color .15s}
+.bk a{color:var(--link);text-decoration:none;transition:color .15s}
 .bk a::after{content:' →'}
 .bk a.ig{display:inline-flex;align-items:center;gap:6px}
 .bk a.ig::before{content:'';width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.3' cy='1.07' r='1.2'%3E%3Cstop offset='0' stop-color='%23FFD776'/%3E%3Cstop offset='.25' stop-color='%23F3A554'/%3E%3Cstop offset='.5' stop-color='%23E1306C'/%3E%3Cstop offset='.8' stop-color='%23C13584'/%3E%3Cstop offset='1' stop-color='%235B51D8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6.5' fill='url(%23g)'/%3E%3Crect x='5' y='5' width='14' height='14' rx='4.2' fill='none' stroke='%23fff' stroke-width='1.9'/%3E%3Ccircle cx='12' cy='12' r='3.3' fill='none' stroke='%23fff' stroke-width='1.9'/%3E%3Ccircle cx='16.4' cy='7.6' r='1.1' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .school+.school{margin-top:16px}.school p{margin:4px 0}.school-src{color:var(--muted);font-size:14px}
 .bk a:hover{color:var(--clay)}
 .cfoot{margin:24px 0 0;color:var(--muted);max-width:760px}
-.cfoot a{color:var(--court);font-weight:600;text-decoration:none}
+.cfoot a{color:var(--link);font-weight:600;text-decoration:none}
 
 /* карточка на карте */
 .leaflet-container{font:400 16px/1.45 var(--body)}
@@ -420,7 +421,7 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .court-detail-empty{padding:16px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft)}
 .court-videos{margin-top:16px}
 .court-videos .bk{margin-top:4px}
-.court-videos button{border:0;padding:3px 0;background:none;color:var(--court);font:inherit;text-align:left;cursor:pointer}
+.court-videos button{border:0;padding:3px 0;background:none;color:var(--link);font:inherit;text-align:left;cursor:pointer}
 .court-videos button:hover{text-decoration:underline}
 .court-videos iframe{display:block;width:100%;aspect-ratio:16/9;margin-top:8px;border:0;border-radius:var(--r-inner);corner-shape:squircle}
 .court-dialog :is(button,a):focus-visible,:is(.crow,.crow-open):focus-visible{outline:2px solid var(--court);outline-offset:3px}
@@ -463,7 +464,7 @@ body footer{margin-top:96px}@media(max-width:900px){body footer{margin-top:64px}
 footer{padding:40px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 footer h4{font:500 24px var(--serif);margin:0 0 10px}
 footer p{margin:0 0 8px;color:var(--muted);max-width:620px}
-footer a{font-weight:600;text-decoration:none;color:var(--court)}
+footer a{font-weight:600;text-decoration:none;color:var(--link)}
 footer a:hover{color:var(--clay)}
 
 .lb{width:max-content;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--r-img);corner-shape:squircle;background:var(--ink);color:var(--paper)}
@@ -560,7 +561,7 @@ html.standalone body{overscroll-behavior-y:contain}
 .vplay .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ball);box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .vplay .pl::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
 .vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.dm{font:600 16px/1.3 var(--body);color:var(--court);text-decoration:none}.dm:hover{color:var(--ink)}
+.dm{font:600 16px/1.3 var(--body);color:var(--link);text-decoration:none}.dm:hover{color:var(--ink)}
 .chk{flex-basis:100%;font:400 13px/1.4 var(--body);color:var(--muted)}
 .fact.sf::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sf);margin-right:8px;vertical-align:1px}
 .a2hs-app{display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;margin:4px 0 16px;font:500 16px/1 var(--body);color:var(--ink)}
@@ -868,7 +869,7 @@ footer p:not(.footer-links) a:not(.tg-btn){padding:3px 4px;margin:0 -4px;border-
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=13">
-<link rel="stylesheet" href="/styles/editorial.css?v=29">
+<link rel="stylesheet" href="/styles/editorial.css?v=30">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -4097,17 +4098,16 @@ const COACHES = [
    club:'prestige', courts:['ajou', 'lokomotiv'],
    links:[['https://www.instagram.com/coach_khumoyun/', 'ig', '@coach_khumoyun']]},
   {id:'jasurbek-akhmedov', m:4, photo:'img/coaches/jasurbek-akhmedov-net.webp', photo_card:[112.0, -3.2, -12.0], photo_page:'img/coaches/jasurbek-akhmedov-net-wide.webp', photo_top:true, n:['Джасурбек Ахмедов', 'Jasurbek Axmedov', 'Jasurbek Akhmedov'],
-   sub:['Тренер чемпионки Президентской олимпиады · Дети и взрослые', 'Prezident olimpiadasi chempionining murabbiyi · Bolalar va kattalar', 'Coach of a Presidential Olympiad champion · Children and adults'],
+   sub:['Тренер участника Уимблдона до 14 лет · Дети и взрослые', '14 yoshgacha Uimbldon ishtirokchisining murabbiyi · Bolalar va kattalar', 'Coach of a Wimbledon 14&U player · Children and adults'],
    d:['Тренирует новичков, любителей и профессионалов. Готовит учеников к турнирам.',
       'Yangi boshlovchilar, havaskorlar va professionallarni o‘qitadi. Shogirdlarini turnirlarga tayyorlaydi.',
       'Coaches beginners, amateurs and professionals. Prepares students for tournaments.'],
    dh:['about'],
-   sections:[{k:'students', nums:[['2', ['золота [Президентской олимпиады](https://tennis.uz/ru/news/v-ramkah-prezidentskoj-olimpiady-opredelilis-pobediteli-i-prizjory-tennisnyh-sorevnovanij-vo-vseh-razryadah/), 2026', '[Prezident olimpiadasi](https://tennis.uz/news/prezident-olimpiadasi-doirasidagi-tennis-musobaqalarining-barcha-yo-nalishlarida-g-olib-va-sovrindorlar-aniqlandi/) oltin medali, 2026', '[Presidential Olympiad](https://tennis.uz/en/news/as-part-of-the-presidential-olympics-the-winners-and-medalists-of-the-tennis-competitions-in-all-categories-have-been-determined/) gold medals, 2026']], ['2', ['титула ATF до 14 лет в одиночном разряде, 2026', 'ATF unvoni, 14 yoshgacha, yakkalikda, 2026', 'ATF under-14 singles titles, 2026']]],
-     t:['Это победы одной ученицы. Она тренируется у Джасурбека два года.\n\nНа Президентской олимпиаде она выиграла одиночный разряд и микст. ATF — Азиатская федерация тенниса. Оба турнира ATF прошли в Андижане в сентябре: [первый](https://tennis.uz/ru/news/v-andizhane-zavershilsya-mezhdunarodnyj-turnir-atf-14-under/) и [второй](https://tennis.uz/ru/news/v-andizhane-zavershilsya-turnir-atf-14-u/).',
-        'Bu bitta shogirdning g‘alabalari. U Jasurbek bilan ikki yildan beri shug‘ullanadi.\n\nPrezident olimpiadasida u yakkalik va aralash juftlikda g‘olib bo‘lgan. ATF — Osiyo tennis federatsiyasi. Ikkala ATF turniri sentabrda Andijonda o‘tgan: [birinchisi](https://tennis.uz/news/andijon-shahrida-atf-14-under-xalqaro-turniri-yakunlandi/) va [ikkinchisi](https://tennis.uz/news/andijonda-atf-14-u-turniri-yakunlandi/).',
-        'One student won all of these. She has trained with Jasurbek for two years.\n\nAt the Presidential Olympiad, she won the singles and the mixed doubles. ATF is the Asian Tennis Federation. Both ATF events took place in Andijan in September: the [first](https://tennis.uz/en/news/the-atf-14-under-international-tournament-has-concluded-in-andijan/) and the [second](https://tennis.uz/en/news/the-atf-14-u-tournament-has-concluded-in-andijan/).']}],
+   sections:[{k:'students', t:['Саидаслам Фарходов сыграл на [Уимблдоне до 14 лет](https://tennis.uz/ru/news/saidaslam-farhodov-prodolzhaet-vystuplenie-na-turnire-wimbledon-u14j/) в 2026 году и выиграл два матча из трех в группе. Путевку он получил за победу на [турнире ITF Asia](https://tennis.uz/ru/news/pozdravlyaem-saidaslama-farhodova-s-pobedoj-na-turnire-itf-asia-14-u-development-championships/). В сборную Азии берут только двух сильнейших игроков.\n\nУченица Джасурбека выиграла [Президентскую олимпиаду](https://tennis.uz/ru/news/v-ramkah-prezidentskoj-olimpiady-opredelilis-pobediteli-i-prizjory-tennisnyh-sorevnovanij-vo-vseh-razryadah/) 2026 года в одиночном разряде и миксте. В сентябре она победила на двух турнирах Азиатской федерации тенниса до 14 лет: [первый](https://tennis.uz/ru/news/v-andizhane-zavershilsya-mezhdunarodnyj-turnir-atf-14-under/), [второй](https://tennis.uz/ru/news/v-andizhane-zavershilsya-turnir-atf-14-u/). Она тренируется у него два года.',
+        'Saidaslam Farxodov 2026-yilda [14 yoshgacha Uimbldonda](https://tennis.uz/news/saidaslam-farxodov-wimbledon-u14-turnirida-ishtirokini-davom-ettirmoqda/) o‘ynagan va guruhda uch o‘yindan ikkitasida g‘alaba qozongan. Yo‘llanmani [ITF Asia turniridagi](https://tennis.uz/news/saidaslom-farxodovni-itf-asia-14-u-development-championships-turniridagi-g-alabasi-bilan-tabriklaymiz/) g‘alabasi uchun olgan. Osiyo terma jamoasiga faqat ikki eng kuchli o‘yinchi olinadi.\n\nYana bir shogirdi 2026-yilgi [Prezident olimpiadasida](https://tennis.uz/news/prezident-olimpiadasi-doirasidagi-tennis-musobaqalarining-barcha-yo-nalishlarida-g-olib-va-sovrindorlar-aniqlandi/) yakkalik va aralash juftlikda g‘olib bo‘lgan. Sentabrda u Osiyo tennis federatsiyasining 14 yoshgacha ikkita turnirida g‘alaba qozongan: [birinchisi](https://tennis.uz/news/andijon-shahrida-atf-14-under-xalqaro-turniri-yakunlandi/), [ikkinchisi](https://tennis.uz/news/andijonda-atf-14-u-turniri-yakunlandi/). U Jasurbek bilan ikki yildan beri shug‘ullanadi.',
+        'Saidaslam Farkhodov played at [Wimbledon 14&U](https://tennis.uz/en/news/saidaslam-farkhodov-continues-his-participation-in-the-wimbledon-u14j-tournament/) in 2026 and won two of his three group matches. He earned the place with a win at the [ITF Asia event](https://tennis.uz/en/news/congratulations-to-saidaslam-farhodov-on-his-victory-at-the-itf-asia-14-u-development-championships/). Only the two strongest players join the Asian team.\n\nAnother student won the singles and the mixed doubles at the 2026 [Presidential Olympiad](https://tennis.uz/en/news/as-part-of-the-presidential-olympics-the-winners-and-medalists-of-the-tennis-competitions-in-all-categories-have-been-determined/). In September, she won two Asian Tennis Federation under-14 events: the [first](https://tennis.uz/en/news/the-atf-14-under-international-tournament-has-concluded-in-andijan/) and the [second](https://tennis.uz/en/news/the-atf-14-u-tournament-has-concluded-in-andijan/). She has trained with Jasurbek for two years.']}],
    f:['Дети и взрослые любого уровня', 'Har qanday darajadagi bolalar va kattalar', 'Children and adults of any level'], for:['kids', 'adults'], fmt:['private', 'group'],
-   courts:[], tel:['+998937994558'],
+   courts:['olympic-reserve'], tel:['+998937994558'],
    links:[['https://www.instagram.com/coach_jasurbek/', 'ig', '@coach_jasurbek']]}
 ];
 const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
