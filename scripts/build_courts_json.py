@@ -573,7 +573,7 @@ TOP = """<div class="head flat">
 <script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today-a.dataset.keep*864e5)a.remove()})}</script>
 """ + SWITCH_JS + """
 <script src="/search.js" defer></script>
-<script src="/scripts/stat.js?v=1" defer></script>
+<script src="/scripts/stat.js?v=2" defer></script>
 <script>{const h=document.querySelector(".head");let last=scrollY,off=0,idle;const put=()=>{h.style.transform=off?`translateY(${-off}px)`:"";h.classList.toggle("away",off>=h.offsetHeight+16);h.classList.toggle("flat",off>=scrollY-4)};put();addEventListener("scroll",()=>{const y=scrollY,d=y-last;last=y;const H=h.offsetHeight+16;off=Math.min(H,Math.max(0,off+d),Math.max(0,y));h.style.transition="none";put();clearTimeout(idle);idle=setTimeout(()=>{if(off>0&&off<H){off=Math.min(off>H/2?H:0,Math.max(0,scrollY));h.style.transition="";put()}},120)},{passive:true});h.addEventListener("focusin",()=>{off=0;h.style.transition="";put()})}</script>
 """
 # One footer for the whole site: the markup is in index.html between the «footer» comments.

@@ -20,6 +20,12 @@
 <h1>Новый клуб для предпринимателей: первая встреча 12 декабря</h1>
 <p>При Ассоциации венчурного инвестирования открылся клуб социального предпринимательства. Играют по субботам на «Меридиане» в формате 15 на 15: четверть часа на корте, четверть часа на знакомство и чужие бизнес-задачи. Первая встреча — 12 декабря с 11:00 до 16:00, до 20 человек, участие бесплатное.</p>
 <p><a id="post-link" href="../../?post=post-sportification-dec-10#post-sportification-dec-10">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

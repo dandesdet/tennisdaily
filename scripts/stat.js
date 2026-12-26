@@ -10,8 +10,10 @@
   if (!URL_ || ls('td-nostat') || navigator.globalPrivacyControl || (navigator.webdriver && location.hostname === 'tennisdaily.uz')) return;
   let v; try { v = JSON.parse(sessionStorage.getItem('td-stat')); } catch (e) {}
   if (!v) {
-    const ref = (() => { try { return new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./, ''); } catch (e) { return ''; } })(), utm = new URLSearchParams(location.search).get('utm_source');
-    const src = utm || (/(^|\.)t\.me$|telegram/.test(ref + document.referrer) ? 'Telegram' : /google\./.test(ref) ? 'Google' : /(yandex|ya)\./.test(ref) ? 'Яндекс' : /instagram/.test(ref) ? 'Instagram' : /youtu/.test(ref) ? 'YouTube' : ref === location.hostname ? '' : ref) || 'Прямой заход';
+    // td-ref кладет страница-переход /post/<id>/: после нее document.referrer — уже сам сайт
+    const from = (() => { try { return sessionStorage.getItem('td-ref'); } catch (e) {} })() || document.referrer;
+    const ref = (() => { try { return new URL(from).hostname.replace(/^(www|m|l|lm)\./, ''); } catch (e) { return ''; } })(), who = (new URLSearchParams(location.search).get('utm_source') || ref).toLowerCase();
+    const src = (/(^|\.)t\.me$|telegram/.test(who) ? 'Telegram' : /google/.test(who) ? 'Google' : /yandex|(^|\.)ya\./.test(who) ? 'Яндекс' : /instagram|^ig$/.test(who) ? 'Instagram' : /youtu/.test(who) ? 'YouTube' : /facebook|^fb$/.test(who) ? 'Facebook' : who === location.hostname ? '' : who) || 'Прямой заход';
     v = {s: Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join(''), src, fresh: ls('td-seen') ? 0 : 1};
     ls('td-seen', '1'); try { sessionStorage.setItem('td-stat', JSON.stringify(v)); } catch (e) {}
   }

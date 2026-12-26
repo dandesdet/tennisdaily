@@ -132,7 +132,13 @@ def write_preview(post):
 <h1>{escape(title)}</h1>
 <p>{escape(description)}</p>
 <p><a id="post-link" href="{target}">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try {{ if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); }} catch (e) {{}}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>
 """

@@ -20,6 +20,12 @@
 <h1>Новый сезон лиги: зимние пары</h1>
 <p>Tashkent Masters League, 14 ноября — 21 февраля. Мужские, женские пары и микст. Матч — один сет до 8, корт и время пары выбирают сами. Взнос 500 000 сум с пары, платить после распределения по дивизионам.</p>
 <p><a id="post-link" href="../../?post=post-tml-winter-doubles-2026#post-tml-winter-doubles-2026">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

@@ -18,6 +18,12 @@
 <h1>Morning Battle 6</h1>
 <p>Ravshan court (AJOU) · 5 мин 28 с</p>
 <p><a id="post-link" href="../../?post=post-morning-battle-6#post-morning-battle-6">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

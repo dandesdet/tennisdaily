@@ -18,8 +18,15 @@ jobs:
           CHAT: ${{ vars.TG_CHANNEL || '@tennisdaily_uz' }}
         run: |
           if [ -z "$TOKEN" ]; then echo "Нет секрета TG_BOT_TOKEN — пропускаю"; exit 0; fi
+          # метка источника: приложение Telegram не передает браузеру, откуда пришел человек
+          python3 - <<'PY'
+          import re
+          t = open('tg/teaser.txt', encoding='utf-8').read()
+          t = re.sub(r'href="(https://tennisdaily\.uz[^"#?]*)(#[^"]*)?"', r'href="\1?utm_source=telegram\2"', t)
+          open('/tmp/teaser.html', 'w', encoding='utf-8').write(t)
+          PY
           if [ -f tg/teaser.jpg ] && [ $(wc -m < tg/teaser.txt) -le 1024 ]; then
-            curl -sS --fail-with-body "https://api.telegram.org/bot$TOKEN/sendPhoto" --form-string chat_id="$CHAT" -F photo=@tg/teaser.jpg -F parse_mode=HTML -F caption="<tg/teaser.txt"
+            curl -sS --fail-with-body "https://api.telegram.org/bot$TOKEN/sendPhoto" --form-string chat_id="$CHAT" -F photo=@tg/teaser.jpg -F parse_mode=HTML -F caption="</tmp/teaser.html"
           else
-            curl -sS --fail-with-body "https://api.telegram.org/bot$TOKEN/sendMessage" --form-string chat_id="$CHAT" -F parse_mode=HTML -F text="<tg/teaser.txt" --form-string link_preview_options='{"is_disabled":true}'
+            curl -sS --fail-with-body "https://api.telegram.org/bot$TOKEN/sendMessage" --form-string chat_id="$CHAT" -F parse_mode=HTML -F text="</tmp/teaser.html" --form-string link_preview_options='{"is_disabled":true}'
           fi

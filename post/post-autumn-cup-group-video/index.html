@@ -18,6 +18,12 @@
 <h1>Autumn Cup ’26: Мера / Фуркат — Вероника / Данияр, 6:2</h1>
 <p>Олимпийский городок · микст Tennis Family «Золотая осень», 21 ноября, 5 мин</p>
 <p><a id="post-link" href="../../?post=post-autumn-cup-group-video#post-autumn-cup-group-video">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

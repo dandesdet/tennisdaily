@@ -20,6 +20,12 @@
 <h1>Итоговые мужские пары · РТШОР</h1>
 <p>Мужской парный турнир в РТШОР. 4 группы по 4 пары: две лучшие выходят в плей-офф, остальные играют дополнительный турнир. Матч — один сет до 5, тай-брейк при 4:4. Состав подтверждает организатор.</p>
 <p><a id="post-link" href="../../?post=post-rtshor-doubles-dec-27#post-rtshor-doubles-dec-27">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

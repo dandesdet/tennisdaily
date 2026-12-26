@@ -20,6 +20,12 @@
 <h1>Мужская одиночка · Олимпийский городок</h1>
 <p>8 групп по 3 игрока, потом плей-офф, сет до 6. Запись до 21 ноября, 12:00.</p>
 <p><a id="post-link" href="../../?post=post-olympic-singles-nov-22#post-olympic-singles-nov-22">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

@@ -20,6 +20,12 @@
 <h1>Мужские пары в Меридиане</h1>
 <p>Финал 6:3. Полуфиналы — 6:3 и 7:6. Третье место поделили две пары. Итоги — по PlayOn.</p>
 <p><a id="post-link" href="../../?post=post-meridian-doubles-nov-21-results#post-meridian-doubles-nov-21-results">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

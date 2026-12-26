@@ -18,6 +18,12 @@
 <h1>Ravshan Daily Match · парный матч</h1>
 <p>Ravshan court (AJOU), 25 декабря · 4 мин 51 с</p>
 <p><a id="post-link" href="../../?post=post-ravshan-daily-match-dec-25-video#post-ravshan-daily-match-dec-25-video">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

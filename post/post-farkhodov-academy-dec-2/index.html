@@ -20,6 +20,12 @@
 <h1>Академия Фарходова строит 3 корта под Ташкентом</h1>
 <p>Farkhodov Tennis Academy строит три корта в районе Салара (Кибрайский район), примерно в 11 км к северо-востоку от центра Ташкента. Площадка выровнена, по периметру стоят каркасы ограждения, 21 ноября уложили асфальт. На афише корты крытые, но на фото со стройки крыши нет — пока это открытые корты. Судя по темпам, их могут открыть уже этой зимой. В планах академии — группы для детей 6–10 лет, программа подготовки к профессиональному теннису, физподготовка и летний лагерь.</p>
 <p><a id="post-link" href="../../?post=post-farkhodov-academy-dec-2#post-farkhodov-academy-dec-2">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

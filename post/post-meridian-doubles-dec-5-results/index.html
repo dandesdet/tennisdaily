@@ -20,6 +20,12 @@
 <h1>Мужские пары в Меридиане</h1>
 <p>4 группы по 3 пары, затем плей-офф, сет до 6. Финал решил тай-брейк при 5:5, полуфиналы — 6:4 и 6:3. Итоги — по PlayOn.</p>
 <p><a id="post-link" href="../../?post=post-meridian-doubles-dec-5-results#post-meridian-doubles-dec-5-results">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>

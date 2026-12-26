@@ -18,6 +18,12 @@
 <h1>Абдукарим — Данияр · 1/8 финала, лучшие моменты</h1>
 <p>РТШОР, турнир 20 декабря · 3 мин 18 с</p>
 <p><a id="post-link" href="../../?post=post-abdukarim-daniyar-dec-20-video#post-abdukarim-daniyar-dec-20-video">Открыть на Tennis Daily</a></p>
-<script>location.replace(document.getElementById('post-link').href);</script>
+<script>
+// Источник визита (scripts/stat.js) не должен теряться при переходе
+try { if (document.referrer) sessionStorage.setItem('td-ref', document.referrer); } catch (e) {}
+const to = new URL(document.getElementById('post-link').href), utm = new URLSearchParams(location.search).get('utm_source');
+if (utm) to.searchParams.set('utm_source', utm);
+location.replace(to);
+</script>
 </body>
 </html>
