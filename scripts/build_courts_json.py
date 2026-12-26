@@ -7,6 +7,7 @@ Requires Node.js (used to evaluate the COURTS literal) and Pillow (preview image
 """
 
 import json
+import math
 import hashlib
 import re
 import subprocess
@@ -120,7 +121,7 @@ dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px
 .map:not(.zoomed) .lm{width:24px;height:24px;margin:-12px 0 0 -12px}
 @media(hover:hover){.lm:hover img{transform:scale(1.35)}}
 .court-map-label{pointer-events:none;color:var(--ink)!important;font:600 12px 'Golos Text',sans-serif!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.court-preview{width:min(280px,calc(100vw - 72px));font:400 15px/1.4 'Golos Text',sans-serif}.court-preview>b{display:block;font:500 22px/1.2 'Literata',Georgia,serif;padding-right:32px}
+.court-preview{width:280px;max-width:100%;font:400 15px/1.4 'Golos Text',sans-serif}.court-preview>b{display:block;font:500 22px/1.2 'Literata',Georgia,serif;padding-right:32px}
 .court-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:10px 0 8px}.court-preview .more{font-weight:600;color:var(--link);text-decoration:none}
 .court-marker-type{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;background:var(--soft);border-radius:999px;corner-shape:squircle;padding:2px 10px 2px 8px}
@@ -585,6 +586,29 @@ FOOT = f"""<footer>
 </footer>"""
 
 
+DOT = {"h": "#2F6DB5", "c": "#C2683A", "k": "#4F7A4A", "x": "#77746D"}  # as COURT_DOT_COLORS in index.html
+
+
+def court_map(c):
+    """Map on the court page (scripts/court-map.js): this court is a pin, the 8 nearest working courts of the city are dots."""
+    def dist(x):
+        return math.hypot(x["ll"][0] - c["ll"][0], (x["ll"][1] - c["ll"][1]) * math.cos(math.radians(c["ll"][0])))
+
+    def point(x):
+        surf = {t[0] for t in x.get("t", [])}
+        tt = types3(x)
+        return {"id": x["id"], "n": [x["ru"], x.get("uz") or x["ru"], x.get("en") or x["ru"]], "ll": x["ll"],
+                "t": [upfirst(i) for i in tt] if tt[0] != "корт" else ["", "", ""], "c": "#285A47" if len(surf) > 1 else DOT[next(iter(surf), "x")]}
+
+    near = sorted((x for x in json.loads(raw) if x["id"] != c["id"] and x.get("city") == c.get("city") and x.get("st") != "off" and len(x.get("ll") or []) == 2), key=dist)[:8]
+    data = json.dumps([point(x) for x in [c, *near]], ensure_ascii=False, separators=(",", ":"))
+    return f"""<div class="map court-map" id="map" role="region" aria-label="Корт на карте"{attr(aria_label=["Корт на карте", "Kort xaritada", "The court on the map"])} data-key="{GMAPS_KEY}" data-courts="{escape(data)}"></div>
+<style>.map.court-map{{height:360px;margin:24px 0}}.court-map .court-preview p{{margin:4px 0 8px}}</style>
+<script src="/scripts/map-controls.js?v=2"></script>
+<script>window.COURT_MAP_STYLE = {MAP_STYLE_POI}</script>
+<script src="/scripts/court-map.js?v=1"></script>"""
+
+
 def court_page(c):
     """Static, indexable court page (RU). It also serves as the share link for the court card."""
     cid = c["id"]
@@ -677,7 +701,7 @@ def court_page(c):
 {pic}
 {GALLERY_JS if len(items) > 1 else ""}
 <dl>{dl}</dl>
-<p><a class="btn" href="/?court={cid}">{L("Открыть на карте Tennis Daily", "Tennis Daily xaritasida ochish", "Open on the Tennis Daily map")}</a></p>
+{court_map(c) if len(ll) == 2 else ""}
 {club_trainers(tr)}
 <p class="note">{L("Свободное время уточняйте при брони.", "Bo‘sh vaqtni bron qilishda aniqlang.", "Check the free time when you book.") + " " if (c.get("tel") or links) and not closed and not c.get("ask") else ""}{note_edit("корте", "Kort", "court")}</p>
 {FOOT}
@@ -993,7 +1017,7 @@ def landing_page(all_courts, city=None):
     map = new g.Map(document.getElementById('map'), {{center: {{lat: 41.33, lng: 69.28}}, zoom: 12, gestureHandling: 'cooperative',
       disableDefaultUI: true, clickableIcons: false, styles: STYLE}});
     mapControls(g, map);
-    const info = new g.InfoWindow({{maxWidth: 300}});
+    const info = new g.InfoWindow({{maxWidth: 320}});
     let cur = null;
     info.addListener('close', () => {{ cur = null; }});
     map.addListener('click', () => info.close());

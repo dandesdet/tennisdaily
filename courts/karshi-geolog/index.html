@@ -72,7 +72,7 @@ dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px
 .map:not(.zoomed) .lm{width:24px;height:24px;margin:-12px 0 0 -12px}
 @media(hover:hover){.lm:hover img{transform:scale(1.35)}}
 .court-map-label{pointer-events:none;color:var(--ink)!important;font:600 12px 'Golos Text',sans-serif!important;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.court-preview{width:min(280px,calc(100vw - 72px));font:400 15px/1.4 'Golos Text',sans-serif}.court-preview>b{display:block;font:500 22px/1.2 'Literata',Georgia,serif;padding-right:32px}
+.court-preview{width:280px;max-width:100%;font:400 15px/1.4 'Golos Text',sans-serif}.court-preview>b{display:block;font:500 22px/1.2 'Literata',Georgia,serif;padding-right:32px}
 .court-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:10px 0 8px}.court-preview .more{font-weight:600;color:var(--link);text-decoration:none}
 .court-marker-type{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;background:var(--soft);border-radius:999px;corner-shape:squircle;padding:2px 10px 2px 8px}
@@ -159,7 +159,24 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 <figure class="gal" style="margin:0"><img class="ph" src="/img/courts/karshi-geolog.webp" alt="Теннисный корт «Корты у стадиона «Геолог»», Карши" data-l='{"alt": ["Теннисный корт «Корты у стадиона «Геолог»», Карши", "««Geolog» stadioni yonidagi kortlar» tennis korti, Qarshi", "Courts by Geolog Stadium tennis court, Karshi"]}'></figure>
 
 <dl><dt><span data-ru>Город</span><span data-uz>Shahar</span><span data-en>City</span></dt><dd><a href="/courts/karshi/"><span data-ru>Карши</span><span data-uz>Qarshi</span><span data-en>Karshi</span></a></dd><dt><span data-ru>Корты</span><span data-uz>Kortlar</span><span data-en>Courts</span></dt><dd><span data-ru>Шесть хардов</span><span data-uz>6 ta hard</span><span data-en>Six hard courts</span></dd><dt><span data-ru>Как добраться</span><span data-uz>Qanday borish</span><span data-en>Getting there</span></dt><dd><a href="https://yandex.uz/maps/?rtext=~38.84614,65.78433&rtt=auto" rel="noopener"><span data-ru>Яндекс Карты</span><span data-uz>Yandex Xarita</span><span data-en>Yandex Maps</span></a> · <span data-ru><a href="https://t.me/tennisdaily_uz_bot?start=court_karshi-geolog_ru" rel="noopener">Локация в Telegram</a></span><span data-uz><a href="https://t.me/tennisdaily_uz_bot?start=court_karshi-geolog_uz" rel="noopener">Telegramda joylashuv</a></span><span data-en><a href="https://t.me/tennisdaily_uz_bot?start=court_karshi-geolog_en" rel="noopener">Location in Telegram</a></span></dd></dl>
-<p><a class="btn" href="/?court=karshi-geolog"><span data-ru>Открыть на карте Tennis Daily</span><span data-uz>Tennis Daily xaritasida ochish</span><span data-en>Open on the Tennis Daily map</span></a></p>
+<div class="map court-map" id="map" role="region" aria-label="Корт на карте" data-l='{"aria-label": ["Корт на карте", "Kort xaritada", "The court on the map"]}' data-key="AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo" data-courts="[{&quot;id&quot;:&quot;karshi-geolog&quot;,&quot;n&quot;:[&quot;Корты у стадиона «Геолог»&quot;,&quot;«Geolog» stadioni yonidagi kortlar&quot;,&quot;Courts by Geolog Stadium&quot;],&quot;ll&quot;:[38.84614,65.78433],&quot;t&quot;:[&quot;Шесть хардов на улице&quot;,&quot;6 ta ochiq hard&quot;,&quot;Six outdoor hard courts&quot;],&quot;c&quot;:&quot;#2F6DB5&quot;}]"></div>
+<style>.map.court-map{height:360px;margin:24px 0}.court-map .court-preview p{margin:4px 0 8px}</style>
+<script src="/scripts/map-controls.js?v=2"></script>
+<script>window.COURT_MAP_STYLE = [
+  {featureType: 'poi', stylers: [{visibility: 'off'}]},
+  {featureType: 'transit', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels.icon', stylers: [{visibility: 'off'}]},
+  {featureType: 'road', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.neighborhood', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative.land_parcel', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'labels', stylers: [{visibility: 'off'}]},
+  {featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{visibility: 'off'}]},
+  {featureType: 'poi.attraction', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.park', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.place_of_worship', stylers: [{visibility: 'on'}]},
+  {featureType: 'poi.sports_complex', stylers: [{visibility: 'on'}]},
+]</script>
+<script src="/scripts/court-map.js?v=1"></script>
 
 <p class="note"><span data-ru>Данные о корте собирает редакция Tennis Daily; если что-то изменилось, напишите </span><span data-uz>Kort ma’lumotlarini Tennis Daily tahririyati to‘playdi; biror narsa o‘zgargan bo‘lsa, yozing: </span><span data-en>Tennis Daily’s editors collect court data; if anything has changed, write to </span><a href="https://t.me/dandesdet" rel="noopener">@dandesdet</a>.</p>
 <footer>

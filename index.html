@@ -331,7 +331,7 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .leaflet-container{font:400 16px/1.45 var(--body)}
 .leaflet-popup-content-wrapper{border-radius:var(--r-card);corner-shape:squircle;color:var(--ink)}
 .leaflet-popup-content{margin:12px;min-width:240px;font-size:16px;line-height:1.45}
-.court-preview{width:min(280px,calc(100vw - 72px))}
+.court-preview{width:280px;max-width:100%}
 .court-preview>b{display:block;font:500 22px/1.2 var(--serif);padding-right:32px}
 .court-preview>b,.court-preview img{cursor:pointer}.court-preview .court-more{display:block;margin-top:10px;font:600 15px/1.2 var(--body);cursor:pointer}
 .court-photos{position:relative;margin-top:8px}
@@ -3613,7 +3613,7 @@ window.initGoogle = () => {
   const g = google.maps;
   map = new g.Map(document.getElementById('cmap'), {center: {lat: 41.33, lng: 69.28}, zoom: 12, gestureHandling: 'cooperative',
     disableDefaultUI: true, clickableIcons: false, styles: MAP_STYLE}); mapControls(g, map);
-  const info = new g.InfoWindow({maxWidth: 300}); let cur = null;
+  const info = new g.InfoWindow({maxWidth: 320}); let cur = null;
   info.addListener('close', () => { cur = null; });
   map.addListener('click', () => info.close());
   marks = COURTS.map(c => courtMarkerGroup(c, type => {
