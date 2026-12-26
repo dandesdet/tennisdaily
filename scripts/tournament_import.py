@@ -344,6 +344,8 @@ def playon(url, names):
             for x in r["matches"]:
                 if not (x.get("a") or {}).get("players") or not (x.get("b") or {}).get("players"):
                     continue
+                if "место группы" in json.dumps([x["a"]["players"], x["b"]["players"]], ensure_ascii=False).lower():
+                    continue  # до конца групп PlayOn ставит в сетку «A: 1-е место группы» вместо игроков
                 mm = {"a": entry_index(entries, side(x["a"])), "b": entry_index(entries, side(x["b"])),
                       "s": score([(s["a"], s["b"], s.get("tbA"), s.get("tbB")) for s in x["a"].get("sets") or []])}
                 if x["a"].get("won"):
@@ -488,6 +490,11 @@ def upsert(db, tid, data):
         rec = {"id": tid}
         db["tournaments"].append(rec)
     keep = set(rec.get("keep", []))
+    ph = {p["n"]: p["ph"] for e in rec.get("entries", []) for p in e["p"] if p.get("ph")}
+    for e in data.get("entries", []):  # фото уже есть: не сохранять его второй раз под новым именем
+        for p in e["p"]:
+            if p["n"] in ph:
+                p.setdefault("ph", ph[p["n"]])
     for k, v in data.items():
         if k in AUTO and k not in keep and (v not in (None, [], "") or k not in rec):
             rec[k] = v
