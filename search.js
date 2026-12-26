@@ -117,10 +117,11 @@
     let list = by(pool, false); if (!list.length) list = by(pool, true);
     if (kind === 'price') list.sort((a, b) => a.x.pm - b.x.pm);
     if (rest.length && !list.length) return null;
-    const LINK = {h24: ['/courts/?f=24h', ['Корты 24/7', '24/7 kortlar', 'Courts open 24/7'], ['Открыты круглосуточно', 'Kecha-kunduz ochiq', 'Open around the clock']],
-      now: ['/courts/?f=now', ['Корты, открытые сейчас', 'Hozir ochiq kortlar', 'Courts open now'], ['Список по часам работы на сегодня', 'Bugungi ish vaqti bo‘yicha ro‘yxat', 'Listed by today’s opening hours']],
-      price: ['/courts/?sort=price', ['Корты по цене', 'Kortlar narx bo‘yicha', 'Courts by price'], ['Сначала дешевле', 'Avval arzonroq', 'Cheapest first']],
-      play: ['/courts/', ['Корты', 'Kortlar', 'Courts'], ['Адреса, фото, карта и бронь', 'Manzillar, suratlar, xarita va bron', 'Addresses, photos, map and booking']]}[kind];
+    const base = typeof City !== 'undefined' && City.id && City.id !== 'uz' ? `/courts/${City.id}/` : '/courts/';   // город человека, как ссылки «Корты» в city.js
+    const LINK = {h24: [base + '?f=24h', ['Корты 24/7', '24/7 kortlar', 'Courts open 24/7'], ['Открыты круглосуточно', 'Kecha-kunduz ochiq', 'Open around the clock']],
+      now: [base + '?f=now', ['Корты, открытые сейчас', 'Hozir ochiq kortlar', 'Courts open now'], ['Список по часам работы на сегодня', 'Bugungi ish vaqti bo‘yicha ro‘yxat', 'Listed by today’s opening hours']],
+      price: [base + '?sort=price', ['Корты по цене', 'Kortlar narx bo‘yicha', 'Courts by price'], ['Сначала дешевле', 'Avval arzonroq', 'Cheapest first']],
+      play: [base, ['Корты', 'Kortlar', 'Courts'], ['Адреса, фото, карта и бронь', 'Manzillar, suratlar, xarita va bron', 'Addresses, photos, map and booking']]}[kind];
     return {kind, list: kind === 'now' ? [] : list.slice(0, rest.length ? 8 : 6), link: rest.length && kind !== 'now' ? null : LINK};
   };
   const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w)) && !PRICE.test(w) && !PRICE_W.test(w)).map(qFold);   // без слов-намерений и предлогов
