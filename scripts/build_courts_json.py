@@ -1507,6 +1507,18 @@ def face_y(photo, ratio=16 / 9):
     return start / (1 - view)
 
 
+def face_frame(photo, ratio=3 / 4):
+    """Кадр карточки в выдаче поиска: [ширина, левый край, верх] картинки в % блока. Лицо целиком, головы у всех примерно одного размера."""
+    with Image.open(ROOT / photo) as im:
+        W, H = im.size
+    x, y, w, h = FACES[photo]
+    ch = min(max(h * H / 0.34, 480), H, W / ratio)  # высота кадра в пикселях снимка; мельче 480 не режем — будет мыло
+    cw = ch * ratio
+    left = min(max((x + w / 2) * W - cw / 2, 0), W - cw)
+    top = min(max((y + h / 2) * H - 0.42 * ch, 0), H - ch)
+    return [round(100 * W / cw, 1), round(-100 * left / cw, 1), round(-100 * top / ch, 1)]
+
+
 def coach_n(t, page=False):
     """Coach name (HTML); on the coach page the verified badge follows the last word, with a tooltip on hover and tap. Cards have no badge."""
     n3 = [t["n"][i] if len(t["n"]) > i and t["n"][i] else t["n"][0] for i in range(3)]
@@ -2383,7 +2395,7 @@ def search_index(all_courts):
             courts[-1]["h24"] = 1
     clubs = [{"id": k["id"], "n": k["n"], "s": catalog_line(k["id"], k["d"]), "img": absu(k.get("mark") or k.get("logo", "")),
               "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
-    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
+    coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(t.get("photo", "")), **({"f": face_frame(t["photo"])} if t.get("photo") else {}), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
     posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],

@@ -29,7 +29,7 @@
 .ss-field::before{content:"";position:absolute;inset:0}.ss-field>*{position:relative}
 .ss-field input{flex:1;min-width:0;padding:0;border:0;background:none;font-family:inherit;font-size:24px;font-weight:400;line-height:1.3;color:inherit;outline:0}.ss-field input::-webkit-search-cancel-button{display:none}.ss-field svg{flex:none;color:var(--muted,#4F4F4F)}
 .ss-close{flex:none;display:grid;place-items:center;width:var(--h);height:var(--h);padding:0;border:0;color:inherit;cursor:pointer}.ss-close:hover{color:var(--court,#1E4D3A)}.ss-close:active svg{opacity:.6}.ss-close svg{width:20px;height:20px}
-.ss-close:focus-visible,.ss-res a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}.ss-res a:focus-visible{outline-offset:-2px}.ss-res h3:first-child{margin-top:4px}
+.ss-close:focus-visible,.ss-res a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}.ss-res a:focus-visible{outline-offset:-2px}.ss-res h3:first-child{margin-top:8px}
 .ss-box{min-height:0;display:flex;flex-direction:column;padding:var(--p);transform-origin:top}
 @media(prefers-reduced-motion:no-preference){
 .ss-dialog[open]::backdrop{animation:ss-fade .2s both}
@@ -44,15 +44,19 @@
 @keyframes ss-bud{0%{transform:translateX(calc(-8px - var(--h)));box-shadow:none}50%{box-shadow:none}}
 @keyframes ss-drop{0%{opacity:0;transform:translateY(-16px) scaleY(.9)}35%{opacity:1}}
 .ss-res{overflow-y:auto;overscroll-behavior:contain;border-radius:calc(var(--r) - var(--p))}.ss-res:empty{display:none}
-.ss-res h3{margin:16px 8px 4px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:normal;color:var(--muted,#4F4F4F)}
-.ss-res a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;border-radius:calc(var(--r) - var(--p));corner-shape:squircle;color:inherit;text-decoration:none}.ss-res a:hover{background:var(--soft,#F4F4F0)}
-.ss-res img,.ss-res i{flex:none;width:44px;height:44px;border-radius:6px;corner-shape:squircle;object-fit:cover;background:var(--soft,#F4F4F0)}
-.ss-res a{border-bottom:0!important}.ss-res b{display:block;width:fit-content;font-weight:600;border-bottom:var(--hair,1px) solid color-mix(in srgb,currentColor 20%,transparent)}.ss-res small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted,#4F4F4F);font-size:13px}.ss-empty{margin:4px 8px 12px;color:var(--muted,#4F4F4F)}
+.ss-res h3{margin:28px 8px 12px;font:500 22px/1.2 'Literata',Georgia,serif;letter-spacing:normal;color:inherit}
+/* Крупные карточки: фото, под ним имя и строка о главном. Тренеры — 3:4, клубы — логотип в квадрате, турниры — 16:9, остальное — 4:3. */
+.ss-g{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px 20px;padding:8px}.ss-g:is(.ss-g1,.ss-g2){--n:4}.ss-g.ss-has-ct{--n:3}
+.ss-g .ss-a{display:block;border:0!important;border-radius:var(--r-small,8px);color:inherit;text-decoration:none;font-size:17px;line-height:1.3}
+.ss-ph{display:block;position:relative;aspect-ratio:4/3;margin-bottom:12px;overflow:hidden;border-radius:calc(var(--r) - var(--p));corner-shape:squircle}.ss-g1 .ss-ph{aspect-ratio:1}.ss-g2 .ss-ph{aspect-ratio:3/4}.ss-g5 .ss-ph{aspect-ratio:16/9}
+.ss-ph img,.ss-ph i{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .15s}.ss-ph i,.ss-g1 .ss-ph{background:var(--soft,#F4F4F0)}.ss-g1 .ss-ph{border:1px solid rgba(17,17,17,.1)}.ss-g1 .ss-ph img{object-fit:contain}.ss-ph img.ss-f{position:absolute;height:auto}
+.ss-a b{display:block;font-weight:600}.ss-a small{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;color:var(--muted,#4F4F4F);font-size:16px}
+.ss-a:hover b{color:var(--clay,#B5432A)}.ss-a:active{opacity:.6}.ss-empty{margin:4px 8px 12px;color:var(--muted,#4F4F4F)}
 .ss-tips{display:flex;flex-wrap:wrap;gap:8px;order:1}.ss-tips[hidden]{display:none}
 .ss-tips button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft,#F4F4F0);color:inherit;font:inherit;font-size:16px;cursor:pointer;transition:background .15s,color .15s}
 .ss-tips button:hover{background:var(--ink,#111);color:#fff}.ss-tips button:active{transform:scale(.97)}.ss-tips button:focus-visible,.ss-res .ss-ct a:focus-visible{outline:2px solid var(--court,#1E4D3A);outline-offset:2px}
-.ss-ct{display:flex;flex-wrap:wrap;gap:8px;margin:0 8px 12px 64px}.ss-res .ss-ct a{min-height:44px;margin:0;padding:8px 16px;border-radius:999px;background:var(--court-soft,#E1ECE4);color:var(--court,#1E4D3A);font-weight:600;white-space:nowrap}.ss-res .ss-ct a:hover{background:var(--court,#1E4D3A);color:#fff}
-@media(max-width:520px){.ss-dialog{margin-top:12px;max-height:calc(100dvh - 24px)}.ss-bar{--h:56px}.ss-field{padding:0 16px;gap:10px}.ss-field input{font-size:17px}.ss-ct{margin-left:8px}}`;
+.ss-ct{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.ss-res .ss-ct a{display:flex;align-items:center;min-height:44px;margin:0;padding:8px 16px;border:0!important;text-decoration:none;border-radius:999px;background:var(--court-soft,#E1ECE4);color:var(--court,#1E4D3A);font-weight:600;white-space:nowrap}.ss-res .ss-ct a:hover{background:var(--court,#1E4D3A);color:#fff}
+@media(max-width:520px){.ss-dialog{margin-top:12px;max-height:calc(100dvh - 24px)}.ss-bar{--h:56px}.ss-field{padding:0 16px;gap:10px}.ss-field input{font-size:17px}.ss-g,.ss-g:is(.ss-g1,.ss-g2){--n:2;gap:20px 12px;padding:4px}.ss-g.ss-has-ct{--n:1}.ss-a small{font-size:15px}.ss-res h3{margin-inline:4px}}`;
   const LANGS = ['ru', 'uz', 'en'];
   const li = () => Math.max(0, LANGS.indexOf(document.documentElement.lang));
   const T = (...v) => v[li()] ?? v[0];
@@ -75,15 +79,20 @@
   const GROUPS = [['Корты', 'Kortlar', 'Courts'], ['Клубы', 'Klublar', 'Clubs'], ['Тренеры', 'Murabbiylar', 'Coaches'], ['Публикации', 'Maqolalar', 'Posts'], ['Страницы', 'Sahifalar', 'Pages'], ['Турниры', 'Turnirlar', 'Tournaments']];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const date = d => { const n = +d.slice(8), m = +d.slice(5, 7) - 1, y = d.slice(0, 4) === String(new Date().getFullYear()) ? '' : ' ' + d.slice(0, 4); return T(`${n} ${MON[0][m]}`, `${n}-${MON[1][m]}`, `${n} ${MON[2][m]}`) + y; };
-  const pic = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : '<i></i>';
+  const pic = (src, alt, f) => `<span class="ss-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${f ? ` class="ss-f" style="width:${f[0]}%;left:${f[1]}%;top:${f[2]}%"` : ''}>` : '<i></i>'}</span>`;
+  const card = (attr, img, b, small, f) => `<a class="ss-a" ${attr}>${pic(img, b, f)}<b>${esc(b)}</b><small>${esc(small)}</small></a>`;
+  // Сетка карточек одного вида; g — номер из GROUPS
+  const grid = (g, cards, ct) => `<div class="ss-g ss-g${g}${ct ? ' ss-has-ct' : ''}">${cards.map(c => `<div>${c}</div>`).join('')}</div>`;
+  // Заголовок нужен, только когда в выдаче есть и корты, и клубы, и тренеры: один вид понятен по фото
+  const show = parts => { parts = parts.filter(p => p.list.length); return parts.map(p => (parts.length > 1 ? `<h3>${T(...GROUPS[p.g])}</h3>` : '') + grid(p.g, p.list.map(e => row(e) + (p.ct ? contacts(e.x) : '')), p.ct)).join(''); };
   const name = n => Array.isArray(n) ? T(...n) || n[0] : n;
-  function row({g, x}) {
+  function row({g, x}, small) {
     if (g === 3) {
       const here = document.getElementById(x.id) && location.pathname === '/';
-      return `<a href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}>${pic(x.img, name(x.n))}<span><b>${esc(name(x.n))}</b><small>${date(x.d)}</small></span></a>`;
+      return card(`href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}`, x.img, name(x.n), date(x.d));
     }
     const href = g === 4 ? x.url : ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
-    return `<a href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}>${pic(x.img, name(x.n))}<span><b>${esc(name(x.n))}</b><small>${esc(name(x.s))}</small></span></a>`;
+    return card(`href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}`, x.img, name(x.n), small || name(x.s), x.f);
   }
   // Плашки: готовые запросы, на каждый из которых есть ответ
   const TIPS = [['Корты на Чиланзаре', 'Тренер на Учкуне', 'Бронь на AJOU', 'Телефон Учкуна', 'Турниры для мужчин', 'Микст-турниры', 'Детский тренер', 'Крытые корты', 'Где натянуть струны'],
@@ -122,7 +131,7 @@
       now: [base + '?f=now', ['Корты, открытые сейчас', 'Hozir ochiq kortlar', 'Courts open now'], ['Список по часам работы на сегодня', 'Bugungi ish vaqti bo‘yicha ro‘yxat', 'Listed by today’s opening hours']],
       price: [base + '?sort=price', ['Корты по цене', 'Kortlar narx bo‘yicha', 'Courts by price'], ['Сначала дешевле', 'Avval arzonroq', 'Cheapest first']],
       play: [base, ['Корты', 'Kortlar', 'Courts'], ['Адреса, фото, карта и бронь', 'Manzillar, suratlar, xarita va bron', 'Addresses, photos, map and booking']]}[kind];
-    return {kind, list: kind === 'now' ? [] : list.slice(0, rest.length ? 8 : 6), link: rest.length && kind !== 'now' ? null : LINK};
+    return {kind, list: kind === 'now' ? [] : list.slice(0, rest.length ? 9 : 5), link: rest.length && kind !== 'now' ? null : LINK};
   };
   const bare = raw => raw.filter(w => !STOP.test(w) && !INTENT.some(([, re]) => re.test(w)) && !PRICE.test(w) && !PRICE_W.test(w)).map(qFold);   // без слов-намерений и предлогов
   function ask(raw) {
@@ -137,7 +146,7 @@
     if (kind === 'contact' && !rest.length) pool = pool.filter(e => e.g === 0);
     if (when) pool = pool.filter(e => when > 0 ? e.x.t >= today() : e.x.t < today());
     let list = kind === 'contact' ? first(() => all(pool, 'n', false), () => all(pool, 'n', true), () => all(pool.filter(e => e.g === 0), 'h', false)) : first(() => all(pool, 'h', false), () => all(pool, 'h', true));
-    if (kind === 'tour') list = byDate(list).slice(0, 8); else list.sort((a, b) => (a.x.off || 0) - (b.x.off || 0));
+    if (kind === 'tour') list = byDate(list).slice(0, 9); else list.sort((a, b) => (a.x.off || 0) - (b.x.off || 0));
     return list.length ? {kind, list} : null;
   }
   const contacts = x => `<div class="ss-ct">${x.c.map(([u, t]) => `<a href="${esc(u)}"${u.startsWith('tel:') ? '' : ' target="_blank" rel="noopener"'}>${esc(t || 'Telegram')}</a>`).join('')}</div>`;
@@ -148,26 +157,30 @@
     const t = topic(input.value.toLowerCase(), raw);
     if (t) {
       const img = (DATA_PAGES.find(x => x.url === '/courts/') || {}).img;
-      const link = t.link ? `<a href="${t.link[0]}">${pic(img, T(...t.link[1]))}<span><b>${esc(T(...t.link[1]))}</b><small>${esc(T(...t.link[2]))}</small></span></a>` : '';
-      res.innerHTML = link + (t.list.length ? `<h3>${T(...GROUPS[0])}</h3>` + t.list.map(e => t.kind === 'price' ? row(e).replace(/<small>.*?<\/small>/, `<small>${esc(name(e.x.p))}</small>`) : row(e)).join('') : '');
+      const link = t.link ? [card(`href="${t.link[0]}"`, img, T(...t.link[1]), T(...t.link[2]))] : [];
+      res.innerHTML = grid(0, [...link, ...t.list.map(e => row(e, t.kind === 'price' && name(e.x.p)))]);
       return;
     }
     const a = ask(raw);
     if (a) {
-      const part = (i, h) => { const l = a.list.filter(e => e.g === i); return l.length ? `<h3>${h}</h3>` + l.map(e => row(e) + (a.kind === 'contact' ? contacts(e.x) : '')).join('') : ''; };
-      res.innerHTML = a.kind === 'tour' ? part(4, T(...GROUPS[5])) : part(0, T(...GROUPS[0])) + part(1, T(...GROUPS[1])) + part(2, T(...GROUPS[2]));
+      const part = i => ({g: i, list: a.list.filter(e => e.g === i), ct: a.kind === 'contact'});
+      res.innerHTML = show(a.kind === 'tour' ? [{g: 5, list: a.list}] : [part(0), part(1), part(2)]);
       return;
     }
     const find = (q, fuzzy) => q.length ? INDEX.filter(e => q.every(w => e.h.some(h => wordHit(w, h, fuzzy)))) : [];
     let hits = []; for (const q of [words, bare(raw)]) for (const fuzzy of [false, true]) if (!hits.length) hits = find(q, fuzzy);
     if (!hits.length) { tips.hidden = false; res.innerHTML = `<p class="ss-empty">${T('Ничего не нашлось. Попробуйте другое слово.', 'Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.', 'Nothing found. Try another word.')}</p>`; return; }
-    res.innerHTML = [4, 0, 1, 2, 5, 3].map(i => { const gr = GROUPS[i];
+    res.innerHTML = show([4, 0, 1, 2, 5, 3].map(i => {
       let list = hits.filter(e => (e.x.t ? 5 : e.g) === i);
-      if (i === 5) list = byDate(list).slice(0, 5);
-      if (i === 3) list = list.sort((a, b) => b.x.d.localeCompare(a.x.d)).slice(0, 8);
-      return list.length ? `<h3>${T(...gr)}</h3>${list.map(row).join('')}` : '';
-    }).join('');
+      if (i === 5) list = byDate(list).slice(0, 6);
+      if (i === 3) list = list.sort((a, b) => b.x.d.localeCompare(a.x.d)).slice(0, 9);
+      return {g: i, list};
+    }));
   }
+  // Слова не переносятся: имя с длинным словом чуть уменьшается, как в scripts/fit-words.js
+  const fit = () => res.querySelectorAll('.ss-a b').forEach(b => { b.style.fontSize = ''; if (b.scrollWidth > b.clientWidth) b.style.fontSize = Math.floor(parseFloat(getComputedStyle(b).fontSize) * b.clientWidth / b.scrollWidth * 10) / 10 + 'px'; });
+  new MutationObserver(fit).observe(res, {childList: true});
+  new ResizeObserver(fit).observe(res);
   input.addEventListener('input', run);
   tips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { input.value = b.textContent; input.focus(); load()?.then(run); run(); res.scrollTop = 0; } });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); res.querySelector('a')?.click(); } });
