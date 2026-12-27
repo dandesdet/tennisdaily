@@ -1902,7 +1902,7 @@ def coach_years(t):
 
 
 def coach_score(t):
-    """Порядок тренеров: заслуги (m) + стаж (до 3) + отзывы (до 2). Та же формула — coachScore в index.html."""
+    """Порядок тренеров: заслуги (m) + стаж (до 3) + отзывы (до 2)."""
     reviews = sum(((10 if r.get("r") is None else r["r"]) - 6) / 10 for r in REVIEWS if r.get("coach") == t["id"])
     return t.get("m", 0) + min(coach_years(t), 30) / 10 + max(-2, min(2, reviews))
 

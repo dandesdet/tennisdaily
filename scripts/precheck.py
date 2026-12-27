@@ -71,6 +71,15 @@ def empty_alts(site):
     return [m[:110] for m in bad]
 
 
+def without_added(site):
+    """Клуб или тренер без added (дата появления на сайте): по ней главная показывает самых новых."""
+    out = []
+    for name in ('CLUBS', 'COACHES'):
+        i = site.index(f'const {name} = [')
+        out += re.findall(r"\n\s*\{\s*id:\s*'([\w-]+)',(?! added:'\d{4}-\d\d-\d\d)", site[i:site.index('\n];', i)])
+    return out
+
+
 def video_without_shade(site):
     return re.findall(r'<article class="vid wide" id="([^"]+)"(?![^>]*--shade:)', site)
 
@@ -93,6 +102,7 @@ def main():
     errors += [f'SEARCH stale\t{x}: запустите scripts/build_courts_json.py' for x in search_stale(site)]
     errors += [f'COACH social proof\t{x}: соцсеть не доказательство, уберите ссылку или найдите официальный источник' for x in coach_social_proof(site)]
     errors += [f'VIDEO without shade\t{x}: запустите scripts/video_shade.py' for x in video_without_shade(site)]
+    errors += [f"NO added date\t{x}: добавьте после id added:'ГГГГ-ММ-ДДTЧЧ:ММ' — когда карточка появилась на сайте" for x in without_added(site)]
     errors += [f'EMPTY alt\t{x}: опишите картинку на трех языках (alt + data-l)' for x in empty_alts(site)]
     errors += [f'HEAVY image\t{x}: запустите scripts/build_courts_json.py' for x in fast_images.stale()]
     errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]

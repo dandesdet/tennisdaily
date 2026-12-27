@@ -537,13 +537,10 @@ html.standalone body{overscroll-behavior-y:contain}
 /* Спокойная кнопка: запись в резерв (яркая — только там, где есть места) и «Все корты». Та же — .btn-alt на внутренних страницах. */
 .cta-alt,.ev:has(.spots.reserve) [data-registration-action]{background:none;box-shadow:0 0 0 1.5px var(--line) inset}
 .cta-alt:hover,.ev:has(.spots.reserve) [data-registration-action]:hover{background:var(--soft)}
-/* Главная на телефоне: 6 клубов; тренеров на любой ширине 4. Полные списки — на своих страницах. */
-.all-link{display:none}
-#coaches .all-link{display:block;margin:28px 0 0}
-@media (max-width:759px){
-  .all-link,#coaches .all-link{display:block;grid-column:1/-1;margin:20px 0 0}
-  .club-grid>:nth-child(n+7){display:none}
-}
+/* «Все» справа в строке заголовка (клубы, тренеры): текст без рамки, фон появляется при наведении */
+.sh:has(.show-all){flex-wrap:nowrap;justify-content:space-between}
+.show-all{flex:none;margin-right:-14px;padding:10px 14px;border-radius:var(--pill);corner-shape:squircle;color:var(--ink);font:600 16px/1.25 var(--body);white-space:nowrap;text-decoration:none;transition:background .15s}
+.show-all:visited{color:var(--ink)}.show-all:hover{background:var(--soft);color:var(--ink)}.show-all:active{background:var(--line)}
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
 .vids{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .vids>.vid{flex:0 0 280px;scroll-snap-align:start}
@@ -2013,21 +2010,19 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
 </section>
 
 <section id="clubs">
-  <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2></div>
+  <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2><a class="show-all" id="clubs-all" href="/clubs/"></a></div>
   <div class="club-map club-map-all" id="club-map-all" role="img" aria-label="Карта клубов"></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
-  <p class="all-link"><a class="cta cta-alt" href="/clubs/"><span id="clubs-all"><span data-ru>Все клубы</span><span data-uz>Barcha klublar</span><span data-en>All clubs</span></span>&nbsp;→</a></p>
 </section>
 
 <section id="coaches">
-  <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2></div>
-  <!-- Лента первых восьми; поиск, фильтры и сортировка — в каталоге /trainers/. -->
+  <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2><a class="show-all" id="coaches-all" href="/trainers/"></a></div>
+  <!-- Восемь самых новых; поиск, фильтры и сортировка — в каталоге /trainers/. -->
   <div class="coach-rail">
     <div class="coach-grid coach-real" id="coach-real"></div>
     <button type="button" class="rail-go" data-step="-1" tabindex="-1" aria-hidden="true" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
     <button type="button" class="rail-go" data-step="1" tabindex="-1" aria-hidden="true" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
-  <p class="all-link"><a class="cta cta-alt" href="/trainers/"><span id="coaches-all"><span data-ru>Все тренеры</span><span data-uz>Barcha murabbiylar</span><span data-en>All coaches</span></span>&nbsp;→</a></p>
 </section>
 
 <div class="foot-extra">
@@ -3766,121 +3761,124 @@ const SOURCES = [
 ];
 // Клубы: школы и сообщества, которые тренируют и арендуют корты. Корты в карточке клуба открывают карточку корта.
 const CLUBS = [
-  {id:'start-tennis', n:'Start Tennis', logo:'img/clubs/start-tennis-2.webp', bg:'#fff',
+  {id:'start-tennis', added:'2026-12-07T16:19', n:'Start Tennis', logo:'img/clubs/start-tennis-2.webp', bg:'#fff',
    d:['Тренировки для детей и взрослых: индивидуально и в группах.', 'Bolalar va kattalar uchun yakka va guruh mashg‘ulotlari.', 'Private and group tennis lessons for children and adults.'],
    courts:['yoshlik', 'tennisplus-yunusabad'], tel:'+998931712333',
    links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/start_tennis_club', 'tg', '@start_tennis_club']]},
-  {id:'tennis-plus', n:'Tennis Plus', logo:'img/clubs/tennis-plus.webp', bg:'#fff',
+  {id:'tennis-plus', added:'2026-11-29T15:06', n:'Tennis Plus', logo:'img/clubs/tennis-plus.webp', bg:'#fff',
    d:['Аренда кортов, магазин, тренеры. Групповые и индивидуальные тренировки для всех возрастов.', 'Kort ijarasi, do‘kon, murabbiylar. Barcha yoshdagilar uchun guruh va yakka mashg‘ulotlar.', 'Court rental, a shop and coaches. Group and private training for all ages.'],
    courts:['turin', 'msu', 'ajou'],
    links:[['https://tennisplus.uz/', 'site', 'tennisplus.uz'], ['https://t.me/tennis_plusbot', 'bot', '@tennis_plusbot'], ['https://t.me/tennisplusclub', 'tg', '@tennisplusclub'], ['https://www.instagram.com/tennis_plus_clubuz/', 'ig', '@tennis_plus_clubuz']],
    src:'Telegram @tennisplusclub'},
-  {id:'wiut-tennis', n:'WIUT Tennis Club', logo:'img/clubs/wiut-tennis.webp', bg:'#fff',
+  {id:'wiut-tennis', added:'2026-12-03T23:11', n:'WIUT Tennis Club', logo:'img/clubs/wiut-tennis.webp', bg:'#fff',
    d:['Клуб Вестминстерского университета в Ташкенте, только для его студентов и сотрудников. Занятия с тренером с 13:00 до 15:00: первый час для новичков, второй для опытных. В холода играют в зале, в тепло — на грунте. Места на занятие разыгрывают среди записавшихся накануне, ракетку берите свою.', 'Toshkentdagi Vestminster universiteti klubi, faqat uning talabalari va xodimlari uchun. Murabbiy bilan mashg‘ulotlar 13:00 dan 15:00 gacha: birinchi soat yangi boshlovchilar uchun, ikkinchisi tajribalilar uchun. Sovuqda zalda, issiqda gruntda o‘ynashadi. Mashg‘ulotdagi joylar bir kun oldin yozilganlar orasida taqsimlanadi, raketkani o‘zingiz olib keling.', 'The club of Westminster International University in Tashkent, open only to its students and staff. Coached sessions from 13:00 to 15:00: the first hour for beginners, the second for experienced players. Indoors in cold weather, on clay when it is warm. Places are drawn among those who sign up the day before; bring your own racket.'],
    courts:['ajou', 'msu'],
    links:[['https://t.me/tennisclub_west', 'tg', '@tennisclub_west'], ['https://www.instagram.com/westtennis.club/', 'ig', '@westtennis.club']]},
-  {id:'avengers', n:'Avengers tennis team', logo:'img/clubs/avengers.webp', bg:'#000',
+  {id:'avengers', added:'2026-11-29T15:06', n:'Avengers tennis team', logo:'img/clubs/avengers.webp', bg:'#000',
    d:['Теннисная школа для детей и взрослых: групповые и индивидуальные тренировки, первая групповая — бесплатно. Арендует корты в Хадре.', 'Bolalar va kattalar uchun tennis maktabi: guruh va yakka mashg‘ulotlar, birinchi guruh mashg‘uloti bepul. Xadrada kort ijaraga oladi.', 'A tennis school for children and adults: group and private training, the first group session is free. Rents courts at Hadra.'],
    courts:['hadra'], tel:'+998870664477',
    links:[['https://t.me/Avengers_tennis_team', 'tg', '@Avengers_tennis_team'], ['https://www.instagram.com/avengerstennisteam/', 'ig', '@avengerstennisteam']],
    src:'Instagram @avengerstennisteam, 2GIS'},
-  {id:'itek', n:'ITEK tennis club', logo:'img/clubs/itek-wide.webp', logo_fit:'cover', mark:'img/clubs/itek-mark.webp', bg:'#2b4b5f',
+  {id:'itek', added:'2026-11-29T15:06', n:'ITEK tennis club', logo:'img/clubs/itek-wide.webp', logo_fit:'cover', mark:'img/clubs/itek-mark.webp', bg:'#2b4b5f',
    d:['Теннисный клуб: подготовка к турнирам, юниоры, аренда кортов. Занятия — на стадионе «Ёшлик» (Оккургон, 16) и на кортах CSKA. Есть пробная тренировка.', 'Tennis klubi: turnirlarga tayyorgarlik, yoshlar, kort ijarasi. Mashg‘ulotlar «Yoshlik» stadionida (Oqqo‘rg‘on, 16) va CSKA kortlarida o‘tadi. Sinov mashg‘uloti bor.', 'A tennis club: tournament preparation, juniors, court rental. Sessions are at Yoshlik Stadium (Okkurgon 16) and at the CSKA courts. Trial sessions available.'],
    courts:['cska'], pts:[{ll:[41.324598,69.306003], n:['Стадион «Ёшлик» (бывший «Старт»), Оккургон, 16', '«Yoshlik» stadioni (sobiq «Start»), Oqqo‘rg‘on, 16', 'Yoshlik stadium (formerly Start), Okkurgon 16']}], tel:'+998994009444',
    links:[['https://itek.uz/', 'site', 'itek.uz'], ['https://t.me/itektennisclub', 'tg', '@itektennisclub'], ['https://www.instagram.com/itektennisclub/', 'ig', '@itektennisclub']],
    src:'Instagram @itektennisclub'},
-  {id:'tennis-city', n:'Tennis City', logo:'img/clubs/tennis-city.webp', bg:'#1d1d1f',
+  {id:'tennis-city', added:'2026-11-29T15:06', n:'Tennis City', logo:'img/clubs/tennis-city.webp', bg:'#1d1d1f',
    d:['Теннисный и падел-клуб у стадиона «Пахтакор», Ислама Каримова, 98А. Тренеры, аренда кортов, бронь на PlaySport.', '«Paxtakor» stadioni yonidagi tennis va padel klubi, Islom Karimov ko‘chasi, 98A. Murabbiylar, kort ijarasi, PlaySport’da bron.', 'A tennis and padel club by Pakhtakor Stadium, 98A Islam Karimov Street. Coaches, court rental, booking on PlaySport.'],
    courts:['pakhtakor'], tel:'+998998171005',
    links:[['https://tennispadelcity.uz/', 'site', 'tennispadelcity.uz'], ['https://booking.playsport.uz/ru/clubs/tennis-padel-city', 'playsport', ''], ['https://t.me/Tenniscityuz', 'tg', '@Tenniscityuz'], ['https://www.instagram.com/tenniscityuz/', 'ig', '@tenniscityuz']],
    src:'Яндекс Карты, Telegram @Tenniscityuz'},
-  {id:'match-point', n:'Match Point', logo:'img/clubs/match-point.webp', bg:'#1c2e52',
+  {id:'match-point', added:'2026-12-01T17:51', n:'Match Point', logo:'img/clubs/match-point.webp', bg:'#1c2e52',
    d:['Тренировки для детей и взрослых, любителей и профи, с 2016 года. На первое занятие дадут ракетку. Запись — у Дониёра.', 'Bolalar va kattalar, havaskorlar va professionallar uchun mashg‘ulotlar, 2016-yildan. Birinchi mashg‘ulotga raketka berishadi. Yozilish — Doniyorda.', 'Training for children and adults, amateurs and pros, since 2016. A racket is provided for your first session. Sign up with Doniyor.'],
    courts:[], tel:'+998971571395',
    links:[['https://t.me/don_tad', 'tg', '@don_tad'], ['https://www.instagram.com/matchpoint__uz/', 'ig', '@matchpoint__uz']],
    src:'Instagram @matchpoint__uz, Telegram @don_tad'},
-  {id:'crown', n:'Crown tennis club', logo:'img/clubs/crown-white.webp', bg:'#0e3921',
+  {id:'crown', added:'2026-12-01T17:51', n:'Crown tennis club', logo:'img/clubs/crown-white.webp', bg:'#0e3921',
    d:['Школа тенниса в Ташкенте. Тренирует Олег Ким, занятия на нескольких площадках города.', 'Toshkentdagi tennis maktabi. Murabbiy — Oleg Kim, mashg‘ulotlar shaharning bir nechta maydonida.', 'A tennis school in Tashkent. Coach Oleg Kim; sessions at several venues around the city.'],
    courts:[],
    links:[['https://crowntennis.uz/', 'site', 'crowntennis.uz'], ['https://www.instagram.com/crown_tennisclub/', 'ig', '@crown_tennisclub'], ['https://www.instagram.com/coach_kimx/', 'ig', '@coach_kimx']],
    src:'Instagram @crown_tennisclub'},
-  {id:'smash', n:'Smash tennis academy', logo:'img/clubs/smash.webp', bg:'#02308e',
+  {id:'smash', added:'2026-12-01T17:51', n:'Smash tennis academy', logo:'img/clubs/smash.webp', bg:'#02308e',
    d:['Теннис для детей от 4 лет и взрослых. Индивидуальные и групповые занятия для взрослых любого уровня.', '4 yoshdan boshlab bolalar va kattalar uchun tennis. Har qanday darajadagi kattalar uchun yakka va guruh mashg‘ulotlari.', 'Tennis for children aged 4 and up and for adults. Private and group lessons for adults of all levels.'],
    courts:['smash-salar'],
    links:[['https://smash-tennis.uz/', 'site', 'smash-tennis.uz'], ['https://t.me/smash_tennis_academy', 'tg', '@smash_tennis_academy'], ['https://www.instagram.com/smash_tennis_academy/', 'ig', '@smash_tennis_academy']],
    src:'smash-tennis.uz, проверено 7 декабря 2026'},
-  {id:'gotennis', n:'GoTennis Club', logo:'img/clubs/gotennis.webp', bg:'#1e543a',
+  {id:'gotennis', added:'2026-12-16T15:54', n:'GoTennis Club', logo:'img/clubs/gotennis.webp', bg:'#1e543a',
    d:['Тренировки для детей и взрослых, любительские турниры, летний лагерь.', 'Bolalar va kattalar uchun mashg‘ulotlar, havaskorlar turnirlari, yozgi lager.', 'Training for children and adults, amateur tournaments, a summer camp.'],
    courts:['yoshlik-gotennis'], tel:'+998971997223',
    links:[['https://t.me/Gotenniskidsbot', 'bot', '@Gotenniskidsbot'], ['https://t.me/gotennisclub_team', 'tg', '@gotennisclub_team'], ['https://www.instagram.com/gotennisclub.uz/', 'ig', '@gotennisclub.uz']],
    src:'Instagram @gotennisclub.uz, 16 декабря 2026'},
-  {id:'tennis-for-all', n:'Tennis for all', logo:'img/clubs/tennis-for-all.webp', bg:'#fbfbfb',
+  {id:'tennis-for-all', added:'2026-12-01T17:51', n:'Tennis for all', logo:'img/clubs/tennis-for-all.webp', bg:'#fbfbfb',
    d:['Обучение с нуля, групповые, индивидуальные и семейные тренировки, спарринг, натяжка ракеток.', 'Noldan o‘rgatish, guruh, yakka va oilaviy mashg‘ulotlar, sparring, raketka torlash.', 'Lessons from scratch, group, private and family sessions, sparring and racket stringing.'],
    courts:['uchqun'],
    links:[['https://www.instagram.com/tennis_for_all.uz/', 'ig', '@tennis_for_all.uz']],
    src:'Instagram @tennis_for_all.uz'},
-  {id:'tens', n:'TENS.Club', logo:'img/clubs/tens.webp', bg:'#283172',
+  {id:'tens', added:'2026-12-01T18:53', n:'TENS.Club', logo:'img/clubs/tens.webp', bg:'#283172',
    d:['Детский и взрослый теннис на Чиланзаре, любой уровень, индивидуально и в группах. Раньше клуб назывался Avenir. Свой крытый корт готов и откроется для брони, когда установят отопление.', 'Chilonzorda bolalar va kattalar tennisi, har qanday daraja, yakka va guruhda. Avvalgi nomi — Avenir. O‘z yopiq korti tayyor, isitish tizimi o‘rnatilgach bron uchun ochiladi.', 'Tennis for children and adults in Chilanzar, any level, private and group. Formerly Avenir. Its own indoor court is ready and will open for booking once the heating is installed.'],
    courts:['tens'], tel:'+998999993975',
    links:[['https://www.instagram.com/tens.court.club/', 'ig', '@tens.court.club']],
    src:'Instagram @tens.court.club, переписка с клубом 1 декабря'},
-  {id:'universal-tennis', n:'Universal Tennis', logo:'img/clubs/universal-tennis.webp', bg:'#353ca7',
+  {id:'universal-tennis', added:'2026-12-01T19:00', n:'Universal Tennis', logo:'img/clubs/universal-tennis.webp', bg:'#353ca7',
    d:['Теннис и падел для взрослых и детей: индивидуальные и групповые занятия, турниры.', 'Kattalar va bolalar uchun tennis va padel: yakka va guruh mashg‘ulotlari, turnirlar.', 'Tennis and padel for adults and children: private and group sessions, tournaments.'],
    courts:['dinamo'], tel:'+998974033883',
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']],
    src:'Instagram @universaltennisuz'},
-  {id:'smart-tennis', n:'Smart Tennis School', logo:'img/clubs/smart-tennis-wide.webp', logo_fit:'cover', bg:'#02966f',
+  {id:'smart-tennis', added:'2026-12-04T21:30', n:'Smart Tennis School', logo:'img/clubs/smart-tennis-wide.webp', logo_fit:'cover', bg:'#02966f',
    d:['Школа для юниоров и взрослых любителей. Учат по методике Международной федерации тенниса (Play and Stay): технику подбирают под игрока, а не под эталон. Первое занятие бесплатно.', 'Yoshlar va havaskor kattalar uchun maktab. Xalqaro tennis federatsiyasi uslubi (Play and Stay) bo‘yicha o‘qitishadi: texnika andozaga emas, o‘yinchiga moslanadi. Birinchi mashg‘ulot bepul.', 'A school for juniors and adult amateurs. Teaches by the International Tennis Federation method (Play and Stay): technique is fitted to the player, not to a template. The first session is free.'],
    courts:['yunusabad', 'olympic-reserve'],
    links:[['https://t.me/smart_tennis_school', 'tg', '@smart_tennis_school'], ['https://www.instagram.com/smarttennisschool/', 'ig', '@smarttennisschool']]},
-  {id:'tennis-eagle', n:'Tennis Eagle', logo:'img/clubs/tennis-eagle.webp', bg:'#000',
+  {id:'tennis-eagle', added:'2026-12-09T16:42', n:'Tennis Eagle', logo:'img/clubs/tennis-eagle.webp', bg:'#000',
    d:['Теннисная команда: групповые и индивидуальные занятия для взрослых и детей.', 'Tennis jamoasi: kattalar va bolalar uchun guruh va yakka mashg‘ulotlar.', 'Tennis team: group and private lessons for adults and children.'],
    courts:[], tel:'+998909005434',
    links:[['https://www.instagram.com/tennis_eagle/', 'ig', '@tennis_eagle']]},
-  {id:'noir', n:'Noir Tennis Club', logo:'img/clubs/noir.webp', bg:'#000',
+  {id:'noir', added:'2026-12-09T11:49', n:'Noir Tennis Club', logo:'img/clubs/noir.webp', bg:'#000',
    d:['Тренировки по американской системе обучения и турниры клуба.', 'Amerika o‘qitish tizimi bo‘yicha mashg‘ulotlar va klub turnirlari.', 'Training based on the American coaching system, plus club tournaments.'],
    courts:[], tel:'+998919999156',
    links:[['https://t.me/noirtennisclub', 'tg', '@noirtennisclub'], ['https://www.instagram.com/noir_tennis_club/', 'ig', '@noir_tennis_club']]},
   // host: клуб — хозяин своих кортов, поэтому у него показаны все тренеры, которые на них работают
-  {id:'yunusobod', n:'Спорткомплекс «Юнусабад»', nUz:'«Yunusobod» sport majmuasi', nEn:'Yunusobod Sport Complex', logo:'img/clubs/yunusobod.webp', bg:'#2c3c7c', host:true,
+  {id:'yunusobod', added:'2026-12-05T17:04', n:'Спорткомплекс «Юнусабад»', nUz:'«Yunusobod» sport majmuasi', nEn:'Yunusobod Sport Complex', logo:'img/clubs/yunusobod.webp', bg:'#2c3c7c', host:true,
    d:['Один из крупнейших спорткомплексов страны, хозяин кортов у телебашни. Теннисная школа для детей, занятия для начинающих, группы и индивидуальные тренировки; помогают найти спарринг-партнёра.', 'Mamlakatdagi eng yirik sport majmualaridan biri, teleminora yonidagi kortlar egasi. Bolalar uchun tennis maktabi, yangi boshlovchilar uchun mashg‘ulotlar, guruh va yakka mashg‘ulotlar; sparring sherik topishga yordam berishadi.', 'One of the largest sports complexes in the country and the owner of the courts by the TV tower. A tennis school for children, lessons for beginners, group and private training; they help find a sparring partner.'],
    courts:['yunusabad'], tel:'+998712347760',
    links:[['https://yunsc.uz/sport/tennis', 'site', 'yunsc.uz'], ['https://t.me/YunusobodSC', 'tg', '@YunusobodSC'], ['https://www.instagram.com/yunusabad.sc/', 'ig', '@yunusabad.sc']]},
-  {id:'sportification', n:'Клуб социального предпринимательства', nUz:'Ijtimoiy tadbirkorlik klubi', nEn:'Social Entrepreneurship Club', logo:'img/clubs/sportification.webp', bg:'#071544',
+  {id:'sportification', added:'2026-12-10T19:47', n:'Клуб социального предпринимательства', nUz:'Ijtimoiy tadbirkorlik klubi', nEn:'Social Entrepreneurship Club', logo:'img/clubs/sportification.webp', bg:'#071544',
    d:['Теннис и нетворкинг для предпринимателей, которым интересен бизнес, полезный обществу. Клуб работает при Ассоциации венчурного инвестирования. Встречи по субботам с 11:00 до 16:00, до 20 человек. Формат Play & Solve: 15 минут играете, 15 минут знакомитесь и обсуждаете проекты друг друга. На корте четверо, пары не соперничают, а вместе держат мяч в игре; после каждой смены партнёры меняются. Кроме тенниса — дартс и стрельба из лука. Первое участие бесплатно, дальше 50–100 тысяч сум.', 'Ijtimoiy foydali biznesga qiziqadigan tadbirkorlar uchun tennis va networking. Klub Venchur investorlar birlashmasi qoshida ishlaydi. Uchrashuvlar shanba kunlari 11:00 dan 16:00 gacha, 20 kishigacha. Play & Solve formati: 15 daqiqa o‘ynaysiz, 15 daqiqa tanishasiz va bir-biringizning loyihalaringizni muhokama qilasiz. Kortda to‘rt kishi, juftlar raqobatlashmaydi, balki to‘pni birga o‘yinda ushlab turadi; har almashuvdan keyin sheriklar almashadi. Tennisdan tashqari — darts va kamondan otish. Birinchi qatnashish bepul, keyin 50–100 ming so‘m.', 'Tennis and networking for entrepreneurs interested in business that benefits society. The club runs under the Venture Investors Association of Uzbekistan. Meetings on Saturdays from 11:00 to 16:00, up to 20 people. Play & Solve format: 15 minutes of tennis, 15 minutes of getting to know each other and discussing each other’s projects. Four players per court; pairs don’t compete but keep the ball in play together, and partners swap after each change. Besides tennis there are darts and archery. Your first visit is free, then 50,000–100,000 sum.'],
    courts:['meridian'],
    links:[['https://t.me/sportification', 'tg', '@sportification']]},
-  {id:'prestige', n:'Prestige International', logo:'img/clubs/prestige.webp', bg:'#1c99eb',
+  {id:'prestige', added:'2026-12-11T23:01', n:'Prestige International', logo:'img/clubs/prestige.webp', bg:'#1c99eb',
    d:['Теннисный клуб: тренировки для детей и взрослых, индивидуально и в группах, аренда кортов.', 'Tennis klubi: bolalar va kattalar uchun yakka va guruh mashg‘ulotlari, kort ijarasi.', 'A tennis club: private and group training for children and adults, court rental.'],
    courts:['lokomotiv'],
    links:[['https://t.me/tennisclub_prestige', 'tg', '@tennisclub_prestige'], ['https://www.instagram.com/tennis.prestige/', 'ig', '@tennis.prestige']]},
-  {id:'iroda-tulyaganova', n:'Школа Ироды Тулягановой', nUz:'Iroda To‘laganova tennis maktabi', nEn:'Iroda Tulyaganova Tennis School', logo:'img/clubs/iroda-tulyaganova.webp', bg:'#5335a3',
+  {id:'iroda-tulyaganova', added:'2026-12-22T20:41', n:'Школа Ироды Тулягановой', nUz:'Iroda To‘laganova tennis maktabi', nEn:'Iroda Tulyaganova Tennis School', logo:'img/clubs/iroda-tulyaganova.webp', bg:'#5335a3',
    d:['Теннисная школа Ироды Тулягановой, бывшей 16-й ракетки мира. Занятия проходят на кортах CSKA. Есть индивидуальные тренировки и турниры.', 'Jahonning sobiq 16-raketkasi Iroda To‘laganovaning tennis maktabi. Mashg‘ulotlar CSKA kortlarida o‘tadi. Yakka mashg‘ulotlar va turnirlar bor.', 'The tennis school of Iroda Tulyaganova, former world No. 16. Sessions are at the CSKA courts. Private lessons and tournaments are available.'],
    courts:['cska'], tel:'+998935646880',
    links:[['https://t.me/Protennisteam', 'tg', '@Protennisteam']]},
   // city: клуб не в Ташкенте — [в каком городе], [город]; на главной таких нет, в /clubs/ они идут отдельным списком «Другие города»
-  {id:'ziyatov-tennis', n:'Ziyatov Tennis', logo:'img/clubs/ziyatov-tennis.webp', logo_fit:'cover', bg:'#12302b', city:[['в Намангане', 'Namangandagi', 'in Namangan'], ['Наманган', 'Namangan', 'Namangan']],
+  {id:'ziyatov-tennis', added:'2026-12-16T11:32', n:'Ziyatov Tennis', logo:'img/clubs/ziyatov-tennis.webp', logo_fit:'cover', bg:'#12302b', city:[['в Намангане', 'Namangandagi', 'in Namangan'], ['Наманган', 'Namangan', 'Namangan']],
    alt:['Тренер Ziyatov Tennis на корте в Намангане', 'Ziyatov Tennis murabbiyi Namangandagi kortda', 'Ziyatov Tennis coach on court in Namangan'],
    d:['Теннисная школа в Намангане для детей, юниоров и взрослых. Детские группы занимаются три раза в неделю: по понедельникам, средам и пятницам или по вторникам, четвергам и субботам. Начало в 08:00, 09:30, 14:00 и 15:30 — расписание на сентябрь 2026 года. Корт можно арендовать.', 'Namangandagi bolalar, o‘smirlar va kattalar uchun tennis maktabi. Bolalar guruhlari haftada uch marta shug‘ullanadi: dushanba, chorshanba va juma yoki seshanba, payshanba va shanba kunlari. Boshlanishi 08:00, 09:30, 14:00 va 15:30 — 2026-yil sentyabr jadvali. Kortni ijaraga olish mumkin.', 'A tennis school in Namangan for children, juniors and adults. Children’s groups train three times a week: Monday, Wednesday and Friday, or Tuesday, Thursday and Saturday. Start times are 08:00, 09:30, 14:00 and 15:30, as of September 2026. The court can be rented.'],
    courts:[], tel:'+998999359393',
    links:[['https://www.instagram.com/ziyatov_tennis/', 'ig', '@ziyatov_tennis']]},
-  {id:'qarshi-tennis', n:'Теннисный клуб Карши', nUz:'Qarshi tennis klubi', nEn:'Karshi Tennis Club', logo:'img/clubs/qarshi-tennis.webp', logo_fit:'cover', bg:'#1f5f57', city:[['в Карши', 'Qarshidagi', 'in Karshi'], ['Карши', 'Qarshi', 'Karshi']],
+  {id:'qarshi-tennis', added:'2026-12-16T11:32', n:'Теннисный клуб Карши', nUz:'Qarshi tennis klubi', nEn:'Karshi Tennis Club', logo:'img/clubs/qarshi-tennis.webp', logo_fit:'cover', bg:'#1f5f57', city:[['в Карши', 'Qarshidagi', 'in Karshi'], ['Карши', 'Qarshi', 'Karshi']],
    alt:['Матч на открытом корте с трибунами, Карши', 'Tribunali ochiq kortdagi o‘yin, Qarshi', 'A match on an outdoor court with stands, Karshi'],
    d:['Группы и индивидуальные тренировки в Карши для детей от 5 до 17 лет и взрослых. Занятия утром и вечером, для начинающих и среднего уровня.', 'Qarshida 5 yoshdan 17 yoshgacha bolalar va kattalar uchun guruh va yakka mashg‘ulotlar. Ertalab va kechqurun, boshlang‘ich va o‘rta daraja uchun.', 'Group and private training in Karshi for children aged 5 to 17 and adults. Morning and evening sessions for beginners and intermediate players.'],
    courts:[], tel:'+998939014737',
    links:[['https://www.instagram.com/tennisclub_qarshi/', 'ig', '@tennisclub_qarshi']]}
 ];
 const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
-// Число на кнопках «Все … тренеров» и «Все … клубов», как у кортов
-const allCount = (id, n, ru, uz, en) => { document.getElementById(id).textContent =
-  L_(`Все ${n} ${ru[{one: 0, few: 1}[new Intl.PluralRules('ru').select(n)] ?? 2]}`, `Barcha ${n} ta ${uz}`, `All ${n} ${en}`); };
+// Ссылка «Все 23» в строке заголовка; для чтения с экрана — полностью: «Все 23 тренера»
+const showAll = (id, n, ru, uz, en) => { const a = document.getElementById(id);
+  a.textContent = L_(`Все ${n}`, `Barchasi: ${n}`, `All ${n}`);
+  a.setAttribute('aria-label', L_(`Все ${n} ${ru[{one: 0, few: 1}[new Intl.PluralRules('ru').select(n)] ?? 2]}`, `Barchasi: ${n} ta ${uz}`, `All ${n} ${en}`)); };
+// На главной — самые новые (added — когда карточка появилась на сайте), остальные за «Все»
+const newest = (list, n) => [...list].sort((a, b) => b.added.localeCompare(a.added)).slice(0, n);
 const clubHere = c => City.id === 'uz' || (c.city ? c.city[1][2].toLowerCase() : 'tashkent') === City.id;
 const coachHere = c => City.has(COURTS.find(x => x.id === c.courts[0]) || {});   // город тренера — город его первого корта
 function renderClubs() {
-  allCount('clubs-all', CLUBS.length, ['клуб', 'клуба', 'клубов'], 'klub', 'clubs');
+  showAll('clubs-all', CLUBS.length, ['клуб', 'клуба', 'клубов'], 'klub', 'clubs');
   const grid = document.getElementById('club-grid'); if (!grid) return;
   // Карточка клуба на главной — логотип, название и первое предложение описания; всё остальное на странице клуба.
-  grid.innerHTML = CLUBS.filter(clubHere).map(c => `<article class="club-card" id="club-${c.id}">
+  grid.innerHTML = newest(CLUBS.filter(clubHere), 6).map(c => `<article class="club-card" id="club-${c.id}">
       <a class="club-logo club-logo-link${c.logo_fit === 'cover' ? ' logo-cover' : ''}" href="clubs/${c.id}/" tabindex="-1" style="background:${c.bg}"><img src="${c.logo}" alt="${c.alt ? L_(...c.alt) : clubName(c)}" loading="lazy" width="320" height="320"></a>
       <div class="club-copy"><h3><a href="clubs/${c.id}/">${clubName(c)}</a></h3><p class="club-d">${L_(...c.d).split(/(?<=[.!?])\s/)[0]}</p></div></article>`).join('');
   const all = document.getElementById('club-map-all');
@@ -3935,68 +3933,68 @@ function drawClubMap(el, tries = 0) {
 // m — вес регалий и заслуг (0–10): 9–10 — ITF Level 3 или игры за сборную с титулами и работа со сборными; 5–7 — чемпион страны, Кубок Дэвиса, рейтинг ATP, мастер спорта;
 // 3–4 — КМС, ITF Level 1, победы на юниорских турнирах, ученики-призеры; 1–2 — спортивный вуз, работа за рубежом, семинары. Только по тому, что написано в карточке.
 const COACHES = [
-  {id:'timur-salikhov', m:3, lang:['ru', 'uz'], photo:'img/coaches/timur-salikhov.webp', photo_card:[240.8, -71.4, -16.6], photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
+  {id:'timur-salikhov', added:'2026-12-08T11:29', m:3, lang:['ru', 'uz'], photo:'img/coaches/timur-salikhov.webp', photo_card:[240.8, -71.4, -16.6], photo_top:true, photo_zoom:1.7, n:['Тимур Салихов', 'Timur Salixov', 'Timur Salikhov'],
    sub:['Кандидат в мастера спорта · 8 лет тренерского опыта', 'Sport ustaligiga nomzod · 8 yillik murabbiylik tajribasi', 'Candidate for Master of Sport · 8 years of coaching'],
    d:['Тренирует детей и взрослых любого уровня.', 'Har qanday darajadagi bolalar va kattalarni o‘qitadi.', 'Coaches children and adults of any level.'],
    f:['КМС. Дети и взрослые любого уровня.', 'Sport ustaligiga nomzod. Har qanday darajadagi bolalar va kattalar.', 'Candidate for Master of Sport. Children and adults of all levels.'], for:['kids','women','men'], fmt:['private','group'], y:'8',
    club:'start-tennis', courts:[], tel:['+998949594742'], links:[['https://t.me/NeOCaesaR', 'tg', '@NeOCaesaR']]},
-  {id:'zaynab-djalilova', photo:'img/coaches/zaynab-djalilova-2.webp', photo_card:[150.0, -20.9, 0.0], photo_top:true, n:['Зайнаб Джалилова', 'Zaynab Jalilova', 'Zaynab Djalilova'],
+  {id:'zaynab-djalilova', added:'2026-12-07T16:19', photo:'img/coaches/zaynab-djalilova-2.webp', photo_card:[150.0, -20.9, 0.0], photo_top:true, n:['Зайнаб Джалилова', 'Zaynab Jalilova', 'Zaynab Djalilova'],
    sub:['Основатель клуба Start Tennis · Дети и взрослые', 'Start Tennis klubi asoschisi · Bolalar va kattalar', 'Founder of Start Tennis club · Children and adults'],
    d:['', '', ''],
    f:['Дети и взрослые: индивидуально и в группах.', 'Bolalar va kattalar: yakka va guruh mashg‘ulotlari.', 'Private and group lessons for children and adults.'], for:['kids','women','men'], fmt:['private','group'],
    club:'start-tennis', courts:['yoshlik', 'tennisplus-yunusabad'], tel:['+998931712333'],
    links:[['https://www.instagram.com/start.tennis.club/', 'ig', '@start.tennis.club'], ['https://t.me/zaynab_djalilova', 'tg', '@zaynab_djalilova']]},
-  {id:'djanibek-orazaliev', m:7, photo:'img/coaches/djanibek-orazaliev.webp', photo_card:[122.4, -9.6, -1.9], photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
+  {id:'djanibek-orazaliev', added:'2026-12-07T13:22', m:7, photo:'img/coaches/djanibek-orazaliev.webp', photo_card:[122.4, -9.6, -1.9], photo_top:true, n:['Джанибек Оразалиев', 'Janibek Orazaliyev', 'Djanibek Orazaliev'],
    sub:['Мастер спорта, абсолютный чемпион Узбекистана · Подготовка юниоров', 'Sport ustasi, O‘zbekistonning mutlaq chempioni · Yoshlarni tayyorlash', 'Master of Sport, overall champion of Uzbekistan · Junior development'],
    d:['Основатель [школы Universal Tennis](https://tennisdaily.uz/clubs/universal-tennis/), готовит юных теннисистов к профессиональной карьере.', '[Universal Tennis maktabi](https://tennisdaily.uz/clubs/universal-tennis/) asoschisi, yosh tennischilarni professional faoliyatga tayyorlaydi.', 'Founder of [Universal Tennis school](https://tennisdaily.uz/clubs/universal-tennis/), preparing young tennis players for a professional career.'],
    f:['Мастер спорта. Подготовка юниоров к профессиональному теннису.', 'Sport ustasi. Yoshlarni professional tennisga tayyorlaydi.', 'Master of Sport. Prepares juniors for professional tennis.'], for:['kids'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998974201141'],
    links:[['https://wa.me/998974201141', 'wa', 'WhatsApp'], ['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
-  {id:'alexander-beglaryan', m:2, photo:'img/coaches/alexander-beglaryan.webp', photo_card:[166.2, -27.9, 0.0], photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
+  {id:'alexander-beglaryan', added:'2026-12-06T19:43', m:2, photo:'img/coaches/alexander-beglaryan.webp', photo_card:[166.2, -27.9, 0.0], photo_top:true, n:['Александр Бегларян', 'Aleksandr Beglaryan', 'Alexander Beglaryan'],
    sub:['Выступал в [Российском теннисном туре](https://www.rustennistur.com/players/5227) · От техники с нуля до соревнований', '[Rossiya tennis turida](https://www.rustennistur.com/players/5227) o‘ynagan · Noldan musobaqalargacha', 'Played on the [Russian Tennis Tour](https://www.rustennistur.com/players/5227) · From scratch to competitions'],
    d:['', '', ''],
    f:['Дети и взрослые любого уровня', 'Har qanday darajadagi bolalar va kattalar', 'Children and adults of all levels'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
    videos:[{src:'video/coaches/alexander-beglaryan/1.mp4', poster:'video/coaches/alexander-beglaryan/1.webp', label:'Занятие в зале'}, {src:'video/coaches/alexander-beglaryan/2.mp4', poster:'video/coaches/alexander-beglaryan/2.webp', label:'Занятие на открытом корте'}, {src:'video/coaches/alexander-beglaryan/3.mp4', poster:'video/coaches/alexander-beglaryan/3.webp', label:'Тренировка в зале'}],
    courts:['ajou', 'yoshlik-beglaryan'],
    links:[['https://t.me/aleks_coachh', 'tg', '@aleks_coachh'], ['https://www.instagram.com/aleks.tennis.coach/', 'ig', '@aleks.tennis.coach']]},
-  {id:'lyubov-smirnova', lang:['ru', 'en'], photo:'img/coaches/smirnova.webp', photo_card:[114.6, -3.6, 0.0, 1], n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
+  {id:'lyubov-smirnova', added:'2026-12-01T18:51', lang:['ru', 'en'], photo:'img/coaches/smirnova.webp', photo_card:[114.6, -3.6, 0.0, 1], n:['Любовь Смирнова', 'Lyubov Smirnova', 'Lyubov Smirnova'],
    sub:['Организатор турниров Tennis Family · Тренировки для женщин', 'Tennis Family turnirlari tashkilotchisi · Ayollar uchun mashg‘ulotlar', 'Organizer of Tennis Family tournaments · Training for women'],
    d:['', '', ''],
    f:['Тренировки для женщин', 'Ayollar uchun mashg‘ulotlar', 'Training for women'], for:['women'], fmt:['private'],
    courts:['yunusabad'], tel:['+998994786426'],
    links:[['https://t.me/Lubovsmi', 'tg', '@Lubovsmi'], ['https://www.instagram.com/tennisfam.uz/', 'ig', '@tennisfam.uz']]},
-  {id:'abbos-sadykov', m:3, lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', photo_card:[120.8, -13.1, 0.0, 1], n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
+  {id:'abbos-sadykov', added:'2026-12-01T19:00', m:3, lang:['uz', 'ru'], photo:'img/coaches/abbos-sadykov.webp', photo_card:[120.8, -13.1, 0.0, 1], n:['Аббос Садыков', 'Abbos Sodiqov', 'Abbos Sadykov'],
    sub:['Победитель республиканских и международных юниорских турниров · Высшее профильное образование', 'Respublika va xalqaro yoshlar turnirlari g‘olibi · Oliy mutaxassislik ma’lumoti', 'Winner of national and international junior tournaments · Degree in the field'],
    d:['Работает с игроками любого уровня.', 'Har qanday darajadagi o‘yinchilar bilan ishlaydi.', 'Works with players of any level.'],
    for:['kids', 'women', 'men'], f:['Дети и взрослые любого уровня', 'Bolalar va har qanday darajadagi kattalar', 'Children and adults of any level'], fmt:['private', 'sparring', 'visit'],
    club:'universal-tennis', courts:['dinamo'], tel:['+998907570407', '+998974033883'],
    links:[['https://www.instagram.com/universaltennisuz/', 'ig', '@universaltennisuz']]},
-  {id:'temur-muratov', m:2, lang:['en', 'ru', 'uz'], photo:'img/coaches/temur-muratov.webp', photo_card:[143.9, -22.7, -3.1, 1], n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
+  {id:'temur-muratov', added:'2026-12-01T19:55', m:2, lang:['en', 'ru', 'uz'], photo:'img/coaches/temur-muratov.webp', photo_card:[143.9, -22.7, -3.1, 1], n:['Темур Муратов', 'Temur Muratov', 'Temur Muratov'],
    sub:['Больше 30 лет в теннисе · 8 лет преподавал в США', 'Tennisda 30 yildan ortiq · AQShda 8 yil dars bergan', 'Over 30 years in tennis · 8 years teaching in the US'],
    d:['Преподавал в Коламбусе (Огайо, США).', 'AQShning Kolumbus shahrida (Ogayo shtati) dars bergan.', 'Taught in Columbus, Ohio.'],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], for:['women', 'men'], fmt:['private'], y:'30+',
    videos:[{src:'video/coaches/temur-muratov/1.mp4', poster:'video/coaches/temur-muratov/1.webp', label:'Занятие на корте'}, {src:'video/coaches/temur-muratov/2.mp4', poster:'video/coaches/temur-muratov/2.webp', label:'Занятие на открытом корте'}],
    courts:['mdis'], tel:['+998903535303'], links:[]},
-  {id:'sardor-madrakhimov', lang:['uz', 'ru'], photo:'img/coaches/sardor-madrakhimov.webp', photo_card:[173.0, -35.2, -3.1, 1], n:['Сардор Мадрахимов', 'Sardor Madraximov', 'Sardor Madrakhimov'],
+  {id:'sardor-madrakhimov', added:'2026-12-02T14:34', lang:['uz', 'ru'], photo:'img/coaches/sardor-madrakhimov.webp', photo_card:[173.0, -35.2, -3.1, 1], n:['Сардор Мадрахимов', 'Sardor Madraximov', 'Sardor Madrakhimov'],
    sub:['Больше 7 лет опыта · С нуля до уверенной игры', '7 yildan ortiq tajriba · Noldan ishonchli o‘yingacha', 'Over 7 years of experience · From zero to confident play'],
    d:['Записаться можно в Direct в Instagram.', 'Instagram’da Direct orqali yozilish mumkin.', 'Sign up via Instagram Direct.'],
    dh:['contact'], book:'https://www.instagram.com/sardor_coach_/',
    f:['С нуля до уверенной игры', 'Noldan ishonchli o‘yingacha', 'From zero to confident play'], fmt:['private'], y:'7+', club:'tens',
    courts:['tens', 'hadra'], tel:['+998999993975'],
    links:[['https://www.instagram.com/sardor_coach_/', 'ig', '@sardor_coach_']]},
-  {id:'anton-podchevarov', lang:['ru'], photo:'img/coaches/anton-podchevarov.webp', photo_card:[133.6, -14.9, 0.0, 1], n:['Антон Подчеваров', 'Anton Podchevarov', 'Anton Podchevarov'],
+  {id:'anton-podchevarov', added:'2026-12-02T22:47', lang:['ru'], photo:'img/coaches/anton-podchevarov.webp', photo_card:[133.6, -14.9, 0.0, 1], n:['Антон Подчеваров', 'Anton Podchevarov', 'Anton Podchevarov'],
    sub:['25 лет тренерского стажа · Тренировки для детей', '25 yillik murabbiylik tajribasi · Bolalar uchun mashg‘ulotlar', '25 years of coaching · Training for children'],
    d:['', '', ''],
    f:['Тренировки для детей', 'Bolalar uchun mashg‘ulotlar', 'Training for children'], for:['kids'], fmt:['private', 'group'], y:'25', club:'tennis-for-all',
    courts:['uchqun'], tel:['+998977412901'],
    links:[['https://t.me/tennis_coach_Anton', 'tg', '@tennis_coach_Anton']]},
-  {id:'rudolf-avanesov', lang:['ru'], photo:'img/coaches/rudolf-avanesov.webp', photo_card:[119.1, -4.3, 0.0, 1], n:['Рудольф Аванесов', 'Rudolf Avanesov', 'Rudolf Avanesov'],
+  {id:'rudolf-avanesov', added:'2026-12-04T21:30', lang:['ru'], photo:'img/coaches/rudolf-avanesov.webp', photo_card:[119.1, -4.3, 0.0, 1], n:['Рудольф Аванесов', 'Rudolf Avanesov', 'Rudolf Avanesov'],
    sub:['Дети от 4 до 18 лет · Взрослые', '4 yoshdan 18 yoshgacha bolalar · Kattalar', 'Children aged 4 to 18 · Adults'],
    d:['', '', ''],
    f:['Дети от 4 лет и взрослые', '4 yoshdan bolalar va kattalar', 'Children from 4 and adults'], for:['kids', 'women', 'men'], fmt:['private', 'group'],
    courts:['yunusabad'], tel:['+998998340043'],
    links:[['https://www.instagram.com/tennis_tashkent/', 'ig', '@tennis_tashkent']]},
-  {id:'kamila-erkhodzhaeva', m:1, lang:['en', 'ru', 'uz'], photo:'img/coaches/kamila-erkhodzhaeva.webp', photo_card:[150.4, -17.4, -13.2, 1], n:['Камила Ерходжаева', 'Kamila Erxo‘jayeva', 'Kamila Erkhodzhaeva'],
+  {id:'kamila-erkhodzhaeva', added:'2026-12-05T13:06', m:1, lang:['en', 'ru', 'uz'], photo:'img/coaches/kamila-erkhodzhaeva.webp', photo_card:[150.4, -17.4, -13.2, 1], n:['Камила Ерходжаева', 'Kamila Erxo‘jayeva', 'Kamila Erkhodzhaeva'],
    sub:['Сертифицированный тренер · [Играет турниры](https://playon.uz/players/cmtd7slsl0064t4no0p6kx1rf)', 'Sertifikatlangan murabbiy · [Turnirlarda o‘ynaydi](https://playon.uz/players/cmtd7slsl0064t4no0p6kx1rf)', 'Certified coach · [Plays tournaments](https://playon.uz/players/cmtd7slsl0064t4no0p6kx1rf)'],
    d:['Прошла семинар Федерации тенниса Узбекистана в апреле 2025 года. Темы: Play Tennis и «Теннис до 10 лет».', '2025-yil aprelida O‘zbekiston tennis federatsiyasi seminarini o‘tagan. Mavzular: Play Tennis va «10 yoshgacha tennis».', 'Completed the Uzbekistan Tennis Federation seminar in April 2025. Topics: Play Tennis and Tennis 10s.'],
    dh:['edu'],
@@ -4004,42 +4002,42 @@ const COACHES = [
    videos:[{src:'video/coaches/kamila-erkhodzhaeva/1.mp4', poster:'video/coaches/kamila-erkhodzhaeva/1.webp', label:'Занятие в зале'}, {src:'video/coaches/kamila-erkhodzhaeva/2.mp4', poster:'video/coaches/kamila-erkhodzhaeva/2.webp', label:'На открытом корте'}],
    courts:['yunusabad'],
    links:[['https://www.instagram.com/esssik_k/', 'ig', '@esssik_k']]},
-  {id:'batyr-sapaev', m:5, y:'10+', lang:['ru', 'uz'], photo:'img/coaches/batyr-sapaev-hayot.webp', photo_card:[165.9, -49.4, -10.3, 1], n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
+  {id:'batyr-sapaev', added:'2026-12-05T13:16', m:5, y:'10+', lang:['ru', 'uz'], photo:'img/coaches/batyr-sapaev-hayot.webp', photo_card:[165.9, -49.4, -10.3, 1], n:['Батыр Сапаев', 'Botir Sapayev', 'Batyr Sapaev'],
    sub:['Бывший игрок тура ATP · Тренирует больше 10 лет', 'ATP turining sobiq o‘yinchisi · 10 yildan ortiq murabbiylik', 'Former ATP tour player · Over 10 years of coaching'],
    d:['Лучший [рейтинг ATP](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview): 1172-е место в 2012 году.', '[ATP reytingidagi](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview) eng yuqori o‘rni: 2012-yilda 1172.', 'Career-high [ATP ranking](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview): 1172 in 2012.'],
    dh:[{k:'career', nums:[['1172', ['лучшее место в [рейтинге ATP](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview), 2012', '[ATP reytingidagi](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview) eng yuqori o‘rni, 2012', 'career-high [ATP ranking](https://www.atptour.com/en/players/batyr-sapaev/sp02/overview), 2012']]]}],
    f:['Персональные тренировки', 'Shaxsiy mashg‘ulotlar', 'Private lessons'], fmt:['private'],
    club:'tennis-eagle', courts:['uchqun'], tel:['+998909005434'],
    links:[['https://www.instagram.com/batyr.sapaev/', 'ig', '@batyr.sapaev']]},
-  {id:'akmal-abduraimov', m:4, y:'10', lang:['ru','uz'], photo:'img/coaches/akmal-abduraimov.webp', photo_card:[142.4, -19.6, -1.7, 1], n:['Акмаль Абдураимов', 'Akmal Abduraimov', 'Akmal Abduraimov'],
+  {id:'akmal-abduraimov', added:'2026-12-09T17:30', m:4, y:'10', lang:['ru','uz'], photo:'img/coaches/akmal-abduraimov.webp', photo_card:[142.4, -19.6, -1.7, 1], n:['Акмаль Абдураимов', 'Akmal Abduraimov', 'Akmal Abduraimov'],
    sub:['Выступал на международных турнирах ITF · Дети и юниоры', 'ITF xalqaro turnirlarida o‘ynagan · Bolalar va o‘smirlar', 'Played international ITF events · Children and juniors'],
    d:['Окончил Узбекский государственный университет физической культуры и спорта. Финалист республиканских соревнований.\n\nУченики до 12 лет — призеры городских и республиканских турниров. Ученики 16–18 лет — призеры республиканских соревнований.', 'O‘zbekiston davlat jismoniy tarbiya va sport universitetini tamomlagan. Respublika musobaqalari finalisti.\n\n12 yoshgacha shogirdlari — shahar va respublika turnirlari sovrindorlari. 16–18 yoshli shogirdlari — respublika musobaqalari sovrindorlari.', 'Graduated from the Uzbek State University of Physical Education and Sport. Finalist of national championships.\n\nStudents under 12 are medallists at city and national events. Students aged 16–18 are medallists at national competitions.'],
    dh:['edu', 'students'],
    f:['Тренировки для детей и юниоров', 'Bolalar va o‘smirlar uchun mashg‘ulotlar', 'Coaching for kids and juniors'], for:['kids'],
    courts:['ajou'], tel:['+998900130140'],
    links:[['https://t.me/tennisplusss', 'tg', '@tennisplusss']]},
-  {id:'akbarshokh-shukurov', m:2, y:'5+', photo:'img/coaches/akbarshokh-shukurov-2.webp', photo_card:[222.0, -62.8, -11.0], n:['Акбаршох Шукуров', 'Akbarshoh Shukurov', 'Akbarshokh Shukurov'],
+  {id:'akbarshokh-shukurov', added:'2026-12-09T15:47', m:2, y:'5+', photo:'img/coaches/akbarshokh-shukurov-2.webp', photo_card:[222.0, -62.8, -11.0], n:['Акбаршох Шукуров', 'Akbarshoh Shukurov', 'Akbarshokh Shukurov'],
    sub:['Основатель Noir Tennis Club · Американская система обучения', 'Noir Tennis Club asoschisi · Amerika o‘qitish tizimi', 'Founder of Noir Tennis Club · American coaching system'],
    d:['Окончил спортивный университет.\n\nТренирует новичков и опытных любителей. Ставит технику ударов и работу ног. Учит тактике, улучшает физическую подготовку.', 'Sport universitetini tamomlagan.\n\nYangi boshlovchilar va tajribali havaskorlarni o‘qitadi. Zarba texnikasi va oyoq harakatini qo‘yadi. Taktikani o‘rgatadi, jismoniy tayyorgarlikni yaxshilaydi.', 'Graduated from a sports university.\n\nCoaches beginners and experienced amateurs. Builds stroke technique and footwork. Teaches tactics and improves fitness.'],
    dh:['edu', 'approach'],
    f:['Американская система обучения', 'Amerika o‘qitish tizimi', 'American coaching system'], fmt:['private', 'group'], for:['kids','women','men'],
    club:'noir', courts:['yunusabad'],
    links:[['https://t.me/Akbarshokh_shukurov', 'tg', '@Akbarshokh_shukurov']]},
-  {id:'polina-merenkova', m:9, photo:'img/coaches/polina-merenkova-portrait.webp', photo_card:[140.0, -13.2, -10.2], photo_page:'img/coaches/polina-merenkova.webp', photo_top:true, n:['Полина Меренкова', 'Polina Merenkova', 'Polina Merenkova'],
+  {id:'polina-merenkova', added:'2026-12-10T14:57', m:9, photo:'img/coaches/polina-merenkova-portrait.webp', photo_card:[140.0, -13.2, -10.2], photo_page:'img/coaches/polina-merenkova.webp', photo_top:true, n:['Полина Меренкова', 'Polina Merenkova', 'Polina Merenkova'],
    sub:['Мастер спорта, [экс-игрок тура WTA](https://en.wikipedia.org/wiki/Polina_Merenkova) · Тренерская лицензия ITF Level 2', 'Sport ustasi, [WTA turining sobiq o‘yinchisi](https://en.wikipedia.org/wiki/Polina_Merenkova) · ITF Level 2 murabbiylik litsenziyasi', 'Master of Sport, [former WTA tour player](https://en.wikipedia.org/wiki/Polina_Merenkova) · ITF Level 2 coaching licence'],
    d:['Играла за юношескую сборную Узбекистана. Победительница и призер чемпионатов Узбекистана и международных турниров.\n\n[4 титула ITF в парном разряде](https://en.wikipedia.org/wiki/Polina_Merenkova), [лучший рейтинг WTA](https://en.wikipedia.org/wiki/Polina_Merenkova) — 431-е место в паре (2017) и 774-е в одиночном разряде (2014).\n\nДошла до четвертьфинала [Tashkent Open 2016](https://en.wikipedia.org/wiki/2016_Tashkent_Open_%E2%80%93_Doubles) в паре с Даяной Ястремской. Это турнир WTA. Взяла [серебро Игр исламской солидарности](https://en.wikipedia.org/wiki/Tennis_at_the_2017_Islamic_Solidarity_Games) в 2017 году. Играла на [Всемирной универсиаде](https://en.wikipedia.org/wiki/Tennis_at_the_2015_Summer_Universiade_%E2%80%93_Mixed_doubles) в 2015 году.\n\nВысшее спортивное образование.\n\nГотовила сборную Ирана к Кубку Билли Джин Кинг. Работала со сборной Туркменистана. Проводила сборы и кемп для любителей.', 'O‘zbekiston o‘smirlar terma jamoasida o‘ynagan. O‘zbekiston chempionatlari va xalqaro turnirlar g‘olibi hamda sovrindori.\n\n[Juftlikda 4 ta ITF unvoni](https://en.wikipedia.org/wiki/Polina_Merenkova), [eng yuqori WTA reytingi](https://en.wikipedia.org/wiki/Polina_Merenkova) — juftlikda 431-o‘rin (2017) va yakkalikda 774-o‘rin (2014).\n\nDayana Yastremska bilan juftlikda [Tashkent Open 2016](https://en.wikipedia.org/wiki/2016_Tashkent_Open_%E2%80%93_Doubles) chorak finaliga chiqqan. Bu WTA turniri. 2017-yilda [Islom birdamligi o‘yinlarida kumush medal](https://en.wikipedia.org/wiki/Tennis_at_the_2017_Islamic_Solidarity_Games) olgan. 2015-yilda [Butunjahon universiadasida](https://en.wikipedia.org/wiki/Tennis_at_the_2015_Summer_Universiade_%E2%80%93_Mixed_doubles) o‘ynagan.\n\nOliy sport ma’lumoti.\n\nEron terma jamoasini Billi Jin King kubogiga tayyorlagan. Turkmaniston terma jamoasi bilan ishlagan. O‘quv-yig‘inlar va havaskorlar lagerini o‘tkazgan.', 'Played for Uzbekistan’s junior national team. Winner and medallist at Uzbekistan national championships and international tournaments.\n\n[4 ITF doubles titles](https://en.wikipedia.org/wiki/Polina_Merenkova), [career-high WTA ranking](https://en.wikipedia.org/wiki/Polina_Merenkova) of 431 in doubles (2017) and 774 in singles (2014).\n\nReached the quarterfinals of the [2016 Tashkent Open](https://en.wikipedia.org/wiki/2016_Tashkent_Open_%E2%80%93_Doubles) in doubles with Dayana Yastremska. This is a WTA event. Won [silver at the Islamic Solidarity Games](https://en.wikipedia.org/wiki/Tennis_at_the_2017_Islamic_Solidarity_Games) in 2017. Played at the [World University Games](https://en.wikipedia.org/wiki/Tennis_at_the_2015_Summer_Universiade_%E2%80%93_Mixed_doubles) in 2015.\n\nDegree in sport.\n\nPrepared Iran’s national team for the Billie Jean King Cup. Worked with Turkmenistan’s national team. Ran training camps, including one for amateurs.'],
    dh:['career', {k:'career', nums:[['4', ['[титула ITF](https://en.wikipedia.org/wiki/Polina_Merenkova) в парном разряде', '[ITF unvoni](https://en.wikipedia.org/wiki/Polina_Merenkova), juftlikda', '[ITF titles](https://en.wikipedia.org/wiki/Polina_Merenkova) in doubles']], ['431', ['место в [рейтинге WTA](https://en.wikipedia.org/wiki/Polina_Merenkova) в паре, 2017', 'o‘rin, [WTA reytingi](https://en.wikipedia.org/wiki/Polina_Merenkova), juftlikda, 2017', 'career-high [WTA ranking](https://en.wikipedia.org/wiki/Polina_Merenkova) in doubles, 2017']], ['774', ['место в рейтинге WTA в одиночном разряде, 2014', 'o‘rin, WTA reytingi, yakkalikda, 2014', 'career-high WTA ranking in singles, 2014']]]}, 'career', 'edu', 'work'],
    f:['Мастер спорта, тренерская лицензия ITF Level 2', 'Sport ustasi, ITF Level 2 murabbiylik litsenziyasi', 'Master of Sport, ITF Level 2 coaching licence'], for:['kids', 'adults'], fmt:['private', 'group'],
    courts:['mezhvuz', 'cska'],
    links:[['https://t.me/tennispolya', 'tg', '@tennispolya'], ['https://www.instagram.com/tennis_polya_pro/', 'ig', '@tennis_polya_pro']]},
-  {id:'ruslan-saetkhanov', m:3, photo:'img/coaches/ruslan-saetkhanov.webp', photo_card:[144.9, -20.4, -1.6], photo_top:true, n:['Руслан Саетханов', 'Ruslan Saetxanov', 'Ruslan Saetkhanov'],
+  {id:'ruslan-saetkhanov', added:'2026-12-11T13:34', m:3, photo:'img/coaches/ruslan-saetkhanov.webp', photo_card:[144.9, -20.4, -1.6], photo_top:true, n:['Руслан Саетханов', 'Ruslan Saetxanov', 'Ruslan Saetkhanov'],
    sub:['Тренерский сертификат ITF CBI Level 1 · Программы Федерации тенниса Узбекистана', 'ITF CBI Level 1 murabbiylik sertifikati · O‘zbekiston tennis federatsiyasi dasturlari', 'ITF CBI Level 1 coaching certificate · Uzbekistan Tennis Federation programmes'],
    d:['Участвует в программах Азиатской теннисной федерации. Одна из них — Young Tennis Stars для детей 7–10 лет.\n\nКорты в массиве Ц-5, бывший СК [«Буревестник»](https://yandex.uz/maps/?pt=69.279293,41.325849&z=17).', 'Osiyo tennis federatsiyasi dasturlarida qatnashadi. Ulardan biri — 7–10 yoshli bolalar uchun Young Tennis Stars.\n\nTs-5 mavzesidagi kortlar, sobiq [«Burevestnik»](https://yandex.uz/maps/?pt=69.279293,41.325849&z=17) SK.', 'Takes part in Asian Tennis Federation programmes. One of them is Young Tennis Stars for children aged 7–10.\n\nCourts in the Ts-5 neighbourhood, the former [Burevestnik](https://yandex.uz/maps/?pt=69.279293,41.325849&z=17) sports club.'],
    dh:['edu', 'where'],
    f:['Тренерский сертификат ITF CBI Level 1', 'ITF CBI Level 1 murabbiylik sertifikati', 'ITF CBI Level 1 coaching certificate'], for:['kids', 'adults'], fmt:['private', 'group'],
    courts:[],
    links:[['https://t.me/ruslan_tennis_coach', 'tg', '@ruslan_tennis_coach'], ['https://www.instagram.com/ruslan_tennis_coach/', 'ig', '@ruslan_tennis_coach']]},
-  {id:'farkhod-gulyamov', m:6, photo:'img/coaches/farkhod-gulyamov.webp', photo_card:[247.0, -79.8, -17.3], n:['Фарход Гулямов', 'Farhod G‘ulomov', 'Farkhod Gulyamov'],
+  {id:'farkhod-gulyamov', added:'2026-12-12T17:26', m:6, photo:'img/coaches/farkhod-gulyamov.webp', photo_card:[247.0, -79.8, -17.3], n:['Фарход Гулямов', 'Farhod G‘ulomov', 'Farkhod Gulyamov'],
    sub:['Экс-игрок сборной Узбекистана по теннису · Более 35 лет тренерского опыта', 'O‘zbekiston tennis terma jamoasining sobiq o‘yinchisi · 35 yildan ortiq murabbiylik tajribasi', 'Former Uzbekistan national tennis team player · Over 35 years of coaching'],
    d:['Входил в первый состав сборной Узбекистана на Кубке Дэвиса, 1994 год. Работал старшим тренером. Подготовил несколько поколений теннисистов. Некоторые ученики сами стали тренерами.', '1994-yilda Devis kubogida O‘zbekiston terma jamoasining birinchi tarkibida bo‘lgan. Katta murabbiy bo‘lib ishlagan. Tennischilarning bir necha avlodini tayyorlagan. Ba’zi shogirdlari o‘zlari murabbiy bo‘lgan.', 'Was on Uzbekistan’s first Davis Cup team in 1994. Worked as a senior coach. Has trained several generations of players. Some of his students now coach.'],
    facts:[[['Специализация', 'Yo‘nalish', 'Focus'], ['Обучение с нуля, постановка техники, совершенствование игры', 'Noldan o‘rgatish, texnikani qo‘yish, o‘yinni takomillashtirish', 'Teaching from scratch, technique, improving your game']]],
@@ -4049,14 +4047,14 @@ const COACHES = [
    f:['Сборная Узбекистана на Кубке Дэвиса 1994', 'Devis kubogi 1994: O‘zbekiston terma jamoasi', 'Uzbekistan Davis Cup team, 1994'], for:['kids', 'women', 'men'], y:'35+',
    club:'sportification', courts:['meridian'], tel:['+998901885480'],
    links:[['https://www.instagram.com/farhod050968/', 'ig', '@farhod050968']]},
-  {id:'aziz-fayziev', m:3, photo:'img/coaches/aziz-fayziev.webp', photo_card:[100.0, 0, -9.8, 1], photo_page:'img/coaches/aziz-fayziev-wide.webp', photo_top:true, n:['Азиз Файзиев', 'Aziz Fayziyev', 'Aziz Fayziev'],
+  {id:'aziz-fayziev', added:'2026-12-12T17:30', m:3, photo:'img/coaches/aziz-fayziev.webp', photo_card:[100.0, 0, -9.8, 1], photo_page:'img/coaches/aziz-fayziev-wide.webp', photo_top:true, n:['Азиз Файзиев', 'Aziz Fayziyev', 'Aziz Fayziev'],
    sub:['Квалификация ITF Level 1 · Дети и взрослые', 'ITF Level 1 malakasi · Bolalar va kattalar', 'ITF Level 1 qualification · Children and adults'],
    d:['Окончил курс ITF в 2024 году. Курс готовит тренеров для начинающих и игроков среднего уровня. Прошел семинар Федерации тенниса Узбекистана: Play Tennis и «Теннис до 10 лет». Прошел курс Motor Skill Learning Academy, Швейцария.', '2024-yilda ITF kursini tamomlagan. Kurs boshlovchi va o‘rta darajadagi o‘yinchilar murabbiylarini tayyorlaydi. O‘zbekiston tennis federatsiyasi seminarini o‘tagan: Play Tennis va «10 yoshgacha tennis». Shveytsariyaning Motor Skill Learning Academy kursini o‘tagan.', 'Completed an ITF course in 2024. The course trains coaches of beginner and intermediate players. Completed the Uzbekistan Tennis Federation seminar: Play Tennis and Tennis 10s. Completed a course at the Motor Skill Learning Academy, Switzerland.'],
    dh:['edu'],
    f:['Квалификация ITF Level 1, дети и взрослые', 'ITF Level 1 malakasi, bolalar va kattalar', 'ITF Level 1 qualification, children and adults'], for:['kids', 'women', 'men'], fmt:['private'], club:'smash',
    courts:[],
    links:[['https://t.me/afa0320', 'tg', '@afa0320'], ['https://www.instagram.com/aziz_fayziev_/', 'ig', '@aziz_fayziev_']]},
-  {id:'igor-shelyakin', m:10, photo:'img/coaches/igor-shelyakin.webp', photo_card:[305.0, -103.5, -4.5], photo_top:true, n:['Игорь Шелякин', 'Igor Shelyakin', 'Igor Shelyakin'],
+  {id:'igor-shelyakin', added:'2026-12-15T17:35', m:10, photo:'img/coaches/igor-shelyakin.webp', photo_card:[305.0, -103.5, -4.5], photo_top:true, n:['Игорь Шелякин', 'Igor Shelyakin', 'Igor Shelyakin'],
    sub:['Тренер ITF Level 3 · Основатель и главный тренер Smart Tennis School', 'ITF Level 3 murabbiyi · Smart Tennis School asoschisi va bosh murabbiyi', 'ITF Level 3 coach · Founder and head coach of Smart Tennis School'],
    d:['Открыл [частную теннисную школу](https://yuz.uz/ru/news/im-blo-mesta-malo-na-kortax-ili-o-krasnx-oranjevx-i-zelenx-tennisnx-myachax) в 2014 году. Команда Smart Tennis School за 4 года привлекла к теннису больше 2000 детей и подростков.\n\nУчит детей по программе ITF. Дети начинают с красных мячей на маленьком корте. Затем переходят к оранжевым и зеленым мячам. Проводит детские турниры по этой же программе.', '2014-yilda [xususiy tennis maktabini](https://yuz.uz/ru/news/im-blo-mesta-malo-na-kortax-ili-o-krasnx-oranjevx-i-zelenx-tennisnx-myachax) ochgan. Smart Tennis School jamoasi 4 yilda 2000 dan ortiq bola va o‘smirni tennisga jalb qilgan.\n\nBolalarni ITF dasturi bo‘yicha o‘qitadi. Bolalar kichik kortda qizil to‘plar bilan boshlaydi. Keyin to‘q sariq va yashil to‘plarga o‘tadi. Shu dastur bo‘yicha bolalar turnirlarini o‘tkazadi.', 'Opened a [private tennis school](https://yuz.uz/ru/news/im-blo-mesta-malo-na-kortax-ili-o-krasnx-oranjevx-i-zelenx-tennisnx-myachax) in 2014. The Smart Tennis School team brought over 2,000 children and teenagers into tennis in four years.\n\nTeaches children by the ITF programme. Children start with red balls on a small court. Then they move to orange and green balls. Runs children’s tournaments under the same programme.'],
    sections:[{k:'edu', t:['Получил сертификат ITF Level 3 в Валенсии в 2016 году. Единственный тренер этого уровня в Узбекистане и Центральной Азии, второй в СНГ.', 'ITF Level 3 sertifikatini 2016-yilda Valensiyada olgan. O‘zbekiston va Markaziy Osiyoda shu darajadagi yagona murabbiy, MDHda ikkinchi.', 'Earned the ITF Level 3 certificate in Valencia in 2016. The only coach of this level in Uzbekistan and Central Asia, the second in the CIS.']},
@@ -4066,13 +4064,13 @@ const COACHES = [
    f:['ITF Level 3, Smart Tennis School', 'ITF Level 3, Smart Tennis School', 'ITF Level 3, Smart Tennis School'], for:['kids'], club:'smart-tennis',
    courts:[],
    links:[['https://www.instagram.com/igorshelyakin/', 'ig', '@igorshelyakin']]},
-  {id:'alidiyor-abduraimov', photo:'img/coaches/alidiyor-abduraimov.webp', photo_page:'img/coaches/alidiyor-abduraimov-wide.webp', photo_top:true, n:['Алидиёр Абдураимов', 'Alidiyor Abduraimov', 'Alidiyor Abduraimov'],
+  {id:'alidiyor-abduraimov', added:'2026-12-15T23:27', photo:'img/coaches/alidiyor-abduraimov.webp', photo_page:'img/coaches/alidiyor-abduraimov-wide.webp', photo_top:true, n:['Алидиёр Абдураимов', 'Alidiyor Abduraimov', 'Alidiyor Abduraimov'],
    sub:['Тренирует в [Туринском политехническом университете](https://turin.uz/) в Ташкенте', 'Toshkentdagi [Turin politexnika universitetida](https://turin.uz/) mashg‘ulot o‘tkazadi', 'Coaches at [Turin Polytechnic University](https://turin.uz/) in Tashkent'],
    d:['', '', ''],
    f:['Туринский политех, Tennis Plus', 'Turin politexnika universiteti, Tennis Plus', 'Turin Polytechnic, Tennis Plus'], club:'tennis-plus',
    courts:['turin'],
    links:[['https://t.me/alidiyor', 'tg', '@alidiyor']]},
-  {id:'samandar-azamatov', m:3, y:'4+', lang:['ru'], photo:'img/coaches/samandar-azamatov.webp', photo_page:'img/coaches/samandar-azamatov-wide.webp', photo_top:true, n:['Самандар Азаматов', 'Samandar Azamatov', 'Samandar Azamatov'],
+  {id:'samandar-azamatov', added:'2026-12-16T16:05', m:3, y:'4+', lang:['ru'], photo:'img/coaches/samandar-azamatov.webp', photo_page:'img/coaches/samandar-azamatov-wide.webp', photo_top:true, n:['Самандар Азаматов', 'Samandar Azamatov', 'Samandar Azamatov'],
    sub:['Кандидат в мастера спорта · Подростки и взрослые', 'Sport ustaligiga nomzod · O‘smirlar va kattalar', 'Candidate for Master of Sport · Teenagers and adults'],
    d:['Тренирует новичков и опытных игроков. Ставит технику ударов, развивает тактику, улучшает физическую подготовку.\n\nОкончил Узбекский государственный университет физической культуры и спорта. Специальность: тренер по теннису и методист. Магистр Педагогического университета имени Низами, педагог инклюзивного образования.\n\nУченики играют в любительских турнирах. Есть первые места.\n\nЗанимается на разных кортах. Корт выбираете вместе.',
       'Yangi boshlovchilar va tajribali o‘yinchilarni o‘qitadi. Zarba texnikasini qo‘yadi, taktikani rivojlantiradi, jismoniy tayyorgarlikni yaxshilaydi.\n\nO‘zbekiston davlat jismoniy tarbiya va sport universitetini tamomlagan. Mutaxassisligi: tennis murabbiyi va metodist. Nizomiy nomidagi pedagogika universiteti magistri, inklyuziv ta’lim pedagogi.\n\nShogirdlari havaskorlar turnirlarida o‘ynaydi. Birinchi o‘rinlar bor.\n\nTurli kortlarda mashg‘ulot o‘tkazadi. Kortni birga tanlaysiz.',
@@ -4082,7 +4080,7 @@ const COACHES = [
    facts:[[['Цена', 'Narxi', 'Price'], ['300 000 сум за час плюс аренда корта', 'Soatiga 300 000 so‘m va kort ijarasi', '300,000 sum per hour plus court rental']], [['Дни', 'Kunlar', 'Days'], ['Каждый день', 'Har kuni', 'Every day']]],
    courts:[], tel:['+998909290181'],
    links:[['https://t.me/A_Sam_01', 'tg', '@A_Sam_01']]},
-  {id:'khumoyun-abdumalikov', m:4, y:'10+', photo:'img/coaches/khumoyun-abdumalikov.webp', photo_card:[133.0, -32.8, -33.4], photo_top:true, n:['Хумоюн Абдумаликов', 'Humoyun Abdumalikov', 'Khumoyun Abdumalikov'],
+  {id:'khumoyun-abdumalikov', added:'2026-12-23T13:19', m:4, y:'10+', photo:'img/coaches/khumoyun-abdumalikov.webp', photo_card:[133.0, -32.8, -33.4], photo_top:true, n:['Хумоюн Абдумаликов', 'Humoyun Abdumalikov', 'Khumoyun Abdumalikov'],
    sub:['Тренер ITF Level 2 · Тренирует больше 10 лет', 'ITF Level 2 murabbiyi · 10 yildan ortiq murabbiylik', 'ITF Level 2 coach · Over 10 years of coaching'],
    d:['Тренирует детей и взрослых. С 2014 по 2019 год сам играл на [международных турнирах](https://www.coretennis.net/tennis-player/khumoun-abdumalikov/89675/results.html).\n\nНа индивидуальном занятии отрабатывает удары, технику и работу ног. В группе разбирает удар по элементам, затем закрепляет его в игре. Объясняет ученику, как и для чего он делает каждое движение.\n\nС детьми следит не только за спортивным прогрессом. Для него важно, чтобы ребенок увереннее чувствовал себя на корте.',
       'Bolalar va kattalarni o‘qitadi. 2014-yildan 2019-yilgacha o‘zi [xalqaro turnirlarda](https://www.coretennis.net/tennis-player/khumoun-abdumalikov/89675/results.html) o‘ynagan.\n\nYakka mashg‘ulotda zarbalar, texnika va oyoq harakatini ishlaydi. Guruhda zarbani qismlarga ajratadi, keyin uni o‘yinda mustahkamlaydi. Har bir harakat qanday va nima uchun bajarilishini tushuntiradi.\n\nBolalarda faqat sport natijasiga qaramaydi. Uning uchun bolaning kortda o‘ziga ishonchi oshishi muhim.',
@@ -4091,7 +4089,7 @@ const COACHES = [
    f:['ITF Level 2. Дети и взрослые', 'ITF Level 2. Bolalar va kattalar', 'ITF Level 2. Children and adults'], for:['kids', 'adults'], fmt:['private', 'group'],
    club:'prestige', courts:['ajou', 'lokomotiv'],
    links:[['https://www.instagram.com/coach_khumoyun/', 'ig', '@coach_khumoyun']]},
-  {id:'jasurbek-akhmedov', m:4, photo:'img/coaches/jasurbek-akhmedov-net.webp', photo_card:[112.0, -3.2, -12.0], photo_page:'img/coaches/jasurbek-akhmedov-net-wide.webp', photo_top:true, n:['Джасурбек Ахмедов', 'Jasurbek Axmedov', 'Jasurbek Akhmedov'],
+  {id:'jasurbek-akhmedov', added:'2026-12-25T16:06', m:4, photo:'img/coaches/jasurbek-akhmedov-net.webp', photo_card:[112.0, -3.2, -12.0], photo_page:'img/coaches/jasurbek-akhmedov-net-wide.webp', photo_top:true, n:['Джасурбек Ахмедов', 'Jasurbek Axmedov', 'Jasurbek Akhmedov'],
    sub:['Тренер участника Уимблдона до 14 лет · Дети и взрослые', '14 yoshgacha Uimbldon ishtirokchisining murabbiyi · Bolalar va kattalar', 'Coach of a Wimbledon 14&U player · Children and adults'],
    d:['Тренирует новичков, любителей и профессионалов. Готовит учеников к турнирам.',
       'Yangi boshlovchilar, havaskorlar va professionallarni o‘qitadi. Shogirdlarini turnirlarga tayyorlaydi.',
@@ -4105,21 +4103,14 @@ const COACHES = [
    links:[['https://www.instagram.com/coach_jasurbek/', 'ig', '@coach_jasurbek']]}
 ];
 const COACH_LANG = {ru: ['русский', 'rus', 'Russian'], uz: ['узбекский', 'o‘zbek', 'Uzbek'], en: ['английский', 'ingliz', 'English']};
-let COACH_REVIEWS = [];
-// Порядок тренеров: заслуги + стаж (до 3) + отзывы (до 2). Та же формула — coach_score() в build_courts_json.py.
-const coachYears = c => parseInt(c.y) || 0;
-const coachScore = c => (c.m || 0) + Math.min(coachYears(c), 30) / 10 +
-  Math.max(-2, Math.min(2, COACH_REVIEWS.filter(r => r.coach === c.id).reduce((n, r) => n + ((r.r ?? 10) - 6) / 10, 0)));
-const coachSorted = list => [...list].sort((a, b) => coachScore(b) - coachScore(a));
-fetch('/reviews.json?' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : []).catch(() => []).then(all => { COACH_REVIEWS = all; renderCoaches(); });
 // Каталог тренеров: корт одним словом — короткое имя без уточнений после «·» и в скобках; полное — в карточке корта.
 const courtTiny = x => (x.short ? L_(...x.short) : x[lang] || x.ru).split(' · ')[0].replace(/\s*\(.*\)$/, '');
 // ver — проверенный профиль, ставит только пользователь. Та же разметка — coach_n() в build_courts_json.py.
 function renderCoaches() {
-  allCount('coaches-all', COACHES.length, ['тренер', 'тренера', 'тренеров'], 'murabbiy', 'coaches');
+  showAll('coaches-all', COACHES.length, ['тренер', 'тренера', 'тренеров'], 'murabbiy', 'coaches');
   const grid = document.getElementById('coach-real'); if (!grid) return;
   const plural = (n, f) => ({one: f[0], few: f[1], many: f[2], other: f[1]})[new Intl.PluralRules('ru').select(n)];
-  grid.innerHTML = coachSorted(COACHES.filter(coachHere)).slice(0, 8).map(c => {
+  grid.innerHTML = newest(COACHES.filter(coachHere), 8).map(c => {
     const courts = c.courts.map(id => COURTS.find(x => x.id === id)).filter(Boolean);
     const y = c.y ? L_(`${c.y} ${plural(parseInt(c.y), ['год', 'года', 'лет'])} стажа`, `${c.y} yil tajriba`, `${c.y} years coaching`) : '';
     // Карточка как в макете: фото на всю карточку, сверху стеклянная панель; вся карточка — ссылка на страницу тренера.
