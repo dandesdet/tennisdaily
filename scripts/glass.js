@@ -39,11 +39,15 @@
     img.data.set(a);
     return img;
   }
-  function draw(panel){
+  // Safari говорит «загружено» раньше, чем раскодирует фото, и на canvas попадает пустота: сначала decode().
+  function draw(panel,tries=0){
     const card=panel.closest('.coach-glass'), imgs=[...card.querySelectorAll('.coach-bg')];
     if(!imgs.length)return;
     const wait=imgs.filter(i=>!i.complete||!i.naturalWidth);
     if(wait.length){wait.forEach(i=>i.addEventListener('load',()=>draw(panel),{once:true}));return;}
+    Promise.all(imgs.map(i=>i.decode().catch(()=>{}))).then(()=>paint(panel,card,tries));
+  }
+  function paint(panel,card,tries){
     const box=card.getBoundingClientRect(), r=panel.getBoundingClientRect(), w=r.width, h=r.height;
     if(!w||!h)return;
     const src=scene(card,box), W=Math.round(w*dpr), H=Math.round(h*dpr), x0=(r.left-box.left)*dpr, y0=(r.top-box.top)*dpr;
@@ -54,7 +58,11 @@
     const out=make(W,H), o=out.getContext('2d',{willReadFrequently:true});
     for(let x=0;x<W;x++){const p=x/dpr, sx=p+bend(p,w)+Math.sin(p/w*Math.PI*6)*w*.03;o.drawImage(mid,clamp(x0+sx*dpr,src.width),0,1,H,x,0,1,H);}
     // Плотность затемнения — по самой светлой части под текстом: белый текст читается и на белой футболке.
-    const px=frost(o.getImageData(0,0,W,H),W,H,23*FROST), d=px.data, lum=[];o.putImageData(px,0,0);
+    const raw=o.getImageData(0,0,W,H);
+    // Под стеклом пусто — черную панель не показываем: остается размытие из CSS, рисуем еще раз.
+    let empty=0,all=0;for(let i=3;i<raw.data.length;i+=4*97){all++;if(raw.data[i]<128)empty++;}
+    if(empty>all*.2){if(tries<8)setTimeout(()=>draw(panel,tries+1),150*(tries+1));return;}
+    const px=frost(raw,W,H,23*FROST), d=px.data, lum=[];o.putImageData(px,0,0);
     for(let i=0;i<d.length;i+=4*97)lum.push(.2126*(d[i]/255)**2.2+.7152*(d[i+1]/255)**2.2+.0722*(d[i+2]/255)**2.2);
     lum.sort((a,b)=>a-b);
     const L=lum[Math.floor(lum.length*.95)]||0, tint=Math.min(.62,Math.max(.14,1-(.16/Math.max(L,.01))**(1/2.2)));

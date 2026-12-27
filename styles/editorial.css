@@ -208,8 +208,9 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 .rail-go[data-step="-1"]{right:auto;left:12px}.rail-go[hidden]{display:none}
 .coach-rail:hover .rail-go{opacity:1}.rail-go:hover{background:rgba(17,17,17,.56)}.coach-rail .rail-go:active{opacity:.6}
 @media(hover:none){.rail-go{display:none}}
+/* Ряды клубов одной высоты: иначе длинный текст раздвигает один ряд, и расстояния между логотипами разные. */
 .coach-grid.club-grid{grid-template-columns:minmax(0,1fr);row-gap:28px}
-@media(min-width:820px){.coach-grid.club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){.coach-grid.club-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}}
 @media(min-width:1600px){.coach-grid.club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Каталоги — во всю ширину, как главная. */
 @media(min-width:901px){main:is(.cat,.prof){max-width:none;padding-inline:40px}}
@@ -230,6 +231,11 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 .grid>li,.grid .card,.t-list>li,.t-list>li>a{min-width:0;max-width:100%}
 .grid .card,.grid>li{overflow-wrap:anywhere}
 .grid:not(.coach-cat)>li:not(.coach-glass){grid-template-columns:minmax(0,1fr)}
+/* Каталоги клубов и кортов: название, описание и корты соседних карточек стоят каждый на своей линии (общая сетка ряда). Просвет между рядами — отступ карточки. */
+.grid.club-cat,.grid:has(>li[data-id]):not(.coach-cat){row-gap:0;margin-bottom:-40px}
+.grid.club-cat>li,.grid:not(.coach-cat)>li[data-id]:not(.coach-glass){grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding-bottom:40px}
+.grid:not(.coach-cat)>li[data-id]:not(.coach-glass){grid-row:span 5}
+.grid.club-cat>li>*+*,.grid:not(.coach-cat)>li[data-id]:not(.coach-glass)>*+*{margin-top:8px}
 @media(max-width:639px){.grid:not(.coach-cat) h3,.t-list h3{font-size:18px;line-height:1.2}.grid:not(.coach-cat) p,.t-list p,.t-list .meta{font-size:14px;line-height:1.45}}
 @media(max-width:350px){ul.t-list{grid-template-columns:minmax(0,1fr)}}
 ul.t-list .nm{overflow-wrap:anywhere}

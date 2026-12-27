@@ -857,13 +857,13 @@ a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-rad
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=34">
+<link rel="stylesheet" href="/styles/editorial.css?v=35">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
-<script src="/scripts/glass.js?v=4" defer></script>
+<script src="/scripts/glass.js?v=5" defer></script>
 <script src="/scripts/coach-open.js?v=3"></script>
 </head>
 <body>
@@ -3855,7 +3855,7 @@ const CLUBS = [
    courts:['yunusabad'], tel:'+998712347760',
    links:[['https://yunsc.uz/sport/tennis', 'site', 'yunsc.uz'], ['https://t.me/YunusobodSC', 'tg', '@YunusobodSC'], ['https://www.instagram.com/yunusabad.sc/', 'ig', '@yunusabad.sc']]},
   {id:'sportification', added:'2026-12-10T19:47', n:'Клуб социального предпринимательства', nUz:'Ijtimoiy tadbirkorlik klubi', nEn:'Social Entrepreneurship Club', logo:'img/clubs/sportification.webp', bg:'#071544',
-   d:['Теннис и нетворкинг для предпринимателей, которым интересен бизнес, полезный обществу. Клуб работает при Ассоциации венчурного инвестирования. Встречи по субботам с 11:00 до 16:00, до 20 человек. Формат Play & Solve: 15 минут играете, 15 минут знакомитесь и обсуждаете проекты друг друга. На корте четверо, пары не соперничают, а вместе держат мяч в игре; после каждой смены партнёры меняются. Кроме тенниса — дартс и стрельба из лука. Первое участие бесплатно, дальше 50–100 тысяч сум.', 'Ijtimoiy foydali biznesga qiziqadigan tadbirkorlar uchun tennis va networking. Klub Venchur investorlar birlashmasi qoshida ishlaydi. Uchrashuvlar shanba kunlari 11:00 dan 16:00 gacha, 20 kishigacha. Play & Solve formati: 15 daqiqa o‘ynaysiz, 15 daqiqa tanishasiz va bir-biringizning loyihalaringizni muhokama qilasiz. Kortda to‘rt kishi, juftlar raqobatlashmaydi, balki to‘pni birga o‘yinda ushlab turadi; har almashuvdan keyin sheriklar almashadi. Tennisdan tashqari — darts va kamondan otish. Birinchi qatnashish bepul, keyin 50–100 ming so‘m.', 'Tennis and networking for entrepreneurs interested in business that benefits society. The club runs under the Venture Investors Association of Uzbekistan. Meetings on Saturdays from 11:00 to 16:00, up to 20 people. Play & Solve format: 15 minutes of tennis, 15 minutes of getting to know each other and discussing each other’s projects. Four players per court; pairs don’t compete but keep the ball in play together, and partners swap after each change. Besides tennis there are darts and archery. Your first visit is free, then 50,000–100,000 sum.'],
+   d:['Теннис и нетворкинг для предпринимателей. Участникам интересен бизнес, полезный обществу. Клуб работает при Ассоциации венчурного инвестирования. Встречи по субботам с 11:00 до 16:00, до 20 человек. Формат Play & Solve: 15 минут играете, 15 минут знакомитесь и обсуждаете проекты друг друга. На корте четверо, пары не соперничают, а вместе держат мяч в игре; после каждой смены партнёры меняются. Кроме тенниса — дартс и стрельба из лука. Первое участие бесплатно, дальше 50–100 тысяч сум.', 'Tadbirkorlar uchun tennis va networking. Ishtirokchilarni jamiyatga foydali biznes qiziqtiradi. Klub Venchur investorlar birlashmasi qoshida ishlaydi. Uchrashuvlar shanba kunlari 11:00 dan 16:00 gacha, 20 kishigacha. Play & Solve formati: 15 daqiqa o‘ynaysiz, 15 daqiqa tanishasiz va bir-biringizning loyihalaringizni muhokama qilasiz. Kortda to‘rt kishi, juftlar raqobatlashmaydi, balki to‘pni birga o‘yinda ushlab turadi; har almashuvdan keyin sheriklar almashadi. Tennisdan tashqari — darts va kamondan otish. Birinchi qatnashish bepul, keyin 50–100 ming so‘m.', 'Tennis and networking for entrepreneurs. The members are interested in business that benefits society. The club runs under the Venture Investors Association of Uzbekistan. Meetings on Saturdays from 11:00 to 16:00, up to 20 people. Play & Solve format: 15 minutes of tennis, 15 minutes of getting to know each other and discussing each other’s projects. Four players per court; pairs don’t compete but keep the ball in play together, and partners swap after each change. Besides tennis there are darts and archery. Your first visit is free, then 50,000–100,000 sum.'],
    courts:['meridian'],
    links:[['https://t.me/sportification', 'tg', '@sportification']]},
   {id:'prestige', added:'2026-12-11T23:01', n:'Prestige International', logo:'img/clubs/prestige.webp', bg:'#1c99eb',
@@ -3876,7 +3876,12 @@ const CLUBS = [
    alt:['Матч на открытом корте с трибунами, Карши', 'Tribunali ochiq kortdagi o‘yin, Qarshi', 'A match on an outdoor court with stands, Karshi'],
    d:['Группы и индивидуальные тренировки в Карши для детей от 5 до 17 лет и взрослых. Занятия утром и вечером, для начинающих и среднего уровня.', 'Qarshida 5 yoshdan 17 yoshgacha bolalar va kattalar uchun guruh va yakka mashg‘ulotlar. Ertalab va kechqurun, boshlang‘ich va o‘rta daraja uchun.', 'Group and private training in Karshi for children aged 5 to 17 and adults. Morning and evening sessions for beginners and intermediate players.'],
    courts:[], tel:'+998939014737',
-   links:[['https://www.instagram.com/tennisclub_qarshi/', 'ig', '@tennisclub_qarshi']]}
+   links:[['https://www.instagram.com/tennisclub_qarshi/', 'ig', '@tennisclub_qarshi']]},
+  {id:'bukhara-tennis-khumo', added:'2026-12-28T00:23', n:'Bukhara Tennis Khumo', logo:'img/clubs/bukhara-tennis-khumo.webp', logo_fit:'cover', bg:'#e9e3d6', city:[['в Бухаре', 'Buxorodagi', 'in Bukhara'], ['Бухара', 'Buxoro', 'Bukhara']],
+   alt:['Вход в спорткомплекс «Хумо», Бухара', '«Xumo» sport majmuasiga kirish, Buxoro', 'The entrance to the Humo sports complex, Bukhara'],
+   d:['Занятия для детей и взрослых в Бухаре, в спорткомплексе «Хумо».', 'Buxoroda, «Xumo» sport majmuasida bolalar va kattalar uchun mashg‘ulotlar.', 'Lessons for children and adults in Bukhara, at the Humo sports complex.'],
+   courts:['bukhara-humo'], tel:'+998936837667',
+   links:[['https://www.instagram.com/bukhara_tennis_khumo/', 'ig', '@bukhara_tennis_khumo']]}
 ];
 const clubName = c => L_(c.n, c.nUz || c.n, c.nEn || c.n);
 // Ссылка «Все 23» в строке заголовка; для чтения с экрана — полностью: «Все 23 тренера»

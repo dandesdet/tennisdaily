@@ -520,13 +520,13 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=34">
+<link rel="stylesheet" href="/styles/editorial.css?v=35">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
-<script src="/scripts/glass.js?v=4" defer></script>
+<script src="/scripts/glass.js?v=5" defer></script>
 <script src="/scripts/coach-open.js?v=3"></script>
 """
 
@@ -1907,9 +1907,9 @@ def clubs_landing(by_id):
 <h1>{L("Клубы Узбекистана", "O‘zbekiston klublari", "Clubs of Uzbekistan")}</h1>
 <p class="lead">{L("На каких кортах тренируют и как записаться.", "Qaysi kortlarda mashg‘ulot o‘tkazishadi va qanday yozilish mumkin.", "Where they train and how to sign up.")}</p>
 <h2>{L("Ташкент", "Toshkent", "Tashkent")}</h2>
-<ul class="grid">{"".join(items)}</ul>
+<ul class="grid club-cat">{"".join(items)}</ul>
 <h2>{L("Другие города", "Boshqa shaharlar", "Other cities")}</h2>
-<ul class="grid">{"".join(others)}</ul>
+<ul class="grid club-cat">{"".join(others)}</ul>
 <p class="note">{L("Ваш клуб? Напишите ", "Klubingizmi? Yozing: ", "Your club? Write to ")}{TG_DM}{L(" — добавим.", " — qo‘shamiz.", " and we’ll add it.")}</p>
 {FOOT}
 </main>
