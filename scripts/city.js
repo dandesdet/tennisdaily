@@ -13,7 +13,10 @@ const City = (() => {
     "fergana": {"n": ["Фергана", "Farg‘ona", "Fergana"], "in": ["в Фергане", "Farg‘onada", "in Fergana"], "ll": [40.3864, 71.7864]},
     "karshi": {"n": ["Карши", "Qarshi", "Karshi"], "in": ["в Карши", "Qarshida", "in Karshi"], "ll": [38.8606, 65.7891]},
     "navoi": {"n": ["Навои", "Navoiy", "Navoi"], "in": ["в Навои", "Navoiyda", "in Navoi"], "ll": [40.0844, 65.3792]},
-    "nukus": {"n": ["Нукус", "Nukus", "Nukus"], "in": ["в Нукусе", "Nukusda", "in Nukus"], "ll": [42.4600, 59.6166]}
+    "nukus": {"n": ["Нукус", "Nukus", "Nukus"], "in": ["в Нукусе", "Nukusda", "in Nukus"], "ll": [42.4600, 59.6166]},
+    "jizzakh": {"n": ["Джизак", "Jizzax", "Jizzakh"], "in": ["в Джизаке", "Jizzaxda", "in Jizzakh"], "ll": [40.1158, 67.8422]},
+    "termez": {"n": ["Термез", "Termiz", "Termez"], "in": ["в Термезе", "Termizda", "in Termez"], "ll": [37.2242, 67.2783]},
+    "bekabad": {"n": ["Бекабад", "Bekobod", "Bekabad"], "in": ["в Бекабаде", "Bekobodda", "in Bekabad"], "ll": [40.2208, 69.2697]}
   };
   const ALL = {"n": ["Весь Узбекистан", "Butun O‘zbekiston", "All Uzbekistan"], "in": ["в Узбекистане", "O‘zbekistonda", "in Uzbekistan"], "ll": [41.3113, 69.2798]};
   const at = k => LIST[k] || ALL, ok = k => !!LIST[k] || k === 'uz', path = location.pathname.match(/^\/courts\/(?:([a-z]+)\/)?(?:index\.html)?$/);

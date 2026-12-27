@@ -401,6 +401,56 @@
    "lon": 59.59805
   },
   {
+   "id": "namangan-5a",
+   "name": {
+    "ru": "Корты в микрорайоне 5А",
+    "uz": "5A kichik dahadagi kortlar",
+    "en": "Courts in microdistrict 5A"
+   },
+   "lat": 40.99883,
+   "lon": 71.60807
+  },
+  {
+   "id": "navoi-binokor",
+   "name": {
+    "ru": "Корты в махалле Бинокор",
+    "uz": "Binokor mahallasidagi kortlar",
+    "en": "Courts in Binokor mahalla"
+   },
+   "lat": 40.07968,
+   "lon": 65.37689
+  },
+  {
+   "id": "jizzakh-sanzar",
+   "name": {
+    "ru": "Корты у реки Санзар",
+    "uz": "Sangzor daryosi yonidagi kortlar",
+    "en": "Courts by the Sangzor river"
+   },
+   "lat": 40.10587,
+   "lon": 67.82424
+  },
+  {
+   "id": "bekabad-metallurg",
+   "name": {
+    "ru": "Корты у Дворца металлургов",
+    "uz": "Metallurglar saroyi yonidagi kortlar",
+    "en": "Courts by the Metallurgists’ Palace"
+   },
+   "lat": 40.21185,
+   "lon": 69.2702
+  },
+  {
+   "id": "termez-alpomysh",
+   "name": {
+    "ru": "Корт у стадиона «Алпомыш»",
+    "uz": "«Alpomish» stadioni yonidagi kort",
+    "en": "Court by Alpomish Stadium"
+   },
+   "lat": 37.21692,
+   "lon": 67.27256
+  },
+  {
    "id": "str-di-sport",
    "name": {
     "ru": "Di Sport, сервисный центр",

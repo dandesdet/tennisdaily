@@ -553,7 +553,7 @@ NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/#video">{L
 TOP = """<div class="head flat">
 <div class="bar"><a class="logo" href="/" aria-label="Tennis Daily">Tennis Da<span class="b" aria-hidden="true"></span><span class="i">i</span>ly</a>{NAV}<span class="bar-r"><button type="button" class="ss-open"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">""" + L("Поиск по сайту", "Saytdan qidirish", "Search the site") + """</span></button>""" + LANG_BUTTONS + """</span></div>
 </div>
-<script src="/scripts/city.js?v=2"></script>
+<script src="/scripts/city.js?v=3"></script>
 <script>City.paint()</script>
 <script src="/scripts/site-header.js?v=5"></script>
 <script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today-a.dataset.keep*864e5)a.remove()})}</script>
@@ -685,9 +685,10 @@ def court_page(c):
         pic = ((COURT_VIDEO_CSS if vids else "") + f'<div class="gal">{figs}<button type="button" class="nav prev" aria-label="Предыдущее фото"{attr(aria_label=["Предыдущее фото", "Oldingi surat", "Previous photo"])}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>'
                f'<button type="button" class="nav next" aria-label="Следующее фото"{attr(aria_label=["Следующее фото", "Keyingi surat", "Next photo"])}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><ul class="thumbs">{thumbs}</ul>')
     elif items:
-        # Одно фото единственного вида кортов: подпись повторила бы строку «Корты»
+        # Одно фото единственного вида кортов: подпись повторила бы строку «Корты». Своя подпись (автор, спутник) видна всегда
+        own = any(len(t) > 3 and t[3] and t[2] == items[0][0] for t in c.get("t", []))
         one_type = len({t[0] + (t[1] or "") for t in c.get("t", [])}) <= 1
-        cap = "" if one_type and (items[0][1] != GENERAL_VIEW or not c.get("t")) else f"<figcaption>{Lt(items[0][1])}</figcaption>"
+        cap = "" if one_type and not own and (items[0][1] != GENERAL_VIEW or not c.get("t")) else f"<figcaption>{Lt([upfirst(x) for x in items[0][1]])}</figcaption>"
         pic = f'<figure class="gal" style="margin:0"><img class="ph" src="/{items[0][0]}"{alt3(*c["imgAlt"]) if c.get("imgAlt") else court_alt(c)}>{cap}</figure>'
     else:
         pic = ""
