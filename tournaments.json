@@ -71,7 +71,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "keep": [
     "start",
     "end",
@@ -186,7 +186,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -296,7 +296,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -403,7 +403,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -905,7 +905,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "title_uz": "Yil yakuni erkaklar juftligi · Olimpiya zaxirasi",
    "title_en": "Year-end men’s doubles · Olympic Reserve",
    "contact": {
@@ -1207,7 +1207,7 @@
    "reg": {
     "url": "https://playon.uz/tournaments/cmxx1bfxe003001kttccy9cxa"
    },
-   "status": "closed",
+   "status": "done",
    "entries": [
     {
      "p": [
@@ -1365,14 +1365,181 @@
     }
    ],
    "groups": [],
-   "brackets": [],
-   "podium": [],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "1/4 финала",
+       "matches": [
+        {
+         "a": 3,
+         "b": 4,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 5,
+         "b": 11,
+         "s": [
+          [
+           2,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 2,
+         "b": 6,
+         "s": [
+          [
+           6,
+           1
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 0,
+         "b": 1,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 3,
+         "b": 11,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        },
+        {
+         "a": 2,
+         "b": 1,
+         "s": [
+          [
+           6,
+           4
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 11,
+         "b": 2,
+         "s": [
+          [
+           5,
+           6,
+           5,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 9,
+         "b": 7,
+         "s": [
+          [
+           6,
+           2
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 10,
+         "b": 8,
+         "s": [
+          [
+           6,
+           0
+          ]
+         ],
+         "w": 0
+        }
+       ]
+      },
+      {
+       "label": "Финал · за 9–10 места",
+       "matches": [
+        {
+         "a": 9,
+         "b": 10,
+         "s": [
+          [
+           5,
+           6,
+           4,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 2
+    },
+    {
+     "place": 2,
+     "e": 11
+    },
+    {
+     "place": 3,
+     "e": 3
+    },
+    {
+     "place": 3,
+     "e": 1
+    }
+   ],
    "title": "Новогодний микст · Меридиан",
    "organizer": {
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-26T18:39",
+   "checked": "2026-12-27T13:25",
    "title_uz": "Yangi yil miksti · Meridian",
    "title_en": "New Year mixed doubles · Meridian",
    "contact": {
