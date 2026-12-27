@@ -30,7 +30,10 @@ const goalOf = v => GOALS.find(([, test]) => test(v))?.[0];
 // Человек печатает «сма», «смаш»: оставляем самый полный вариант
 const words = rows => { const all = [...new Set(rows.map(r => r.v.trim().toLowerCase()))]; return all.filter(w => !all.some(x => x !== w && x.startsWith(w))); };
 
+// Путь на нашем сайте; старые записи в базе могли прийти без проверки
+const ours = p => /^\/(?![/\\])[^\s\\@]*$/.test(p);
 async function pageName(path) {
+  if (!ours(path)) return path;
   if (path === '/') return 'Главная';
   try {
     const h = await fetch('https://tennisdaily.uz' + path).then(r => r.ok ? r.text() : '');
@@ -61,7 +64,7 @@ const list = rows => rows.map(([k, n]) => `${esc(k)} — ${n}`).join('\n');
 const block = (title, body) => body ? `\n\n<b>${title}</b>\n${body}` : '';
 
 async function body(p) {
-  const pages = await Promise.all(p.pages.map(async r => `<a href="https://tennisdaily.uz${encodeURI(r.v)}">${esc(await pageName(r.v))}</a> — ${r.n}`));
+  const pages = await Promise.all(p.pages.filter(r => ours(r.v)).map(async r => `<a href="https://tennisdaily.uz${encodeURI(r.v)}">${esc(await pageName(r.v))}</a> — ${r.n}`));
   return block(`Полезные действия: ${p.people} из ${p.n} визитов`, list(p.goals) || 'Никто не записался, не позвонил и не открыл контакты') +
     block('Страницы', pages.join('\n')) +
     block('Откуда', list(p.src.map(r => [r.v || 'Прямой заход', r.n]))) +

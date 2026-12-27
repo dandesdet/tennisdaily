@@ -15,3 +15,14 @@ id = "31ca43b4e93743c7a705fab4d419b1df"
 binding = "STATS"
 database_name = "tennisdaily-stats"
 database_id = "e1d74b70-9bce-4878-96b1-7ea1df13e14d"
+
+# Лимит форм сайта (worker/reviews.js, tooMany): 5 отправок в минуту с одного адреса и 30 на всех
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "LIMIT_ALL"
+namespace_id = "1003"
+simple = { limit = 30, period = 60 }

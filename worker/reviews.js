@@ -108,8 +108,10 @@ export default {
     const reply = (status, ok, error, id) => new Response(JSON.stringify({ok, error, id}), {status, headers: {...cors, 'Content-Type': 'application/json'}});
     if (req.method === 'OPTIONS') return new Response(null, {headers: cors});
     if (req.method !== 'POST' || !ORIGINS.includes(origin)) return reply(405, false);
+    if (await tooMany(req, env)) return reply(429, false);
     let d;
-    try { d = await req.json(); } catch { return reply(400, false); }
+    try { const body = await req.text(); if (body.length > MAX_BODY) return reply(413, false); d = JSON.parse(body); } catch { return reply(400, false); }
+    if (!d || typeof d !== 'object') return reply(400, false);
     if (d.site) return reply(200, true);
     const s = (v, n) => String(v || '').trim().slice(0, n);
     const blob = p => new Blob([Uint8Array.from(atob(p.split(',')[1]), c => c.charCodeAt(0))], {type: 'image/jpeg'});
@@ -117,23 +119,23 @@ export default {
     // Заявка «Добавить тренера» с главной: фото и анкета приходят редакции в Telegram, без кнопок модерации.
     if (d.kind === 'coach') {
       const v = k => s(d[k], k === 'about' ? 900 : 200);
-      const photo = typeof d.photo === 'string' && d.photo.startsWith('data:image/jpeg;base64,') && d.photo.length < 4e6 ? d.photo : '';
+      const photo = jpeg(d.photo) ? d.photo : '';
       if (!v('name') || !v('where') || !v('contact') || !photo) return reply(400, false);
       const fd = new FormData();
       fd.append('chat_id', env.CHAT_ID);
       fd.append('photo', blob(photo), 'coach.jpg');
       const ph = await tg('sendPhoto', fd);
-      if (!ph.ok) return reply(502, false, (await ph.json().catch(() => ({}))).description);
+      if (!ph.ok) return reply(502, false);
       const text = ['Новый тренер для Tennis Daily', `Имя: ${v('name')}`, `Где тренирует: ${v('where')}`, v('price') && `Цена за час: ${v('price')}`,
                     `Контакт: ${reach(v('contact'))}`, v('social') && `Соцсети: ${v('social')}`, v('about') && `О себе: ${v('about')}`].filter(Boolean).join('\n');
       const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text, disable_web_page_preview: true, reply_to_message_id: (await ph.json()).result.message_id});
-      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+      return res.ok ? reply(200, true) : reply(502, false);
     }
 
     // «Предложить новость» с главной: текст, по желанию ссылка, контакт и фото приходят редакции в Telegram.
     if (d.kind === 'news') {
       const text = s(d.text, 2000), link = s(d.link, 300), contact = s(d.contact, 120);
-      const photo = typeof d.photo === 'string' && d.photo.startsWith('data:image/jpeg;base64,') && d.photo.length < 4e6 ? d.photo : '';
+      const photo = jpeg(d.photo) ? d.photo : '';
       if (text.length < 10) return reply(400, false);
       let reply_to_message_id;
       if (photo) {
@@ -145,7 +147,7 @@ export default {
       }
       const extra = [link && `Источник: ${link}`, contact && `Контакт: ${reach(contact)}`].filter(Boolean).join('\n');
       const res = await tg('sendMessage', {chat_id: env.CHAT_ID, text: `Новость для Tennis Daily\n\n${text}${extra ? '\n\n' + extra : ''}`, disable_web_page_preview: true, reply_to_message_id});
-      return res.ok ? reply(200, true) : reply(502, false, (await res.json().catch(() => ({}))).description);
+      return res.ok ? reply(200, true) : reply(502, false);
     }
 
     // «Задать вопрос» на странице турнира: приходит редакции в Telegram с кнопками.
@@ -158,7 +160,7 @@ export default {
                   (have.length ? `\n\nУже есть на странице:\n${have.map(x => '— ' + x).join('\n')}` : '');
       const res = await tg('sendMessage', {chat_id: env.CHAT_ID, disable_web_page_preview: true, text: msg,
         reply_markup: {inline_keyboard: [[{text: 'Опубликовать', callback_data: `qa:${id}`}, {text: 'Отклонить', callback_data: `qn:${id}`}]]}});
-      if (!res.ok) return reply(502, false, (await res.json().catch(() => ({}))).description);
+      if (!res.ok) return reply(502, false);
       await env.REVIEWS.put(id, JSON.stringify({t, text, msg, mid: (await res.json()).result.message_id}), {expirationTtl: 60 * 60 * 24 * 30});
       return reply(200, true);
     }
@@ -168,11 +170,10 @@ export default {
     const ig = (s(d.ig, 120).match(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/) || [])[1] || '';
     const rating = Math.min(10, Math.max(0, parseInt(d.rating) || 0));
     if (!/^[a-z0-9-]+$/.test(coach) || !name || text.length < 10) return reply(400, false);
-    const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3)
-      .filter(p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,') && p.length < 4e6);
+    const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, 3).filter(jpeg);
     const edit = /^[0-9a-f]{8}$/.test(d.edit || '') ? d.edit : '';
     const old = edit ? await env.REVIEWS.get(edit, 'json') : null;
-    if (edit && !old) return reply(409, false, 'checked');
+    if (edit && old?.coach !== coach) return reply(409, false, 'checked');
     const id = edit || crypto.randomUUID().slice(0, 8);
     if (await env.REVIEWS.get('_hook') !== secret) { // кнопки в Telegram: подключаем один раз, сами
       const h = await tg('setWebhook', {url: `${url.origin}/tg`, secret_token: secret, allowed_updates: ['callback_query', 'message']});
@@ -204,9 +205,20 @@ export default {
       await env.REVIEWS.put(id, JSON.stringify({...rec, mid}), {expirationTtl: 60 * 60 * 24 * 30});
       return reply(200, true, undefined, id);
     }
-    return reply(502, false, (await res.json().catch(() => ({}))).description);
+    return reply(502, false);
   }
 };
+
+// Защита форм. Origin подделывает любой скрипт, поэтому без лимита бота можно завалить сообщениями и выжечь дневную норму записей KV.
+// Лимиты — привязки LIMIT (5 отправок в минуту с адреса) и LIMIT_ALL (30 в минуту на всех в одном дата-центре Cloudflare), worker/reviews.toml. Адрес не сохраняем, только хэш.
+const MAX_BODY = 13e6;   // три фото по 4 МБ и текст
+async function tooMany(req, env) {
+  const ip = req.headers.get('CF-Connecting-IP') || '';
+  const key = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('td-forms:' + ip)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+  try { return !(await env.LIMIT.limit({key})).success || !(await env.LIMIT_ALL.limit({key: 'all'})).success; } catch { return false; }   // привязки нет — форма важнее
+}
+// Настоящий JPEG: заголовок файла и чистый base64, не больше 4 МБ
+const jpeg = p => typeof p === 'string' && p.length < 4e6 && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(p);
 
 // Контакт, который Telegram сам делает ссылкой: ник — «@ник», телефон — номер и чат t.me/+номер. Остальное — как написано.
 function reach(c) {

@@ -1,2 +1,7 @@
 av/review.jpg
 __pycache__/
+.wrangler/
+.cache/
+.DS_Store
+.env*
+.dev.vars*

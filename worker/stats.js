@@ -21,6 +21,9 @@ async function tooMany(req, env) {
   return ++v.n > PER_MIN;
 }
 
+// Только путь на нашем сайте: «@evil.com» или «//evil.com» после https://tennisdaily.uz увели бы ссылку из отчета на чужой сайт
+const PATH = /^\/(?![/\\])[^\s\\@]*$/;
+
 let memo = {t: 0};   // итог для плашки: считаем не чаще раза в 5 минут
 
 export default {
@@ -53,7 +56,7 @@ async function save(req, env, cf) {
   let d; try { d = JSON.parse(body); } catch { return false; }
   if (!d || !/^[a-z0-9]{12,20}$/.test(d.s) || !Array.isArray(d.e)) return false;
   const now = Date.now(), cut = (v, n) => String(v ?? '').slice(0, n);
-  const ev = d.e.slice(0, 50).filter(e => Array.isArray(e) && TYPES.includes(e[0]));
+  const ev = d.e.slice(0, 50).filter(e => Array.isArray(e) && TYPES.includes(e[0]) && PATH.test(e[1]));
   if (!ev.length) return false;
   await env.DB.batch([
     env.DB.prepare('INSERT OR IGNORE INTO sessions (s, t, fresh, country, city, src, lang, dev) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
