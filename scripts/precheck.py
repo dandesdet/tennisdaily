@@ -6,9 +6,11 @@
 в tg/teaser.txt — голый @ник, который Telegram превратит в чужую или битую ссылку.
 Код выхода 1 — есть ошибки, каждая печатается строкой.
 """
+import json
 import re
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -73,6 +75,15 @@ def video_without_shade(site):
     return re.findall(r'<article class="vid wide" id="([^"]+)"(?![^>]*--shade:)', site)
 
 
+def ticker_without_until(site):
+    """Строка о турнире без итогов уходит из бегущей ленты сама: data-until анонса — начало турнира, строки «играют» — полночь после него."""
+    start = {t['id']: t['start'] for t in json.loads(Path('tournaments.json').read_text(encoding='utf-8'))['tournaments'] if t.get('status') != 'done'}
+    now = (datetime.now(timezone.utc) + timedelta(hours=5)).isoformat()[:16]
+    nav = re.search(r'<nav class="ticker".*?</nav>', site, re.S)
+    links = re.findall(r'<a href="/tournaments/([^"/]+)/"(?: data-until="([^"]*)")?', nav.group(0) if nav else '')
+    return [i for i, until in links if i in start and (len(until) != 16 or start[i] > now and not until.startswith(start[i]))]
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -85,6 +96,7 @@ def main():
     errors += [f'EMPTY alt\t{x}: опишите картинку на трех языках (alt + data-l)' for x in empty_alts(site)]
     errors += [f'HEAVY image\t{x}: запустите scripts/build_courts_json.py' for x in fast_images.stale()]
     errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]
+    errors += [f'TICKER until\t{x}: data-until анонса — начало турнира из tournaments.json, строки «играют» — полночь' for x in ticker_without_until(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:

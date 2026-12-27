@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 from PIL import Image, ImageOps
 
-from i18n import L, Le, Lt, alt3, name3
+from i18n import L, Le, Lt, alt3, ld_json, name3
 
 MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MON_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
@@ -562,7 +562,7 @@ class Pages:
                            "availability": "https://schema.org/" + ("InStock" if t.get("status") == "open" else "SoldOut")}
             if price:
                 d["offers"]["price"] = price.group(1).replace(" ", "")
-        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+        return ld_json(d)
 
     def description(self, t):
         s = dt(t["start"])
@@ -714,7 +714,7 @@ class Pages:
                                   for i, t in enumerate(ts, 1)]}
         (folder / "index.html").write_text(
             self.head(title, desc, url, f"{self.SITE}img/og-site.jpg")
-            + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+            + ld_json(ld)
             + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"cat\">\n{self.top}\n{h1_l}\n"
             + f'<p class="lead">{lead}</p>\n' + blocks + f"\n{self.FOOT}\n</main>\n</body>\n</html>\n", encoding="utf-8")
 

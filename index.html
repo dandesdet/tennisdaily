@@ -946,9 +946,9 @@ new IntersectionObserver(([e]) => document.getElementById('head').classList.togg
 
 <nav class="ticker" aria-label="Коротко">
   <a href="/tournaments/meridian-mixed-2026-12-26/"><span>●</span><span data-ru>Новогодний микст 26 декабря выиграли Наргиза Ходжаева и Нодир Хайдаров</span><span data-uz>26-dekabrdagi yangi yil mikstida Nargiza Xodjayeva va Nodir Xaydarov g‘olib bo‘ldi</span><span data-en>Nargiza Khodjaeva and Nodir Khaydarov won the New Year mixed doubles on 26 December</span></a>
-  <a href="/tournaments/rtshor-doubles-2026-12-27/"><span>●</span><span data-ru>Итоговые мужские пары 27 декабря в РТШОР: играют 16 пар</span><span data-uz>Olimpiya zaxirasida 27-dekabr yil yakuni erkaklar juftligi: 16 juft o‘ynaydi</span><span data-en>Year-end men’s doubles at the Olympic Reserve School, 27 December: 16 pairs play</span></a>
-  <a href="/tournaments/yunusabad-new-year-mixed-2027-01-02/"><span>●</span><span data-ru>Новогодний микст 2 января в Юнусабаде: осталось 11 мест</span><span data-uz>Yunusobodda 2-yanvar yangi yil miksti: 11 ta joy qoldi</span><span data-en>New Year mixed doubles at Yunusabad, 2 January: 11 spots left</span></a>
-  <a href="/tournaments/meridian-masters-2027-01-17/"><span>●</span><span data-ru>Мастерс 17 января в Меридиане: осталось одно место</span><span data-uz>Meridianda 17-yanvar Masters turniri: 1 ta joy qoldi</span><span data-en>Masters at Meridian, 17 January: 1 spot left</span></a>
+  <a href="/tournaments/rtshor-doubles-2026-12-27/" data-until="2026-12-28T00:00"><span>●</span><span data-ru>Итоговые мужские пары 27 декабря в РТШОР: играют 16 пар</span><span data-uz>Olimpiya zaxirasida 27-dekabr yil yakuni erkaklar juftligi: 16 juft o‘ynaydi</span><span data-en>Year-end men’s doubles at the Olympic Reserve School, 27 December: 16 pairs play</span></a>
+  <a href="/tournaments/yunusabad-new-year-mixed-2027-01-02/" data-until="2027-01-02T13:00"><span>●</span><span data-ru>Новогодний микст 2 января в Юнусабаде: осталось 11 мест</span><span data-uz>Yunusobodda 2-yanvar yangi yil miksti: 11 ta joy qoldi</span><span data-en>New Year mixed doubles at Yunusabad, 2 January: 11 spots left</span></a>
+  <a href="/tournaments/meridian-masters-2027-01-17/" data-until="2027-01-17T16:00"><span>●</span><span data-ru>Мастерс 17 января в Меридиане: осталось одно место</span><span data-uz>Meridianda 17-yanvar Masters turniri: 1 ta joy qoldi</span><span data-en>Masters at Meridian, 17 January: 1 spot left</span></a>
   <a href="/tournaments/evening-singles-2026-12-23/"><span>●</span><span data-ru>Вечерний баттл 23 декабря выиграл Абдулазиз Каримходжаев</span><span data-uz>23-dekabrdagi kechki battlda Abdulaziz Karimxo‘jayev g‘olib bo‘ldi</span><span data-en>Abdulaziz Karimkhodjaev won the evening battle on 23 December</span></a>
 </nav>
 
@@ -2236,6 +2236,8 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
   }
   // строка ленты, чья карточка ушла в архив, вела бы в никуда
   if (!ARCH) document.querySelectorAll('.ticker a[href^="#post-"]').forEach(a => { if (!document.getElementById(a.hash.slice(1))) a.remove(); });
+  // строка о турнире уходит в срок data-until (Ташкент): анонс — в момент начала, «играют» — в полночь
+  document.querySelectorAll('.ticker a[data-until]').forEach(a => { if (Date.now() >= Date.parse(a.dataset.until + ':00+05:00')) a.remove(); });
   // анонсы — по дате и времени начала, ближайшие первыми
   const evs = document.querySelector('#soon .events');
   if (evs) [...evs.querySelectorAll(':scope > article')].sort((x, y) => (x.dataset.start || x.dataset.d).localeCompare(y.dataset.start || y.dataset.d)).forEach(e => evs.append(e));
@@ -4385,9 +4387,10 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
 (() => { const t = document.querySelector('.ticker'); if (!t) return;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && t.children.length > 1) {
     const tt = document.createElement('div'); tt.className = 'tt';
-    const items = [...t.children]; tt.append(...items);
-    items.forEach(a => { const c = a.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; tt.append(c); });
-    t.append(tt); t.classList.add('run');
+    const items = [...t.children]; tt.append(...items); t.append(tt); t.classList.add('run');
+    // копий столько, чтобы и при короткой ленте на широком экране не было пустоты
+    for (let n = Math.ceil(Math.max(innerWidth, screen.width) / tt.offsetWidth); n > 0; n--)
+      items.forEach(a => { const c = a.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; tt.append(c); });
     // едем прокруткой, а не transform: сдвинутый слой браузер размывает, и линия под ссылкой толстеет
     let x = 0, last = 0, seen = true;
     new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(t);

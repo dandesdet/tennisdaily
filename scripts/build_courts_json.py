@@ -15,7 +15,7 @@ from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
 from typo import nb
-from i18n import L, Le, Lt, alt3, attr, head_script, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
+from i18n import L, Le, Lt, alt3, attr, head_script, ld_json, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import fast_images
 import tournament_pages
 from pathlib import Path
@@ -493,7 +493,7 @@ def court_jsonld(c, url, image):
         days = [SCHEMA_DAYS[i] for i in range(7) if i not in (c.get("offDays") or [])]
         d["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": days,
                                            "opens": m[1], "closes": "23:59" if m[2] in ("24:00", "00:00") else m[2]}]
-    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+    return ld_json(d)
 
 
 def head(title, desc, url, image):
@@ -797,7 +797,7 @@ def landing_page(all_courts, city=None):
         bk = "\u00a0· ".join(link_html(u, n) for u, n in links)
         tel = f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>' if c.get("tel") else ""
         contact = "\u00a0· ".join(x for x in [tel, bk] if x)
-        items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3>{Lt([c.get("ru"), c.get("uz"), c.get("en")])}</h3></a>'
+        items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3><span>{Lt([c.get("ru"), c.get("uz"), c.get("en")])}</span></h3></a>'
                      + ("" if city else f'<p class="ct">{Lt(city_of(c)["n"])}</p>') +
                      f'<p>{Lt([c.get("dRu"), c.get("dUz"), c.get("dEn")])}</p>' + (f'<p class="meta">{Lt(meta)}</p>' if meta[0] else "") +
                      (f"<p>{contact}</p>" if contact else "") + "</li>")
@@ -841,7 +841,7 @@ def landing_page(all_courts, city=None):
     folder = ROOT / "courts" / (city or "")
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
-        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+        ld_json(ld) + f"""
 <style>#cgrid .ph{{aspect-ratio:4/3}}
 {coach_add_css(".crow,.crow-open{", ".crow-open{width", ":is(.crow-open,button.crow):hover b", ".crow b{", ".court-suggestion-", ".court-suggestion:hover", ".crows .court-suggestion", "@media (max-width:759px){.crows .court-suggestion")}
 </style>
@@ -1417,7 +1417,7 @@ def trainer_page(t, by_id):
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
     (folder / "index.html").write_text(head(title, desc, url, image) +
-        '<script type="application/ld+json">' + json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False) + "</script>" + f"""
+        ld_json({k: v for k, v in ld.items() if v}) + f"""
 <style>{COACH_CSS}</style>
 </head>
 <body>
@@ -1653,7 +1653,7 @@ def trainers_landing(trainers, by_id):
     folder = ROOT / "trainers"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
-        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+        ld_json(ld) + f"""
 <link rel="preload" as="script" href="/scripts/coach-filter.js?v=4">
 <script>if(/[?&](q|place|for|fmt|speaks|visit|sort)=/.test(location.search))document.documentElement.classList.add('cf-wait')</script>
 <style>
@@ -1769,7 +1769,7 @@ def club_page(k, by_id):
           "sameAs": [u for u, _, _ in k.get("links", [])]}
     on_map = any(len(c.get("ll") or []) == 2 for c in courts) or bool(k.get("pts"))
     (folder / "index.html").write_text(head(title, desc, url, image) +
-        '<script type="application/ld+json">' + json.dumps({a: b for a, b in ld.items() if b}, ensure_ascii=False) + "</script>" + f"""
+        ld_json({a: b for a, b in ld.items() if b}) + f"""
 </head>
 <body>
 <main class="narrow">
@@ -1816,7 +1816,7 @@ def club_trainers(tr):
     items = "".join(
         f'<li><a class="card" href="/trainers/{t["id"]}/">'
         + coach_thumb(t)
-        + f'<h3>{coach_n(t)}</h3></a>{catalog_text(t["id"], t["d"] if t["d"][0] else t.get("sub", t["d"]))}</li>' for t in tr)
+        + f'<h3><span>{coach_n(t)}</span></h3></a>{catalog_text(t["id"], t["d"] if t["d"][0] else t.get("sub", t["d"]))}</li>' for t in tr)
     return f'<h2 class="club-coaches">{L("Тренеры", "Murabbiylar", "Coaches")}</h2>\n<ul class="grid">{items}</ul>'
 
 
@@ -1856,7 +1856,7 @@ def clubs_landing(by_id):
     items, others = [], []
     for k in CLUBS:
         courts = ", ".join(f'<a href="/courts/{i}/">{court_n(by_id[i])}</a>' for i in k.get("courts", []) if i in by_id)
-        (others if k.get("city") else items).append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3>{club_n(k)}</h3></a>{catalog_text(k["id"], k["d"])}'
+        (others if k.get("city") else items).append(f'<li><a class="card" href="/clubs/{k["id"]}/">{club_logo(k)}<h3><span>{club_n(k)}</span></h3></a>{catalog_text(k["id"], k["d"])}'
                      + (f'<p class="meta">{courts}</p>' if courts else "") + "</li>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Теннисные клубы Ташкента",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}clubs/{k['id']}/", "name": k["n"]}
@@ -1864,7 +1864,7 @@ def clubs_landing(by_id):
     folder = ROOT / "clubs"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
-        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+        ld_json(ld) + f"""
 </head>
 <body>
 <main class="cat">
@@ -1995,7 +1995,7 @@ def fergana_page():
     title = "Тренеры по теннису в Фергане · Tennis Daily"
     desc = "Тренеры по теннису в Фергане: кого тренируют и как записаться."
     cards = [f'<li><a class="card" href="/trainers/{t["id"]}/"><img class="ph" src="/{t["photo"]}"{coach_alt(t["n"], "Фергана")} loading="lazy">'
-             f'<h3>{esc(t["n"])}</h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in FERGANA]
+             f'<h3><span>{esc(t["n"])}</span></h3></a>{catalog_text(t["id"], t["d"])}</li>' for t in FERGANA]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Тренеры по теннису в Фергане", "url": url,
           "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Person", "name": t["n"], "jobTitle": "Тренер по теннису",
                                "telephone": (t.get("tel") or [None])[0], "sameAs": [u for u, _ in t.get("links", [])]}}
@@ -2003,7 +2003,7 @@ def fergana_page():
     folder = ROOT / "trainers" / "fergana"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
-        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+        ld_json(ld) + f"""
 </head>
 <body>
 <main class="cat">
@@ -2276,7 +2276,7 @@ def stringing_page(by_id):
     folder = ROOT / "stringing"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
-        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>" + f"""
+        ld_json(ld) + f"""
 <style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-pin{{position:absolute;display:block;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;corner-shape:squircle;border:2px solid #fff;box-shadow:0 1px 4px #0005;overflow:hidden;transition:transform .15s}}.st-pin img{{display:block;width:100%;height:100%;object-fit:contain}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
 </head>
 <body>

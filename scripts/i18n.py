@@ -60,6 +60,11 @@ def alt3(ru, uz=None, en=None):
     return f' alt="{escape(str(ru), quote=True)}"' + ("" if ru == uz == en else attr(alt=[ru, uz, en]))
 
 
+def ld_json(d):
+    """Schema.org block. Names come from other sites (PlayOn, MatchBall): «</script>» in the data must not close the tag."""
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def head_script(titles):
     """In <head> right after <title>: the language is set before the page is drawn, so nothing flickers; the title follows it."""
     t = json.dumps(dict(zip(LANGS, titles)), ensure_ascii=False).replace("</", "<\\/")
