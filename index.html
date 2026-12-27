@@ -562,7 +562,7 @@ html.standalone body{overscroll-behavior-y:contain}
 .totop svg{width:22px;height:22px}
 /* счётчик посещений: левый нижний угол, по центру кнопки «наверх» */
 .visits{position:fixed;left:20px;bottom:30px;z-index:40;display:inline-flex;align-items:center;gap:6px;height:32px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:var(--pill);corner-shape:squircle;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--muted);font:500 13px/1 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
-.visits[hidden]{display:none}
+.visits[hidden]{display:none}.visits{transition:opacity .25s,visibility .25s}.visits.off{opacity:0;visibility:hidden}
 .visits svg{width:16px;height:16px;flex:none}
 @media(max-width:359px){.visits{left:8px;padding:0 8px;font-size:12px}}
 /* бегущая строка: видно, что дальше есть ещё — край затухает, следующий пункт выглядывает */
@@ -858,7 +858,7 @@ a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-rad
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=32">
+<link rel="stylesheet" href="/styles/editorial.css?v=33">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -3084,9 +3084,9 @@ function courtHints(text, tx, match) {
 }
 // Телефон: сразу город внутри кольцевой, а не все корты до пригородов. То же в CITY_VIEW на /courts/ (build_courts_json.py).
 const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerWidth < 760 && !CQ && !CourtPanel.active();
-// Без поиска и фильтров карта показывает весь город, с ними — найденные корты (дальние за городом — только если других нет).
+// Без поиска и фильтров карта вписывает корты из списка, с ними — найденные корты (дальние за городом — только если других нет).
 const courtViewPoints = () => {
-  if (!CQ && !CourtPanel.active()) return COURTS.filter(c => City.has(c) && !c.far).map(c => c.ll).concat(City.home ? LANDMARKS.map(l => l.ll) : []);
+  if (!CQ && !CourtPanel.active()) return COURTS.filter(c => cMatch(c) && !c.far && c.ll).map(c => c.ll);
   const found = COURTS.filter(c => c.ll && cMatch(c)), near = found.filter(c => !c.far);
   return (near.length ? near : found).flatMap(({ll: [a, b]}) => [[a - .012, b - .016], [a + .012, b + .016]]);   // поля вокруг: один корт не должен занять всю карту
 };
@@ -3180,7 +3180,7 @@ function showCity() {
 }
 document.addEventListener('citychange', () => { allCourts = false; HINTS = null; CourtPanel.reset(); renderCourts(); renderClubs(); renderCoaches(); showCity(); if (map) fitCourtView(); weather(); });
 document.getElementById('crows-all').onclick = () => {
-  allCourts = !allCourts; renderCourts();
+  allCourts = !allCourts; renderCourts(); if (map) fitCourtView();
   if (!allCourts) document.getElementById('crows').scrollIntoView({block: 'end'});
 };
 // Вкладка могла пролежать до вечера или до завтра: список «на сегодня» считаем заново.
@@ -4360,6 +4360,8 @@ fetch('https://tennisdaily-stats.danya2a01.workers.dev/total').then(r => r.ok ? 
   const word = {one: 'посещение', few: 'посещения'}[new Intl.PluralRules('ru').select(n)] || 'посещений';
   const text = {ru: `${num('ru')} ${word} с 25 ноября`, uz: `25-noyabrdan beri ${num('ru')} ta tashrif`, en: `${num('en')} visits since 25 November`};
   for (const l in text) el.querySelector(`[data-${l}]`).textContent = text[l];
+  const upd = () => el.classList.toggle('off', scrollY > 80);   // при прокрутке не закрывает карточки
+  addEventListener('scroll', upd, {passive: true}); upd();
   el.hidden = false;
 }).catch(() => {});
 </script>

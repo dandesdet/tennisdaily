@@ -520,7 +520,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=32">
+<link rel="stylesheet" href="/styles/editorial.css?v=33">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -587,6 +587,28 @@ def court_map(c):
 <script src="/scripts/map-controls.js?v=2"></script>
 <script>window.COURT_MAP_STYLE = {MAP_STYLE_POI}</script>
 <script src="/scripts/court-map.js?v=1"></script>"""
+
+
+def hero(top, pic, data):
+    """First screen of a court, coach or club page: the name, one action and the facts on the left, the picture on the right (styles: «Первый экран» in editorial.css)."""
+    return f'<div class="pf">\n<div class="pf-top">\n{top}</div>\n{f"""<div class="pf-pic">{pic}</div>""" if pic else ""}\n{data}\n</div>'
+
+
+def cta(url, text, cls="pf-cta"):
+    return f'<p class="{cls}"><a class="btn" href="{esc(url)}" rel="noopener">{L(*text)}</a></p>\n' if url else ""
+
+
+def court_cta(c):
+    """The main action on a court page: online booking, else a message, else a call. No button when the court does not take bookings now."""
+    if c.get("st") == "off" or c.get("ask") or not season_types(c):
+        return ""
+    by = {b["k"]: b["u"] for b in reversed(c.get("bk", [])) if b.get("u", "").startswith("http")}
+    url = by.get("playon") or by.get("playsport") or by.get("bot") or by.get("tg")
+    if url:
+        return cta(url, ("Забронировать", "Bron qilish", "Book a court"))
+    if c.get("tel"):
+        return cta(f'tel:{c["tel"]}', ("Позвонить", "Qo‘ng‘iroq qilish", "Call"))
+    return cta(by.get("ig"), ("Написать в Instagram", "Instagramda yozish", "Message on Instagram"))
 
 
 def court_page(c):
@@ -670,17 +692,15 @@ def court_page(c):
     else:
         pic = ""
     status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
+    top = (f"<h1>{Lt(name3_)}</h1>\n" + (f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>\n' if closed else "")
+           + f'<p class="lead">{Lt(desc3)}</p>\n' + court_cta(c))
     (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + f"""
 </head>
 <body>
-<main class="narrow">
+<main class="prof">
 {TOP.replace("{NAV}", NAV)}
-<h1>{Lt(name3_)}</h1>
-{f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>' if closed else ""}
-<p class="lead">{Lt(desc3)}</p>
-{pic}
+{hero(top, pic, f"<dl>{dl}</dl>")}
 {GALLERY_JS if len(items) > 1 else ""}
-<dl>{dl}</dl>
 {court_map(c) if len(ll) == 2 else ""}
 {club_trainers(tr)}
 <p class="note">{L("Свободное время уточняйте при брони.", "Bo‘sh vaqtni bron qilishda aniqlang.", "Check the free time when you book.") + " " if (c.get("tel") or links) and not closed and not c.get("ask") else ""}{note_edit("корте", "Kort", "court")}</p>
@@ -1273,6 +1293,7 @@ def coach_media_url(path):
 
 COACH_CSS = """/* Профиль тренера: сетка коротких фактов, разделы с заголовками, крупные цифры, кнопка связи */
 .coach-page h2{font-size:22px;font-weight:600;line-height:1.25;margin:0 0 10px}.coach-page #reviews,.coach-page .rev-h{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.coach-portrait{object-position:50% var(--y)}@media(min-width:901px){.coach-portrait{object-position:50% var(--y43)}}
 .coach-prof{margin-top:28px;display:grid;gap:36px}.coach-prof>*{margin:0;min-width:0}.coach-prof :is(p,li){max-width:66ch;line-height:1.55;text-wrap:pretty}.coach-prof section{padding:0}.coach-prof section p{margin:0 0 12px}.coach-prof section>:last-child{margin-bottom:0}
 .coach-facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}.coach-facts dt{font-size:14px;line-height:1.4;margin-bottom:4px}.coach-facts dd{margin:0;line-height:1.5;text-wrap:pretty}
 .coach-nums{list-style:none;display:flex;flex-wrap:wrap;gap:16px 40px;margin:0 0 16px;padding:0}.coach-nums li{flex:0 1 180px}.coach-nums b{display:block;font:500 44px/1.1 'Literata',Georgia,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}.coach-nums li>span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
@@ -1299,7 +1320,7 @@ def coach_paras(x3):
 
 
 def coach_facts(t, by_id):
-    """Short facts under the photo (<dl> grid), the subtitle with the club linked, and contact links. Skips what the subtitle already says."""
+    """Short facts beside the photo (<dl> grid), the subtitle with the club linked, and contact links. Skips what the subtitle already says."""
     sub = t.get("sub") or []
     said = plain(sub[0]).lower() if sub else ""
     items = []
@@ -1365,11 +1386,19 @@ def coach_story(t):
     return out
 
 
+COACH_CTA = ("Связаться с тренером", "Murabbiy bilan bog‘lanish", "Contact the coach")
+
+
+def coach_main(t):
+    """The main way to reach a coach."""
+    by = {k: u for u, k, _ in reversed(t.get("links", []))}
+    return t.get("book") or by.get("tg") or by.get("wa") or (f'tel:{t["tel"][0]}' if t.get("tel") else "") or by.get("ig")
+
+
 def coach_contact(t, links):
     """Contacts and the main action. On phones the button stays at the bottom of the screen while the profile is read."""
     tels = t.get("tel") or []
-    by = {k: u for u, k, _ in reversed(t.get("links", []))}
-    main = t.get("book") or by.get("tg") or by.get("wa") or (f"tel:{tels[0]}" if tels else "") or by.get("ig")
+    main = coach_main(t)
     if not main:
         return ""
     ways = [f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tels] + [link_html(u, n) for u, n in links]
@@ -1378,7 +1407,7 @@ def coach_contact(t, links):
     note = "".join(coach_paras([x[k] for x in d3]) for k, h in enumerate(dh) if h == "contact")
     return (f'<section class="coach-contact">\n<h2>{L("Контакты", "Aloqa", "Contacts")}</h2>\n{note}'
             + '<ul>' + "".join(f"<li>{w}</li>" for w in ways) + "</ul>\n</section>\n"
-            + f'<p class="coach-cta"><a class="btn" href="{esc(main)}" rel="noopener">{L("Связаться с тренером", "Murabbiy bilan bog‘lanish", "Contact the coach")}</a></p>\n')
+            + cta(main, COACH_CTA, "coach-cta"))
 
 
 def trainer_page(t, by_id):
@@ -1397,7 +1426,7 @@ def trainer_page(t, by_id):
     url = f"{SITE}trainers/{tid}/"
     city, city_n, back, back_t = t.get("city") or ("Ташкенте", "Ташкент", "/trainers/", ("Все тренеры", "Barcha murabbiylar", "All coaches"))
     if image:
-        styles = (["max-width:412px"] if t.get("small_photo") else []) + [f"object-position:50% {face_y(page_photo):.0%}"]
+        styles = (["max-width:412px"] if t.get("small_photo") else []) + [f"--y:{face_y(page_photo):.0%}", f"--y43:{face_y(page_photo, 4 / 3):.0%}"]
         small = ' style="' + ";".join(styles) + '"' if styles else ""
         portrait = f'<img class="ph coach-portrait" decoding="sync" src="/{page_photo}"{coach_alt(t["n"], city_n)}{small}>'
 
@@ -1412,7 +1441,7 @@ def trainer_page(t, by_id):
         (f"{n3[1]} — Toshkentdagi tennis murabbiyi · Tennis Daily", f"{n3[2]}, tennis coach in Tashkent · Tennis Daily") if not t.get("city") else (f"{name} — тренер по теннису в {city} · Tennis Daily",) * 2)
     facts, after, links = coach_facts(t, by_id)
     sub = f'<p class="lead">{after}</p>\n' if after else ""
-    profile = f'<div class="coach-prof">\n{facts}{coach_story(t)}{videos}{coach_contact(t, links)}</div>'
+    profile = f'<div class="coach-prof">\n{coach_story(t)}{videos}{coach_contact(t, links)}</div>'
     ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": "Тренер по теннису",
           "description": desc, "url": url, "image": image or None, "telephone": (t.get("tel") or [None])[0],
           "sameAs": [u for u, _, _ in t.get("links", [])]}
@@ -1421,10 +1450,10 @@ def trainer_page(t, by_id):
 <style>{COACH_CSS}</style>
 </head>
 <body>
-<main class="narrow coach-page">
+<main class="prof coach-page">
 {TOP.replace("{NAV}", NAV_T)}
-<h1 class="coach-name">{coach_n(t, page=True)}</h1>
-{sub}{portrait}
+{hero(f"""<h1 class="coach-name">{coach_n(t, page=True)}</h1>
+{sub}{cta(coach_main(t), COACH_CTA, "pf-cta pf-coach")}""", portrait, facts)}
 {profile}
 {reviews_html(t)}
 <p><a href="{back}">{Lt(back_t) if isinstance(back_t, tuple) else back_t}</a></p>
@@ -1722,6 +1751,12 @@ def club_logo(k, cls="club-logo"):
     return f'<div class="{cls}" style="background:{esc(k["bg"])}"><img src="/{k["logo"]}"{alt3(*k["alt"]) if k.get("alt") else logo_alt(club_n3(k))} loading="lazy"></div>'
 
 
+def club_main(k):
+    """The main way to reach a club, in the same order as for a coach."""
+    by = {kind: u for u, kind, _ in reversed(k.get("links", []))}
+    return by.get("tg") or (f'tel:{k["tel"]}' if k.get("tel") else "") or by.get("ig") or by.get("site")
+
+
 def club_page(k, by_id):
     """Static club page /clubs/<id>/ (RU): what the club does, its courts, coaches and contacts."""
     kid = k["id"]
@@ -1772,12 +1807,11 @@ def club_page(k, by_id):
         ld_json({a: b for a, b in ld.items() if b}) + f"""
 </head>
 <body>
-<main class="narrow">
+<main class="prof">
 {TOP.replace("{NAV}", NAV_C)}
-<h1>{club_n(k)}</h1>
+{hero(f"""<h1>{club_n(k)}</h1>
 <p class="lead">{Le(*lead)}</p>
-{club_logo(k)}
-<dl>{dl}</dl>
+{cta(club_main(k), ("Связаться с клубом", "Klub bilan bog‘lanish", "Contact the club"))}""", club_logo(k), f"<dl>{dl}</dl>")}
 {f"<p>{Le(*rest)}</p>" if rest[0] else ""}
 {club_map(k, courts) if on_map else ""}
 {club_trainers(tr)}

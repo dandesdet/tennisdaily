@@ -672,7 +672,7 @@ class Pages:
 {self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.place(t)}{self.faq(t) if upcoming else ""}{self.posts(t)}
 {src}"""
         (folder / "index.html").write_text(self.head(title, self.description(t), url, image) + self.ld(t, url, image, upcoming)
-                                           + f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n{self.top}\n{body}\n{self.FOOT}\n</main>\n</body>\n</html>\n",
+                                           + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"prof\">\n{self.top}\n{body}\n{self.FOOT}\n</main>\n</body>\n</html>\n",
                                            encoding="utf-8")
         return url
 
