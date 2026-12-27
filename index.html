@@ -565,13 +565,12 @@ html.standalone body{overscroll-behavior-y:contain}
 .visits[hidden]{display:none}.visits{transition:opacity .25s,visibility .25s}.visits.off{opacity:0;visibility:hidden}
 .visits svg{width:16px;height:16px;flex:none}
 @media(max-width:359px){.visits{left:8px;padding:0 8px;font-size:12px}}
-/* бегущая строка: видно, что дальше есть ещё — край затухает, следующий пункт выглядывает */
-.ticker{gap:32px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
-.ticker.end{-webkit-mask-image:none;mask-image:none}
+/* бегущая строка: края без затенения (пользователь, 27 декабря) */
+.ticker{gap:32px;scroll-snap-type:x proximity}
 .ticker a{scroll-snap-align:start;flex:0 0 auto}
 @media (max-width:700px){.ticker{gap:24px}.ticker a{white-space:normal;max-width:68vw;line-height:1.35}}
 /* бегущая строка: JS оборачивает пункты в .tt и дублирует их; пауза под курсором и при фокусе */
-.ticker.run{overflow:hidden;padding-inline:0;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gut),#000 calc(100% - var(--gut)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gut),#000 calc(100% - var(--gut)),transparent)}
+.ticker.run{overflow:hidden;padding-inline:0;scroll-snap-type:none}
 .ticker.run .tt{display:flex;gap:inherit;flex:none}
 .ticker.run a{white-space:nowrap;max-width:none}
 .live{display:inline-flex;align-items:center;gap:8px;font:600 18px/1.2 var(--body);color:#C62828}
@@ -4389,7 +4388,7 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
 });
 </script>
 <script>
-// бегущая строка: затухание справа убираем, когда долистали до конца
+// бегущая строка
 (() => { const t = document.querySelector('.ticker'); if (!t) return;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && t.children.length > 1) {
     const tt = document.createElement('div'); tt.className = 'tt';
@@ -4407,9 +4406,7 @@ document.querySelector('.a2hs-link')?.addEventListener('click', e => {
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  }
-  const upd = () => t.classList.toggle('end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 4);
-  t.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
+  } })();
 </script>
 <script>
 // Анонсы по времени (Ташкент): начавшийся турнир уходит с главной; в архиве и по ссылке на пост — «Уже идёт», потом «Завершился, итоги скоро»
