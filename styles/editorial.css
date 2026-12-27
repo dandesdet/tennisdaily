@@ -334,6 +334,7 @@ a.logo:hover{opacity:.72}a.tg-btn:hover{background:#D0E03A}a.ph-link:hover img{t
 a:is(.dm,.a2hs-link){position:relative;display:inline;min-height:0;margin:0;padding:0;border-radius:0;vertical-align:baseline}
 :is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src) a:not([class])::before,a:is(.dm,.a2hs-link)::before{content:"";position:absolute;inset:-12px 0}
 :is(.ct,.bk) a:not([class]){margin:12px 0}
+.bk a.ig{min-height:0;margin:12px 0;padding:0;border-radius:0;line-height:1.2}
 :is(.ct,.bk) a:not([class])::after{content:"\00a0→"}
 .reel>.vid>.ct{margin-left:0}
 .res.clip .more{min-height:0;bottom:12px}.res.clip .more::before{content:"";position:absolute;inset:-12px 0}.res.clip.open .more{position:relative;bottom:0;margin:12px 0}

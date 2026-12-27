@@ -397,7 +397,6 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .hb-price{margin:4px 0 0!important;color:var(--ink)!important}.hb-price small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 .hb-scale{display:flex;justify-content:space-between;font:500 12px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 .court-type-controls>button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}
-.court-type-controls>button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){
   .court-type-track{overflow-x:auto;overscroll-behavior-x:contain}
   .court-type-controls>button{display:none}
@@ -857,7 +856,7 @@ a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-rad
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=35">
+<link rel="stylesheet" href="/styles/editorial.css?v=36">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -3204,6 +3203,14 @@ courtDialog.addEventListener('close', () => {
 courtDialog.querySelector('.court-share').onclick = e => {
   if (openCourt) openShare(courtUrl(openCourt), openCourt[lang] || openCourt.ru, e.currentTarget);
 };
+// Клавиши ← и → листают фото, как на странице корта. Слушаем всю страницу: у окна, открытого по ссылке, фокуса нет.
+// В карте, видео и окне «Поделиться» стрелки заняты своим делом.
+document.addEventListener('keydown', e => {
+  const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+  if (!step || !courtDialog.open || !courtDialog.move || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+      document.querySelectorAll('dialog[open]').length > 1 || e.target.closest('input,textarea,video,.court-mini-map')) return;
+  e.preventDefault(); courtDialog.move(step);
+});
 courtDialog.addEventListener('click', event => {
   if (event.target !== courtDialog) return;
   const bounds = courtDialog.getBoundingClientRect();
@@ -3289,7 +3296,7 @@ function courtTypeCarousel(court) {
       <div class="court-type-controls">
         <div class="court-type-thumbs">${variants.map(([surface, kind, image], i) =>
           `<button type="button" class="${surface}" aria-label="${courtTypeLabel(surface, kind)}" aria-current="${i === 0}">${image ? `<img src="${image}" srcset="${courtThumb(image)}" alt="${courtTypeLabel(surface, kind)}" loading="lazy">` : ''}</button>`).join('')}</div>
-        <button type="button" aria-label="${L_('Предыдущий корт', 'Oldingi kort', 'Previous court')}" disabled><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" aria-label="${L_('Предыдущий корт', 'Oldingi kort', 'Previous court')}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <button type="button" aria-label="${L_('Следующий корт', 'Keyingi kort', 'Next court')}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>`);
     const track = gallery.querySelector('.court-type-track');
@@ -3301,27 +3308,26 @@ function courtTypeCarousel(court) {
     const current = () => slides.reduce((best, slide, i) =>
       Math.abs(position(slide) - track.scrollLeft) < Math.abs(position(slides[best]) - track.scrollLeft) ? i : best, 0);
     // Safari: плавная прокрутка из кода спорит с scroll-snap и откатывается — на время прокрутки привязку снимаем
-    let snapBack = 0;
-    const go = left => {
+    // aim — куда уже едем: быстрые нажатия не теряются, следующее считает от цели, а не от места на полпути
+    let snapBack = 0, aim = -1;
+    const go = i => {
+      aim = i;
       track.style.scrollSnapType = 'none';
-      track.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      track.scrollTo({left: position(slides[i]), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       clearTimeout(snapBack);
-      snapBack = setTimeout(() => { track.style.scrollSnapType = ''; }, 700);
+      snapBack = setTimeout(() => { track.style.scrollSnapType = ''; aim = -1; }, 700);
     };
-    const move = direction => {
-      const target = slides[current() + direction];
-      if (target) go(position(target));
-    };
+    // после последнего фото — снова первое, как на странице корта
+    const move = direction => go(((aim < 0 ? current() : aim) + direction + slides.length) % slides.length);
+    gallery.move = move;
     track.addEventListener('scroll', () => {
-      previous.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
       const i = current();
       if (i === shown) return;
       shown = i;
       thumbs.forEach((thumb, k) => thumb.setAttribute('aria-current', k === i));
       gallery.dispatchEvent(new CustomEvent('slide', {detail: i}));
     }, {passive:true});
-    thumbs.forEach((thumb, i) => thumb.onclick = () => go(position(slides[i])));
+    thumbs.forEach((thumb, i) => thumb.onclick = () => go(i));
     previous.onclick = () => move(-1);
     next.onclick = () => move(1);
   }
@@ -3411,6 +3417,7 @@ function openCourtDetails(court, startImage) {
   gallery?.addEventListener('slide', e => { shown = e.detail; courtDialog.refreshHours(); });
   courtMiniMap?.remove(); courtMiniMap = null;
   courtDialogBody.replaceChildren(media, info);
+  courtDialog.move = gallery?.move;
   courtDialog.showModal();
   courtDialog.scrollTop = 0;
   const mini = info.querySelector('.court-mini-map');
