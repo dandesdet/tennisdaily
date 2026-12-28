@@ -5350,7 +5350,8 @@
     "fee"
    ],
    "about_uz": "O‘yinchilar yakka yozildi, juftlarni tashkilotchi daraja bo‘yicha qur’a bilan tuzdi. Pley-off va tasalli to‘ri, set 6 gacha.",
-   "about_en": "Players signed up individually and the organizer drew the pairs by level. Playoffs and a consolation draw, one set to 6."
+   "about_en": "Players signed up individually and the organizer drew the pairs by level. Playoffs and a consolation draw, one set to 6.",
+   "club": "fight-club"
   },
   {
    "id": "meridian-singles-2026-12-06",
@@ -8872,7 +8873,8 @@
    ],
    "level": "NTRP до 4.0",
    "cover": "img/fc_logo.webp",
-   "court": "meridian"
+   "court": "meridian",
+   "club": "fight-club"
   },
   {
    "id": "uchqun-doubles-2026-11-08",
@@ -9798,7 +9800,8 @@
     "post-meridian-doubles-oct-31"
    ],
    "cover": "img/oct31.webp",
-   "court": "meridian"
+   "court": "meridian",
+   "club": "fight-club"
   }
  ]
 }

@@ -6,13 +6,15 @@
   --src <файл>   — другая исходная картинка без плашки;  --logo <файл> — другой логотип
 
 Афиши организаторов не трогаем: логотип на них уже есть. Нужен Pillow."""
-import argparse, json, pathlib
+import argparse, html, json, pathlib, re
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FC, TF, UT = "img/fc_logo.webp", "img/groups/tf.webp", "img/clubs/universal-tennis.webp"
 LOGO = {"Любовь Смирнова": TF, "Абдукарим Мирзаев": FC, "Рахматжон Закиров": FC, "Абдулазиз Каримходжаев": FC,
         "Малика Оразалиева": UT, "Universal Tennis": UT, "Полина Арсентьева": "img/groups/amateur-tashkent-logo.webp"}   # турниры Тахира Хидоятова — без логотипа (пользователь, 24.12.2026)
+# Логотип на обложке — ссылка на клуб (пользователь, 28.12.2026). Нет страницы клуба — ссылка на организатора.
+CLUB = {FC: "fight-club", UT: "universal-tennis"}
 W, H, PAD, EDGE, BOX = 1600, 900, 18, 40, (240, 130)   # холст, поле плашки, отступ от края, место под логотип
 
 
@@ -37,6 +39,38 @@ def plate(src, logo):
     im.paste(Image.new("RGB", (w, h), "white"), (x, y), mask.resize((w, h), Image.LANCZOS))
     im.paste(lg, (x + PAD, y + PAD))
     return im
+
+
+def club_of(t):
+    """Клуб, который проводит турнир: поле club или клуб, чей логотип стоит у организатора."""
+    return t.get("club") or CLUB.get(LOGO.get((t.get("organizer") or {}).get("n")))
+
+
+def link(t):
+    """Прозрачная ссылка поверх плашки: место и размер считаются так же, как в plate()."""
+    org = (t.get("organizer") or {}).get("n")
+    logo, club = LOGO.get(org), club_of(t)
+    url = f"/clubs/{club}/" if club else (t.get("contact") or {}).get("url")
+    if not (t.get("cover") or "").endswith("-logo.webp") or not logo or not url:
+        return ""
+    lg = trimmed(ROOT / logo)
+    pos = (f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:{(lg.width + 2 * PAD) / W:.2%};height:{(lg.height + 2 * PAD) / H:.2%}")
+    al = ["Страница клуба", "Klub sahifasi", "Club page"] if club else ["Написать организатору", "Tashkilotchiga yozish", "Message the organizer"]
+    ext = "" if club else ' target="_blank" rel="noopener"'
+    return (f'<a class="cov-logo" href="{html.escape(url)}"{ext} style="{pos}" aria-label="{al[0]}" '
+            f"data-l='{json.dumps({'aria-label': al}, ensure_ascii=False)}'></a>")
+
+
+def sync_index():
+    """Ставит ссылки на логотипы в карточках главной. Запускает сборка, руками не писать."""
+    data = json.loads((ROOT / "tournaments.json").read_text(encoding="utf-8"))
+    by = {t["id"]: t for t in (data if isinstance(data, list) else data["tournaments"])}
+    p = ROOT / "index.html"; old = p.read_text(encoding="utf-8")
+    s = re.sub(r'<a class="cov-logo"[^>]*></a>', "", old)
+    s = re.sub(r'(<div class="ph"><a class="ph-link" href="/tournaments/([^"/]+)/"[^>]*><img src="[^"]*-logo\.webp"[^>]*></a>)',
+               lambda m: m[1] + (link(by[m[2]]) if m[2] in by else ""), s)
+    if s != old:
+        p.write_text(s, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 Пустые блоки не выводятся: нет сетки — нет «Плей-офф», нет фото — нет галереи.
 """
 import json
+import cover_logo
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -234,6 +235,9 @@ def wins3(w):
 
 def pts3(n):
     return L(f"{n} {plural(n, ('очко', 'очка', 'очков'))}", f"{n} ochko", f"{n} point" + ("" if n == 1 else "s"))
+
+
+HIDE_STARTED = "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>"
 
 
 class Pages:
@@ -644,10 +648,10 @@ class Pages:
         cover_html = ""
         poster = t.get("poster")  # афиша организатора: на странице целиком, дата уже на ней
         if poster and (ROOT / poster).exists():
-            cover_html = f'<div class="t-cover t-poster"><img src="/{poster}"{alt3(*self.h1_3(t))}></div>'
+            cover_html = f'<div class="t-cover t-poster"><img src="/{poster}"{alt3(*self.h1_3(t))}>{cover_logo.link(t) if poster == cover else ""}</div>'
         elif cover and (ROOT / cover).exists():
             cover_html = (f'<div class="t-cover{" t-wide" if t.get("cover_whole") or cover.endswith("-logo.webp") else ""}"><img src="/{cover}"{alt3(*self.h1_3(t))}><div class="t-date"><small>{self.wd2(s)}</small>'
-                          f'<b>{s.day}</b><small>{self.mon3(s)}</small></div></div>')
+                          f'<b>{s.day}</b><small>{self.mon3(s)}</small></div>{cover_logo.link(t)}</div>')
         about = f'<p class="about">{L(t["about"], t.get("about_uz") or t["about"], t.get("about_en") or t["about"])}</p>' if t.get("about") else ""
         src = ""
         if t.get("src") and (t.get("brackets") or t.get("entries")):
@@ -684,7 +688,7 @@ class Pages:
     def mon3(s):
         return L(MON3[s.month - 1], MON3_UZ[s.month - 1], MON_EN[s.month - 1][:3])
 
-    def card(self, t):
+    def card(self, t, logo=True):
         s = dt(t["start"])
         img = t.get("cover") if t.get("cover") and (self.ROOT / t["cover"]).exists() else None
         c = self.by_id.get(t.get("court") or "", {})
@@ -702,7 +706,20 @@ class Pages:
         cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         start = f' data-start="{t["start"]}"' if self.is_upcoming(t) and "T" in t["start"] else ""
-        return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a></li>'
+        lg = cover_logo.link(t) if logo and img else ""
+        lg = f'<div class="cov-l">{lg}</div>' if lg else ""
+        return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a>{lg}</li>'
+
+    def of_club(self, kid):
+        """Турниры клуба для его страницы: ближайшие и шесть последних прошедших."""
+        ts = [t for t in self.T if cover_logo.club_of(t) == kid]
+        up = sorted([t for t in ts if self.is_upcoming(t)], key=lambda t: t["start"])
+        past = sorted([t for t in ts if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)[:6]
+        out = ""
+        for name, cls, xs in ((("Ближайшие турниры", "Yaqin turnirlar", "Upcoming tournaments"), " t-up", up), (("Прошедшие турниры", "O‘tgan turnirlar", "Past tournaments"), "", past)):
+            if xs:
+                out += f'<h2 class="mon">{L(*name)}</h2><ul class="t-list{cls}">{"".join(self.card(t, logo=False) for t in xs)}</ul>'
+        return f"<style>{CSS}</style>\n{out}{HIDE_STARTED}" if out else ""
 
     def listing(self, path, ts, h1_l, lead, title, desc, blocks):
         """Страница-список: /tournaments/ — предстоящие, /tournaments/archive/ — прошедшие."""
@@ -723,7 +740,7 @@ class Pages:
         past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)
         blocks = (f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list t-up">{"".join(self.card(t) for t in up)}</ul>'
                   # начавшийся турнир уходит со страницы сам, как на главной
-                  "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>") if up else ""
+                  HIDE_STARTED) if up else ""
         blocks += f'<p class="t-arch"><a href="/tournaments/archive/">{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")} →</a></p>'
         self.listing("tournaments/", up, f"<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>",
                      L("Ближайшие любительские турниры Узбекистана: запись, участники и свободные места.", "O‘zbekistondagi yaqin havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar va bo‘sh joylar.",

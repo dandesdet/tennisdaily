@@ -474,3 +474,7 @@ main>.foot{margin-bottom:-64px}.wrap>.foot{width:auto;margin-inline:0}
 @media(max-width:1280px){.foot{--e:40px}}
 @media(max-width:900px){.foot{--e:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:64px;padding-top:48px}.foot>:first-child{grid-column:1/-1}.foot-extra{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:64px}}
 @media(max-width:599px){.foot{grid-template-columns:minmax(0,1fr);gap:40px}.foot-logo{font-size:40px}.foot-nav{grid-auto-columns:1fr}.foot-nav a{padding:10px 0}}
+/* Логотип клуба на обложке турнира — ссылка (scripts/cover_logo.py) */
+.cov-logo{position:absolute;z-index:2;border-radius:12%/15%;transition:background .2s}.cov-logo::before{content:"";position:absolute;inset:-8px}
+.cov-logo:hover,.cov-logo:active{background:rgba(255,255,255,.45)}.cov-logo:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.t-list>li{position:relative}.cov-l{position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none}.cov-l a{pointer-events:auto}

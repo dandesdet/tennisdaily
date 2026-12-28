@@ -17,7 +17,9 @@ from PIL import Image, ImageOps
 from typo import nb
 from i18n import L, Le, Lt, alt3, attr, head_script, ld_json, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import fast_images
+import cover_logo
 import tournament_pages
+cover_logo.sync_index()  # логотип на обложке ведет на клуб
 from pathlib import Path
 
 WJ = "\u2060"  # невидимый соединитель из typo.py: в описании для поисковиков не нужен
@@ -520,7 +522,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=36">
+<link rel="stylesheet" href="/styles/editorial.css?v=37">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1176,7 +1178,8 @@ def court_n(c):
     return Le(c.get("ru"), c.get("uz") or c.get("ru"), c.get("en") or c.get("ru"))
 
 
-CLUB_N3 = {"Школа Ироды Тулягановой": ("Школа Ироды Тулягановой", "Iroda To‘laganova tennis maktabi", "Iroda Tulyaganova Tennis School"),
+CLUB_N3 = {"Бойцовский клуб": ("Бойцовский клуб", "Boytsovskiy klub", "Fight Club"),
+           "Школа Ироды Тулягановой": ("Школа Ироды Тулягановой", "Iroda To‘laganova tennis maktabi", "Iroda Tulyaganova Tennis School"),
            "Теннисный клуб Карши": ("Теннисный клуб Карши", "Qarshi tennis klubi", "Karshi Tennis Club"),
            "Спорткомплекс «Юнусабад»": ("Спорткомплекс «Юнусабад»", "Yunusobod sport majmuasi", "Yunusabad Sports Complex"),
            "Клуб социального предпринимательства": ("Клуб социального предпринимательства", "Ijtimoiy tadbirkorlik klubi", "Social Entrepreneurship Club")}
@@ -1815,6 +1818,7 @@ def club_page(k, by_id):
 {cta(club_main(k), ("Связаться с клубом", "Klub bilan bog‘lanish", "Contact the club"))}""", club_logo(k), f"<dl>{dl}</dl>")}
 {f"<p>{Le(*rest)}</p>" if rest[0] else ""}
 {club_map(k, courts) if on_map else ""}
+{T_CTX_PAGES.of_club(kid)}
 {club_trainers(tr)}
 <p><a href="/clubs/">{L("Все клубы", "Barcha klublar", "All clubs")}</a></p>
 <p class="note">{note_edit("клубах", "Klublar", "club")}</p>
@@ -2485,14 +2489,16 @@ for t in TRAINERS:
         raise SystemExit(f"Trainer without a valid id: {t['n'][0]}")
     trainer_page(t, by_id)
 trainers_landing(TRAINERS, by_id)
+T_CTX = {"REVIEW_URL": REVIEW_URL, "ROOT": ROOT, "SITE": SITE, "esc": esc, "head": head, "TOP": TOP, "NAV": NAV, "FOOT": FOOT,
+         "by_id": by_id, "photos_of": photos_of, "post_t": {a[0]: a[2] for a in articles()}}
+T_CTX_PAGES = tournament_pages.Pages(T_CTX)
 for k in CLUBS:
     if not re.fullmatch(r"[a-z0-9-]{1,40}", k["id"]):
         raise SystemExit(f"Club without a valid id: {k['n']}")
     club_page(k, by_id)
 clubs_landing(by_id)
 # Турниры: /tournaments/ и /tournaments/<id>/ из tournaments.json (scripts/tournament_pages.py)
-T_URLS, T_SEARCH, T_SM = tournament_pages.build({"REVIEW_URL": REVIEW_URL, "ROOT": ROOT, "SITE": SITE, "esc": esc, "head": head, "TOP": TOP, "NAV": NAV, "FOOT": FOOT,
-                                                  "by_id": by_id, "photos_of": photos_of, "post_t": {a[0]: a[2] for a in articles()}})
+T_URLS, T_SEARCH, T_SM = tournament_pages.build(T_CTX)
 sitemap_page(by_id)
 stringing_page(by_id)
 if FERGANA:
