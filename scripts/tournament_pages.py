@@ -237,6 +237,10 @@ def pts3(n):
     return L(f"{n} {plural(n, ('очко', 'очка', 'очков'))}", f"{n} ochko", f"{n} point" + ("" if n == 1 else "s"))
 
 
+# Выбор дат у прошедших турниров: кнопка напротив заголовка, работает scripts/date-pick.js, без скрипта скрыта
+DATES = ('<div class="dp-bar" hidden><button type="button" class="city-btn dp-btn" data-dates aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="dp-n"></span></button>'
+         '<button type="button" class="dp-x" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>')
+DATES_JS = f'<p class="dp-none" hidden>{L("За эти даты турниров нет.", "Bu sanalarda turnir yo‘q.", "No tournaments on these dates.")}</p><script src="/scripts/date-pick.js?v=1"></script>'
 HIDE_STARTED = "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>"
 
 
@@ -706,19 +710,23 @@ class Pages:
         cover = (f'<div class="cv"><img class="ph" src="/{img}"{alt3(*self.h1_3(t))} loading="lazy"><div class="t-date"><small>{self.wd2(s)}</small><b>{s.day}</b>'
                  f'<small>{self.mon3(s)}</small></div></div>') if img else ""
         start = f' data-start="{t["start"]}"' if self.is_upcoming(t) and "T" in t["start"] else ""
+        if not start:
+            e = (t.get("end") or t["start"])[:10]
+            start = f' data-d="{t["start"][:10]}"' + (f' data-e="{e}"' if e > t["start"][:10] else "")
         lg = cover_logo.link(t) if logo and img else ""
         lg = f'<div class="cov-l">{lg}</div>' if lg else ""
         return f'<li{start}><a href="/tournaments/{t["id"]}/">{cover}<p class="meta">{Le(*meta)}</p><h3>{Le(*self.h1_3(t))}</h3>{extra}</a>{lg}</li>'
 
     def of_club(self, kid):
-        """Турниры клуба для его страницы: ближайшие и шесть последних прошедших."""
+        """Турниры клуба для его страницы: ближайшие и прошедшие. Если прошедших больше шести, у заголовка есть выбор дат."""
         ts = [t for t in self.T if cover_logo.club_of(t) == kid]
         up = sorted([t for t in ts if self.is_upcoming(t)], key=lambda t: t["start"])
-        past = sorted([t for t in ts if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)[:6]
+        past = sorted([t for t in ts if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)
         out = ""
         for name, cls, xs in ((("Ближайшие турниры", "Yaqin turnirlar", "Upcoming tournaments"), " t-up", up), (("Прошедшие турниры", "O‘tgan turnirlar", "Past tournaments"), "", past)):
             if xs:
-                out += f'<h2 class="mon">{L(*name)}</h2><ul class="t-list{cls}">{"".join(self.card(t, logo=False) for t in xs)}</ul>'
+                h2, pick = f'<h2 class="mon">{L(*name)}</h2>', xs is past and len(past) > 6
+                out += (f'<div class="dp-row">{h2}{DATES}</div>' if pick else h2) + f'<ul class="t-list{cls}">{"".join(self.card(t, logo=False) for t in xs)}</ul>' + (DATES_JS if pick else "")
         return f"<style>{CSS}</style>\n{out}{HIDE_STARTED}" if out else ""
 
     def listing(self, path, ts, h1_l, lead, title, desc, blocks):
@@ -752,9 +760,9 @@ class Pages:
         for t in past:
             s = dt(t["start"])
             months.setdefault((s.year, s.month), []).append(t)
-        blocks = "".join(f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>' for (y, m), ts in months.items())
+        blocks = DATES + "</div>" + "".join(f'<h2 class="mon">{L(*month3(m, y))}</h2><ul class="t-list">{"".join(self.card(t) for t in ts)}</ul>' for (y, m), ts in months.items()) + DATES_JS
         self.listing("tournaments/archive/", past,
-                     f'<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a></p>\n<h1>{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")}</h1>',
+                     f'<p class="crumbs"><a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a></p>\n<div class="dp-head"><h1>{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")}</h1>',
                      L("Прошедшие любительские турниры Узбекистана: участники, сетки, счёт и победители.", "O‘zbekistonda o‘tgan havaskorlar turnirlari: ishtirokchilar, to‘rlar, hisob va g‘oliblar.",
                        "Past amateur tournaments in Uzbekistan: players, draws, scores and winners."),
                      ("Архив теннисных турниров Узбекистана: сетки и победители · Tennis Daily", "O‘zbekiston tennis turnirlari arxivi: to‘rlar va g‘oliblar · Tennis Daily",

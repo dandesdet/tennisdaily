@@ -7,17 +7,22 @@
   const qWords = t => qNorm(t).split(/[^a-z0-9]+/).filter(Boolean);
   // Звучание вместо написания: «ажу» — AJOU, «цска» — CSKA, «хадра» — Xadra
   const qFold = w => w.replace(/ou|oo/g, 'u').replace(/^ts/, 'c').replace(/c(?!h)/g, 'k').replace(/q/g, 'k').replace(/x/g, 'h').replace(/w/g, 'v').replace(/(.)\1/g, '$1');
-  function lev1(a, b) {   // расстояние не больше одной правки
-    if (Math.abs(a.length - b.length) > 1) return false;
+  function typo(a, b) {   // одна правка, две буквы поменялись местами («удим» — «умид»), в словах от 7 букв — две правки
+    if (Math.abs(a.length - b.length) > 2) return false;
     let i = 0; while (i < a.length && a[i] === b[i]) i++;
-    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+    if (a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)) return true;
+    if (a.length === b.length) { const d = [...a].flatMap((c, k) => c === b[k] ? [] : k); if (d.length === 2 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true; }
+    if (a.length < 7) return false;
+    let row = [...b, ''].map((_, k) => k);
+    [...a].forEach((c, n) => { const next = [n + 1]; [...b].forEach((x, k) => next.push(Math.min(row[k + 1] + 1, next[k] + 1, row[k] + (c !== x)))); row = next; });
+    return row[b.length] <= 2;
   }
   const prefixLen = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
-  // Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка в одну букву
+  // Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка
   // Окончания: «Uchqunda», «Chilonzordagi», «Акмаля», «Учкуном»
   const SUF = /^(da|dagi|dan|ga|ning|lar|lari|s|a|ya|u|yu|e|y|i|om|em|oy|ey|ov|ev)$/;
   const wordHit = (q, w, fuzzy = true) => w.startsWith(q) || (w.length > 2 && q.startsWith(w) && SUF.test(q.slice(w.length)) && (w.length > 3 || /^d/.test(q.slice(w.length)))) || prefixLen(q, w) >= Math.max(5, Math.ceil(q.length * .75)) ||
-    (fuzzy && q.length >= 4 && (lev1(q, w.slice(0, q.length)) || lev1(q, w)));
+    (fuzzy && q.length >= 4 && (typo(q, w.slice(0, q.length)) || typo(q, w)));
   // Появление — как у Spotlight: строка на всю ширину садится на место, от нее отделяется кнопка, снизу раскрывается окно.
   // Скругления — те же, что у шапки и карточек (--r-card), внутри окна — концентричные.
   const css = `.ss-dialog{--r:var(--r-card,24px);--p:12px;width:min(760px,calc(100% - 24px));max-width:none;max-height:80vh;max-height:80dvh;margin:10vh auto auto;padding:0;border:0;background:none;color:var(--ink,#111);overflow:visible;display:none;flex-direction:column;gap:8px;font:inherit}

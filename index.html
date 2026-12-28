@@ -856,7 +856,7 @@ a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-rad
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=38">
+<link rel="stylesheet" href="/styles/editorial.css?v=39">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -2736,7 +2736,7 @@ const COURTS = [
   {id:'cska', full:['hi'], ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court. The indoor court is closed to private bookings.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард. Крытый корт закрыт для брони частными лицами.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort. Yopiq kortni jismoniy shaxslar bron qila olmaydi.', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-hall.webp']], bk:[]},
   {id:'umid-hall', ru:'Умид · крытый зал', uz:'Umid · yopiq zal', en:'Umid · indoor hall', short:['Умид · зал', 'Umid · zal', 'Umid · hall'], counts:{pi:2}, st:'ok', stRu:'открыт', stUz:'ochiq', stEn:'open', ll:[41.350547,69.347301],
    dRu:'Ялангач, 82А, филиал РТШОР. 2 корта в зале с паркетным полом. Контакт — Полина Арсентьева.',
-   dUz:'Yalang‘och, 82A, Respublika olimpiya zaxiralari tennis maktabi filiali. Parket polli zalda 2 ta kort. Aloqa uchun — Polina Arsentyeva.',
+   dUz:'Yalang‘och, 82A, Respublika olimpiya zaxiralari tennis maktabi filiali. Parket polli zalda 2 ta kort. Aloqa — Polina Arsentyeva.',
    dEn:'82A Yalangach, a branch of the Republican Olympic Reserve Tennis School. 2 courts in a hall with a parquet floor. Contact: Polina Arsentyeva.',
    bk:[{u:'https://t.me/brazilname', k:'tg', t:'@brazilname'}], t:[['p','i','img/courts/umid-parquet.webp']]},
   {id:'umid', ask:true, ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Olympic Reserve Tennis School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments take place in the indoor hall.", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Любительские турниры проходят в крытом зале.', dUz:'«UMID» — Respublika olimpiya zaxiralari tennis maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Havaskorlar turnirlari yopiq zalda o‘tadi.', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
@@ -3002,7 +3002,7 @@ const bookToday = c => (c.t || []).some(v => typeToday(c, v));
 // Покрытие, тип и «открыто сейчас» должны сойтись на одной и той же площадке
 const cMatch = c => City.has(c) && (!onlyToday() || bookToday(c)) && qMatch(c) && (!CF.now || openNow(c)) && (!CF.h24 || (c.h === '00:00–24:00' && c.st !== 'off')) &&
   (!(typed(CF) || qKinds(CQ)) || courtTypes(c).length > 0);
-// Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой в одну букву.
+// Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой.
 // Слова о покрытии и типе площадки ищут один вариант корта («грунт в зале»), остальные — по названию и адресу.
 const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',қ:'q',ғ:'g',ҳ:'h',ў:'o'};
 const qNorm = t => t.toLowerCase().replace(/[а-яёқғҳў]/g, ch => TR[ch]).replace(/[‘’ʻʼ'`]/g, '')
@@ -3015,15 +3015,20 @@ const Q_KIND = {o: ['ulits', 'ulic', 'outdoor', 'ochiq', 'otkryt'], r: ['naves',
 const Q_NOW = ['seychas', 'now', 'hozir'], Q_24 = ['kruglosut', '24'];
 const Q_STOP = new Set(['v', 'na', 'i', 's', 'so', 'u', 'k', 'po', 'pod', 'gde', 'dlya', 'the', 'in', 'a', 'an', 'and', 'with', 'under', 'va', 'da', 'bilan', 'ostida', 'kort', 'korty', 'kortov', 'korta', 'kortlar', 'court', 'courts', 'tennis', 'tennisnyy', 'tennisnye', 'tashkent', 'toshkent', 'v', 'ryadom', 'okolo', 'vozle', 'bliz', 'near', 'yonida', 'oldida', 'atrofida']);
 const stemHit = (w, stems) => stems.some(st => w.startsWith(st) || (w.length >= 3 && st.startsWith(w)));
-function lev1(a, b) {   // расстояние не больше одной правки
-  if (Math.abs(a.length - b.length) > 1) return false;
+function typo(a, b) {   // одна правка, две буквы поменялись местами («удим» — «умид»), в словах от 7 букв — две правки
+  if (Math.abs(a.length - b.length) > 2) return false;
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
-  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+  if (a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)) return true;
+  if (a.length === b.length) { const d = [...a].flatMap((c, k) => c === b[k] ? [] : k); if (d.length === 2 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true; }
+  if (a.length < 7) return false;
+  let row = [...b, ''].map((_, k) => k);
+  [...a].forEach((c, n) => { const next = [n + 1]; [...b].forEach((x, k) => next.push(Math.min(row[k + 1] + 1, next[k] + 1, row[k] + (c !== x)))); row = next; });
+  return row[b.length] <= 2;
 }
 const prefixLen = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
-// Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка в одну букву
+// Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка
 const wordHit = (q, w, fuzzy = true) => w.startsWith(q) || prefixLen(q, w) >= Math.max(5, Math.ceil(q.length * .75)) ||
-  (fuzzy && q.length >= 4 && (lev1(q, w.slice(0, q.length)) || lev1(q, w)));
+  (fuzzy && q.length >= 4 && (typo(q, w.slice(0, q.length)) || typo(q, w)));
 let CQ = null;
 function parseQ(text) {
   const words = qWords(text);

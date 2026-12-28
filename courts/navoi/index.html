@@ -126,7 +126,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] [data-ru],html[lang="en"] [data-ru]{display:none!important}.langs{display:flex;gap:4px}.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px 'Golos Text',sans-serif;color:var(--muted);padding:6px 12px;border-radius:999px;corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}.langs button:hover{color:var(--ink);background:var(--soft)}.langs button:active{transform:scale(.96)}.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}@media(max-width:520px){.langs{gap:0}.langs button{min-width:40px;padding:6px 8px}}
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=38">
+<link rel="stylesheet" href="/styles/editorial.css?v=39">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -314,7 +314,7 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
   weather();
   const esc = v => String(v).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]);
   const COURTS = F;
-// Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой в одну букву.
+// Поиск: запрос на любом из трёх языков, кириллицей или латиницей, с опечаткой.
 // Слова о покрытии и типе площадки ищут один вариант корта («грунт в зале»), остальные — по названию и адресу.
 const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',қ:'q',ғ:'g',ҳ:'h',ў:'o'};
 const qNorm = t => t.toLowerCase().replace(/[а-яёқғҳў]/g, ch => TR[ch]).replace(/[‘’ʻʼ'`]/g, '')
@@ -327,15 +327,20 @@ const Q_KIND = {o: ['ulits', 'ulic', 'outdoor', 'ochiq', 'otkryt'], r: ['naves',
 const Q_NOW = ['seychas', 'now', 'hozir'], Q_24 = ['kruglosut', '24'];
 const Q_STOP = new Set(['v', 'na', 'i', 's', 'so', 'u', 'k', 'po', 'pod', 'gde', 'dlya', 'the', 'in', 'a', 'an', 'and', 'with', 'under', 'va', 'da', 'bilan', 'ostida', 'kort', 'korty', 'kortov', 'korta', 'kortlar', 'court', 'courts', 'tennis', 'tennisnyy', 'tennisnye', 'tashkent', 'toshkent', 'v', 'ryadom', 'okolo', 'vozle', 'bliz', 'near', 'yonida', 'oldida', 'atrofida']);
 const stemHit = (w, stems) => stems.some(st => w.startsWith(st) || (w.length >= 3 && st.startsWith(w)));
-function lev1(a, b) {   // расстояние не больше одной правки
-  if (Math.abs(a.length - b.length) > 1) return false;
+function typo(a, b) {   // одна правка, две буквы поменялись местами («удим» — «умид»), в словах от 7 букв — две правки
+  if (Math.abs(a.length - b.length) > 2) return false;
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
-  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+  if (a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)) return true;
+  if (a.length === b.length) { const d = [...a].flatMap((c, k) => c === b[k] ? [] : k); if (d.length === 2 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true; }
+  if (a.length < 7) return false;
+  let row = [...b, ''].map((_, k) => k);
+  [...a].forEach((c, n) => { const next = [n + 1]; [...b].forEach((x, k) => next.push(Math.min(row[k + 1] + 1, next[k] + 1, row[k] + (c !== x)))); row = next; });
+  return row[b.length] <= 2;
 }
 const prefixLen = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
-// Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка в одну букву
+// Начало слова или другое окончание («олимпийский» — «олимпийского»); с fuzzy — ещё и опечатка
 const wordHit = (q, w, fuzzy = true) => w.startsWith(q) || prefixLen(q, w) >= Math.max(5, Math.ceil(q.length * .75)) ||
-  (fuzzy && q.length >= 4 && (lev1(q, w.slice(0, q.length)) || lev1(q, w)));
+  (fuzzy && q.length >= 4 && (typo(q, w.slice(0, q.length)) || typo(q, w)));
 let CQ = null;
 function parseQ(text) {
   const words = qWords(text);

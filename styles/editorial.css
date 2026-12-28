@@ -478,3 +478,23 @@ main>.foot{margin-bottom:-64px}.wrap>.foot{width:auto;margin-inline:0}
 .cov-logo{position:absolute;z-index:2;border-radius:12%/15%;transition:background .2s}.cov-logo::before{content:"";position:absolute;inset:-8px}
 .cov-logo:hover,.cov-logo:active{background:rgba(255,255,255,.45)}.cov-logo:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 .t-list>li{position:relative}.cov-l{position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none}.cov-l a{pointer-events:auto}
+
+/* Выбор дат у прошедших турниров (scripts/date-pick.js): кнопка напротив заголовка, как «Все 23» на главной; календарь — плашка меню города */
+.dp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.dp-row:has(.mon){margin:56px 0 20px}.dp-row .mon{margin:0}
+.dp-bar{display:flex;align-items:center;gap:4px;margin-right:-10px}.dp-bar[hidden],.dp-x[hidden],.dp-none[hidden],.t-list[hidden],.t-list>li[hidden],.mon[hidden]{display:none}
+.dp-btn.on{padding:0 16px;background:var(--ink);color:#fff}.dp-btn.on svg{color:inherit}
+.dp-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}.dp-x svg{width:20px;height:20px}
+@media(min-width:640px){.dp-head{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}.dp-head .lead{grid-column:1/-1}.dp-head .dp-bar{grid-area:1/2}}
+@media(max-width:639px){.dp-bar{margin:0 0 0 -10px}.dp-bar:has(.on){margin-left:0}}
+.dp-none{margin:24px 0 0}
+.city-menu.dp{width:min(340px,calc(100vw - 16px));padding:12px}
+.dp-top{display:flex;align-items:center;justify-content:space-between;font:600 17px/1 'Golos Text',sans-serif}
+.dp-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}.dp-w{margin:4px 0;color:var(--muted);font:500 13px/24px 'Golos Text',sans-serif;text-align:center}
+.city-menu.dp button{position:relative;display:grid;place-items:center;width:100%;min-height:44px;padding:0;border-radius:14px;font-variant-numeric:tabular-nums;text-align:center}
+.city-menu.dp .dp-top button{width:44px}.dp-top svg{width:20px;height:20px}
+.city-menu.dp button:disabled{color:var(--muted);opacity:.45;background:none;cursor:default}
+.city-menu.dp .has{font-weight:600}.city-menu.dp .has::after{content:'';position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--court)}
+.city-menu.dp .in{border-radius:0;background:var(--soft)}
+.city-menu.dp button[aria-pressed="true"]{background:var(--ink);color:#fff}.city-menu.dp button[aria-pressed="true"]::after{background:#fff}
+.city-menu.dp button:focus-visible{outline:2px solid var(--court);outline-offset:-2px}
+.dp p{margin:8px 4px 0;color:var(--muted);font-size:14px;line-height:1.4}
