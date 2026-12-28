@@ -4,6 +4,7 @@
 Запуск из корня репозитория:
   python3 scripts/tournament_import.py <id> https://kz-matchball-app.onrender.com/t/517
   python3 scripts/tournament_import.py <id> https://playon.uz/tournaments/<код>
+  python3 scripts/tournament_import.py --discover   # найти новые турниры в текущем списке PlayOn (без записи)
   python3 scripts/tournament_import.py --all        # обновить все незавершённые записи с источником
   python3 scripts/tournament_import.py --photos     # только подобрать фото участникам
 
@@ -23,8 +24,10 @@ import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -310,6 +313,51 @@ def matchball(mid, names):
 
 
 # ---------- PlayOn ----------
+PLAYON_LIST = "https://playon.uz/tournaments"
+
+
+def playon_id(url):
+    parsed = urlsplit(url)
+    if parsed.netloc and parsed.netloc.lower() != "playon.uz":
+        return None
+    match = re.fullmatch(r"/tournaments/([a-z0-9]{20,})/?", parsed.path)
+    return match.group(1) if match else None
+
+
+class PlayOnListing(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            tid = playon_id(dict(attrs).get("href", ""))
+            if tid:
+                self.ids.add(tid)
+
+
+def playon_listing(html):
+    listing = PlayOnListing()
+    listing.feed(html)
+    total = re.search(r">Предстоящие</span>\s*<span[^>]*>(\d+)</span>", html)
+    if not total or int(total.group(1)) != len(listing.ids):
+        raise ValueError("PlayOn: не удалось сверить полный список предстоящих турниров")
+    return listing.ids
+
+
+def discover_playon(db, names):
+    ids = playon_listing(get(PLAYON_LIST))
+    known = {playon_id((t.get("src") or {}).get("url") or "") for t in db["tournaments"]}
+    print(f"PlayOn: {len(ids)} предстоящих, {len(ids - known)} отсутствуют в tournaments.json")
+    for tid in sorted(ids - known):
+        url = f"{PLAYON_LIST}/{tid}"
+        data = playon(url, names)
+        if not data["start"] or not data["_title"]:
+            raise ValueError(f"PlayOn: не удалось прочитать турнир {url}")
+        print(f"{data['start']} · {data['_title']} · {data['place']} · {data['status']} · "
+              f"{data['count']}/{data['limit']} {data['unit']} · резерв: {data['_waitlist']} · {url}")
+
+
 def playon_rsc(url):
     s = get(url)
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', s, re.S)
@@ -317,7 +365,10 @@ def playon_rsc(url):
 
 
 def playon(url, names):
-    url = url.split("?")[0].rstrip("/")
+    tid = playon_id(url)
+    if not tid:
+        raise ValueError(f"PlayOn: неверная ссылка на турнир {url}")
+    url = f"{PLAYON_LIST}/{tid}"
     t = playon_rsc(url)
     dec = json.JSONDecoder()
     i = t.find('{"@context":"https://schema.org","@type":"SportsEvent"')
@@ -373,6 +424,7 @@ def playon(url, names):
             brackets[0]["rounds"].append({"label": "Матч за третье место", "matches": [mm]})
             break
     cnt = re.search(r"Участники · (\d+)(?:(?:/| из )(\d+))?( пар)?", t)
+    waitlist = re.search(r'Лист ожидания · (\d+)', t)
     org = re.search(r'"children":"Организатор: ([^"]+)"', t)
     offer = ld.get("offers") or {}
     doubles = bool(entries) and all(len(e["p"]) == 2 for e in entries)
@@ -398,6 +450,7 @@ def playon(url, names):
         "status": status, "entries": entries, "groups": [], "brackets": brackets,
         "podium": podium_from(brackets[0]["rounds"]) if brackets and brackets[0]["name"] == "Плей-офф" else [],
         "_title": ld.get("name") or "", "_organizer": names(org.group(1)) if org else "",
+        "_waitlist": int(waitlist.group(1)) if waitlist else 0,
     }
 
 
@@ -520,6 +573,9 @@ def main():
     db = load()
     names = Names(db)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--discover" in sys.argv:
+        discover_playon(db, names)
+        return
     if "--all" in sys.argv:
         for t in list(db["tournaments"]):
             if t.get("src") and (t.get("status") != "done" or "--force" in sys.argv):
