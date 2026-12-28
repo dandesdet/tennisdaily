@@ -306,6 +306,110 @@
    "pay": "app"
   },
   {
+   "id": "umid-singles-2027-01-10",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmy6x2pbx00z501qfkuox3s6g"
+   },
+   "start": "2027-01-10T09:00",
+   "end": "2027-01-10T12:00",
+   "unit": "players",
+   "limit": 8,
+   "count": 7,
+   "fee": "200 000 сум",
+   "pay": "org",
+   "place": "Умид",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmy6x2pbx00z501qfkuox3s6g"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Данияр Башаров",
+       "av": "https://playon.uz/api/uploads/avatars/ee458afaf47f778e6e7caea592934524.png",
+       "ph": "av/basharov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобурхан Абдурахманов",
+       "av": "https://playon.uz/api/uploads/avatars/c32d3df8cfd0e0e6b095f75d1389b63b.jpg",
+       "ph": "av/abdurakhmanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Шерзодбек Гуламов",
+       "ph": "av/gulamov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Мунимхон Мумтозхонов"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Хакназаров",
+       "av": "https://playon.uz/api/uploads/avatars/08e9e72bcbe0e4e6079d3483b559d4c4.jpg",
+       "ph": "av/khaknazarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Окюлбек Зайнабидинов",
+       "av": "https://playon.uz/api/uploads/avatars/ea3942122b44061298cfff9c4c9bfe12.jpg",
+       "ph": "av/zaynabidinov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Одиночка для всех · Умид",
+   "organizer": {
+    "n": "Полина Арсентьева",
+    "ph": "img/groups/amateur-tashkent.webp"
+   },
+   "checked": "2026-12-28T13:32",
+   "title_uz": "Hamma uchun yakkalik bahsi · Umid",
+   "title_en": "Singles for everyone · Umid",
+   "contact": {
+    "url": "https://t.me/brazilname",
+    "label": "Организатор"
+   },
+   "court": "umid",
+   "cover": "img/umid-singles-jan-10.webp",
+   "about": "Уровень — любой. Сетка на 8 игроков, проигравший выбывает. Матч — два коротких тайма. При ничьей играют решающий мяч. Два корта стоят в одном зале. Награду получает каждый участник. Если после финала останется время, участники играют между собой.",
+   "about_uz": "Daraja — istalgan. 8 o‘yinchilik to‘r, yutqazgan o‘yinchi chiqib ketadi. O‘yin — ikkita qisqa taym. Durang bo‘lsa, hal qiluvchi to‘p o‘ynaladi. Ikkita kort bitta zalda joylashgan. Har bir ishtirokchi mukofot oladi. Finaldan keyin vaqt qolsa, ishtirokchilar o‘zaro o‘ynaydi.",
+   "about_en": "Any level can play. A knockout draw of 8 players. Each match has two short halves. A deciding point settles a tie. The two courts are in one hall. Every player gets an award. If time remains after the final, the players play among themselves.",
+   "posts": [
+    "post-umid-singles-jan-10"
+   ]
+  },
+  {
    "id": "meridian-masters-2027-01-03",
    "src": {
     "kind": "playon",
