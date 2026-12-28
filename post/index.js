@@ -114,6 +114,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-rtshor-singles-dec-20",
   "post-rtshor-women-doubles-dec-13",
   "post-rtshor-women-doubles-dec-27",
+  "post-samarkand-tennis-centre-dec-28",
   "post-school-podium-oct-25",
   "post-seven-sets-oct-25",
   "post-shakhriyor-daniyar-dec-20-video",

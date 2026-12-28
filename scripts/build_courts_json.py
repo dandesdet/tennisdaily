@@ -15,17 +15,19 @@ import subprocess
 from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
-from typo import nb
+from typo import nb, nb_html
 from i18n import L, Le, Lt, alt3, attr, head_script, ld_json, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import fast_images
 import cover_logo
 import tournament_pages
+import news_pages
 cover_logo.sync_index()  # логотип на обложке ведет на клуб
 from pathlib import Path
 
 WJ = "\u2060"  # невидимый соединитель из typo.py: в описании для поисковиков не нужен
 
 ROOT = Path(__file__).resolve().parents[1]
+news_pages.sync_index(ROOT / "index.html")
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 start = html.index("const COURTS = [")
 end = html.index("\n];", start) + 3
@@ -523,7 +525,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=44">
+<link rel="stylesheet" href="/styles/editorial.css?v=45">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -668,6 +670,8 @@ def court_page(c):
     ll = c.get("ll") or []
     if len(ll) == 2:
         rows.append((R["route"], route_links(ll, cid)))
+    if c.get("news"):
+        rows.append((("Новость", "Yangilik", "News"), f'<a href="/post/{c["news"]}/">{L("Об открытии", "Ochilish haqida", "About the opening")}</a>'))
     dl = rows_dl(rows)
     items = gallery_items(c)
     if len(items) > 1:
@@ -1956,7 +1960,7 @@ TRAINERS.sort(key=coach_score, reverse=True)
 def write_sitemap(court_ids):
     urls = [SITE, f"{SITE}courts/"] + [f"{SITE}courts/{k}/" for k in CITIES] + [f"{SITE}courts/{i}/" for i in court_ids] + \
         [f"{SITE}trainers/"] + [f"{SITE}trainers/{t['id']}/" for t in TRAINERS] + \
-        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/"] + [f"{SITE}trainers/fergana/"] * bool(FERGANA) + [f"{SITE}courts/cemetery/", f"{SITE}sitemap/"] + [f"{SITE}trainers/{t['id']}/" for t in FERGANA] + T_URLS
+        [f"{SITE}clubs/"] + [f"{SITE}clubs/{k['id']}/" for k in CLUBS] + [f"{SITE}stringing/"] + [f"{SITE}trainers/fergana/"] * bool(FERGANA) + [f"{SITE}courts/cemetery/", f"{SITE}sitemap/"] + [f"{SITE}trainers/{t['id']}/" for t in FERGANA] + T_URLS + [f"{SITE}post/{m[1]}/" for m in news_pages.ARTICLE.finditer(html)]
     body = "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + body + "</urlset>\n", encoding="utf-8")
@@ -1970,11 +1974,12 @@ def site_posts():
     """Posts with a share page post/<id>/: title from that page, date from the card's data-d in index.html."""
     dates = dict(re.findall(r'<article\b[^>]*\bid="(post-[a-z0-9-]+)"[^>]*\bdata-d="(\d{4}-\d\d-\d\d)"', html))
     out = []
+    titles = {a[0]: a[2][0] for a in articles()}
     for page in (ROOT / "post").glob("post-*/index.html"):
         m = re.search(r"<h1>(.*?)</h1>", page.read_text(encoding="utf-8"), re.S)
         pid = page.parent.name
         if m and pid in dates:
-            out.append((dates[pid], pid, re.sub(r"<[^>]+>", "", m.group(1)).strip()))
+            out.append((dates[pid], pid, titles.get(pid) or re.sub(r"<[^>]+>", "", m.group(1)).strip()))
     return sorted(out, reverse=True)
 
 
@@ -2427,7 +2432,9 @@ def search_index(all_courts):
               "k": " ".join(filter(None, [*map(plain, k["d"]), *(x for i in k.get("courts", []) for x in (names.get(i), alias.get(i))), *(n for p in k.get("pts", []) for n in p["n"])]))} for k in CLUBS]
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(fast_images.crop(t["photo"], t["id"], face_frame(t["photo"])) if t.get("photo") else ""), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
-    posts = [{"id": pid, "d": d, "n": t, "img": absu(img)} for pid, d, t, img in articles()]
+    news_ids = {m[1] for m in news_pages.ARTICLE.finditer(html)}
+    posts = [{"id": pid, "d": d, "n": t, "img": absu(img), **({"page": f"/post/{pid}/"} if pid in news_ids else {})}
+             for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",
               "k": "струны струна натяжка натянуть перетянуть перетяжка ракетка ракетки стрингинг намотка tor tortish raketka string strings restring stringing racket "
@@ -2503,6 +2510,7 @@ for k in CLUBS:
 clubs_landing(by_id)
 # Турниры: /tournaments/ и /tournaments/<id>/ из tournaments.json (scripts/tournament_pages.py)
 T_URLS, T_SEARCH, T_SM = tournament_pages.build(T_CTX)
+news_pages.build(html, ROOT, head, TOP.replace("{NAV}", NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"')), FOOT, L, nb_html)
 sitemap_page(by_id)
 stringing_page(by_id)
 if FERGANA:

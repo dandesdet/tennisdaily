@@ -93,6 +93,7 @@
   const name = n => Array.isArray(n) ? T(...n) || n[0] : n;
   function row({g, x}, small) {
     if (g === 3) {
+      if (x.page) return card(`href="${x.page}"`, x.img, name(x.n), date(x.d));
       const here = document.getElementById(x.id) && location.pathname === '/';
       return card(`href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}`, x.img, name(x.n), date(x.d));
     }

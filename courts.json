@@ -311,6 +311,16 @@
    "lon": 69.955048
   },
   {
+   "id": "samarkand-tennis-centre",
+   "name": {
+    "ru": "Теннисный центр · спортшкола № 1",
+    "uz": "Tennis markazi · 1-son sport maktabi",
+    "en": "Tennis centre · Sports School No. 1"
+   },
+   "lat": 39.65512,
+   "lon": 66.948331
+  },
+  {
    "id": "samarkand-dinamo",
    "name": {
     "ru": "Динамо",

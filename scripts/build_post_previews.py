@@ -22,6 +22,7 @@ class Post:
     titles: list = field(default_factory=list)
     descriptions: list = field(default_factory=list)
     images: list = field(default_factory=list)
+    news: bool = False
 
 
 class PostParser(HTMLParser):
@@ -41,7 +42,7 @@ class PostParser(HTMLParser):
         if tag in {"article", "div"} and re.fullmatch(r"post-[a-z0-9-]+", post_id):
             if post_id in self.posts:
                 raise ValueError(f"Duplicate post ID: {post_id}")
-            self.post = self.posts[post_id] = Post(post_id)
+            self.post = self.posts[post_id] = Post(post_id, news="nw" in attrs.get("class", "").split())
             self.depth = len(self.stack)
         language = next((lang for lang in ("ru", "uz", "en") if f"data-{lang}" in attrs), None)
         if self.post:
@@ -150,6 +151,10 @@ def main():
     parser = PostParser()
     parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     for post in parser.posts.values():
+        if post.news:
+            if not (ROOT / "post" / post.id / "index.html").exists():
+                raise ValueError(f"Run scripts/build_courts_json.py to generate the news page {post.id}")
+            continue
         write_preview(post)
     # Keep previously published links available even when posts leave the index.
     ids = sorted(p.parent.name for p in (ROOT / "post").glob("post-*/index.html"))

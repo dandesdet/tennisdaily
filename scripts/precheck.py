@@ -100,6 +100,24 @@ def cards_outside(site):
             if 'class="ph-link" href="/tournaments/' in c and re.search(r'<a (?:class="(?:cta|dm|cov-logo)"[^>]*? )?href="https?:', c)]
 
 
+
+def news_errors(site):
+    """News has its own page, with the original sources restored there."""
+    errors = []
+    for pid, card in re.findall(r'<article class="nw" id="(post-[a-z0-9-]+)"[^>]*>(.*?)</article>', site, re.S):
+        if re.search(r'<a\b[^>]*\shref="(?:https?://|tel:|mailto:)', card):
+            errors.append(f"NEWS outside\t{pid}: run scripts/build_courts_json.py")
+        if f'<h3 data-ru><a href="/post/{pid}/">' not in card:
+            errors.append(f"NEWS missing link\t{pid}: run scripts/build_courts_json.py")
+        path = Path('post') / pid / 'index.html'
+        page = path.read_text(encoding='utf-8') if path.exists() else ''
+        if '<article class="news-article">' not in page or 'location.replace(to)' in page:
+            errors.append(f"NEWS missing full page\t{pid}: run scripts/build_courts_json.py")
+        for url in set(re.findall(r'data-news-href="([^"]+)"', card)):
+            if not re.search(r'\shref="' + re.escape(url) + r'"', page):
+                errors.append(f"NEWS missing source\t{pid}: {url}")
+    return errors
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -115,6 +133,7 @@ def main():
     errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]
     errors += [f'TICKER until\t{x}: data-until анонса — начало турнира из tournaments.json, строки «играют» — полночь' for x in ticker_without_until(site)]
     errors += [f'CARD outside\t{x}: ссылка наружу с главной, запустите scripts/build_courts_json.py' for x in cards_outside(site)]
+    errors += news_errors(site)
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:
