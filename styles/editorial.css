@@ -99,8 +99,8 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 @media(min-width:1100px){#soon .ev h3{font-size:26px}}
 /* Скругления на телефоне меньше, чтобы не съедать фотографии. Одна формула: внешнее 16 − отступ 6 = внутреннее 10. */
 @media(max-width:759px){:root{--r-card:16px;--r-img:16px;--r-inner:10px;--inset:6px;--r-nest:10px}}
-/* В карточках ближайших турниров описания нет: оно на странице турнира. Число свободных мест уже видно в строке «Участники» над полосой; «Резерв» остается. */
-#soon .ev{grid-row:span 7}#soon .ev :is(.note,.spots.open){display:none}
+/* Условия — на странице турнира. Число мест видно над полосой, запись в резерв — на кнопке. */
+#soon .ev{grid-row:span 7}#soon .ev :is(.note,.spots){display:none}
 #soon .ev :is(.spots-row,.live){grid-row:6}#soon .ev .ct{grid-row:7}
 /* Ближайшие турниры на телефоне по одному, с крупной обложкой. */
 @media(max-width:639px){
