@@ -238,9 +238,9 @@ def pts3(n):
 
 
 # Выбор дат у прошедших турниров: кнопка напротив заголовка, работает scripts/date-pick.js, без скрипта скрыта
-DATES = ('<div class="dp-bar" hidden><button type="button" class="city-btn dp-btn" data-dates aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="dp-n"></span></button>'
+DATES = ('<div class="dp-bar" hidden><button type="button" class="city-btn dp-btn" data-dates aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg><span class="dp-n"></span></button>'
          '<button type="button" class="dp-x" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>')
-DATES_JS = f'<p class="dp-none" hidden>{L("За эти даты турниров нет.", "Bu sanalarda turnir yo‘q.", "No tournaments on these dates.")}</p><script src="/scripts/date-pick.js?v=1"></script>'
+DATES_JS = f'<p class="dp-none" hidden>{L("За эти даты турниров нет.", "Bu sanalarda turnir yo‘q.", "No tournaments on these dates.")}</p><script src="/scripts/date-pick.js?v=2"></script>'
 HIDE_STARTED = "<script>document.querySelectorAll('.t-up>li[data-start]').forEach(e=>{if(Date.now()>=Date.parse(e.dataset.start+':00+05:00'))e.style.display='none'})</script>"
 
 
