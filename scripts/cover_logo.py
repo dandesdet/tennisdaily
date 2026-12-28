@@ -11,10 +11,10 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FC, TF, UT = "img/fc_logo.webp", "img/groups/tf.webp", "img/clubs/universal-tennis.webp"
-LOGO = {"Любовь Смирнова": TF, "Абдукарим Мирзаев": FC, "Рахматжон Закиров": FC, "Абдулазиз Каримходжаев": FC,
+LOGO = {"Любовь Смирнова": TF, "Tennis Family": TF, "Tennis Family Uzbekistan": TF, "Абдукарим Мирзаев": FC, "Рахматжон Закиров": FC, "Абдулазиз Каримходжаев": FC,
         "Малика Оразалиева": UT, "Universal Tennis": UT, "Полина Арсентьева": "img/groups/amateur-tashkent-logo.webp"}   # турниры Тахира Хидоятова — без логотипа (пользователь, 24.12.2026)
 # Логотип на обложке — ссылка на клуб (пользователь, 28.12.2026). Нет страницы клуба — ссылка на организатора.
-CLUB = {FC: "fight-club", UT: "universal-tennis"}
+CLUB = {FC: "fight-club", UT: "universal-tennis", TF: "tennis-family"}
 W, H, PAD, EDGE, BOX = 1600, 900, 18, 40, (240, 130)   # холст, поле плашки, отступ от края, место под логотип
 
 
@@ -51,13 +51,21 @@ def link(t):
     org = (t.get("organizer") or {}).get("n")
     logo, club = LOGO.get(org), club_of(t)
     url = f"/clubs/{club}/" if club else (t.get("contact") or {}).get("url")
-    if not (t.get("cover") or "").endswith("-logo.webp") or not logo or not url:
+    stamped = (t.get("cover") or "").endswith("-logo.webp")
+    badge = club == "tennis-family" and not stamped  # Preserve club posters and archival photographs intact.
+    if not url or not logo or not (stamped or badge):
         return ""
-    lg = trimmed(ROOT / logo)
-    pos = (f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:{(lg.width + 2 * PAD) / W:.2%};height:{(lg.height + 2 * PAD) / H:.2%}")
+    if badge:
+        pos = f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:14%;aspect-ratio:1;background-image:url(/{logo})"
+    else:
+        lg = trimmed(ROOT / logo)
+        pos = (f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:{(lg.width + 2 * PAD) / W:.2%};height:{(lg.height + 2 * PAD) / H:.2%}")
     al = ["Страница клуба", "Klub sahifasi", "Club page"] if club else ["Написать организатору", "Tashkilotchiga yozish", "Message the organizer"]
+    if badge:
+        al = ["Клуб Tennis Family", "Tennis Family klubi", "Tennis Family club"]
+    cls = "cov-logo cov-badge" if badge else "cov-logo"
     ext = "" if club else ' target="_blank" rel="noopener"'
-    return (f'<a class="cov-logo" href="{html.escape(url)}"{ext} style="{pos}" aria-label="{al[0]}" '
+    return (f'<a class="{cls}" href="{html.escape(url)}"{ext} style="{pos}" aria-label="{al[0]}" '
             f"data-l='{json.dumps({'aria-label': al}, ensure_ascii=False)}'></a>")
 
 
@@ -77,8 +85,8 @@ def sync_index():
     data = json.loads((ROOT / "tournaments.json").read_text(encoding="utf-8"))
     by = {t["id"]: t for t in (data if isinstance(data, list) else data["tournaments"])}
     p = ROOT / "index.html"; old = p.read_text(encoding="utf-8")
-    s = re.sub(r'<a class="cov-logo"[^>]*></a>', "", old)
-    s = re.sub(r'(<div class="ph"><a class="ph-link" href="/tournaments/([^"/]+)/"[^>]*><img src="[^"]*-logo\.webp"[^>]*></a>)',
+    s = re.sub(r'<a class="cov-logo(?: cov-badge)?"[^>]*></a>', "", old)
+    s = re.sub(r'(<div class="ph"><a class="ph-link" href="/tournaments/([^"/]+)/"[^>]*><img src="[^"]+"[^>]*></a>)',
                lambda m: m[1] + (link(by[m[2]]) if m[2] in by and club_of(by[m[2]]) else ""), s)
     s = re.sub(r'<article class="ev".*?</article>', lambda m: inside_first(m[0]), s, flags=re.S)
     s = re.sub(r'\s*<p class="ct"><a href="https://www\.youtube\.com/shorts/[^"]*"[^>]*>(?:(?!</p>).)*</p>', "", s, flags=re.S)  # короткий ролик открывается у нас

@@ -523,7 +523,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=43">
+<link rel="stylesheet" href="/styles/editorial.css?v=44">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -750,7 +750,7 @@ def coach_add_css(*more):
 def price_note():
     """Строка о ценах под сортировкой «Дешевле» — та же, что renderNote на главной; % — число кортов с ценой."""
     src = (ROOT / "index.html").read_text(encoding="utf-8")
-    m = re.search(r"st\.sort === 'price' \? L_\(`(.*?)`, `(.*?)`, `(.*?)`\)", src)
+    m = re.search(r"st\.sort === 'price' && priced \? L_\(`(.*?)`, `(.*?)`, `(.*?)`\)", src)
     return [t.replace("${priced}", "%") for t in m.groups()]
 
 
@@ -980,8 +980,9 @@ def landing_page(all_courts, city=None):
       if (el) {{ el.innerHTML = km; el.hidden = !km; }}
     }});
     CourtPanel.render(found.length);
-    const note = document.getElementById('cnote'), priced = F.filter(c => City.has(c) && c.p).length; note.hidden = CourtPanel.st.sort !== 'price';
-    note.textContent = TX(PRICE_NOTE).replace('%', priced);
+    const note = document.getElementById('cnote'), priced = found.filter(c => c.p).length;
+    note.hidden = CourtPanel.st.sort !== 'price' || !priced;
+    note.textContent = note.hidden ? '' : TX(PRICE_NOTE).replace('%', priced);
     refreshMarks();
     const ids = CQ || CourtPanel.active() ? found.map(c => c.id).join() || shownIds : '';
     if (ids !== shownIds) {{ const first = shownIds === null; shownIds = ids; clearTimeout(fitTimer); if (!first || ids) fitTimer = setTimeout(fit, 300); }}
@@ -1806,6 +1807,10 @@ def club_page(k, by_id):
           "address": {"@type": "PostalAddress", "addressLocality": city[0], "addressCountry": "UZ"},
           "sameAs": [u for u, _, _ in k.get("links", [])]}
     on_map = any(len(c.get("ll") or []) == 2 for c in courts) or bool(k.get("pts"))
+    sources = ""
+    if k.get("sources"):
+        cites = " · ".join(link_html(u, labels) for u, labels in k["sources"])
+        sources = f'<p class="note">{L("Источники", "Manbalar", "Sources")}: {cites}</p>\n'
     (folder / "index.html").write_text(head(title, desc, url, image) +
         ld_json({a: b for a, b in ld.items() if b}) + f"""
 </head>
@@ -1819,7 +1824,7 @@ def club_page(k, by_id):
 {club_map(k, courts) if on_map else ""}
 {T_CTX_PAGES.of_club(kid)}
 {club_trainers(tr)}
-<p><a href="/clubs/">{L("Все клубы", "Barcha klublar", "All clubs")}</a></p>
+{sources}<p><a href="/clubs/">{L("Все клубы", "Barcha klublar", "All clubs")}</a></p>
 <p class="note">{note_edit("клубах", "Klublar", "club")}</p>
 {FOOT}
 </main>
