@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FC, TF, UT = "img/fc_logo.webp", "img/groups/tf.webp", "img/clubs/universal-tennis.webp"
 LOGO = {"Любовь Смирнова": TF, "Абдукарим Мирзаев": FC, "Рахматжон Закиров": FC, "Абдулазиз Каримходжаев": FC,
-        "Малика Оразалиева": UT, "Universal Tennis": UT}   # турниры Тахира Хидоятова — без логотипа (пользователь, 24.12.2026)
+        "Малика Оразалиева": UT, "Universal Tennis": UT, "Полина Арсентьева": "img/groups/amateur-tashkent-logo.webp"}   # турниры Тахира Хидоятова — без логотипа (пользователь, 24.12.2026)
 W, H, PAD, EDGE, BOX = 1600, 900, 18, 40, (240, 130)   # холст, поле плашки, отступ от края, место под логотип
 
 
