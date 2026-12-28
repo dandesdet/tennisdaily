@@ -154,7 +154,7 @@
     if (kind === 'tour') list = byDate(list).slice(0, 9); else list.sort((a, b) => (a.x.off || 0) - (b.x.off || 0));
     return list.length ? {kind, list} : null;
   }
-  const contacts = x => `<div class="ss-ct">${x.c.map(([u, t]) => `<a href="${esc(u)}"${u.startsWith('tel:') ? '' : ' target="_blank" rel="noopener"'}>${esc(t || 'Telegram')}</a>`).join('')}</div>`;
+  const contacts = x => `<div class="ss-ct">${x.c.map(([u, t]) => `<a class="ss-pill" href="${esc(u)}"${u.startsWith('tel:') ? '' : ' target="_blank" rel="noopener"'}>${esc(t || 'Telegram')}</a>`).join('')}</div>`;
   function run() {
     const raw = qWords(input.value), words = raw.map(qFold);
     tips.hidden = !!words.length;
