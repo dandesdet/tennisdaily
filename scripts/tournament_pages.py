@@ -740,7 +740,7 @@ class Pages:
         past = sorted([t for t in self.T if not self.is_upcoming(t) and t.get("status") not in ("cancelled", "doubt")], key=lambda t: t["start"], reverse=True)
         blocks = (f'<h2 class="mon">{L("Ближайшие", "Yaqin turnirlar", "Upcoming")}</h2><ul class="t-list t-up">{"".join(self.card(t) for t in up)}</ul>'
                   # начавшийся турнир уходит со страницы сам, как на главной
-                  HIDE_STARTED) if up else ""
+                  + HIDE_STARTED) if up else ""
         blocks += f'<p class="t-arch"><a href="/tournaments/archive/">{L("Архив турниров", "Turnirlar arxivi", "Tournament archive")} →</a></p>'
         self.listing("tournaments/", up, f"<h1>{L('Турниры', 'Turnirlar', 'Tournaments')}</h1>",
                      L("Ближайшие любительские турниры Узбекистана: запись, участники и свободные места.", "O‘zbekistondagi yaqin havaskorlar turnirlari: ro‘yxatga olish, ishtirokchilar va bo‘sh joylar.",
