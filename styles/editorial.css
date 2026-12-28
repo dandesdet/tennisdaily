@@ -80,6 +80,14 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 @media(max-width:340px){.club-coaches+.grid{grid-template-columns:minmax(0,1fr)}}
 .events,#soon .events,.results,.news{display:grid;grid-template-columns:repeat(var(--tcols),minmax(0,1fr));gap:56px var(--gap)}
 .news{row-gap:0}
+/* Новости: не больше трех в ряд. Одна новость — во всю ширину: фото слева, текст справа, «Предложить новость» — полосой под ней */
+@media(min-width:1600px){.news{--tcols:3}}
+@media(min-width:901px){.news:has(>.nw:first-child+.news-add)>*{grid-column:1/-1;grid-row:auto}
+ .news>.nw:first-child:has(+.news-add){grid-template:auto/minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+ .news>.nw:first-child:has(+.news-add) h3{font-size:clamp(32px,3vw,44px);margin:8px 0 16px}
+ .news>.nw:first-child:has(+.news-add) p{font-size:18px}
+ .news>.nw:first-child+.news-add{flex-direction:row;gap:24px;min-height:0;padding:24px}
+ .news>.nw:first-child+.news-add .court-suggestion-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}}
 #soon .events{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 @media(min-width:640px) and (max-width:1099px){#soon .ev h3{font-size:22px}}
 @media(min-width:1100px){#soon .ev h3{font-size:26px}}
@@ -307,7 +315,12 @@ img.ph.vt:not(.coach-portrait){view-transition-name:court-photo}
 .shv-arr{position:fixed;right:20px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:0;background:none;color:#fff;cursor:pointer;filter:drop-shadow(0 2px 5px #000)}
 .shv-arr svg{width:24px;height:24px}.shv-arr:hover{opacity:.75}.shv-arr:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .shv-arr[data-step="-1"]{top:calc(50% - 48px)}.shv-arr[data-step="1"]{top:calc(50% + 4px)}.shv-arr[hidden]{display:none}
-body:has(.shv[open]){overflow:hidden;overscroll-behavior:none}
+body:has(:is(.shv,.wv)[open]){overflow:hidden;overscroll-behavior:none}
+/* Горизонтальный ролик: 16:9 во всю ширину окна */
+.wv{width:min(100vw - 32px,(100dvh - 128px)*16/9,1600px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}.wv::backdrop{background:rgb(0 0 0/.92)}
+.wv-box{aspect-ratio:16/9;border-radius:var(--r-card);overflow:hidden}.wv iframe{display:block;width:100%;height:100%;border:0}
+.wv-x{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.16);color:#fff;cursor:pointer}.wv-x:hover{background:rgb(255 255 255/.28)}.wv-x svg{width:20px;height:20px}
+@media(max-width:600px){.wv{width:100vw}.wv-box{border-radius:0}.wv-x{right:12px}}
 @media (max-width:600px){.shv-frame{--frame-h:100dvh;width:100%;height:100%;aspect-ratio:auto}.shv-arr{display:none}}
 .shv-frame video{display:block;width:100%;height:100%;object-fit:cover}
 .shv-fly{position:fixed;z-index:2;max-width:none;object-fit:cover;pointer-events:none;will-change:opacity}
@@ -338,7 +351,6 @@ a:is(.dm,.a2hs-link){position:relative;display:inline;min-height:0;margin:0;padd
 :is(.ct,.bk) a:not([class]){margin:12px 0}
 .bk a.ig{min-height:0;margin:12px 0;padding:0;border-radius:0;line-height:1.2}
 :is(.ct,.bk) a:not([class])::after{content:"\00a0→"}
-.reel>.vid>.ct{margin-left:0}
 .res.clip .more{min-height:0;bottom:12px}.res.clip .more::before{content:"";position:absolute;inset:-12px 0}.res.clip.open .more{position:relative;bottom:0;margin:12px 0}
 .court-videos button{padding:0;width:fit-content;line-height:1.2}.court-videos button:hover{text-decoration:none}
 a.a2hs-link{display:block;width:fit-content;margin:20px 0 0 auto}

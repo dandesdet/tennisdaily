@@ -93,6 +93,13 @@ def ticker_without_until(site):
     return [i for i, until in links if i in start and (len(until) != 16 or start[i] > now and not until.startswith(start[i]))]
 
 
+
+def cards_outside(site):
+    """С главной сначала внутрь сайта: карточка турнира со своей страницей не ведет наружу (cover_logo.inside_first)."""
+    return [i for i, c in re.findall(r'<article class="ev" id="([^"]+)"(.*?)</article>', site, re.S)
+            if 'class="ph-link" href="/tournaments/' in c and re.search(r'<a (?:class="(?:cta|dm|cov-logo)"[^>]*? )?href="https?:', c)]
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -107,6 +114,7 @@ def main():
     errors += [f'HEAVY image\t{x}: запустите scripts/build_courts_json.py' for x in fast_images.stale()]
     errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]
     errors += [f'TICKER until\t{x}: data-until анонса — начало турнира из tournaments.json, строки «играют» — полночь' for x in ticker_without_until(site)]
+    errors += [f'CARD outside\t{x}: ссылка наружу с главной, запустите scripts/build_courts_json.py' for x in cards_outside(site)]
     if teaser_mixed():
         errors.append('TEASER mixed\ttg/teaser.txt пушится вместе с другими файлами')
     for e in errors:

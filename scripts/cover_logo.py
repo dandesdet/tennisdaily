@@ -61,14 +61,27 @@ def link(t):
             f"data-l='{json.dumps({'aria-label': al}, ensure_ascii=False)}'></a>")
 
 
+def inside_first(card):
+    """С главной сначала внутрь сайта, потом наружу: «Записаться» ведет на страницу турнира, имя организатора — без ссылки.
+    Запись и Telegram организатора стоят на странице турнира. Карточка без своей страницы не меняется."""
+    page = re.search(r'<a class="ph-link" href="(/tournaments/[^"/]+/)"', card)
+    if not page:
+        return card
+    card = re.sub(r'(<a class="cta"[^>]*?) href="https?:[^"]*"(?: target="_blank")?(?: rel="noopener")?', rf'\1 href="{page[1]}"', card)
+    card = re.sub(r'\s*<a class="dm" href="https?:[^"]*"[^>]*>.*?</a>', "", card, flags=re.S)
+    return re.sub(r'(<span class="via">(?:<img[^>]*>)?)<a href="https?:[^"]*"[^>]*>(.*?)</a>', r"\1\2", card, flags=re.S)
+
+
 def sync_index():
-    """Ставит ссылки на логотипы в карточках главной. Запускает сборка, руками не писать."""
+    """Ставит ссылки на логотипы в карточках главной и убирает из них ссылки наружу. Запускает сборка, руками не писать."""
     data = json.loads((ROOT / "tournaments.json").read_text(encoding="utf-8"))
     by = {t["id"]: t for t in (data if isinstance(data, list) else data["tournaments"])}
     p = ROOT / "index.html"; old = p.read_text(encoding="utf-8")
     s = re.sub(r'<a class="cov-logo"[^>]*></a>', "", old)
     s = re.sub(r'(<div class="ph"><a class="ph-link" href="/tournaments/([^"/]+)/"[^>]*><img src="[^"]*-logo\.webp"[^>]*></a>)',
-               lambda m: m[1] + (link(by[m[2]]) if m[2] in by else ""), s)
+               lambda m: m[1] + (link(by[m[2]]) if m[2] in by and club_of(by[m[2]]) else ""), s)
+    s = re.sub(r'<article class="ev".*?</article>', lambda m: inside_first(m[0]), s, flags=re.S)
+    s = re.sub(r'\s*<p class="ct"><a href="https://www\.youtube\.com/shorts/[^"]*"[^>]*>(?:(?!</p>).)*</p>', "", s, flags=re.S)  # короткий ролик открывается у нас
     if s != old:
         p.write_text(s, encoding="utf-8")
 
