@@ -2,6 +2,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-abdukarim-daniyar-dec-20-video",
   "post-ace-doubles-dec-13",
   "post-ace-doubles-set2-dec-13",
+  "post-ace-long-rally-dec-28",
   "post-ace-night-dec-1",
   "post-ajou-badge-nov-6",
   "post-ajou-doubles-net-dec-15",
