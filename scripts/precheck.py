@@ -20,7 +20,7 @@ from youtube_new import broken_covers  # noqa: E402
 
 
 def missing_files(site):
-    refs = set(re.findall(r'(?:src|href)="([^"#?:]+\.(?:webp|jpg|jpeg|png|svg|gif|mp4|js|css))"', site))
+    refs = set(re.findall(r'(?:src|href|poster)="([^"#?:]+\.(?:webp|jpg|jpeg|png|svg|gif|mp4|js|css))"', site))
     return sorted(r for r in refs if not Path(r.lstrip('/')).exists())
 
 

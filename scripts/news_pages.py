@@ -41,6 +41,8 @@ def article_content(body, pid):
     """Restore sources and normalize relative paths for the standalone page."""
     body = re.sub(r'href="/post/' + re.escape(pid) + r'/" data-news-href="([^"]+)"', r'href="\1"', body)
     body = HEADING.sub('', body)
+    # Media inside an inert template stays unloaded on the news feed.
+    body = re.sub(r'<template data-news-media>(.*?)</template>', r'\1', body, flags=re.S)
     body = re.sub(r'<time\b[^>]*>.*?</time>', '', body, flags=re.S)
     body = re.sub(r'\b(href|src)="((?:courts|clubs|trainers|img|post|av)/[^"#]*)"', r'\1="/\2"', body)
     return body.strip()

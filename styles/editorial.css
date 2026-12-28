@@ -537,3 +537,8 @@ main>.foot{margin-bottom:-64px}/* короткая страница: подва�
 .news-article .lead{margin-bottom:0}.news-article .news-source{margin:24px 0}
 .news>.nw .news-source{display:none}
 .news>.nw .news-detail{display:none}.news-article figure{margin:24px 0}.news-article figure .nph{margin:0 0 8px}.news-article figcaption{color:var(--muted);font-size:14px}
+
+.news-article .news-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.news-article .news-videos figure{margin:0;min-width:0}
+.news-article .news-videos video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#181818;border-radius:var(--r-inner);corner-shape:squircle;margin:0 0 8px}
+@media(max-width:520px){.news-article .news-videos{grid-template-columns:minmax(0,1fr)}}
