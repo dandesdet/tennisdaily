@@ -231,7 +231,7 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 @media(max-width:600px){.pf-coach{display:none}}
 @media(min-width:601px){main .coach-cta{display:none}}
 @media(min-width:901px){
- .pf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 56px;max-width:1560px;margin-top:32px}
+ .pf{display:grid;grid-template-columns:minmax(0,1fr) min(57%,max(560px,(100dvh - 140px)*4/3));grid-template-rows:auto 1fr;gap:0 56px;margin-top:32px}/* правый край фото — по карте и шапке, по высоте фото входит в экран */
  .pf>*{grid-column:1;min-width:0}.pf>.pf-pic{grid-column:2;grid-row:1/span 2}
  .pf h1{margin-top:0}.pf>dl{align-self:start;margin:8px 0 0}
  .pf-pic .ph{aspect-ratio:4/3}
@@ -516,3 +516,9 @@ main>.foot{margin-bottom:-64px}/* короткая страница: подва�
 .dp button:focus-visible{outline:none}.dp-go:focus-visible,.dp [data-day]:focus-visible span{outline:2px solid var(--court);outline-offset:3px}
 .dp p{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.4;text-align:center}
 @media(max-width:639px){.dp{--d:40px;padding:12px 12px 16px}.dp-go{top:12px;left:12px}.dp-go[data-go="1"]{right:12px}}
+/* Плашка корта на Google-карте, одна для главной, /courts/ и страниц кортов: крестик стоит поверх угла, иначе Google оставляет под него пустую строку над названием */
+.gm-style .gm-style-iw-c{border-radius:var(--r-card,24px);corner-shape:squircle;padding:12px!important;max-height:none!important}
+.gm-style .gm-style-iw-d{overflow:visible!important;max-height:none!important}
+.gm-style .gm-style-iw-chr{position:absolute;top:0;right:0;z-index:1}
+.gm-style .gm-style-iw-chr button{background:#fff!important;border-radius:50%;margin:6px!important;width:32px!important;height:32px!important}
+.gm-style .gm-style-iw-chr button span{margin:4px!important}
