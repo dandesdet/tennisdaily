@@ -76,6 +76,8 @@ h1,h2,h3{overflow-wrap:normal}
 .coach-grid,.grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)}
 .grid:not(.coach-cat){row-gap:40px}
 main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))}
+/* 320 px: в двух колонках рвались слова и годы в подписи тренера */
+@media(max-width:340px){.club-coaches+.grid{grid-template-columns:minmax(0,1fr)}}
 .events,#soon .events,.results,.news{display:grid;grid-template-columns:repeat(var(--tcols),minmax(0,1fr));gap:56px var(--gap)}
 .news{row-gap:0}
 #soon .events{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
