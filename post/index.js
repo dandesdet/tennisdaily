@@ -117,6 +117,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-shans-mixed-match-video",
   "post-shans-unlucky-rally",
   "post-sharm-jan-26",
+  "post-smart-tennis-camp-dec-28",
   "post-smash-salar-dec-15",
   "post-sportification-dec-10",
   "post-team-meridian-nov-28",
