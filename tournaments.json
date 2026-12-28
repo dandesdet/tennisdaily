@@ -71,7 +71,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:30",
    "keep": [
     "start",
     "end",
@@ -186,7 +186,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:30",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -296,7 +296,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:29",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -403,7 +403,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:29",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -413,6 +413,181 @@
    "title_uz": "Masters turniri · Meridian",
    "title_en": "Masters · Meridian",
    "pay": "app"
+  },
+  {
+   "id": "meridian-singles-2027-01-02",
+   "src": {
+    "kind": "playon",
+    "url": "https://playon.uz/tournaments/cmy6temd200v501qfqb1w6vha"
+   },
+   "start": "2027-01-02T16:00",
+   "end": "2027-01-02T22:00",
+   "unit": "players",
+   "limit": 16,
+   "count": 15,
+   "fee": "375 000 сум",
+   "pay": "org",
+   "place": "Меридиан",
+   "reg": {
+    "url": "https://playon.uz/tournaments/cmy6temd200v501qfqb1w6vha"
+   },
+   "status": "open",
+   "entries": [
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Азимов",
+       "ph": "av/azimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Зафар Ахмадхужаев",
+       "ph": "av/akhmadkhujaev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Сарвар Ибрагимов",
+       "av": "https://playon.uz/api/uploads/avatars/a10500b8a014f5c3fcfe3b1563e769cf.jpg",
+       "ph": "av/ibragimov-sarvar.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Баходир Раимов",
+       "ph": "av/raimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Тахир Хидоятов",
+       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
+       "ph": "av/khidoyatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Хусанбой Абдуллаев",
+       "av": "https://playon.uz/api/uploads/avatars/bb31bff6115496a40e9ccac9595f6fdb.jpg",
+       "ph": "av/abdullaev-khusanboy.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобурхан Абдурахманов",
+       "av": "https://playon.uz/api/uploads/avatars/c32d3df8cfd0e0e6b095f75d1389b63b.jpg",
+       "ph": "av/abdurakhmanov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Абдулазиз Каримходжаев",
+       "av": "https://playon.uz/api/uploads/avatars/df64e4c1fa05c3dbf038af85893017b1.jpg",
+       "ph": "av/abdulaziz.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Саидазиз Каримов",
+       "ph": "av/karimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Алишер Хакимов",
+       "av": "https://playon.uz/api/uploads/avatars/bad750d1d0c69f58129780e5396c0a9c.jpg",
+       "ph": "av/khakimov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Бобур Хакназаров",
+       "av": "https://playon.uz/api/uploads/avatars/08e9e72bcbe0e4e6079d3483b559d4c4.jpg",
+       "ph": "av/khaknazarov.webp"
+      }
+     ]
+    }
+   ],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужская одиночка · Меридиан",
+   "organizer": {
+    "n": "Абдулазиз Каримходжаев",
+    "ph": "av/abdulaziz.webp"
+   },
+   "checked": "2026-12-28T11:30",
+   "title_uz": "Erkaklar yakkalik bahsi · Meridian",
+   "title_en": "Men’s singles · Meridian",
+   "contact": {
+    "url": "https://t.me/karimkhodjaev",
+    "label": "Организатор"
+   },
+   "court": "meridian",
+   "cover": "img/meridian-singles-jan-2-logo.webp",
+   "level": "NTRP 3.5–4.0",
+   "about": "Сетка на 16 игроков. Матч — один сет до 6. Участники разыгрывают все места. Состав подтверждает организатор.",
+   "about_uz": "16 o‘yinchilik to‘r. O‘yin — 6 gacha bitta set. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi. Tarkibni tashkilotchi tasdiqlaydi.",
+   "about_en": "A draw of 16 players. Each match is one set to 6. Players compete for every place. The organizer confirms entries.",
+   "posts": [
+    "post-meridian-singles-jan-2"
+   ]
   },
   {
    "id": "yunusabad-new-year-mixed-2027-01-02",
@@ -551,7 +726,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-27T18:39",
+   "checked": "2026-12-28T11:30",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
@@ -671,7 +846,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:29",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -1408,7 +1583,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-27T18:36",
+   "checked": "2026-12-28T11:29",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
    "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
@@ -1581,7 +1756,8 @@
     {
      "p": [
       {
-       "n": "Тумарис Тлеуова"
+       "n": "Тумарис Тлеуова",
+       "ph": "av/tleuova.webp"
       },
       {
        "n": "Зафар Ахмадхужаев",
