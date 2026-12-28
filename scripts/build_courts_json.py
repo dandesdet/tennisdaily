@@ -6,6 +6,7 @@ stays the single source of court coordinates. Run after editing COURTS:
 Requires Node.js (used to evaluate the COURTS literal) and Pillow (preview images).
 """
 
+import datetime
 import json
 import math
 import hashlib
@@ -522,7 +523,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=42">
+<link rel="stylesheet" href="/styles/editorial.css?v=43">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -533,23 +534,21 @@ def head(title, desc, url, image):
 """
 
 
-def _fresh(sec):
-    """Newest card date (data-d) in a section of the main page: the menu hides «Результаты»/«Новости» once the main page has archived them all."""
-    i = html.find(f'<section id="{sec}">')
+def _fresh():
+    """Последний день, когда в разделе «Что нового» на главной есть карточки: итоги стоят день турнира и следующий, новости — неделю. Потом ссылка в меню уходит."""
+    i = html.find('<section id="news">')
     if i < 0:
         return ""
     j = html.find("\n<section", i + 10)
-    ds = re.findall(r'<article\b[^>]*\bdata-d="(\d{4}-\d\d-\d\d)"', html[i:j if j > 0 else None])
-    return max(ds) if ds else ""
+    ds = re.findall(r'<article class="(res|nw)"[^>]*\bdata-d="(\d{4}-\d\d-\d\d)"', html[i:j if j > 0 else None])
+    return max((str(datetime.date.fromisoformat(d) + datetime.timedelta(1 if c == "res" else 7)) for c, d in ds), default="")
 
 
 # The same menu as on the main page. «Видео» comes first, as on the main page, and always stays: the main page keeps at least
-# the 6 newest shorts. «Результаты» and «Новости» lead to sections that keep results from yesterday on and news for 7 days
-# (Tashkent time); after that the section is gone and the link goes too.
+# the 6 newest shorts. «Что нового» goes from the menu when the section on the main page is empty (_fresh, Tashkent time).
 NAV = (f'<nav class="section-nav" aria-label="Tennis Daily"><a href="/#video">{L("Видео", "Video", "Video")}</a>'
        f'<a href="/tournaments/">{L("Турниры", "Turnirlar", "Tournaments")}</a>'
-       f'<a href="/#results" data-fresh="{_fresh("results")}" data-keep="1">{L("Результаты", "Natijalar", "Results")}</a>'
-       f'<a href="/#news" data-fresh="{_fresh("news")}" data-keep="7">{L("Новости", "Yangiliklar", "News")}</a>'
+       f'<a href="/#news" data-fresh="{_fresh()}">{L("Что нового", "Nima yangi", "What’s new")}</a>'
        f'<a aria-current="page" href="/courts/">{L("Корты", "Kortlar", "Courts")}</a><a href="/clubs/">{L("Клубы", "Klublar", "Clubs")}</a>'
        f'<a href="/trainers/">{L("Тренеры", "Murabbiylar", "Coaches")}</a></nav>\n')
 TOP = """<div class="head flat">
@@ -558,7 +557,7 @@ TOP = """<div class="head flat">
 <script src="/scripts/city.js?v=3"></script>
 <script>City.paint()</script>
 <script src="/scripts/site-header.js?v=5"></script>
-<script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today-a.dataset.keep*864e5)a.remove()})}</script>
+<script>{const day=d=>Date.parse(d+'T00:00:00+05:00'),today=day(new Date(Date.now()+5*36e5).toISOString().slice(0,10));document.querySelectorAll('.section-nav a[data-fresh]').forEach(a=>{if(a.dataset.fresh&&day(a.dataset.fresh)<today)a.remove()})}</script>
 """ + SWITCH_JS + """
 <script src="/search.js" defer></script>
 <script src="/scripts/stat.js?v=2" defer></script>

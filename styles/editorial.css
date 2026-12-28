@@ -13,8 +13,8 @@
 .sh h2,.courts .ch h2{font-size:clamp(32px,4.5vw,64px);line-height:1.1;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .sh,.courts .ch{margin-bottom:clamp(24px,3vw,40px)}
 /* Grid items must be allowed to shrink before their text wraps. */
-.events,.results,.news,.world,.club-grid{min-width:0}
-.events>*,.results>*,.news>*,.world>*,.club-grid>*,.foot>*,.foot-extra>*,.sh>*,.courts .ch>*{min-width:0;max-width:100%}
+.events,.news,.world,.club-grid{min-width:0}
+.events>*,.news>*,.world>*,.club-grid>*,.foot>*,.foot-extra>*,.sh>*,.courts .ch>*{min-width:0;max-width:100%}
 .nw>div,.club-copy,.coach-panel{min-width:0}
 .nw h3{hyphens:none;overflow-wrap:normal;text-wrap:balance}
 :is(.nw,.cfoot,.note,footer) :is(p,a){overflow-wrap:anywhere}
@@ -38,7 +38,7 @@ footer a[href$="sitemap/"]{white-space:nowrap}
 /* People's names may wrap between words, never by automatic hyphenation inside a surname. */
 h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance;font-size:clamp(32px,6vw,64px);line-height:1.12}
 @media(max-width:900px){
- .events,.results,.news,.world{grid-template-columns:minmax(0,1fr)}
+ .events,.news,.world{grid-template-columns:minmax(0,1fr)}
  .mast{gap:16px;padding-block:20px 28px}
  .mast p{font-size:18px;margin-top:16px}
  .mast .issue .tg-btn{width:auto;margin:0;padding-inline:24px}
@@ -47,8 +47,6 @@ h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:bala
 }
 @media(max-width:520px){
  .nw h3{font-size:clamp(22px,6vw,28px);line-height:1.25}
- .nw{padding-top:24px}
- .news-add{margin-top:24px}
  .ev h3,.ev.big h3{font-size:clamp(26px,7vw,32px);overflow-wrap:normal;hyphens:none;text-wrap:balance}
  .sh h2,.courts .ch h2{font-size:clamp(32px,9vw,40px)}
  .spots-row,.bk{min-width:0;max-width:100%}
@@ -78,16 +76,24 @@ h1,h2,h3{overflow-wrap:normal}
 main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))}
 /* 320 px: в двух колонках рвались слова и годы в подписи тренера */
 @media(max-width:340px){.club-coaches+.grid{grid-template-columns:minmax(0,1fr)}}
-.events,#soon .events,.results,.news{display:grid;grid-template-columns:repeat(var(--tcols),minmax(0,1fr));gap:56px var(--gap)}
-.news{row-gap:0}
-/* Новости: не больше трех в ряд. Одна новость — во всю ширину: фото слева, текст справа, «Предложить новость» — полосой под ней */
+.events,#soon .events,.news{display:grid;grid-template-columns:repeat(var(--tcols),minmax(0,1fr));gap:56px var(--gap)}
+/* «Что нового»: итоги (.res) и новости (.nw) одной лентой. До трех в ряд; две и четыре карточки — по две. Одна — во всю ширину: фото слева, текст справа. «Предложить новость» — полосой под лентой */
+.news>:is(.res,.nw){display:flex;flex-direction:column;gap:14px;padding:0;grid-row:auto}.news>.nw>div:not(.post-media){align-self:auto}
+.news>:is(.res,.nw) h3{font-size:28px;line-height:1.2}
+/* Порядок в каждой карточке один: фото, дата, название, дальше остальное — названия соседей стоят на одной линии */
+.news>.res>.pic{order:-4}.news>.res>.meta{order:-3}.news>.res>h3{order:-2}.news>.res>.via{order:-1}
+.news>.nw>div:not(.post-media){display:flex;flex-direction:column;align-items:flex-start;gap:14px}.news>.nw>div:not(.post-media)>*{margin:0}
+.news>:is(.res,.nw) :is(.meta,.post-date){font:500 16px/1.45 var(--body);color:var(--muted)}
+.news>.news-add{grid-column:1/-1;min-height:0;margin:0;padding:24px}
 @media(min-width:1600px){.news{--tcols:3}}
-@media(min-width:901px){.news:has(>.nw:first-child+.news-add)>*{grid-column:1/-1;grid-row:auto}
- .news>.nw:first-child:has(+.news-add){grid-template:auto/minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
- .news>.nw:first-child:has(+.news-add) h3{font-size:clamp(32px,3vw,44px);margin:8px 0 16px}
- .news>.nw:first-child:has(+.news-add) p{font-size:18px}
- .news>.nw:first-child+.news-add{flex-direction:row;gap:24px;min-height:0;padding:24px}
- .news>.nw:first-child+.news-add .court-suggestion-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}}
+@media(min-width:901px){
+ .news:has(>article:first-child:is(:nth-last-child(3),:nth-last-child(5))){--tcols:2}
+ .news>.news-add{flex-direction:row;gap:24px}.news>.news-add .court-suggestion-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+ .news>article:first-child:nth-last-child(2){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 48px;align-content:start;align-items:start}
+ .news>article:first-child:nth-last-child(2)>:first-child{grid-row:1/span 20}
+ .news>article:first-child:nth-last-child(2) h3{font-size:clamp(32px,3vw,44px)}
+ .news>.nw:first-child:nth-last-child(2) p{font-size:18px}
+}
 #soon .events{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 @media(min-width:640px) and (max-width:1099px){#soon .ev h3{font-size:22px}}
 @media(min-width:1100px){#soon .ev h3{font-size:26px}}
