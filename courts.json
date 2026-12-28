@@ -201,6 +201,16 @@
    "lon": 69.340359
   },
   {
+   "id": "umid-hall",
+   "name": {
+    "ru": "Умид · крытый зал",
+    "uz": "Umid · yopiq zal",
+    "en": "Umid · indoor hall"
+   },
+   "lat": 41.350547,
+   "lon": 69.347301
+  },
+  {
    "id": "umid",
    "name": {
     "ru": "Умид · филиал РТШОР",

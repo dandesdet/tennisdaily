@@ -408,7 +408,7 @@ dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fi
 .cp-filt button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;corner-shape:squircle;background:var(--soft);color:var(--ink);font:500 15px/1 'Golos Text',sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s}
 .cp-filt button:hover{background:var(--line)}
 .cp-filt button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.cp-filt i{width:8px;height:8px;border-radius:50%}.cp-filt i.h{background:#2F6DB5}.cp-filt i.c{background:#C2683A}.cp-filt i.k{background:#4F7A4A}
+.cp-filt i{width:8px;height:8px;border-radius:50%}.cp-filt i.h{background:#2F6DB5}.cp-filt i.c{background:#C2683A}.cp-filt i.k{background:#4F7A4A}.cp-filt i.p{background:#A98B3A}
 .cp-filt button[aria-pressed="true"] i{box-shadow:0 0 0 1.5px #fff}
 .cpanel button:focus-visible,.cp-meta button:focus-visible{outline:2px solid var(--court);outline-offset:2px}
 .cp-toast{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);min-height:48px;padding:4px 4px 4px 20px;border-radius:24px;corner-shape:squircle;background:#fff;box-shadow:0 0 0 1px #0000000a,0 8px 28px #0000001f;font:400 16px/1.35 'Golos Text',sans-serif}

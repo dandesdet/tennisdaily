@@ -74,7 +74,7 @@ dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px
 .court-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:10px 0 8px}.court-preview .more{font-weight:600;color:var(--link);text-decoration:none}
 .court-marker-type{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;background:var(--soft);border-radius:999px;corner-shape:squircle;padding:2px 10px 2px 8px}
-.tg::before{content:'';width:8px;height:8px;border-radius:50%}.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}
+.tg::before{content:'';width:8px;height:8px;border-radius:50%}.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}.tg.p::before{background:#A98B3A}
 dialog.lb{margin:auto;border:0;padding:0;background:none;max-width:min(1100px,94vw)}dialog.lb::backdrop{background:#000c}
 dialog.lb img{display:block;max-width:100%;max-height:84vh;border-radius:12px}dialog.lb figcaption{color:#fff;font:600 16px 'Golos Text',sans-serif;margin-top:10px}
 dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width:44px;height:44px;border:0;border-radius:50%;background:#fffd;font-size:22px;cursor:pointer}
@@ -126,7 +126,7 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] [data-ru],html[lang="en"] [data-ru]{display:none!important}.langs{display:flex;gap:4px}.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px 'Golos Text',sans-serif;color:var(--muted);padding:6px 12px;border-radius:999px;corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}.langs button:hover{color:var(--ink);background:var(--soft)}.langs button:active{transform:scale(.96)}.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}@media(max-width:520px){.langs{gap:0}.langs button{min-width:40px;padding:6px 8px}}
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=37">
+<link rel="stylesheet" href="/styles/editorial.css?v=38">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -233,7 +233,7 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
   </div>
 </footer>
 </main>
-<script src="/scripts/court-panel.js?v=4"></script>
+<script src="/scripts/court-panel.js?v=5"></script>
 <script src="/scripts/court-add.js?v=1"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script src="/scripts/map-cluster.js?v=1"></script>
@@ -322,7 +322,7 @@ const qNorm = t => t.toLowerCase().replace(/[а-яёқғҳў]/g, ch => TR[ch]).r
 const qWords = t => qNorm(t).split(/[^a-z0-9]+/).filter(Boolean);
 // Звучание вместо написания: «ажу» — AJOU, «цска» — CSKA, «хадра» — Xadra
 const qFold = w => w.replace(/ou|oo/g, 'u').replace(/^ts/, 'c').replace(/c(?!h)/g, 'k').replace(/q/g, 'k').replace(/x/g, 'h').replace(/w/g, 'v').replace(/(.)\1/g, '$1');
-const Q_SURF = {c: ['grunt', 'clay', 'glin'], h: ['hard'], k: ['kover', 'carpet', 'gilam', 'iskusstv']};
+const Q_SURF = {c: ['grunt', 'clay', 'glin'], h: ['hard'], k: ['kover', 'carpet', 'gilam', 'iskusstv'], p: ['parket', 'parquet', 'derev', 'wood']};
 const Q_KIND = {o: ['ulits', 'ulic', 'outdoor', 'ochiq', 'otkryt'], r: ['naves', 'covered', 'ayvon'], i: ['zal', 'indoor', 'hall'], d: ['kupol', 'dutik', 'dome', 'gumbaz', 'naduv', 'havo'], ird: ['kryt', 'yopiq', 'roof']};
 const Q_NOW = ['seychas', 'now', 'hozir'], Q_24 = ['kruglosut', '24'];
 const Q_STOP = new Set(['v', 'na', 'i', 's', 'so', 'u', 'k', 'po', 'pod', 'gde', 'dlya', 'the', 'in', 'a', 'an', 'and', 'with', 'under', 'va', 'da', 'bilan', 'ostida', 'kort', 'korty', 'kortov', 'korta', 'kortlar', 'court', 'courts', 'tennis', 'tennisnyy', 'tennisnye', 'tashkent', 'toshkent', 'v', 'ryadom', 'okolo', 'vozle', 'bliz', 'near', 'yonida', 'oldida', 'atrofida']);
@@ -377,7 +377,7 @@ const Q_DIST = {
   bek: 'Бектемирский район Бектемир Bektemir tumani Bektemir district'
 };
 const COURT_DIST = {turin: 'al', 'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
-  yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', 'dinamo-stadium': 'mu', cska: 'mu', umid: 'mu', 'center-court': 'mu',
+  yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', 'dinamo-stadium': 'mu', cska: 'mu', umid: 'mu', 'umid-hall': 'mu', 'center-court': 'mu',
   msu: 'mir', 'transport-university': 'mir', lokomotiv: 'mir',
   pakhtakor: 'sh', hadra: 'sh', ipakchi: 'sh', ajou: 'ya', 'ace-club': 'ya', 'olympic-village': 'ya',
   tens: 'ch', mdis: 'ch', humson: 'bo', krasnitsky: 'bek', sergeli: 'ser'};
@@ -491,8 +491,8 @@ const CITY_VIEW = [[41.3139, 69.2634], 11], cityView = () => City.home && innerW
   document.addEventListener('langchange', apply);
   // Map behaves like the one on the main page: one small dot per venue when zoomed out (mixed colour if hard + clay),
   // separate dots per court type with a short label from zoom 14, a popup with the type photo, landmark photos open large.
-  const COL = {h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', x: '#77746D'}, DETAIL = 14;
-  const SURF = {"c": ["грунт", "grunt", "clay"], "h": ["хард", "hard", "hard"], "k": ["ковер", "gilam", "carpet"], "x": ["", "", ""]}, KIND = {"o": ["улица", "ochiq", "outdoor"], "r": ["навес", "ayvon", "covered"], "i": ["зал", "zal", "indoor"], "d": ["надувной купол", "havo gumbazi", "air dome"]};
+  const COL = {h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', p: '#A98B3A', x: '#77746D'}, DETAIL = 14;
+  const SURF = {"c": ["грунт", "grunt", "clay"], "h": ["хард", "hard", "hard"], "k": ["ковер", "gilam", "carpet"], "p": ["паркет", "parket", "parquet"], "x": ["", "", ""]}, KIND = {"o": ["улица", "ochiq", "outdoor"], "r": ["навес", "ayvon", "covered"], "i": ["зал", "zal", "indoor"], "d": ["надувной купол", "havo gumbazi", "air dome"]};
   const typeLabel = (sf, k) => [SURF[sf]?.[LI()], KIND[k]?.[LI()]].filter(Boolean).join(' · ');
   const nCourts = n => n + ' ' + [({one: 'корт', few: 'корта', many: 'кортов', other: 'корта'})[new Intl.PluralRules('ru').select(n)], 'ta kort', n === 1 ? 'court' : 'courts'][LI()];
   const popup = (p, types) => {

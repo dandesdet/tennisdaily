@@ -316,7 +316,7 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 .ty{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);background:var(--soft);border-radius:var(--pill);corner-shape:squircle;padding:2px 10px 2px 8px}
 .tg::before{content:"";width:10px;height:10px;border-radius:50%;background:#B9B3A6}
-.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}
+.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}.tg.p::before{background:#A98B3A}
 .bk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-weight:600}
 .bk a{color:var(--link);text-decoration:none;transition:color .15s}
 .bk a::after{content:' →'}
@@ -856,7 +856,7 @@ a.cta,:is(.ct,.bk) a.cta{min-height:44px;height:auto;padding:8px 20px;border-rad
 :root{--visited:#6E8379}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=37">
+<link rel="stylesheet" href="/styles/editorial.css?v=38">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1422,7 +1422,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
       </div>
     </article>
     <article class="ev" id="post-umid-singles-jan-10" data-d="2027-01-10" data-start="2027-01-10T09:00" data-end="2027-01-10T12:00" data-checked="2026-12-28T13:32">
-      <div class="ph"><a class="ph-link" href="/tournaments/umid-singles-2027-01-10/" tabindex="-1" aria-hidden="true"><img src="img/umid-singles-jan-10-logo.webp" alt="Теннисист в желтой футболке бьет смэш у сетки в светлом зале, соперник ждет у задней линии" data-l='{"alt": ["Теннисист в желтой футболке бьет смэш у сетки в светлом зале, соперник ждет у задней линии", "Sariq futbolkali tennischi yorug‘ zalda to‘r oldida smesh bajarmoqda, raqibi orqa chiziqda kutmoqda", "A player in a yellow T-shirt hits a smash at the net in a bright hall, his opponent waits at the baseline"]}' loading="lazy" srcset="/img/thumbs/umid-singles-jan-10-logo.webp"></a><a class="cov-logo" href="https://t.me/brazilname" target="_blank" rel="noopener" style="right:2.50%;bottom:4.44%;width:10.38%;height:18.44%" aria-label="Написать организатору" data-l='{"aria-label": ["Написать организатору", "Tashkilotchiga yozish", "Message the organizer"]}'></a><div class="when"><small data-ru>вс</small><small data-uz>ya</small><small data-en>Sun</small><b>10</b><small data-ru>янв</small><small data-uz>yan</small><small data-en>Jan</small></div></div>
+      <div class="ph"><a class="ph-link" href="/tournaments/umid-singles-2027-01-10/" tabindex="-1" aria-hidden="true"><img src="img/umid-hall-jan-10-logo.webp" alt="Теннисист в синей футболке бьет смэш у сетки в зале с паркетным полом, соперник ждет у задней линии" data-l='{"alt": ["Теннисист в синей футболке бьет смэш у сетки в зале с паркетным полом, соперник ждет у задней линии", "Ko‘k futbolkali tennischi parket polli zalda to‘r oldida smesh bajarmoqda, raqibi orqa chiziqda kutmoqda", "A player in a blue T-shirt hits a smash at the net in a hall with a parquet floor, his opponent waits at the baseline"]}' loading="lazy" srcset="/img/thumbs/umid-hall-jan-10-logo.webp"></a><a class="cov-logo" href="https://t.me/brazilname" target="_blank" rel="noopener" style="right:2.50%;bottom:4.44%;width:10.38%;height:18.44%" aria-label="Написать организатору" data-l='{"aria-label": ["Написать организатору", "Tashkilotchiga yozish", "Message the organizer"]}'></a><div class="when"><small data-ru>вс</small><small data-uz>ya</small><small data-en>Sun</small><b>10</b><small data-ru>янв</small><small data-uz>yan</small><small data-en>Jan</small></div></div>
       <div class="bd">
         <span class="via"><img src="img/groups/amateur-tashkent.webp" alt="Полина Арсентьева" data-l='{"alt": ["Полина Арсентьева", "Polina Arsentyeva", "Polina Arsentyeva"]}' loading="lazy"><a href="https://t.me/brazilname" target="_blank" rel="noopener"><span data-ru>Полина Арсентьева</span><span data-uz>Polina Arsentyeva</span><span data-en>Polina Arsentyeva</span></a></span>
         <h3 data-ru><a href="/tournaments/umid-singles-2027-01-10/">Одиночка для всех · Умид</a></h3><h3 data-uz><a href="/tournaments/umid-singles-2027-01-10/">Hamma uchun yakkalik bahsi · Umid</a></h3><h3 data-en><a href="/tournaments/umid-singles-2027-01-10/">Singles for everyone · Umid</a></h3>
@@ -2624,7 +2624,7 @@ function ytFrame(id, title) {
 <script src="/scripts/stat.js?v=2" defer></script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="/scripts/court-panel.js?v=4"></script>
+<script src="/scripts/court-panel.js?v=5"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script src="/scripts/map-cluster.js?v=1"></script>
 <script>
@@ -2734,7 +2734,12 @@ const COURTS = [
    pT:{hi:['200 000 сум в час.', 'Soatiga 200 000 so‘m.', '200,000 sum per hour.'],
        src:['Данные корта на 19 ноября 2026', 'Kort ma’lumoti, 2026-yil 19-noyabr', 'Court’s figures as of 19 November 2026']}},
   {id:'cska', full:['hi'], ru:'CSKA · школа Ироды Тулягановой', short:['CSKA · школа Ироды', 'CSKA · Iroda maktabi', 'CSKA · Iroda Tennis'], en:"CSKA · Iroda Tulyaganova Tennis School", counts:{co:4, hi:1}, stEn:"open", dEn:"CSKA tennis courts, Lashkarlar St., Mirzo Ulugbek district; landmark: the Saxat hotel. Four outdoor clay courts and one indoor hard court. The indoor court is closed to private bookings.", uz:'CSKA · Iroda To‘laganova tennis maktabi', st:'ok', stRu:'открыт', stUz:'ochiq', ll:[41.330284,69.340359], dRu:'Корты CSKA, улица Лашкарлар, Мирзо-Улугбекский район; ориентир — гостиница «Saxat». Четыре открытых грунтовых корта и один крытый хард. Крытый корт закрыт для брони частными лицами.', dUz:'CSKA tennis kortlari, Lashkarlar ko‘chasi, Mirzo Ulug‘bek tumani; mo‘ljal — «Saxat» mehmonxonasi. To‘rtta ochiq grunt kort va bitta yopiq hard kort. Yopiq kortni jismoniy shaxslar bron qila olmaydi.', t:[["c","o",'img/courts/iroda.webp'], ["h","i",'img/courts/cska-hall.webp']], bk:[]},
-  {id:'umid', ask:true, ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Olympic Reserve Tennis School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments are sometimes held here (PlayOn).", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Иногда здесь проходят любительские турниры (PlayOn).', dUz:'«UMID» — Respublika olimpiya zaxiralari tennis maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Ba’zan havaskor turnirlar o‘tadi (PlayOn).', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
+  {id:'umid-hall', ru:'Умид · крытый зал', uz:'Umid · yopiq zal', en:'Umid · indoor hall', short:['Умид · зал', 'Umid · zal', 'Umid · hall'], counts:{pi:2}, st:'ok', stRu:'открыт', stUz:'ochiq', stEn:'open', ll:[41.350547,69.347301],
+   dRu:'Ялангач, 82А, филиал РТШОР. 2 корта в зале с паркетным полом. Контакт — Полина Арсентьева.',
+   dUz:'Yalang‘och, 82A, Respublika olimpiya zaxiralari tennis maktabi filiali. Parket polli zalda 2 ta kort. Aloqa uchun — Polina Arsentyeva.',
+   dEn:'82A Yalangach, a branch of the Republican Olympic Reserve Tennis School. 2 courts in a hall with a parquet floor. Contact: Polina Arsentyeva.',
+   bk:[{u:'https://t.me/brazilname', k:'tg', t:'@brazilname'}], t:[['p','i','img/courts/umid-parquet.webp']]},
+  {id:'umid', ask:true, ru:'Умид · филиал РТШОР', short:['Умид', 'Umid', 'Umid'], counts:{ho:2}, en:"Umid · Olympic Reserve School branch", stEn:"juniors only", dEn:"“UMID”, a branch of the Republican Olympic Reserve Tennis School. Yalangach 82A. Two outdoor hard courts. A training base for juniors: the courts can’t be booked. Amateur tournaments take place in the indoor hall.", uz:'Umid · Olimpiya zaxirasi filiali', st:'up', stRu:'только для юниоров', stUz:'faqat yoshlar uchun', since:'2026-11-18', ll:[41.350547,69.347301], dRu:'«UMID» — филиал РТШОР. Ялангач, 82А. Два открытых харда. База подготовки юниоров: корт не забронировать. Любительские турниры проходят в крытом зале.', dUz:'«UMID» — Respublika olimpiya zaxiralari tennis maktabi filiali. Yalang‘och, 82A. Ikkita ochiq hard kort. Yoshlarni tayyorlash bazasi: kortni bron qilib bo‘lmaydi. Havaskorlar turnirlari yopiq zalda o‘tadi.', access:['Корты для занятий юниоров, аренды нет.','Kortlar yoshlar mashg‘ulotlari uchun, ijara yo‘q.','Courts are for junior training; no rental.'], tel:'+998712631899', t:[["h","o",'img/courts/umid-court.webp']], bk:[]},
   {id:'mdis', ru:'Сингапурский институт (MDIS)', short:['MDIS', 'MDIS', 'MDIS'], uz:'Singapur instituti (MDIS)', en:'Singapore Institute (MDIS)',
    ll:[41.269655,69.202787], access:['Доступ для гостей уточняйте у MDIS.','Mehmonlar uchun kirish tartibini MDIS’dan so‘rang.','Ask MDIS about guest access.'], tel:'+998781137702',
    dRu:'Чиланзар, проспект Бунёдкор, 28. Крытый теннисный корт в спортцентре института.',
@@ -2836,7 +2841,7 @@ function bookHtml(c) {
 
 // Варианты корта: [покрытие, тип площадки, фото, необязательная подпись на трёх языках].
 // img у локации — общий снимок, который можно показывать без фильтра покрытия.
-const SURF = {c: ['грунт', 'grunt', 'clay'], h: ['хард', 'hard', 'hard'], k: ['ковер', 'gilam', 'carpet'], x: ['', '', '']};
+const SURF = {c: ['грунт', 'grunt', 'clay'], h: ['хард', 'hard', 'hard'], k: ['ковер', 'gilam', 'carpet'], p: ['паркет', 'parket', 'parquet'], x: ['', '', '']};
 const KIND = {o: ['улица', 'ochiq', 'outdoor'], r: ['навес', 'ayvon', 'covered'], i: ['зал', 'zal', 'indoor'], d: ['надувной купол', 'havo gumbazi', 'air dome']};
 const courtTypeLabel = (sf, k) => [L_(...SURF[sf]), k ? L_(...KIND[k]) : ''].filter(Boolean).join(' · ');
 function courtPhotoAlt(c, label) {
@@ -3005,7 +3010,7 @@ const qNorm = t => t.toLowerCase().replace(/[а-яёқғҳў]/g, ch => TR[ch]).r
 const qWords = t => qNorm(t).split(/[^a-z0-9]+/).filter(Boolean);
 // Звучание вместо написания: «ажу» — AJOU, «цска» — CSKA, «хадра» — Xadra
 const qFold = w => w.replace(/ou|oo/g, 'u').replace(/^ts/, 'c').replace(/c(?!h)/g, 'k').replace(/q/g, 'k').replace(/x/g, 'h').replace(/w/g, 'v').replace(/(.)\1/g, '$1');
-const Q_SURF = {c: ['grunt', 'clay', 'glin'], h: ['hard'], k: ['kover', 'carpet', 'gilam', 'iskusstv']};
+const Q_SURF = {c: ['grunt', 'clay', 'glin'], h: ['hard'], k: ['kover', 'carpet', 'gilam', 'iskusstv'], p: ['parket', 'parquet', 'derev', 'wood']};
 const Q_KIND = {o: ['ulits', 'ulic', 'outdoor', 'ochiq', 'otkryt'], r: ['naves', 'covered', 'ayvon'], i: ['zal', 'indoor', 'hall'], d: ['kupol', 'dutik', 'dome', 'gumbaz', 'naduv', 'havo'], ird: ['kryt', 'yopiq', 'roof']};
 const Q_NOW = ['seychas', 'now', 'hozir'], Q_24 = ['kruglosut', '24'];
 const Q_STOP = new Set(['v', 'na', 'i', 's', 'so', 'u', 'k', 'po', 'pod', 'gde', 'dlya', 'the', 'in', 'a', 'an', 'and', 'with', 'under', 'va', 'da', 'bilan', 'ostida', 'kort', 'korty', 'kortov', 'korta', 'kortlar', 'court', 'courts', 'tennis', 'tennisnyy', 'tennisnye', 'tashkent', 'toshkent', 'v', 'ryadom', 'okolo', 'vozle', 'bliz', 'near', 'yonida', 'oldida', 'atrofida']);
@@ -3060,7 +3065,7 @@ const Q_DIST = {
   bek: 'Бектемирский район Бектемир Bektemir tumani Bektemir district'
 };
 const COURT_DIST = {turin: 'al', 'tennisplus-yunusabad': 'yun', uchqun: 'yun', meridian: 'yun', yunusabad: 'yun',
-  yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', 'dinamo-stadium': 'mu', cska: 'mu', umid: 'mu', 'center-court': 'mu',
+  yoshlik: 'mu', 'yoshlik-beglaryan': 'mu', 'yoshlik-gotennis': 'mu', 'olympic-reserve': 'mu', dinamo: 'mu', 'dinamo-stadium': 'mu', cska: 'mu', umid: 'mu', 'umid-hall': 'mu', 'center-court': 'mu',
   msu: 'mir', 'transport-university': 'mir', lokomotiv: 'mir',
   pakhtakor: 'sh', hadra: 'sh', ipakchi: 'sh', ajou: 'ya', 'ace-club': 'ya', 'olympic-village': 'ya',
   tens: 'ch', mdis: 'ch', humson: 'bo', krasnitsky: 'bek', sergeli: 'ser'};
@@ -3499,7 +3504,7 @@ function renderCourts() {
 }
 // Карта: Google Maps, если задан ключ; иначе — OpenStreetMap (Leaflet)
 const GMAPS_KEY = 'AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo';   // ключ Google Maps JavaScript API, ограниченный доменом tennisdaily.uz
-const COURT_DOT_COLORS = {h:'#2F6DB5', c:'#C2683A', k:'#4F7A4A', x:'#77746D'};
+const COURT_DOT_COLORS = {h:'#2F6DB5', c:'#C2683A', k:'#4F7A4A', p:'#A98B3A', x:'#77746D'};
 const markerTypeLabel = ({surface, kind}) => courtTypeLabel(surface, kind) || '';
 
 const shortCourtName = court => court.short ? L_(...court.short) :

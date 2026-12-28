@@ -64,7 +64,7 @@ LANDMARKS = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.
 GMAPS_KEY = re.search(r"const GMAPS_KEY = '([^']+)'", html)[1]   # domain-restricted browser key, same as index.html
 
 
-SURF = {"c": "грунт", "h": "хард", "k": "ковер", "x": ""}
+SURF = {"c": "грунт", "h": "хард", "k": "ковер", "p": "паркет", "x": ""}
 KIND = {"o": "на улице", "r": "под навесом", "i": "в зале", "d": "под куполом"}
 BK = {"playon": "PlayOn", "playsport": "PlaySport", "tg": "Telegram", "site": "Сайт", "resort": "Сайт санатория", "ig": "Instagram",
       "training": "Запись на тренировки", "photos": "Фото кортов"}
@@ -126,7 +126,7 @@ dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 20px
 .court-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:10px 0 8px}.court-preview .more{font-weight:600;color:var(--link);text-decoration:none}
 .court-marker-type{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;background:var(--soft);border-radius:999px;corner-shape:squircle;padding:2px 10px 2px 8px}
-.tg::before{content:'';width:8px;height:8px;border-radius:50%}.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}
+.tg::before{content:'';width:8px;height:8px;border-radius:50%}.tg.c::before{background:#C2683A}.tg.h::before{background:#2F6DB5}.tg.k::before{background:#4F7A4A}.tg.p::before{background:#A98B3A}
 dialog.lb{margin:auto;border:0;padding:0;background:none;max-width:min(1100px,94vw)}dialog.lb::backdrop{background:#000c}
 dialog.lb img{display:block;max-width:100%;max-height:84vh;border-radius:12px}dialog.lb figcaption{color:#fff;font:600 16px 'Golos Text',sans-serif;margin-top:10px}
 dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width:44px;height:44px;border:0;border-radius:50%;background:#fffd;font-size:22px;cursor:pointer}
@@ -271,7 +271,7 @@ def court_thumbs(c):
 NUM_RU = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять",
           "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать",
           "восемнадцать", "девятнадцать", "двадцать"]
-NOUN_RU = {"c": ("грунт", "грунта", "грунтов"), "h": ("хард", "харда", "хардов"), "k": ("ковер", "ковра", "ковров"),
+NOUN_RU = {"c": ("грунт", "грунта", "грунтов"), "h": ("хард", "харда", "хардов"), "k": ("ковер", "ковра", "ковров"), "p": ("паркетный корт", "паркетных корта", "паркетных кортов"),
            "x": ("корт", "корта", "кортов")}
 
 
@@ -302,7 +302,7 @@ def types_text(c, photo=False):
 # Uzbek and English for the same rows: «2 ta yopiq hard», «two indoor hard courts».
 NUM_EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
           "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
-SURF_UZ, SURF_EN = {"c": "grunt", "h": "hard", "k": "gilam", "x": "kort"}, {"c": "clay", "h": "hard", "k": "carpet", "x": ""}
+SURF_UZ, SURF_EN = {"c": "grunt", "h": "hard", "k": "gilam", "p": "parket", "x": "kort"}, {"c": "clay", "h": "hard", "k": "carpet", "p": "parquet", "x": ""}
 KIND_UZ, KIND_EN = {"o": "ochiq", "r": "ayvonli", "i": "yopiq", "d": "gumbazli"}, {"o": "outdoor", "r": "covered", "i": "indoor", "d": "air-dome"}
 
 
@@ -522,7 +522,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=37">
+<link rel="stylesheet" href="/styles/editorial.css?v=38">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -568,7 +568,7 @@ TOP = """<div class="head flat">
 FOOT = html[html.index('<footer class="foot">'):html.index("<!-- /footer -->")].rstrip()
 
 
-DOT = {"h": "#2F6DB5", "c": "#C2683A", "k": "#4F7A4A", "x": "#77746D"}  # as COURT_DOT_COLORS in index.html
+DOT = {"h": "#2F6DB5", "c": "#C2683A", "k": "#4F7A4A", "p": "#A98B3A", "x": "#77746D"}  # as COURT_DOT_COLORS in index.html
 
 
 def court_map(c):
@@ -890,7 +890,7 @@ def landing_page(all_courts, city=None):
 <p class="note">{L("Цены публикуем только с источником и датой проверки. Видите ошибку — напишите ", "Narxlarni faqat manba va tekshirilgan sana bilan e’lon qilamiz. Xato ko‘rsangiz, yozing: ", "We publish prices only with a source and the date they were checked. See a mistake? Write to ")}{TG_DM}.</p>
 {FOOT}
 </main>
-<script src="/scripts/court-panel.js?v=4"></script>
+<script src="/scripts/court-panel.js?v=5"></script>
 <script src="/scripts/court-add.js?v=1"></script>
 <script src="/scripts/map-controls.js?v=2"></script>
 <script src="/scripts/map-cluster.js?v=1"></script>
@@ -1005,7 +1005,7 @@ def landing_page(all_courts, city=None):
   document.addEventListener('langchange', apply);
   // Map behaves like the one on the main page: one small dot per venue when zoomed out (mixed colour if hard + clay),
   // separate dots per court type with a short label from zoom 14, a popup with the type photo, landmark photos open large.
-  const COL = {{h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', x: '#77746D'}}, DETAIL = 14;
+  const COL = {{h: '#2F6DB5', c: '#C2683A', k: '#4F7A4A', p: '#A98B3A', x: '#77746D'}}, DETAIL = 14;
   const SURF = {json.dumps(js_obj("SURF"), ensure_ascii=False)}, KIND = {json.dumps(js_obj("KIND"), ensure_ascii=False)};
   const typeLabel = (sf, k) => [SURF[sf]?.[LI()], KIND[k]?.[LI()]].filter(Boolean).join(' · ');
   const nCourts = n => n + ' ' + [({{one: 'корт', few: 'корта', many: 'кортов', other: 'корта'}})[new Intl.PluralRules('ru').select(n)], 'ta kort', n === 1 ? 'court' : 'courts'][LI()];

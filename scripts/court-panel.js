@@ -4,10 +4,10 @@ const CourtPanel = (() => {
   const f = {now: false, h24: false, S: new Set(), K: new Set()};
   const GROUPS = [
     [['Время', 'Vaqt', 'Hours'], [['now', 'Открыто сейчас', 'Hozir ochiq', 'Open now'], ['24h', '24/7', '24/7', '24/7']]],
-    [['Покрытие', 'Qoplama', 'Surface'], [['h', 'Хард', 'Hard', 'Hard'], ['c', 'Грунт', 'Grunt', 'Clay'], ['k', 'Ковер', 'Gilam', 'Carpet']]],
+    [['Покрытие', 'Qoplama', 'Surface'], [['h', 'Хард', 'Hard', 'Hard'], ['c', 'Грунт', 'Grunt', 'Clay'], ['k', 'Ковер', 'Gilam', 'Carpet'], ['p', 'Паркет', 'Parket', 'Parquet']]],
     [['Тип', 'Turi', 'Type'], [['i', 'Зал', 'Zal', 'Indoor'], ['d', 'Купол', 'Gumbaz', 'Air dome'], ['r', 'Навес', 'Ayvon', 'Covered'], ['o', 'Улица', 'Ochiq', 'Outdoor']]]
   ];
-  const setOf = k => 'hck'.includes(k) ? f.S : f.K;
+  const setOf = k => 'hckp'.includes(k) ? f.S : f.K;
   const has = k => k === 'now' ? f.now : k === '24h' ? f.h24 : setOf(k).has(k);
   const put = (k, on) => { if (k === 'now') f.now = on; else if (k === '24h') f.h24 = on; else setOf(k)[on ? 'add' : 'delete'](k); };
   const keys = () => GROUPS.flatMap(([, o]) => o.map(([k]) => k)).filter(has);
@@ -81,7 +81,7 @@ const CourtPanel = (() => {
   function pick(i) { const input = $('csearch'); input.value = tips[i].t; o.query(input.value); hints(false); input.blur(); change(); }
 
   function build() {
-    $('cfilt').innerHTML = `<div class="cp-g">${City.button('cp-city')}</div>` + GROUPS.map(([g, opts]) => `<div class="cp-g" role="group" aria-label="${L(g)}">${opts.map(([k, ...n]) => `<button type="button" data-k="${k}">${'hck'.includes(k) ? `<i class="${k}"></i>` : ''}${L(n)}</button>`).join('')}</div>`).join('');
+    $('cfilt').innerHTML = `<div class="cp-g">${City.button('cp-city')}</div>` + GROUPS.map(([g, opts]) => `<div class="cp-g" role="group" aria-label="${L(g)}">${opts.map(([k, ...n]) => `<button type="button" data-k="${k}">${'hckp'.includes(k) ? `<i class="${k}"></i>` : ''}${L(n)}</button>`).join('')}</div>`).join('');
     $('csort').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m-3.5-3.5L8 19l3.5-3.5M16 19V5m-3.5 3.5L16 5l3.5 3.5"/></svg>`
       + [['near', 'Рядом со мной', 'Menga yaqin', 'Near me'], ['price', 'Дешевле', 'Arzonroq', 'Cheapest']].map(([k, ...n]) => `<button type="button" data-s="${k}">${L(n)}</button>`).join('');
     $('csort').setAttribute('aria-label', L(['Сортировка', 'Saralash', 'Sort']));
@@ -127,7 +127,7 @@ const CourtPanel = (() => {
   // ?q=…&f=c-i&sort=price; прежние ссылки ?f=hi («хард в зале») тоже работают
   function restore() {
     const p = new URLSearchParams(location.search), q = (p.get('q') || '').slice(0, 100), s = p.get('sort');
-    (p.get('f') || '').split('-').forEach(t => { if (t === 'now' || t === '24h') put(t, true); else if (/^([hck][idro]?|[idro])$/.test(t)) [...t].forEach(k => put(k, true)); });
+    (p.get('f') || '').split('-').forEach(t => { if (t === 'now' || t === '24h') put(t, true); else if (/^([hckp][idro]?|[idro])$/.test(t)) [...t].forEach(k => put(k, true)); });
     if (q) { $('csearch').value = q; o.query(q); }
     ready = true;
     if (s === 'near' || s === 'price') setTimeout(() => setSort(s)); else if (f.now) change();
