@@ -493,10 +493,10 @@ main>.foot{margin-bottom:-64px}/* короткая страница: подва�
 @media(max-width:900px){.foot{--e:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:64px;padding-top:48px}.foot>:first-child{grid-column:1/-1}.foot-extra{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:64px}}
 @media(max-width:599px){.foot{grid-template-columns:minmax(0,1fr);gap:40px}.foot-logo{font-size:40px}.foot-nav{grid-auto-columns:1fr}.foot-nav a{padding:10px 0}}
 /* Логотип клуба на обложке турнира — ссылка (scripts/cover_logo.py) */
-.cov-logo{position:absolute;z-index:2;border-radius:12%/15%;transition:background .2s}.cov-logo::before{content:"";position:absolute;inset:-8px}
+.cov-logo{position:absolute;z-index:2;border-radius:8.7%;transition:background .2s}.cov-logo::before{content:"";position:absolute;inset:-8px}
 .cov-logo:hover,.cov-logo:active{background:rgba(255,255,255,.45)}.cov-logo:focus-visible{outline:2px solid var(--court);outline-offset:2px}
-.cov-logo.cov-badge{height:auto;background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:0 1px 5px #0003}
-.cov-logo.cov-badge:hover,.cov-logo.cov-badge:active{background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.85}
+.cov-logo.cov-badge{height:auto;background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:87%;box-shadow:0 1px 5px #0003}
+.cov-logo.cov-badge:hover,.cov-logo.cov-badge:active{background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:87%;opacity:.85}
 .t-list>li{position:relative}.cov-l{position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none}.cov-l a{pointer-events:auto}
 
 /* Выбор дат у прошедших турниров (scripts/date-pick.js): кнопка напротив заголовка, как «Все 23» на главной; календарь раскрывается над карточками */

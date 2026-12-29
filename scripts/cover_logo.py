@@ -15,16 +15,18 @@ LOGO = {"Любовь Смирнова": TF, "Tennis Family": TF, "Tennis Family
         "Малика Оразалиева": UT, "Universal Tennis": UT, "Полина Арсентьева": "img/groups/amateur-tashkent-logo.webp"}   # турниры Тахира Хидоятова — без логотипа (пользователь, 24.12.2026)
 # Логотип на обложке — ссылка на клуб (пользователь, 28.12.2026). Нет страницы клуба — ссылка на организатора.
 CLUB = {FC: "fight-club", UT: "universal-tennis", TF: "tennis-family"}
-W, H, PAD, EDGE, BOX = 1600, 900, 18, 40, (240, 130)   # холст, поле плашки, отступ от края, место под логотип
+W, H, PAD, EDGE, SIDE = 1600, 900, 18, 40, 276  # холст, поле и сторона одинаковой квадратной плашки
 
 
 def trimmed(path):
     im = Image.open(path).convert("RGBA")
     flat = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
-    e = round(im.width * .03); flat = flat.crop((e, e, im.width - e, im.height - e))   # бледная рамка по краю файла
     diff = ImageChops.difference(flat, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 24 else 0)
-    flat = flat.crop(diff.getbbox())
-    k = min(BOX[0] / flat.width, BOX[1] / flat.height)
+    bbox = diff.getbbox()
+    if bbox:
+        flat = flat.crop(bbox)
+    size = SIDE - 2 * PAD
+    k = min(size / flat.width, size / flat.height)
     return flat.resize((round(flat.width * k), round(flat.height * k)), Image.LANCZOS)
 
 
@@ -32,12 +34,12 @@ def plate(src, logo):
     im, lg = Image.open(src).convert("RGB"), trimmed(logo)
     if im.size != (W, H):
         raise SystemExit(f"{src}: нужна картинка {W}×{H}, а не {im.width}×{im.height}")
-    w, h = lg.width + 2 * PAD, lg.height + 2 * PAD
+    w = h = SIDE
     x, y = W - EDGE - w, H - EDGE - h
     mask = Image.new("L", (w * 4, h * 4), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), 24 * 4, fill=255)
     im.paste(Image.new("RGB", (w, h), "white"), (x, y), mask.resize((w, h), Image.LANCZOS))
-    im.paste(lg, (x + PAD, y + PAD))
+    im.paste(lg, (x + (w - lg.width) // 2, y + (h - lg.height) // 2))
     return im
 
 
@@ -55,11 +57,9 @@ def link(t):
     badge = club == "tennis-family" and not stamped  # Preserve club posters and archival photographs intact.
     if not url or not logo or not (stamped or badge):
         return ""
+    pos = f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:{SIDE / W:.2%};height:auto;aspect-ratio:1"
     if badge:
-        pos = f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:14%;aspect-ratio:1;background-image:url(/{logo})"
-    else:
-        lg = trimmed(ROOT / logo)
-        pos = (f"right:{EDGE / W:.2%};bottom:{EDGE / H:.2%};width:{(lg.width + 2 * PAD) / W:.2%};height:{(lg.height + 2 * PAD) / H:.2%}")
+        pos += f";background-image:url(/{logo})"
     al = ["Страница клуба", "Klub sahifasi", "Club page"] if club else ["Написать организатору", "Tashkilotchiga yozish", "Message the organizer"]
     if badge:
         al = ["Клуб Tennis Family", "Tennis Family klubi", "Tennis Family club"]
