@@ -2124,26 +2124,26 @@ def fergana_page():
 # найденное самостоятельно — со ссылкой на источник и датой.
 CEMETERY = [
     ("Снесены в Ташкенте", [
-        {"id": "uchtepa", "n": "Корты у хокимията Учтепинского района", "meta": "Снесены в 2014 году · 3 корта",
+        {"id": "uchtepa", "ll": [41.29501, 69.17359], "n": "Корты у хокимията Учтепинского района", "meta": "Снесены в 2014 году · 3 корта",
          "where": "Улица Фозилтепа, 21.",
          "d": "Три грунтовых корта снесли весной 2014 года под медицинский центр. Сейчас на их месте беседки с фонтанами.",
          "ph": [("img/cemetery/uchtepa-2013.webp", "Апрель 2013 · Google Earth"), ("img/cemetery/uchtepa-2025.webp", "Сентябрь 2025 · Esri")]},
-        {"id": "aviasozlar", "n": "Авиасозлар (стадион Лисунова)", "meta": "Снесён в 2024 году · 7 кортов",
+        {"id": "aviasozlar", "ll": [41.29302, 69.33955], "n": "Авиасозлар (стадион Лисунова)", "meta": "Снесён в 2024 году · 7 кортов",
          "where": "Яшнабадский район, напротив Дворца авиастроителей.",
          "d": "Пять открытых и два крытых корта. В мае 2023 года комплекс продали почти за 31 млрд сумов. В сентябре против сноса выступили Федерация тенниса, теннисистка Ирода Туляганова и жители района, но в январе 2024 года площадку обнесли забором под снос.",
          "src": [("https://www.gazeta.uz/ru/2023/09/15/tennis/", "Gazeta.uz, 15 сентября 2023"), ("https://t.me/tennisaddicts/4021", "Tennis addicts, 2 января 2024")],
          "ph": [("img/cemetery/aviasozlar-2023.webp", "До сноса · из статьи Gazeta.uz"), ("img/cemetery/aviasozlar-2025.webp", "Сентябрь 2025: стройка на месте кортов · Esri")]},
-        {"id": "matonat", "n": "Матонат (Буревестник)", "meta": "Снесены в 2026 году · 4 корта",
+        {"id": "matonat", "ll": [41.32552, 69.27876], "n": "Матонат (Буревестник)", "meta": "Снесены в 2026 году · 4 корта",
          "where": "Юнусабад, массив Киёт, 88.",
          "d": "Корты с первого по четвёртый снесли под реконструкцию. Остались четыре грунта на улице и два корта в зале.",
          "ph": [("img/cemetery/matonat-courts-1-4.webp", "Корты 1–4 отмечены крестами · Google Maps")],
          "src": [("https://t.me/tashkent_masters_league/4910", "Tashkent Masters League, 3 февраля 2026")]},
-        {"id": "jar", "n": "JAR (Жар)", "meta": "Снесён в 2026 году · 1 корт",
+        {"id": "jar", "ll": [41.32185, 69.23049], "n": "JAR (Жар)", "meta": "Снесён в 2026 году · 1 корт",
          "where": "Проспект Беруни, 3, рядом с Чорсу.",
          "d": "Снесли летний корт на улице, остался крытый зал."},
     ]),
     ("Снесены в регионах", [
-        {"id": "chirchiq", "n": "Корт у хокимията Чирчика", "meta": "Переделан в футбольное поле в 2022–⁠2023 годах · 1 корт",
+        {"id": "chirchiq", "ll": [41.4716, 69.5808], "n": "Корт у хокимията Чирчика", "meta": "Переделан в футбольное поле в 2022–⁠2023 годах · 1 корт",
          "d": "Открытый корт с твердым покрытием рядом с футбольным полем. Поле расширили, и корт исчез.",
          "ph": [("img/cemetery/chirchiq-2022.webp", "Май 2022 · Esri"), ("img/cemetery/chirchiq-2025.webp", "Ноябрь 2025: поле на месте корта · Esri")]},
         {"id": "jizzakh", "n": "Джизак", "meta": "Снесены до 2023 года · 2 стадиона",
@@ -2154,7 +2154,7 @@ CEMETERY = [
          "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
     ]),
     ("Не работают", [
-        {"id": "krasnitsky", "n": "Стадион им. Красницкого (Водник)", "href": "/courts/krasnitsky/",
+        {"id": "krasnitsky", "ll": [41.257405, 69.37523], "n": "Стадион им. Красницкого (Водник)", "href": "/courts/krasnitsky/",
          "where": "Бектемир.", "d": "",
          "ph": [("img/courts/krasnitsky.webp", "Снимок со спутника · Google")]},
     ]),
@@ -2276,6 +2276,7 @@ def cemetery_page():
             cards.append(f'<section class="cm" id="{x["id"]}"><h3>{name}</h3>'
                          + (f'<p class="cm-meta">{Le(*t3(x["meta"]))}</p>' if x.get("meta") else "")
                          + (f'<p>{Le(*text)}</p>' if text[0] else "")
+                         + (f'<p><a href="https://www.google.com/maps/search/?api=1&amp;query={x["ll"][0]},{x["ll"][1]}" rel="noopener">{L("Google Карты", "Google Xarita", "Google Maps")}</a></p>' if x.get("ll") else "")
                          + (f'<div class="cm-ph">' + "".join(f'<figure><img src="/{esc(i)}"{alt3(*[f"{a}: {b}" for a, b in zip(t3(x["n"]), t3(c))])} loading="lazy"><figcaption>{Le(*t3(c))}</figcaption></figure>' for i, c in x["ph"]) + "</div>" if x.get("ph") else "")
                          + (f'<p class="note">{L("Источник", "Manba", "Source")}: {src}</p>' if src else "") + "</section>")
         secs.append(f"<h2>{Le(*t3(h))}</h2>" + "".join(cards))
