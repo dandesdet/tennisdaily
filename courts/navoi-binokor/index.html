@@ -126,14 +126,14 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] [data-ru],html[lang="en"] [data-ru]{display:none!important}.langs{display:flex;gap:4px}.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 16px 'Golos Text',sans-serif;color:var(--muted);padding:6px 12px;border-radius:999px;corner-shape:squircle;cursor:pointer;transition:background .15s,color .15s}.langs button:hover{color:var(--ink);background:var(--soft)}.langs button:active{transform:scale(.96)}.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}@media(max-width:520px){.langs{gap:0}.langs button{min-width:40px;padding:6px 8px}}
 /* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=45">
+<link rel="stylesheet" href="/styles/editorial.css?v=46">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=5" defer></script>
-<script src="/scripts/coach-open.js?v=3"></script>
+<script src="/scripts/coach-open.js?v=4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Корты в махалле Бинокор", "description": "Рядом с улицей Садриддина Айни. Четыре открытых корта.", "url": "https://tennisdaily.uz/courts/navoi-binokor/", "sport": "Tennis", "address": {"@type": "PostalAddress", "addressLocality": "Навои", "addressCountry": "UZ"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.07968, "longitude": 65.37689}, "image": "https://tennisdaily.uz/courts/navoi-binokor/preview.jpg"}</script>
 </head>
 <body>
@@ -155,11 +155,13 @@ html:not([lang="uz"]) [data-uz],html:not([lang="en"]) [data-en],html[lang="uz"] 
 <div class="pf-top">
 <h1><span data-ru>Корты в махалле Бинокор</span><span data-uz>Binokor mahallasidagi kortlar</span><span data-en>Courts in Binokor mahalla</span></h1>
 <p class="lead"><span data-ru>Рядом с улицей Садриддина Айни. Четыре открытых корта.</span><span data-uz>Sadriddin Ayniy ko‘chasi yonida. To‘rtta ochiq kort.</span><span data-en>Near Sadriddin Ayniy Street. Four outdoor courts.</span></p>
+<p class="pf-cta"><button type="button" class="btn btn-alt pf-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"/></svg><span><span data-ru>Поделиться</span><span data-uz>Ulashish</span><span data-en>Share</span></span></button></p>
 </div>
 <div class="pf-pic"><figure class="gal" style="margin:0"><img class="ph" src="/img/courts/navoi-binokor.webp" alt="Теннисный корт «Корты в махалле Бинокор», Навои" data-l='{"alt": ["Теннисный корт «Корты в махалле Бинокор», Навои", "«Binokor mahallasidagi kortlar» tennis korti, Navoiy", "Courts in Binokor mahalla tennis court, Navoi"]}' srcset="/img/l/courts/navoi-binokor.webp"><figcaption><span data-ru>Снимок со спутника · Esri</span><span data-uz>Sun’iy yo‘ldosh surati · Esri</span><span data-en>Satellite image · Esri</span></figcaption></figure></div>
 <dl><dt><span data-ru>Город</span><span data-uz>Shahar</span><span data-en>City</span></dt><dd><a href="/courts/navoi/"><span data-ru>Навои</span><span data-uz>Navoiy</span><span data-en>Navoi</span></a></dd><dt><span data-ru>Корты</span><span data-uz>Kortlar</span><span data-en>Courts</span></dt><dd><span data-ru>Четыре харда</span><span data-uz>4 ta hard</span><span data-en>Four hard courts</span></dd><dt><span data-ru>Как добраться</span><span data-uz>Qanday borish</span><span data-en>Getting there</span></dt><dd><a href="https://yandex.uz/maps/?rtext=~40.07968,65.37689&rtt=auto" rel="noopener"><span data-ru>Яндекс Карты</span><span data-uz>Yandex Xarita</span><span data-en>Yandex Maps</span></a> · <span data-ru><a href="https://t.me/tennisdaily_uz_bot?start=court_navoi-binokor_ru" rel="noopener">Локация в Telegram</a></span><span data-uz><a href="https://t.me/tennisdaily_uz_bot?start=court_navoi-binokor_uz" rel="noopener">Telegramda joylashuv</a></span><span data-en><a href="https://t.me/tennisdaily_uz_bot?start=court_navoi-binokor_en" rel="noopener">Location in Telegram</a></span></dd></dl>
 </div>
 
+<script src="/scripts/court-hours.js?v=1" defer></script>
 <div class="map court-map" id="map" role="region" aria-label="Корт на карте" data-l='{"aria-label": ["Корт на карте", "Kort xaritada", "The court on the map"]}' data-key="AIzaSyDl0stvfwgv03hnm8ot-VttmUf5dFJycwo" data-courts="[{&quot;id&quot;:&quot;navoi-binokor&quot;,&quot;n&quot;:[&quot;Корты в махалле Бинокор&quot;,&quot;Binokor mahallasidagi kortlar&quot;,&quot;Courts in Binokor mahalla&quot;],&quot;ll&quot;:[40.07968,65.37689],&quot;t&quot;:[&quot;Четыре харда на улице&quot;,&quot;4 ta ochiq hard&quot;,&quot;Four outdoor hard courts&quot;],&quot;c&quot;:&quot;#2F6DB5&quot;},{&quot;id&quot;:&quot;navoi-sogdiana&quot;,&quot;n&quot;:[&quot;Корты у стадиона «Согдиана»&quot;,&quot;«Sug‘diyona» stadioni yonidagi kortlar&quot;,&quot;Courts by Sogdiana Stadium&quot;],&quot;ll&quot;:[40.0966,65.3764],&quot;t&quot;:[&quot;Два харда на улице&quot;,&quot;2 ta ochiq hard&quot;,&quot;Two outdoor hard courts&quot;],&quot;c&quot;:&quot;#2F6DB5&quot;}]"></div>
 <style>.map.court-map{height:360px;margin:24px 0}.court-map .court-preview p{margin:4px 0 8px}</style>
 <script src="/scripts/map-controls.js?v=2"></script>

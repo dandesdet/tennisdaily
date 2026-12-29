@@ -370,6 +370,31 @@ def hours3(c):
     return ru, uz, en
 
 
+def hours_board(c):
+    """Hours of a court: the time, «Открыто сейчас» and a 24-hour bar (scripts/court-hours.js), discount hours, days off, clay closed for the winter."""
+    keys = {t[0] + (t[1] or "") for t in c.get("t", [])}
+    shut = [] if c.get("city") else sorted(keys & set(SEASON_OFF))
+    note = f'<p>{L("Грунт на улице закрыт на зиму", "Ochiq grunt qishga yopiq", "Outdoor clay is closed for the winter")}</p>' if shut else ""
+    h = c.get("h") or next(iter((c.get("hT") or {}).values()), "")
+    m = re.fullmatch(r"(\d\d):(\d\d)–(\d\d):(\d\d)", h)
+    if c.get("day") or not m or (shut and len(shut) == len(keys)):  # играть сейчас негде или точных часов нет: без шкалы
+        return note if shut and len(shut) == len(keys) else Lt(hours3(c)) + note if hours_text(c) else note
+
+    def spans(x):
+        a, b = (int(x[i:i + 2]) * 60 + int(x[i + 3:i + 5]) for i in (0, 6))
+        return [[a, b]] if b > a else [[a, 1440], [0, b]]
+    work, disc = spans(h), [s for x in c.get("disc", []) for s in spans(x)]
+    bars = "".join(f'<i{cl} style="left:{a / 14.4:.2f}%;width:{(b - a) / 14.4:.2f}%"></i>' for cl, ss in (("", work), (' class="d"', disc)) for a, b in ss)
+    live = keys - set(shut)
+    data = {"spans": work, "disc": disc, "off": c.get("offDays", []), "rain": c["ll"] if live and all(k[1:] == "o" for k in live) and c.get("ll") else 0}
+    time = L("Круглосуточно", "Kecha-kunduz", "Open 24/7") if h == "00:00–24:00" else h.replace("–", " – ")
+    days = [", ".join(d[x] for x in c.get("offDays", [])) for d in (DAYS, DAYS_UZ, DAYS_EN)]
+    return (f'<div class="hb" data-hours="{esc(json.dumps(data))}"><div class="hb-top"><b class="hb-time">{time}</b><span class="hb-now"></span></div>'
+            f'<div class="hb-bar" aria-hidden="true">{bars}<u hidden></u></div><div class="hb-scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>'
+            + (f'<p>{L("Выходной: " + days[0], "Dam olish kuni: " + days[1], "Closed on " + days[2])}</p>' if days[0] else "")
+            + (f'<p><i></i>{L("Скидочные часы", "Chegirma soatlari", "Discount hours")}: {", ".join(c["disc"])}</p>' if disc else "") + note + "</div>")
+
+
 def _ctypes():
     """Court type names from CTYPES on the main page: {'hi': ('Хард в зале', 'Zalda hard', 'Indoor hard'), …}."""
     i = html.index("const CTYPES = ")
@@ -525,14 +550,14 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=45">
+<link rel="stylesheet" href="/styles/editorial.css?v=46">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=5" defer></script>
-<script src="/scripts/coach-open.js?v=3"></script>
+<script src="/scripts/coach-open.js?v=4"></script>
 """
 
 
@@ -614,6 +639,18 @@ def court_cta(c):
     return cta(by.get("ig"), ("Написать в Instagram", "Instagramda yozish", "Message on Instagram"))
 
 
+SHARE = ('<button type="button" class="btn btn-alt pf-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+         f'<path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"/></svg><span>{L("Поделиться", "Ulashish", "Share")}</span></button>')
+
+
+def court_video(url):
+    """A short of our channel plays on our own page of the post; other videos open at their address."""
+    m = re.search(r"youtube\.com/shorts/([\w-]+)", url)
+    i = html.find(f'data-id="{m[1]}"') if m else -1
+    pid = re.findall(r' id="(post-[\w-]+)"', html[:i])[-1:] if i > 0 else []
+    return f"/post/{pid[0]}/" if pid else url
+
+
 def court_page(c):
     """Static, indexable court page (RU). It also serves as the share link for the court card."""
     cid = c["id"]
@@ -642,8 +679,9 @@ def court_page(c):
         rows.append((R["courts"], Lt([x[:1].upper() + x[1:] for x in tt])))
     # Закрытый корт: статус сразу под названием, строка часов его бы повторила
     closed = c.get("st") == "off"
-    if hours_text(c) and not closed:
-        rows.append((R["hours"], Lt(hours3(c))))
+    board = "" if closed else hours_board(c)
+    if board:
+        rows.append((R["hours"], board))
     prices, src = price_lines(c)
     if prices:
         rows.append((R["price"], "<br>".join(Lt(x) for x in prices) + (f'<br><span class="note">{Lt(src)}</span>' if src[0] else "")))
@@ -651,9 +689,13 @@ def court_page(c):
         rows.append((R["terms"], Lt(c["access"])))
     am = [AMENITY3[k] for k in c.get("am", []) if k in AMENITY3]
     if am:
-        rows.append((R["amen"], Lt([upfirst(", ".join(a[i] for a in am)) for i in range(3)])))
+        rows.append((R["amen"], Lt([upfirst(", ".join(a[i] for a in am)) for i in range(3)])
+                     + (f'<br><span class="note">{Lt(c["amSrc"])}</span>' if c.get("amSrc") and not src[0] else "")))
     if c.get("tel"):
         rows.append((R["tel"], f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
+    scheme = next((b["u"] for b in c.get("bk", []) if b.get("k") == "scheme"), "")
+    if scheme:
+        rows.append((("Схема кортов", "Kortlar sxemasi", "Court layout"), f'<a href="/{scheme}">{L("Открыть", "Ochish", "Open")}</a>'))
     links = booking_links(c)
     if links:
         rows.append((R["book"], "\u00a0· ".join(link_html(u, n) for u, n in links)))
@@ -672,6 +714,8 @@ def court_page(c):
         rows.append((R["route"], route_links(ll, cid)))
     if c.get("news"):
         rows.append((("Новость", "Yangilik", "News"), f'<a href="/post/{c["news"]}/">{L("Об открытии", "Ochilish haqida", "About the opening")}</a>'))
+    if c.get("videos"):
+        rows.append((("Видео", "Video", "Videos"), "<br>".join(f'<a href="{esc(court_video(v[0]))}" rel="noopener">{Lt(v[1:4])}</a>' for v in c["videos"])))
     dl = rows_dl(rows)
     items = gallery_items(c)
     if len(items) > 1:
@@ -699,7 +743,7 @@ def court_page(c):
         pic = ""
     status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
     top = (f"<h1>{Lt(name3_)}</h1>\n" + (f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>\n' if closed else "")
-           + f'<p class="lead">{Lt(desc3)}</p>\n' + court_cta(c))
+           + f'<p class="lead">{Lt(desc3)}</p>\n<p class="pf-cta">' + re.sub(r"</?p[^>]*>|\n", "", court_cta(c)) + SHARE + "</p>\n")
     (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + f"""
 </head>
 <body>
@@ -707,6 +751,7 @@ def court_page(c):
 {TOP.replace("{NAV}", NAV)}
 {hero(top, pic, f"<dl>{dl}</dl>")}
 {GALLERY_JS if len(items) > 1 else ""}
+<script src="/scripts/court-hours.js?v=1" defer></script>
 {court_map(c) if len(ll) == 2 else ""}
 {club_trainers(tr)}
 <p class="note">{L("Свободное время уточняйте при брони.", "Bo‘sh vaqtni bron qilishda aniqlang.", "Check the free time when you book.") + " " if (c.get("tel") or links) and not closed and not c.get("ask") else ""}{note_edit("корте", "Kort", "court")}</p>

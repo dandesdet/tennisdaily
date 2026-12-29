@@ -98,7 +98,7 @@
       return card(`href="${here ? '#' + x.id : `/?post=${x.id}#${x.id}`}"${here ? ` data-post="${x.id}"` : ''}`, x.img, name(x.n), date(x.d));
     }
     const href = g === 4 ? x.url : ['/courts/', '/clubs/', '/trainers/'][g] + x.id + '/';
-    return card(`href="${href}"${g === 0 ? ` data-court="${x.id}"` : ''}`, x.img, name(x.n), small || name(x.s));
+    return card(`href="${href}"`, x.img, name(x.n), small || name(x.s));
   }
   // Плашки: готовые запросы, на каждый из которых есть ответ
   const TIPS = [['Корты на Чиланзаре', 'Тренер на Учкуне', 'Бронь на AJOU', 'Телефон Учкуна', 'Турниры для мужчин', 'Микст-турниры', 'Детский тренер', 'Крытые корты', 'Где натянуть струны'],
@@ -202,10 +202,8 @@
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); res.querySelector('a')?.click(); } });
   res.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
-    // На главной корт открывается в своей карточке, публикация — прокруткой к ней.
-    if (a.dataset.court && typeof openCourtDetails === 'function' && typeof COURTS !== 'undefined') {
-      const c = COURTS.find(c => c.id === a.dataset.court); if (c) { e.preventDefault(); dlg.close(); openCourtDetails(c); }
-    } else if (a.dataset.post) {
+    // На главной публикация открывается прокруткой к ней.
+    if (a.dataset.post) {
       e.preventDefault(); dlg.close(); document.getElementById(a.dataset.post).scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(history.state, '', '#' + a.dataset.post);
     }
   });

@@ -49,7 +49,7 @@ h1.coach-name{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:bala
  .nw h3{font-size:clamp(22px,6vw,28px);line-height:1.25}
  .ev h3,.ev.big h3{font-size:clamp(26px,7vw,32px);overflow-wrap:normal;hyphens:none;text-wrap:balance}
  .sh h2,.courts .ch h2{font-size:clamp(32px,9vw,40px)}
- .spots-row,.bk{min-width:0;max-width:100%}
+ .spots-row{min-width:0;max-width:100%}
  .court-suggestion-action{padding-inline:12px}
 }
 
@@ -234,6 +234,19 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 /* Первый экран корта, тренера и клуба: слева название, кнопка и данные, справа крупное фото; левый край — по логотипу. На телефоне все подряд, кнопка над фото. Разметка — hero() в scripts/build_courts_json.py. */
 .pf-cta{margin:0 0 24px}.pf-cta .btn{min-height:56px;padding-inline:28px;font-size:18px}
 .pf-pic .ph{display:block}
+/* Страница корта: часы со шкалой (scripts/court-hours.js) и «Поделиться» рядом с главной кнопкой. */
+.pf-cta:has(.pf-share){display:flex;flex-wrap:wrap;gap:12px}
+.pf-share{gap:10px;border:0;font-family:inherit;cursor:pointer}.pf-share svg{width:22px;height:22px;flex:none}
+@media(max-width:600px){.pf-cta .btn+.pf-share{width:56px;padding:0;justify-content:center}.btn+.pf-share>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.hb{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-inner);corner-shape:squircle;background:var(--soft)}
+.hb-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.hb-time{font-weight:600;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.hb-now{font-weight:600;font-size:14px;line-height:1.2;color:var(--muted)}.hb-now.open{color:#23774A}
+.hb-bar{position:relative;height:8px;border-radius:4px;background:#dfe2dc;overflow:hidden}
+.hb-bar i{position:absolute;top:0;bottom:0;background:#2E8B57;border-radius:4px}.hb-bar i.d{background:#E0A526;border-radius:0}
+.hb-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}.hb-bar u[hidden]{display:none}
+.hb-scale{display:flex;justify-content:space-between;font-size:12px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.hb p{margin:0;font-size:14px;line-height:1.4}.hb p i{display:inline-block;width:12px;height:8px;margin-right:8px;border-radius:2px;background:#E0A526}
 @media(max-width:600px){.pf-coach{display:none}}
 @media(min-width:601px){main .coach-cta{display:none}}
 @media(min-width:901px){
@@ -287,7 +300,7 @@ img:is(.gav,.cav,.face),.res .pod-av img.a{background:none}
 /* Фото тренера и корта переезжает из карточки на страницу и обратно: имена ставит scripts/coach-open.js. */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .coach-glass.vt,.coach-portrait{view-transition-name:coach-photo}
-img.ph.vt:not(.coach-portrait){view-transition-name:court-photo}
+img:is(.ph,.cth,.pp-img,.court-preview img).vt:not(.coach-portrait){view-transition-name:court-photo}
 .coach-glass.vt .coach-panel{view-transition-name:coach-panel}
 ::view-transition-group(coach-photo),::view-transition-group(court-photo){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.3,1);overflow:clip;border-radius:24px}
 ::view-transition-old(coach-photo),::view-transition-new(coach-photo){width:100%;height:100%;object-fit:cover;object-position:50% 0}
@@ -340,27 +353,25 @@ body:has(:is(.shv,.wv)[open]){overflow:hidden;overscroll-behavior:none}
 :root{--hair:1px;--link:#0B7A4B}
 @media(-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){:root{--hair:.5px}}
 @media(-webkit-min-device-pixel-ratio:3),(min-resolution:3dppx){:root{--hair:.667px}}
-a:not([class],nav a,.loc a,.t-list a,.langs a,.gm-style a),a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.more),.club-courts button,.court-videos button,.res.clip .more,
-a.via>span,:is(a.card:not(.coach-add),.t-list a,a.place) :is(h3>span,h3:not(:has(span))){text-decoration:none!important;border-bottom:var(--hair) solid;border-bottom-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:not([class],nav a,.t-list a,.langs a,.gm-style a),a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.more),.res.clip .more,
+a.via>span,a.crow-open b>span,:is(a.card:not(.coach-add),.t-list a,a.place) :is(h3>span,h3:not(:has(span))){text-decoration:none!important;border-bottom:var(--hair) solid;border-bottom-color:color-mix(in srgb,currentColor 40%,transparent)}
 .coach-glass .coach-where :is(a,button):not(:hover){border-bottom-color:rgba(255,255,255,.4)}
 /* Один hover на всех страницах — цвет глины; на темном фоне — приглушение. */
-a:not([class],nav a,.loc a,.t-list a,.langs a,.gm-style a):hover,a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.via,.more):hover,.club-courts button:hover,.court-videos button:hover,.res.clip .more:hover,.ticker a:hover,
+a:not([class],nav a,.t-list a,.langs a,.gm-style a):hover,a:is(.ig,.dm,.t-dm,.a2hs-link,.coach-n,.via,.more):hover,.res.clip .more:hover,a.crow-open:hover b>span,.ticker a:hover,
 :is(a.card:not(.coach-add),.t-list a,a.place):hover h3{color:var(--clay)!important}
 a.card h3:not(:has(span)){width:fit-content}
 .ticker a{white-space:nowrap;max-width:none}
 a.logo:hover{opacity:.72}a.tg-btn:hover{background:#D0E03A}a.ph-link:hover img{transform:scale(1.02)}
 :is(.coach-glass,.reel>.vid,.vids>.vid.wide) :is(p a,button:not(.vplay),.coach-n):hover{color:#fff!important;opacity:.72}
 /* У этих ссылок были поля и скругление: черта отрывалась от текста и загибалась. Высоту строки держат внешние отступы, область нажатия — outline-невидимка ::before. */
-:is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src) a:not([class]),:is(.cfoot,.map-photo-credits li) a[href],
+:is(.ct,.arch-link,.arch-bar,.news-source,.src) a:not([class]),:is(.cfoot,.map-photo-credits li) a[href],
 a:is(.dm,.a2hs-link){position:relative;display:inline;min-height:0;margin:0;padding:0;border-radius:0;vertical-align:baseline}
-:is(.ct,.bk,.arch-link,.arch-bar,.news-source,.src) a:not([class])::before,a:is(.dm,.a2hs-link)::before{content:"";position:absolute;inset:-12px 0}
-:is(.ct,.bk) a:not([class]){margin:12px 0}
-.bk a.ig{min-height:0;margin:12px 0;padding:0;border-radius:0;line-height:1.2}
-:is(.ct,.bk) a:not([class])::after{content:"\00a0→"}
+:is(.ct,.arch-link,.arch-bar,.news-source,.src) a:not([class])::before,a:is(.dm,.a2hs-link)::before{content:"";position:absolute;inset:-12px 0}
+.ct a:not([class]){margin:12px 0}
+.ct a:not([class])::after{content:"\00a0→"}
 .res.clip .more{min-height:0;bottom:12px}.res.clip .more::before{content:"";position:absolute;inset:-12px 0}.res.clip.open .more{position:relative;bottom:0;margin:12px 0}
-.court-videos button{padding:0;width:fit-content;line-height:1.2}.court-videos button:hover{text-decoration:none}
 a.a2hs-link{display:block;width:fit-content;margin:20px 0 0 auto}
-.via>a:not([class]),:is(.ct,.bk,.arch-bar) a:not([class]),a.a2hs-link,.club-courts button{line-height:1.2}
+.via>a:not([class]),:is(.ct,.arch-bar) a:not([class]),a.a2hs-link{line-height:1.2}
 a,button:enabled{text-decoration-thickness:var(--hair)!important}
 /* Окно с фото: место под снимок есть до загрузки, крестик не ложится на подпись. */
 dialog.lb img{min-width:min(calc(100vw - 48px),320px);min-height:200px;object-fit:contain;color:transparent}
