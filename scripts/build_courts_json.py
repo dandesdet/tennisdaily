@@ -639,6 +639,8 @@ def court_cta(c):
     return cta(by.get("ig"), ("Написать в Instagram", "Instagramda yozish", "Message on Instagram"))
 
 
+# Chrome ждет с первой отрисовкой, пока не разобран первый экран: иначе фото некуда перелетать (scripts/coach-open.js)
+FIRST = '\n<link rel="expect" href="#first" blocking="render">'
 SHARE = ('<button type="button" class="btn btn-alt pf-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
          f'<path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"/></svg><span>{L("Поделиться", "Ulashish", "Share")}</span></button>')
 
@@ -744,14 +746,14 @@ def court_page(c):
     status = (c.get("stRu") or "закрыто", c.get("stUz") or "yopiq", c.get("stEn") or "closed")
     top = (f"<h1>{Lt(name3_)}</h1>\n" + (f'<p class="closed">{Lt([upfirst(s) for s in status])}</p>\n' if closed else "")
            + f'<p class="lead">{Lt(desc3)}</p>\n<p class="pf-cta">' + re.sub(r"</?p[^>]*>|\n", "", court_cta(c)) + SHARE + "</p>\n")
-    (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + f"""
+    (folder / "index.html").write_text(head(title, desc, url, image) + court_jsonld(c, url, image) + FIRST + f"""
 </head>
 <body>
 <main class="prof">
 {TOP.replace("{NAV}", NAV)}
 {hero(top, pic, f"<dl>{dl}</dl>")}
 {GALLERY_JS if len(items) > 1 else ""}
-<script src="/scripts/court-hours.js?v=1" defer></script>
+<script id="first" src="/scripts/court-hours.js?v=1" defer></script>
 {court_map(c) if len(ll) == 2 else ""}
 {club_trainers(tr)}
 <p class="note">{L("Свободное время уточняйте при брони.", "Bo‘sh vaqtni bron qilishda aniqlang.", "Check the free time when you book.") + " " if (c.get("tel") or links) and not closed and not c.get("ask") else ""}{note_edit("корте", "Kort", "court")}</p>
@@ -1504,12 +1506,14 @@ def trainer_page(t, by_id):
     (folder / "index.html").write_text(head(title, desc, url, image) +
         ld_json({k: v for k, v in ld.items() if v}) + f"""
 <style>{COACH_CSS}</style>
+{FIRST.strip()}
 </head>
 <body>
 <main class="prof coach-page">
 {TOP.replace("{NAV}", NAV_T)}
 {hero(f"""<h1 class="coach-name">{coach_n(t, page=True)}</h1>
 {sub}{cta(coach_main(t), COACH_CTA, "pf-cta pf-coach")}""", portrait, facts)}
+<div id="first"></div>
 {profile}
 {reviews_html(t)}
 <p><a href="{back}">{Lt(back_t) if isinstance(back_t, tuple) else back_t}</a></p>
