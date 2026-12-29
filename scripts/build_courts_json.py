@@ -2091,6 +2091,9 @@ CEMETERY = [
          "d": "Снесли летний корт на улице, остался крытый зал."},
     ]),
     ("Снесены в регионах", [
+        {"id": "chirchiq", "n": "Корт у хокимията Чирчика", "meta": "Переделан в футбольное поле в 2022–⁠2023 годах · 1 корт",
+         "d": "Открытый корт с твердым покрытием рядом с футбольным полем. Поле расширили, и корт исчез.",
+         "ph": [("img/cemetery/chirchiq-2022.webp", "Май 2022 · Esri"), ("img/cemetery/chirchiq-2025.webp", "Ноябрь 2025: поле на месте корта · Esri")]},
         {"id": "jizzakh", "n": "Джизак", "meta": "Снесены до 2023 года · 2 стадиона",
          "d": "",
          "src": [("https://aktualno.uz/ru/a/10576-federaciya-tennisa-v-taskente-snesli-okolo-20-tennisnyx-ploshhadok-na-oceredi-stadion-aviasozlar", "обращение Федерации тенниса, сентябрь 2023")]},
@@ -2110,6 +2113,13 @@ TR3 = {
     # cemetery
     "Снесены в Ташкенте": ("Toshkentda buzilganlar", "Demolished in Tashkent"),
     "Снесены в регионах": ("Viloyatlarda buzilganlar", "Demolished in the regions"),
+    "Корт у хокимията Чирчика": ("Chirchiq shahar hokimligi yonidagi kort", "Court by the Chirchiq city administration"),
+    "Переделан в футбольное поле в 2022–⁠2023 годах · 1 корт": ("2022–⁠2023-yillarda futbol maydoniga aylantirilgan · 1 ta kort", "Turned into a football pitch in 2022–⁠2023 · 1 court"),
+    "Открытый корт с твердым покрытием рядом с футбольным полем. Поле расширили, и корт исчез.":
+        ("Futbol maydoni yonidagi qattiq qoplamali ochiq kort. Maydon kengaytirildi va kort yo‘qoldi.",
+         "An outdoor hard court next to a football pitch. The pitch was extended and the court disappeared."),
+    "Май 2022 · Esri": ("2022-yil may · Esri", "May 2022 · Esri"),
+    "Ноябрь 2025: поле на месте корта · Esri": ("2025-yil noyabr: kort o‘rnida maydon · Esri", "November 2025: a pitch where the court was · Esri"),
     "Не работают": ("Ishlamaydi", "Not in use"),
     "Корты у хокимията Учтепинского района": ("Uchtepa tumani hokimligi yonidagi kortlar", "Courts by the Uchtepa district administration"),
     "Снесены в 2014 году · 3 корта": ("2014-yilda buzilgan · 3 ta kort", "Demolished in 2014 · 3 courts"),
