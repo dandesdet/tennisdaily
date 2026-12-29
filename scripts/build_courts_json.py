@@ -1345,8 +1345,11 @@ def coach_facts(t, by_id):
             items.append((R["club"], f'<a href="/clubs/{club["id"]}/">{club_n(club)}</a>'))
     # A court named like the club (TENS.Club) would repeat the «Клуб» row; the club page links to it.
     courts = [by_id[i] for i in t.get("courts", []) if i in by_id and not (club and by_id[i].get("ru") == club["n"])]
-    if courts:
-        items.append((("Основные корты", "Asosiy kortlar", "Main courts") if len(courts) > 1 else ("Основной корт", "Asosiy kort", "Main court"), "<br>".join(f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts)))
+    place = [f'<a href="/courts/{c["id"]}/">{court_n(c)}</a>' for c in courts]
+    if t.get("place"):  # корт без своей страницы на сайте: [ru, uz, en]
+        place.append(L(*t["place"]))
+    if place:
+        items.append((("Основные корты", "Asosiy kortlar", "Main courts") if len(place) > 1 else ("Основной корт", "Asosiy kort", "Main court"), "<br>".join(place)))
     who = t.get("for", [])
     if "women" in who and "men" in who:  # both: «взрослые», not two separate words
         who = [x for x in who if x not in ("women", "men")] + ["adults"]
