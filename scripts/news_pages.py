@@ -2,6 +2,7 @@
 
 import re
 from html import unescape
+from i18n import FIRST
 from build_post_previews import PostParser, preferred_text, preview_image
 
 ARTICLE = re.compile(r'<article class="nw" id="(post-[a-z0-9-]+)" data-d="(\d{4}-\d\d-\d\d)"[^>]*>(.*?)</article>', re.S)
@@ -69,7 +70,8 @@ def build(site, root, head, top, foot, L, nb_html):
             page_head = page_head.replace('property="og:image:width" content="1200"', f'property="og:image:width" content="{size[0]}"')
             page_head = page_head.replace('property="og:image:height" content="630"', f'property="og:image:height" content="{size[1]}"')
         content = nb_html(article_content(body, pid))
-        page = page_head + f'''
+        content = re.sub(r'<img class="nph"[^>]*>', lambda m: m[0].replace(' loading="lazy"', ''), content, count=1)
+        page = page_head + FIRST + f'''
 </head>
 <body>
 <main class="news-page">
@@ -78,6 +80,7 @@ def build(site, root, head, top, foot, L, nb_html):
 <h1>{L(*names)}</h1>
 <p class="lead post-date">{''.join(dates)}</p>
 {content}
+<div id="first"></div>
 <p><a href="/#news">{L('Все новости', 'Barcha yangiliklar', 'All news')} →</a></p>
 </article>
 {foot}

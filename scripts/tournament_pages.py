@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 from PIL import Image, ImageOps
 
-from i18n import L, Le, Lt, alt3, ld_json, name3
+from i18n import FIRST, L, Le, Lt, alt3, ld_json, name3
 
 MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MON_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
@@ -677,9 +677,10 @@ class Pages:
 </div>
 {cover_html}
 </div>
+<div id="first"></div>
 {self.podium(t)}{self.media(t)}{self.brackets(t)}{self.groups(t)}{self.participants(t, upcoming)}{self.place(t)}{self.faq(t) if upcoming else ""}{self.posts(t)}
 {src}"""
-        (folder / "index.html").write_text(self.head(title, self.description(t), url, image) + self.ld(t, url, image, upcoming)
+        (folder / "index.html").write_text(self.head(title, self.description(t), url, image) + self.ld(t, url, image, upcoming) + FIRST
                                            + f"<style>{CSS}</style>\n</head>\n<body>\n<main class=\"prof\">\n{self.top}\n{body}\n{self.FOOT}\n</main>\n</body>\n</html>\n",
                                            encoding="utf-8")
         return url

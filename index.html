@@ -461,8 +461,8 @@ html.standalone body{overscroll-behavior-y:contain}
 .cta-alt:hover,.ev:has(.spots.reserve) [data-registration-action]:hover{background:var(--soft)}
 /* «Все» справа в строке заголовка (клубы, тренеры): текст без рамки, фон появляется при наведении */
 .sh:has(.show-all){flex-wrap:nowrap;justify-content:space-between}
-.show-all{flex:none;margin-right:-14px;padding:10px 14px;border-radius:var(--pill);corner-shape:squircle;color:var(--ink);font:600 16px/1.25 var(--body);white-space:nowrap;text-decoration:none;transition:background .15s}
-.show-all:visited{color:var(--ink)}.show-all:hover{background:var(--soft);color:var(--ink)}.show-all:active{background:var(--line)}
+.show-all{flex:none;margin-right:-14px;padding:10px 14px;border-radius:var(--pill);corner-shape:squircle;color:var(--link);font:600 16px/1.25 var(--body);white-space:nowrap;text-decoration:none;transition:background .15s}
+.show-all:visited{color:var(--link)}.show-all:hover{background:var(--soft);color:var(--clay)}.show-all:active{background:var(--line)}
 .mini.trip .spots,.mini.trip .spots-row{margin-bottom:8px}
 .vids{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .vids>.vid{flex:0 0 280px;scroll-snap-align:start}
@@ -604,8 +604,8 @@ a.vplay{display:block}
 .club-pin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px #0005;cursor:pointer;transition:transform .15s}
 .club-pin:hover,.club-pin:focus-visible{transform:scale(1.15)}.club-pin img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45)}
 .club-courts{font-size:15px;color:var(--muted)}
-.club-courts a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}.club-courts a:hover{color:var(--court)}
-#coaches .sh h2 a,#clubs .sh h2 a,.club-card h3 a{color:inherit;text-decoration:none}.club-card h3 a:hover,.club-logo-link:hover+.club-copy h3 a{color:var(--court)}#coaches .sh h2 a:hover,#clubs .sh h2 a:hover{text-decoration:underline;text-underline-offset:.12em}
+.club-courts a{font-weight:600}
+.club-logo-link:hover+.club-copy h3 a{color:var(--clay)!important}
 .coach-grid{display:grid}
 .coach-card{position:relative;display:grid;grid-template-columns:min(42%,240px) minmax(0,1fr);align-items:start;gap:20px}
 .coach-card:not(:has(>.coach-portrait)){grid-template-columns:1fr}
@@ -773,18 +773,17 @@ a.cta,.ct a.cta{min-height:44px;height:auto;padding:8px 20px;border-radius:var(-
 :is(.ev,.res) h3 a{color:inherit;text-decoration:none}
 :is(.ev,.res) h3 a:hover{color:var(--court)}
 .ph-link{display:block}
-/* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}
-:root{--visited:#6E8379}
+/* Цвета и состояния ссылок — в styles/editorial.css */a{transition:color .15s,background-color .15s,border-color .15s,opacity .15s}a:active{opacity:.6}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=47">
+<link rel="stylesheet" href="/styles/editorial.css?v=48">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=2" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=5" defer></script>
-<script src="/scripts/coach-open.js?v=4"></script>
+<script src="/scripts/coach-open.js?v=5"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2032,13 +2031,13 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
 </section>
 
 <section id="clubs">
-  <div class="sh"><h2 data-ru><a href="clubs/">Клубы</a></h2><h2 data-uz><a href="clubs/">Klublar</a></h2><h2 data-en><a href="clubs/">Clubs</a></h2><a class="show-all" id="clubs-all" href="/clubs/"></a></div>
+  <div class="sh"><h2 data-ru>Клубы</h2><h2 data-uz>Klublar</h2><h2 data-en>Clubs</h2><a class="show-all" id="clubs-all" href="/clubs/"></a></div>
   <div class="club-map club-map-all" id="club-map-all" role="img" aria-label="Карта клубов"></div>
   <div class="coach-grid club-grid" id="club-grid"></div>
 </section>
 
 <section id="coaches">
-  <div class="sh"><h2 data-ru><a href="trainers/">Тренеры</a></h2><h2 data-uz><a href="trainers/">Murabbiylar</a></h2><h2 data-en><a href="trainers/">Coaches</a></h2><a class="show-all" id="coaches-all" href="/trainers/"></a></div>
+  <div class="sh"><h2 data-ru>Тренеры</h2><h2 data-uz>Murabbiylar</h2><h2 data-en>Coaches</h2><a class="show-all" id="coaches-all" href="/trainers/"></a></div>
   <!-- Восемь самых новых; поиск, фильтры и сортировка — в каталоге /trainers/. -->
   <div class="coach-rail">
     <div class="coach-grid coach-real" id="coach-real"></div>
@@ -4155,7 +4154,7 @@ document.querySelectorAll('.ev, .mini, .res, .nw').forEach(card => {
   card.addEventListener('click', e => {
     if (e.target.closest('a, button')) return;
     if (String(getSelection()).trim()) return;
-    location.href = a.href;
+    a.click();  // не location: щелчок по ссылке запускает перелет фото (scripts/coach-open.js)
   });
 });
 

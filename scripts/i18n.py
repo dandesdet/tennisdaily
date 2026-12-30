@@ -151,3 +151,7 @@ def name3(ru):
 
 def name_html(ru):
     return Le(*name3(ru))
+
+
+# Chrome ждет с первой отрисовкой, пока не разобран первый экран: иначе фото некуда перелетать (scripts/coach-open.js)
+FIRST = '\n<link rel="expect" href="#first" blocking="render">'

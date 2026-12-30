@@ -16,7 +16,7 @@ from urllib.parse import quote
 from html import escape
 from PIL import Image, ImageOps
 from typo import nb, nb_html
-from i18n import L, Le, Lt, alt3, attr, head_script, ld_json, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
+from i18n import FIRST, L, Le, Lt, alt3, attr, head_script, ld_json, name3, LANG_BUTTONS, SWITCH_JS, JS_LANG, CSS as I18N_CSS
 import fast_images
 import cover_logo
 import tournament_pages
@@ -79,7 +79,7 @@ CSS = """@font-face{font-family:'Golos Text';font-weight:400;font-display:swap;s
 @font-face{font-family:'Golos Text';font-weight:600;font-display:swap;src:url(/fonts/golos-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Literata';font-weight:200 900;font-display:swap;src:url(/fonts/literata-cyrillic-opsz-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Literata';font-weight:200 900;font-display:swap;src:url(/fonts/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--ink:#111;--muted:#4F4F4F;--line:#E4E4E0;--soft:#F4F4F0;--ball:#DCEB4C;--court:#1E4D3A;--clay:#B5432A;--visited:#6E8379;--r-card:24px;--r-img:24px;--r-inner:12px;--inset:8px;--r-nest:16px}
+:root{--ink:#111;--muted:#4F4F4F;--line:#E4E4E0;--soft:#F4F4F0;--ball:#DCEB4C;--court:#1E4D3A;--clay:#B5432A;--r-card:24px;--r-img:24px;--r-inner:12px;--inset:8px;--r-nest:16px}
 *{box-sizing:border-box}body{margin:0;font:400 16px/1.5 'Golos Text',-apple-system,sans-serif;color:var(--ink);background:#fff}
 main{max-width:1240px;margin:0 auto;padding:20px 20px 64px}main.narrow{max-width:880px}a{color:var(--link)}a.ig{white-space:nowrap}a.ig::before{content:'';display:inline-block;width:18px;height:18px;margin-right:5px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.3' cy='1.07' r='1.2'%3E%3Cstop offset='0' stop-color='%23FFD776'/%3E%3Cstop offset='.25' stop-color='%23F3A554'/%3E%3Cstop offset='.5' stop-color='%23E1306C'/%3E%3Cstop offset='.8' stop-color='%23C13584'/%3E%3Cstop offset='1' stop-color='%235B51D8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6.5' fill='url(%23g)'/%3E%3Crect x='5' y='5' width='14' height='14' rx='4.2' fill='none' stroke='%23fff' stroke-width='1.9'/%3E%3Ccircle cx='12' cy='12' r='3.3' fill='none' stroke='%23fff' stroke-width='1.9'/%3E%3Ccircle cx='16.4' cy='7.6' r='1.1' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .head{position:sticky;top:8px;z-index:20;margin-inline:-16px;padding-inline:16px;border-radius:var(--r-card);corner-shape:squircle;background:color-mix(in srgb,#fff 70%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 0 0 1px #0000000a,0 8px 28px #00000012;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .3s}.head .bar{border-bottom:0}.head.away{transform:translateY(calc(-100% - 16px));box-shadow:none}@media (prefers-reduced-motion:reduce){.head{transition:none}}
@@ -178,11 +178,13 @@ dialog.lb form{position:absolute;top:10px;right:10px}dialog.lb form button{width
 .bar-r{display:flex;align-items:center;gap:8px}.dm{display:none}.bar[data-date=mid] .dl{display:none}.bar[data-date=mid] .dm{display:inline}.bar[data-date=none] #today{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sm{margin:40px 0}.sm h2{margin:0 0 12px}.sm ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}.sm li{break-inside:avoid;padding:6px 0}.sm .meta{color:var(--muted);white-space:nowrap}.sm ul.sm-posts{columns:1}@media (max-width:640px){.sm ul{columns:1}}
 @media(max-width:600px){.map{height:420px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
-/* Состояния ссылок одинаковы на всех страницах: hover — цвет глины, active — приглушение, visited — приглушённый зелёный */a{transition:color .15s,background-color .15s,text-decoration-color .15s,opacity .15s}:where(p,li,dd,td,figcaption,footer) a:not([class]):hover{color:var(--clay)}a:active{opacity:.6}:where(p,li,dd,td,figcaption,footer) a:not([class]):visited{color:var(--visited);text-decoration-color:var(--visited)}"""
+/* Цвета и состояния ссылок — в styles/editorial.css */a{transition:color .15s,background-color .15s,border-color .15s,opacity .15s}a:active{opacity:.6}"""
 
 
-# Языки: правило показа текста и кнопки UZ/RU/EN; блок «Состояния ссылок» остаётся последним.
-CSS = CSS.replace("/* Состояния ссылок", I18N_CSS + "\n/* Состояния ссылок", 1)
+# Языки: правило показа текста и кнопки UZ/RU/EN; блок ссылок остаётся последним.
+LINKS = "/* Цвета и состояния ссылок"
+assert LINKS in CSS, "нет метки для правил языка: на страницах будут видны все три языка сразу"
+CSS = CSS.replace(LINKS, I18N_CSS + "\n" + LINKS, 1)
 
 
 def ru_plural(n, one, few, many):
@@ -550,14 +552,14 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=47">
+<link rel="stylesheet" href="/styles/editorial.css?v=48">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
 <script src="/scripts/glass.js?v=5" defer></script>
-<script src="/scripts/coach-open.js?v=4"></script>
+<script src="/scripts/coach-open.js?v=5"></script>
 """
 
 
@@ -639,8 +641,6 @@ def court_cta(c):
     return cta(by.get("ig"), ("Написать в Instagram", "Instagramda yozish", "Message on Instagram"))
 
 
-# Chrome ждет с первой отрисовкой, пока не разобран первый экран: иначе фото некуда перелетать (scripts/coach-open.js)
-FIRST = '\n<link rel="expect" href="#first" blocking="render">'
 SHARE = ('<button type="button" class="btn btn-alt pf-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
          f'<path d="M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3"/></svg><span>{L("Поделиться", "Ulashish", "Share")}</span></button>')
 
@@ -1869,14 +1869,15 @@ def club_page(k, by_id):
         cites = " · ".join(link_html(u, labels) for u, labels in k["sources"])
         sources = f'<p class="note">{L("Источники", "Manbalar", "Sources")}: {cites}</p>\n'
     (folder / "index.html").write_text(head(title, desc, url, image) +
-        ld_json({a: b for a, b in ld.items() if b}) + f"""
+        ld_json({a: b for a, b in ld.items() if b}) + FIRST + f"""
 </head>
 <body>
 <main class="prof">
 {TOP.replace("{NAV}", NAV_C)}
 {hero(f"""<h1>{club_n(k)}</h1>
 <p class="lead">{Le(*lead)}</p>
-{cta(club_main(k), ("Связаться с клубом", "Klub bilan bog‘lanish", "Contact the club"))}""", club_logo(k), f"<dl>{dl}</dl>")}
+{cta(club_main(k), ("Связаться с клубом", "Klub bilan bog‘lanish", "Contact the club"))}""", club_logo(k).replace(' loading="lazy"', ""), f"<dl>{dl}</dl>")}
+<div id="first"></div>
 {f"<p>{Le(*rest)}</p>" if rest[0] else ""}
 {club_map(k, courts) if on_map else ""}
 {T_CTX_PAGES.of_club(kid)}
@@ -2390,7 +2391,7 @@ def stringing_page(by_id):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(head(title, desc, url, f"{SITE}img/og-site.jpg") +
         ld_json(ld) + f"""
-<style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st h2 a{{color:inherit;text-decoration:none}}.st h2 a:hover{{color:var(--court)}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-pin{{position:absolute;display:block;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;corner-shape:squircle;border:2px solid #fff;box-shadow:0 1px 4px #0005;overflow:hidden;transition:transform .15s}}.st-pin img{{display:block;width:100%;height:100%;object-fit:contain}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
+<style>.st{{border:1px solid var(--line,#e5e2da);border-radius:20px;corner-shape:squircle;padding:24px 24px 8px;margin:0 0 16px}}.st header{{display:flex;align-items:center;gap:16px;margin:0 0 12px}}.st h2{{margin:0}}.st-logo{{position:relative;flex:none;width:64px;height:64px;border-radius:14px;corner-shape:squircle;box-shadow:inset 0 0 0 1px #0001}}.st-logo img{{display:block;width:64px;height:64px;border-radius:inherit;object-fit:contain}}.st p{{margin:0;max-width:680px}}.st dl{{margin:12px 0 16px}}.st-pin{{position:absolute;display:block;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;corner-shape:squircle;border:2px solid #fff;box-shadow:0 1px 4px #0005;overflow:hidden;transition:transform .15s}}.st-pin img{{display:block;width:100%;height:100%;object-fit:contain}}.st-pin:hover,.st-pin:focus-visible{{transform:scale(1.15)}}.st-map{{height:420px;margin:8px 0 28px}}</style>
 </head>
 <body>
 <main class="narrow">
