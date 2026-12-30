@@ -73,7 +73,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "keep": [
     "start",
     "end",
@@ -196,7 +196,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -306,7 +306,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -325,7 +325,7 @@
    "end": "2027-01-10T18:00",
    "unit": "pairs",
    "limit": 16,
-   "count": 5,
+   "count": 6,
    "fee": "750 000 сум за пару",
    "pay": "org",
    "place": "РТШОР",
@@ -388,6 +388,18 @@
     {
      "p": [
       {
+       "n": "Анастасия Фахрутдинова",
+       "ph": "av/fakhrutdinova.webp"
+      },
+      {
+       "n": "Тахир Шерматов",
+       "ph": "av/shermatov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Наргиза Ходжаева",
        "av": "https://playon.uz/api/uploads/avatars/0fa71670f213d3ab887e3aa2d9928722.jpg",
        "ph": "av/khodjaeva.webp"
@@ -408,7 +420,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "title_uz": "«Katta dubulg‘a» miksti · Olimpiya zaxirasi",
    "title_en": "Grand Slam mixed doubles · Olympic Reserve",
    "contact": {
@@ -524,7 +536,7 @@
     "n": "Полина Арсентьева",
     "ph": "img/groups/amateur-tashkent.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "title_uz": "Hamma uchun yakkalik bahsi · Umid",
    "title_en": "Singles for everyone · Umid",
    "contact": {
@@ -638,7 +650,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -659,7 +671,7 @@
    "end": "2027-01-03T18:00",
    "unit": "pairs",
    "limit": 16,
-   "count": 6,
+   "count": 8,
    "fee": "750 000 сум за пару",
    "pay": "org",
    "place": "РТШОР",
@@ -669,6 +681,34 @@
    },
    "status": "open",
    "entries": [
+    {
+     "p": [
+      {
+       "n": "Музаффар Гафуров",
+       "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
+       "ph": "av/gafurov.webp"
+      },
+      {
+       "n": "Олимжон Ахмаджонов",
+       "av": "https://playon.uz/api/uploads/avatars/c17cbbc50f5cdbca8c0053f863db9732.jpg",
+       "ph": "av/akhmadjonov.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "n": "Боходир Дусматов",
+       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
+       "ph": "av/dusmatov.webp"
+      },
+      {
+       "n": "Абдукарим Мирзаев",
+       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
+       "ph": "av/mirzaev.webp"
+      }
+     ]
+    },
     {
      "p": [
       {
@@ -737,9 +777,9 @@
        "ph": "av/zakirov.webp"
       },
       {
-       "n": "Абдукарим Мирзаев",
-       "av": "https://playon.uz/api/uploads/avatars/cc32934f872a8e223729b1fe7f84f9c8.avif",
-       "ph": "av/mirzaev.webp"
+       "n": "Джамолиддинхужа Абдужаббаров",
+       "av": "https://playon.uz/api/uploads/avatars/61ccba7927841e322db017e78076df10.jpg",
+       "ph": "av/abdujabbarov.webp"
       }
      ]
     }
@@ -752,7 +792,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "title_uz": "Erkaklar juftlik turniri · Olimpiya zaxirasi",
    "title_en": "Men’s doubles · Olympic Reserve",
    "contact": {
@@ -793,6 +833,15 @@
     {
      "p": [
       {
+       "n": "Азиз Туйчиев",
+       "av": "https://playon.uz/api/uploads/avatars/d4127757576b698776c553fc38f03446.jpg",
+       "ph": "av/tuychiev.webp"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
        "n": "Абдулазиз Абдазов",
        "ph": "av/abdazov.webp"
       }
@@ -820,15 +869,6 @@
        "n": "Музаффар Гафуров",
        "av": "https://playon.uz/api/uploads/avatars/74f02acb2b8cdde0238a45f39abbedf0.jpg",
        "ph": "av/gafurov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Боходир Дусматов",
-       "av": "https://playon.uz/api/uploads/avatars/b4526ffa3ee4f3e2a494052431064316.jpg",
-       "ph": "av/dusmatov.webp"
       }
      ]
     },
@@ -937,7 +977,7 @@
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "title_uz": "Erkaklar yakkalik bahsi · Meridian",
    "title_en": "Men’s singles · Meridian",
    "contact": {
@@ -1100,13 +1140,13 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-29T18:39",
+   "checked": "2026-12-30T12:02",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "poster": "img/yunusabad-new-year-mix-jan-2.webp",
-   "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. Записывайтесь по одному: пары определит жеребьевка на месте. Сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
-   "about_uz": "Tennis Family’ning <a href=\"/courts/yunusabad/\">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri, After Party New Year Tennis Mix. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. Avval guruhlar, keyin pley-off. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Ishtirokchilar Tennis Family’ning 2027-yilgi kalendarini oladi. Telefon — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
-   "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>, After Party New Year Tennis Mix. Sign up on your own: a draw on site decides the pairs. Groups come first, then a play-off. Each match is first to 4 games, with a deciding game at 3:3. Players get a Tennis Family calendar for 2027. Phone: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about": "Новогодний турнир Tennis Family на двух кортах <a href=\"/courts/yunusabad/\">Юнусабада</a>, After Party New Year Tennis Mix. В начале пройдет One Point Slam: мужчины и женщины играют в одной сетке, матч — один розыгрыш. Для него организатор приготовила подарки. Записывайтесь по одному: пары определит жеребьевка на месте. В миксте сначала группы, затем плей-офф. Матч — до 4 геймов, при 3:3 играют решающий гейм. Участники получат календарь Tennis Family на 2027 год. Телефон — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_uz": "Tennis Family’ning <a href=\"/courts/yunusabad/\">Yunusoboddagi</a> ikki kortda o‘tadigan yangi yil turniri, After Party New Year Tennis Mix. Boshida One Point Slam o‘tadi: erkaklar va ayollar bitta to‘rda o‘ynaydi, o‘yin — bitta ochko. Tashkilotchi unga sovg‘alar tayyorlagan. Yakka yoziling: juftlar joyida qur’a bilan aniqlanadi. Mikstda avval guruhlar, keyin pley-off. O‘yin 4 geymgacha, 3:3 da hal qiluvchi geym o‘ynaladi. Ishtirokchilar Tennis Family’ning 2027-yilgi kalendarini oladi. Telefon — <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
+   "about_en": "The Tennis Family New Year tournament on two courts at <a href=\"/courts/yunusabad/\">Yunusabad</a>, After Party New Year Tennis Mix. It starts with a One Point Slam: men and women play in one draw, and each match is one point. The organizer has gifts for it. Sign up on your own: a draw on site decides the pairs. In the mixed doubles, groups come first, then a play-off. Each match is first to 4 games, with a deciding game at 3:3. Players get a Tennis Family calendar for 2027. Phone: <a href=\"tel:+998994786426\">+998 99 478-64-26</a>.",
    "posts": [
     "post-yunusabad-new-year-mixed-jan-2"
    ],
@@ -1121,6 +1161,18 @@
       "На месте, перед первыми играми. Пары тоже составляют там.",
       "Joyida, birinchi o‘yinlardan oldin. Juftliklar ham shu yerda tuziladi.",
       "At the court, before the first matches. The pairs are also made there."
+     ]
+    ],
+    [
+     [
+      "Нужна ли регистрация в MatchBall?",
+      "MatchBall’da ro‘yxatdan o‘tish kerakmi?",
+      "Do I need to register on MatchBall?"
+     ],
+     [
+      "Да. Организатор просит всех участников записаться на <a href=\"https://kz-matchball-app.onrender.com/t/539\">MatchBall</a>.",
+      "Ha. Tashkilotchi barcha ishtirokchilardan <a href=\"https://kz-matchball-app.onrender.com/t/539\">MatchBall</a>’da ro‘yxatdan o‘tishni so‘raydi.",
+      "Yes. The organizer asks every player to register on <a href=\"https://kz-matchball-app.onrender.com/t/539\">MatchBall</a>."
      ]
     ]
    ]
@@ -1147,16 +1199,17 @@
     {
      "p": [
       {
-       "n": "Бобур Азимов",
-       "ph": "av/azimov.webp"
+       "n": "Абдулазиз Абдазов",
+       "ph": "av/abdazov.webp"
       }
      ]
     },
     {
      "p": [
       {
-       "n": "Абдулазиз Абдазов",
-       "ph": "av/abdazov.webp"
+       "n": "Артем Фетисов",
+       "av": "https://playon.uz/api/uploads/avatars/f9fd971c8e69e876fc96a8e252e37d4f.jpg",
+       "ph": "av/fetisov.webp"
       }
      ]
     },
@@ -1204,7 +1257,7 @@
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "title_uz": "Kechki yakkalik bahsi · Meridian",
    "title_en": "Evening singles battle · Meridian",
    "contact": {
@@ -1318,7 +1371,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -2056,7 +2109,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-29T18:35",
+   "checked": "2026-12-30T11:59",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
    "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
