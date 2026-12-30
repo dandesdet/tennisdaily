@@ -550,7 +550,7 @@ def head(title, desc, url, image):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>{CSS}</style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=46">
+<link rel="stylesheet" href="/styles/editorial.css?v=47">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
 <script src="/scripts/fit-words.js?v=1" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
@@ -1165,6 +1165,7 @@ def landing_page(all_courts, city=None):
       {{enableHighAccuracy: false, timeout: 15000, maximumAge: 60000}});
   }};
   meLabel(''); meBtn.onclick = () => locateMe(true); document.addEventListener('langchange', () => meLabel(''));
+  window.gm_authFailure = () => {{ document.querySelector('.cmap-wrap').hidden = true; }};   // Google отказал (лимит, ключ) — без серой плашки с ошибкой, список кортов на месте
   window.meReady = () => navigator.permissions?.query({{name: 'geolocation'}}).then(r => {{ if (r.state === 'granted') locateMe(false); }}).catch(() => {{}});
   const sc = document.createElement('script');
   sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async';
@@ -1943,6 +1944,7 @@ window.initMap = () => {{
   }});
   if (P.length > 1) {{ const b = new g.LatLngBounds(); P.forEach(p => b.extend({{lat: p.ll[0], lng: p.ll[1]}})); map.fitBounds(b, 48); }}
 }};
+window.gm_authFailure = () => document.getElementById('map').remove();   // Google отказал (лимит, ключ) — без серой плашки с ошибкой
 const sc = document.createElement('script');
 sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>"""
@@ -2418,6 +2420,7 @@ window.initMap = () => {{
   }});
   if (P.length > 1) map.fitBounds(b, 56);
 }};
+window.gm_authFailure = () => document.getElementById('map').remove();   // Google отказал (лимит, ключ) — без серой плашки с ошибкой
 const sc = document.createElement('script');
 sc.src = 'https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}&language={GMAPS_LANG}&callback=initMap&loading=async'; sc.async = true; document.head.append(sc);
 </script>

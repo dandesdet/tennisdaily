@@ -106,7 +106,7 @@ main.narrow .grid{grid-template-columns:repeat(min(var(--cols),3),minmax(0,1fr))
 @media(max-width:639px){
  #soon .events,ul.t-up{grid-template-columns:minmax(0,1fr);row-gap:48px}
  #soon .ev h3,.t-list.t-up h3{font-size:24px;line-height:1.2}
- #soon .ev h3{margin-top:12px}#soon .ev .via{margin-top:16px}
+ #soon .ev h3{margin-top:12px}#soon .ev .via{margin-top:16px}#soon .ev a.via{margin-top:6.8px}
  #soon .ev :is(.facts,.fill){margin-top:12px}
  #soon .ev :is(.spots-row,.live){margin-top:12px}
 }
