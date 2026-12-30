@@ -88,6 +88,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-morning-battle-6",
   "post-morning-battle-6-highlights",
   "post-morning-battle-6-part-2",
+  "post-morning-battle-7",
   "post-morning-doubles-nov-11",
   "post-morning-doubles-nov-11-more",
   "post-namangan-dostlik-dec-27",
