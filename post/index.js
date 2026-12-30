@@ -3,6 +3,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-ace-doubles-attack-dec-29",
   "post-ace-doubles-dec-13",
   "post-ace-doubles-set2-dec-13",
+  "post-ace-half-minute-rally-dec-30",
   "post-ace-long-rally-dec-28",
   "post-ace-night-dec-1",
   "post-ajou-badge-nov-6",
