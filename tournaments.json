@@ -73,7 +73,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "keep": [
     "start",
     "end",
@@ -196,7 +196,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -306,7 +306,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -420,7 +420,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "title_uz": "«Katta dubulg‘a» miksti · Olimpiya zaxirasi",
    "title_en": "Grand Slam mixed doubles · Olympic Reserve",
    "contact": {
@@ -536,7 +536,7 @@
     "n": "Полина Арсентьева",
     "ph": "img/groups/amateur-tashkent.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "title_uz": "Hamma uchun yakkalik bahsi · Umid",
    "title_en": "Singles for everyone · Umid",
    "contact": {
@@ -650,7 +650,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -792,7 +792,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "title_uz": "Erkaklar juftlik turniri · Olimpiya zaxirasi",
    "title_en": "Men’s doubles · Olympic Reserve",
    "contact": {
@@ -820,7 +820,7 @@
    "end": "2027-01-02T22:00",
    "unit": "players",
    "limit": 16,
-   "count": 16,
+   "count": 15,
    "fee": "375 000 сум",
    "pay": "org",
    "place": "Меридиан",
@@ -886,15 +886,6 @@
       {
        "n": "Баходир Раимов",
        "ph": "av/raimov.webp"
-      }
-     ]
-    },
-    {
-     "p": [
-      {
-       "n": "Тахир Хидоятов",
-       "av": "https://playon.uz/api/uploads/avatars/900d14821535a629003d16d870f914ac.jpg",
-       "ph": "av/khidoyatov.webp"
       }
      ]
     },
@@ -977,7 +968,7 @@
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "title_uz": "Erkaklar yakkalik bahsi · Meridian",
    "title_en": "Men’s singles · Meridian",
    "contact": {
@@ -1050,7 +1041,8 @@
     {
      "p": [
       {
-       "n": "Дмитрий Королёв"
+       "n": "Нодирбек Корчиев",
+       "ph": "av/korchiev.webp"
       }
      ]
     },
@@ -1140,7 +1132,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-31T11:03",
+   "checked": "2026-12-31T18:38",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "poster": "img/yunusabad-new-year-mix-jan-2.webp",
@@ -1602,7 +1594,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -2340,7 +2332,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-31T10:43",
+   "checked": "2026-12-31T18:36",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
    "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
