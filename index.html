@@ -321,6 +321,7 @@ a.tg:hover{color:var(--court);background:var(--court-soft)}a.tg:active{opacity:.
 
 /* карточка на карте */
 .leaflet-container{font:400 16px/1.45 var(--body)}
+.leaflet-tile-pane{filter:grayscale(.8) contrast(.9) brightness(1.06)}
 .leaflet-popup-content-wrapper{border-radius:var(--r-card);corner-shape:squircle;color:var(--ink)}
 .leaflet-popup-content{margin:12px;min-width:240px;font-size:16px;line-height:1.45}
 .court-preview{width:280px;max-width:100%}
@@ -2082,7 +2083,7 @@ if (!/[?&](archive|post)\b/.test(location.search)) (o => { o.observe(document.cu
     <h4><span data-ru>Есть новость?</span><span data-uz>Yangilik bormi?</span><span data-en>Got news?</span></h4>
     <p><span data-ru>Турнир, новый корт, итоги — пишите:</span><span data-uz>Turnir, yangi kort, natija — yozing:</span><span data-en>A tournament, a new court, results — write to</span> <a href="https://t.me/dandesdet" target="_blank" rel="noopener">@dandesdet</a></p>
     <p><a href="https://www.youtube.com/@dandesdet" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/daniyartennis/" target="_blank" rel="noopener">Instagram</a></p>
-    <p class="foot-c">©&nbsp;2026&nbsp;tennisdaily.uz</p>
+    <p class="foot-c">©&nbsp;tennisdaily.uz</p>
   </div>
 </footer>
 <!-- /footer -->
@@ -3297,8 +3298,8 @@ function initLeaflet() {
     else wheel.disable();
   }, {capture:true, passive:true});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   marks = COURTS.map(c => courtMarkerGroup(c, type => {
     let grouped = false;
     const marker = L.marker(c.ll).bindPopup(() => popup(c, type, grouped), {maxWidth:300});
@@ -3740,8 +3741,8 @@ function drawClubMap(el, tries = 0) {
   if (GMAPS_KEY && tries < 30) { setTimeout(() => drawClubMap(el, tries + 1), 200); return; }
   const m = L.map(el, {scrollWheelZoom: false, zoomControl: false}).setView(courts[0].ll, 14);
   m.attributionControl.setPrefix(false);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a>'}).addTo(m);
   courts.forEach(c => { const mk = L.marker(c.ll, {icon: L.divIcon({className: '', html: '', iconSize: [0, 0]})}).addTo(m); mk.getElement().append(pin(c)); });
   if (courts.length > 1) m.fitBounds(courts.map(c => c.ll), {padding: [36, 36]});
 }
