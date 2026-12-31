@@ -1,5 +1,6 @@
 window.tennisDailyPostPreviews = new Set([
   "post-abdukarim-daniyar-dec-20-video",
+  "post-ace-baseline-rally-dec-31",
   "post-ace-doubles-attack-dec-29",
   "post-ace-doubles-dec-13",
   "post-ace-doubles-set2-dec-13",
@@ -90,6 +91,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-morning-battle-6-highlights",
   "post-morning-battle-6-part-2",
   "post-morning-battle-7",
+  "post-morning-battle-7-part-2",
   "post-morning-doubles-nov-11",
   "post-morning-doubles-nov-11-more",
   "post-namangan-dostlik-dec-27",
