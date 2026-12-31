@@ -64,6 +64,7 @@ window.tennisDailyPostPreviews = new Set([
   "post-masters-doubles-oct-18",
   "post-masters-league-news-nov-2",
   "post-meridian-battle-dec-30",
+  "post-meridian-battle-dec-30-results",
   "post-meridian-doubles-dec-13",
   "post-meridian-doubles-dec-19",
   "post-meridian-doubles-dec-5",

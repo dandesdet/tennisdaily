@@ -73,7 +73,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "keep": [
     "start",
     "end",
@@ -196,7 +196,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-17.webp",
    "level": "NTRP 4.5–5.0",
@@ -306,7 +306,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "court": "meridian",
    "cover": "img/meridian-singles-jan-10.webp",
    "level": "NTRP 4.0–4.5",
@@ -420,7 +420,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "title_uz": "«Katta dubulg‘a» miksti · Olimpiya zaxirasi",
    "title_en": "Grand Slam mixed doubles · Olympic Reserve",
    "contact": {
@@ -536,7 +536,7 @@
     "n": "Полина Арсентьева",
     "ph": "img/groups/amateur-tashkent.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "title_uz": "Hamma uchun yakkalik bahsi · Umid",
    "title_en": "Singles for everyone · Umid",
    "contact": {
@@ -650,7 +650,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "court": "meridian",
    "cover": "img/meridian-masters-jan-3.webp",
    "level": "NTRP 4.0–4.5",
@@ -792,7 +792,7 @@
     "n": "Абдукарим Мирзаев",
     "ph": "av/mirzaev.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "title_uz": "Erkaklar juftlik turniri · Olimpiya zaxirasi",
    "title_en": "Men’s doubles · Olympic Reserve",
    "contact": {
@@ -977,7 +977,7 @@
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "title_uz": "Erkaklar yakkalik bahsi · Meridian",
    "title_en": "Men’s singles · Meridian",
    "contact": {
@@ -1140,7 +1140,7 @@
     "url": "https://t.me/Lubovsmi",
     "label": "Организатор"
    },
-   "checked": "2026-12-30T12:02",
+   "checked": "2026-12-31T11:03",
    "court": "yunusabad",
    "cover": "img/yunusabad-new-year-mix-jan-2.webp",
    "poster": "img/yunusabad-new-year-mix-jan-2.webp",
@@ -1194,7 +1194,7 @@
    "reg": {
     "url": "https://playon.uz/tournaments/cmy6ymhta010a01qfbur1a12q"
    },
-   "status": "closed",
+   "status": "done",
    "entries": [
     {
      "p": [
@@ -1249,15 +1249,245 @@
      ]
     }
    ],
-   "groups": [],
-   "brackets": [],
-   "podium": [],
+   "groups": [
+    {
+     "name": "Группа A",
+     "rows": [
+      {
+       "e": 5,
+       "place": 1,
+       "w": 2,
+       "g": [
+        12,
+        20
+       ]
+      },
+      {
+       "e": 4,
+       "place": 2,
+       "w": 1,
+       "g": [
+        9,
+        17
+       ]
+      },
+      {
+       "e": 3,
+       "place": 3,
+       "w": 0,
+       "g": [
+        7,
+        19
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 3,
+       "b": 4,
+       "s": [
+        [
+         2,
+         6
+        ]
+       ],
+       "w": 1
+      },
+      {
+       "a": 5,
+       "b": 4,
+       "s": [
+        [
+         6,
+         3
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 5,
+       "b": 3,
+       "s": [
+        [
+         6,
+         5,
+         12,
+         10
+        ]
+       ],
+       "w": 0
+      }
+     ]
+    },
+    {
+     "name": "Группа B",
+     "rows": [
+      {
+       "e": 2,
+       "place": 1,
+       "w": 2,
+       "g": [
+        12,
+        13
+       ]
+      },
+      {
+       "e": 1,
+       "place": 2,
+       "w": 1,
+       "g": [
+        7,
+        14
+       ]
+      },
+      {
+       "e": 0,
+       "place": 3,
+       "w": 0,
+       "g": [
+        1,
+        13
+       ]
+      }
+     ],
+     "matches": [
+      {
+       "a": 2,
+       "b": 1,
+       "s": [
+        [
+         6,
+         1
+        ]
+       ],
+       "w": 0
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "s": [
+        [
+         1,
+         6
+        ]
+       ],
+       "w": 1
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "s": [
+        [
+         0,
+         6
+        ]
+       ],
+       "w": 1
+      }
+     ]
+    }
+   ],
+   "brackets": [
+    {
+     "name": "Плей-офф",
+     "rounds": [
+      {
+       "label": "Полуфиналы",
+       "matches": [
+        {
+         "a": 5,
+         "b": 1,
+         "s": [
+          [
+           6,
+           5,
+           7,
+           5
+          ]
+         ],
+         "w": 0
+        },
+        {
+         "a": 4,
+         "b": 2,
+         "s": [
+          [
+           4,
+           6
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      },
+      {
+       "label": "Финал",
+       "matches": [
+        {
+         "a": 5,
+         "b": 2,
+         "s": [
+          [
+           5,
+           6,
+           5,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Утешительная сетка",
+     "rounds": [
+      {
+       "label": "Финал · за 5–6 места",
+       "matches": [
+        {
+         "a": 3,
+         "b": 0,
+         "s": [
+          [
+           5,
+           6,
+           3,
+           7
+          ]
+         ],
+         "w": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "place": 1,
+     "e": 2
+    },
+    {
+     "place": 2,
+     "e": 5
+    },
+    {
+     "place": 3,
+     "e": 1
+    },
+    {
+     "place": 3,
+     "e": 4
+    }
+   ],
    "title": "Вечерний баттл · Меридиан",
    "organizer": {
     "n": "Абдулазиз Каримходжаев",
     "ph": "av/abdulaziz.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "title_uz": "Kechki yakkalik bahsi · Meridian",
    "title_en": "Evening singles battle · Meridian",
    "contact": {
@@ -1267,11 +1497,12 @@
    "court": "meridian",
    "cover": "img/meridian-battle-dec-30-logo.webp",
    "level": "NTRP 3.4–4.0",
-   "about": "Две группы по три игрока. Двое лучших из каждой группы выходят в плей-офф, третьи места играют дополнительный турнир. Матч — один сет до 6, тай-брейк при 5:5. Состав подтверждает организатор.",
-   "about_uz": "Uch kishilik ikki guruh. Har guruhdan eng yaxshi ikki o‘yinchi pley-offga chiqadi, uchinchi o‘rinlar qo‘shimcha turnir o‘ynaydi. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "Two groups of three players. The top two from each group reach the playoffs, third places play an extra tournament. Each match is one set to 6, with a tie-break at 5:5. The organizer confirms entries.",
+   "about": "Две группы по три игрока. Двое лучших из каждой группы выходят в плей-офф, третьи места играют дополнительный турнир. Матч — один сет до 6, тай-брейк при 5:5.",
+   "about_uz": "Uch kishilik ikki guruh. Har guruhdan eng yaxshi ikki o‘yinchi pley-offga chiqadi, uchinchi o‘rinlar qo‘shimcha turnir o‘ynaydi. O‘yin — 6 gacha bitta set, 5:5 da tay-breyk.",
+   "about_en": "Two groups of three players. The top two from each group reach the playoffs, third places play an extra tournament. Each match is one set to 6, with a tie-break at 5:5.",
    "posts": [
-    "post-meridian-battle-dec-30"
+    "post-meridian-battle-dec-30",
+    "post-meridian-battle-dec-30-results"
    ],
    "club": "fight-club"
   },
@@ -1371,7 +1602,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "posts": [
     "post-hidoyatov-masters-dec-27"
    ],
@@ -2109,7 +2340,7 @@
     "n": "Тахир Хидоятов",
     "ph": "av/khidoyatov.webp"
    },
-   "checked": "2026-12-30T11:59",
+   "checked": "2026-12-31T10:43",
    "court": "smash-salar",
    "cover": "img/smash-singles-dec-26.webp",
    "about": "Организатор отменил турнир. Взносы, оплаченные онлайн, вернулись на кошелек PlayOn.",
