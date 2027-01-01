@@ -1035,7 +1035,7 @@
    "start": "2027-01-02T13:00",
    "end": "2027-01-02T18:00",
    "unit": "players",
-   "limit": null,
+   "limit": 24,
    "count": 18,
    "place": "Юнусабад",
    "reg": {
