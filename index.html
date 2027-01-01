@@ -777,9 +777,9 @@ a.cta,.ct a.cta{min-height:44px;height:auto;padding:8px 20px;border-radius:var(-
 /* Цвета и состояния ссылок — в styles/editorial.css */a{transition:color .15s,background-color .15s,border-color .15s,opacity .15s}a:active{opacity:.6}
 </style>
 <link rel="stylesheet" href="/styles/site-header.css?v=14">
-<link rel="stylesheet" href="/styles/editorial.css?v=48">
+<link rel="stylesheet" href="/styles/editorial.css?v=49">
 <script src="/scripts/coach-cards.js?v=1" defer></script>
-<script src="/scripts/fit-words.js?v=2" defer></script>
+<script src="/scripts/fit-words.js?v=3" defer></script>
 <link rel="stylesheet" href="/styles/winter.css?v=3">
 <script src="/scripts/winter.js?v=4" defer></script>
 <link rel="preload" as="script" href="/scripts/site-header.js?v=5">
@@ -3149,7 +3149,7 @@ function renderTotal() {
       + (winter() ? ' ' + L_(`Зимой под крышей играют на ${k} — они первые в списке.`, `Qishda ${k} tasida tom ostida o‘ynaladi — ular ro‘yxatda birinchi.`, `${k} have covered courts for the winter and come first.`) : '');
   document.getElementById('crows-more').hidden = !City.home || !!CQ || CourtPanel.active() || today === n;
   document.getElementById('crows-all').textContent = allCourts ? L_('Только доступные сегодня', 'Faqat bugun bron qilinadigan', 'Only bookable today')
-    : L_(`${n % 10 === 1 && n % 100 !== 11 ? 'Вся' : 'Все'} ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
+    : L_(`Все ${n} ${ru}`, `Barcha ${n} ta joy`, `All ${n} locations`);
 }
 function renderNote() {
   const el = document.getElementById('cnote'); if (!el) return;

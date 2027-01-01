@@ -262,6 +262,7 @@ html:not([lang="uz"]) .cf-o>span[data-uz],html:not([lang="en"]) .cf-o>span[data-
 .grid:not(.coach-cat)>li:not(.coach-glass){grid-template-columns:minmax(0,1fr)}
 /* Каталоги клубов и кортов: название, описание и корты соседних карточек стоят каждый на своей линии (общая сетка ряда). Просвет между рядами — отступ карточки. */
 .grid.club-cat,.grid:has(>li[data-id]):not(.coach-cat){row-gap:0;margin-bottom:-40px}
+.grid>li.crows{padding-bottom:40px}/* тот же запас, что у карточек: сетка снимает его под последним рядом */
 .grid.club-cat>li,.grid:not(.coach-cat)>li[data-id]:not(.coach-glass){grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding-bottom:40px}
 .grid:not(.coach-cat)>li[data-id]:not(.coach-glass){grid-row:span 5}
 .grid.club-cat>li>*+*,.grid:not(.coach-cat)>li[data-id]:not(.coach-glass)>*+*{margin-top:8px}
