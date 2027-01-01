@@ -253,8 +253,9 @@ class Pages:
         self.now = datetime.now(TZ).replace(tzinfo=None)
         self.post_titles = {}
         for page in (self.ROOT / "post").glob("post-*/index.html"):
-            m = re.search(r"<h1>(.*?)</h1>", page.read_text(encoding="utf-8"), re.S)
-            if m:
+            text = page.read_text(encoding="utf-8")
+            m = re.search(r"<h1>(.*?)</h1>", text, re.S)
+            if m and 'id="post-link"' not in text:  # страница-переадресация ведет обратно на турнир: в «Публикациях» ей не место
                 self.post_titles[page.parent.name] = re.sub(r"<[^>]+>", "", m.group(1)).strip()
         nav = self.NAV.replace(' aria-current="page" href="/courts/"', ' href="/courts/"').replace(
             '<a href="/tournaments/">', '<a aria-current="page" href="/tournaments/">')

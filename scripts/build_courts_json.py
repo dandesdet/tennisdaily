@@ -2501,7 +2501,9 @@ def search_index(all_courts):
     coaches = [{"id": t["id"], "n": t["n"], "s": t["f"], "img": absu(fast_images.crop(t["photo"], t["id"], face_frame(t["photo"])) if t.get("photo") else ""), "k": " ".join([plain(" ".join(t["d"])).replace("\n\n", " "), *(names.get(i, "") for i in t.get("courts", [])), *(who.get(w, "") for w in t.get("for", []))]),
                 "c": tels(t.get("tel")) + book(t.get("links", []))} for t in TRAINERS]
     news_ids = {m[1] for m in news_pages.ARTICLE.finditer(html)}
-    posts = [{"id": pid, "d": d, "n": t, "img": absu(img), **({"page": f"/post/{pid}/"} if pid in news_ids else {})}
+    own = {p: f"/tournaments/{t['id']}/" for t in json.loads((ROOT / "tournaments.json").read_text(encoding="utf-8"))["tournaments"] for p in t.get("posts", [])}
+    own |= {p: f"/post/{p}/" for p in news_ids}  # у турнира и новости своя страница: карточка на главной уходит
+    posts = [{"id": pid, "d": d, "n": t, "img": absu(img), **({"page": own[pid]} if pid in own else {})}
              for pid, d, t, img in articles()]
     pages = [{"url": "/stringing/", "n": ["Где натянуть струны", "Raketkaga tor qayerda tortiladi", "Where to restring a racket"],
               "s": ["Мастерские в Ташкенте", "Toshkentdagi ustaxonalar", "Stringing in Tashkent"], "img": "/img/gear_blade100pro.webp",

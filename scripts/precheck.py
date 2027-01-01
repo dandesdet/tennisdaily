@@ -11,7 +11,9 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fast_images  # noqa: E402
@@ -118,6 +120,32 @@ def news_errors(site):
                 errors.append(f"NEWS missing source\t{pid}: {url}")
     return errors
 
+def dead_links():
+    """Ссылки в никуда: нет страницы или якоря, закрытая группа Telegram, страница турнира ведет на переадресацию к самой себе."""
+    pages = {str(p): p.read_text(encoding="utf-8") for p in Path(".").rglob("*.html") if not p.parts[0].startswith(".")}
+    ids, bad = {}, set()
+    for page, s in pages.items():
+        here = "/" + page.removesuffix("index.html")
+        for href in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)):
+            if "t.me/c/" in href:
+                bad.add(f"{here} -> {href}: закрытая группа, посторонним не откроется")
+            u = urlsplit(urljoin("https://tennisdaily.uz" + here, unescape(href)))
+            if u.netloc != "tennisdaily.uz":
+                continue
+            path = unquote(u.path).lstrip("/")
+            path += "index.html" if not path or path.endswith("/") else ""
+            if not Path(path).exists():
+                bad.add(f"{here} -> {href}: нет страницы")
+            elif u.fragment and u.fragment != "add-coach" and path in pages:  # #add-coach открывает скрипт
+                if path not in ids:
+                    ids[path] = set(re.findall(r'\b(?:id|name)="([^"]+)"', pages[path]))
+                if unquote(u.fragment) not in ids[path]:
+                    bad.add(f"{here} -> {href}: нет якоря")
+            if here.startswith("/tournaments/") and path.startswith("post/") and 'id="post-link"' in pages.get(path, ""):
+                bad.add(f"{here} -> {href}: переадресация, а не страница")
+    return sorted(bad)
+
+
 def main():
     site = open('index.html', encoding='utf-8').read()
     errors = [f'BROKEN cover\t{u}' for u in broken_covers(site)]
@@ -132,6 +160,7 @@ def main():
     errors += [f'HEAVY image\t{x}: запустите scripts/build_courts_json.py' for x in fast_images.stale()]
     errors += [f'NO live cover\t{x}: запустите python3 scripts/live_covers.py' for x in live_covers.missing(site)]
     errors += [f'TICKER until\t{x}: data-until анонса — начало турнира из tournaments.json, строки «играют» — полночь' for x in ticker_without_until(site)]
+    errors += [f'DEAD link\t{x}' for x in dead_links()]
     errors += [f'CARD outside\t{x}: ссылка наружу с главной, запустите scripts/build_courts_json.py' for x in cards_outside(site)]
     errors += news_errors(site)
     if teaser_mixed():

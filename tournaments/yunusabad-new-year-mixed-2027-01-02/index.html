@@ -261,7 +261,7 @@ try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'applica
 if(!r.ok)throw 0;n++;try{localStorage.setItem(KEY,n)}catch{}f.text.value='';more.hidden=n>=MAX;sent(true);ok.querySelector('p').focus({preventScroll:true})}catch{er.hidden=false}chk()});
 fetch('/questions.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(all=>all.filter(x=>x.t===f.dataset.t).forEach(x=>{
 const d=document.createElement('div');d.className='qa';d.innerHTML=`<h3><button type="button" id="q-${x.id}" aria-expanded="false" aria-controls="a-${x.id}"><span></span><i aria-hidden="true"></i></button></h3><div class="qa-a" id="a-${x.id}" role="region" aria-labelledby="q-${x.id}"><div><p style="white-space:pre-line"></p></div></div>`;
-d.querySelector('span').textContent=x.q;d.querySelector('p').textContent=x.a;row.before(d)}))})();</script></section><section class="sec"><h2><span data-ru>Публикации</span><span data-uz>Nashrlar</span><span data-en>Posts</span></h2><ul class="t-posts"><li><a href="/post/post-yunusabad-new-year-mixed-jan-2/"><span data-ru>Новогодний микст · Юнусабад</span><span data-uz>Yangi yil miksti · Yunusobod</span><span data-en>New Year mixed doubles · Yunusabad</span></a></li></ul></section>
+d.querySelector('span').textContent=x.q;d.querySelector('p').textContent=x.a;row.before(d)}))})();</script></section>
 
 <footer class="foot">
   <div>

@@ -79,6 +79,10 @@ class PostParser(HTMLParser):
             parts.append((language, data))
 
 
+TOURNAMENT = {p: t["id"] for t in json.loads((ROOT / "tournaments.json").read_text(encoding="utf-8"))["tournaments"]
+              if (ROOT / "tournaments" / t["id"] / "index.html").exists() for p in t.get("posts", [])}
+
+
 def preferred_text(values):
     return next((text for russian, text in values if russian), values[0][1] if values else "")
 
@@ -110,7 +114,8 @@ def write_preview(post):
     description = preferred_text(post.descriptions)
     image, size = preview_image(post, folder)
     canonical = urljoin(SITE, f"post/{post.id}/")
-    target = f"../../?post={post.id}#{post.id}"
+    # Анонс и итоги ведут сразу на страницу турнира: карточка на главной уходит вместе с записью
+    target = f"/tournaments/{TOURNAMENT[post.id]}/" if post.id in TOURNAMENT else f"../../?post={post.id}#{post.id}"
     metadata = {
         "og:type": "article", "og:site_name": "Tennis Daily", "og:title": title,
         "og:description": description, "og:url": canonical, "og:image": image,
