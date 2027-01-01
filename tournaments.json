@@ -1023,9 +1023,9 @@
    "court": "meridian",
    "cover": "img/meridian-singles-jan-2-logo.webp",
    "level": "NTRP 3.5–4.0",
-   "about": "Сетка на 16 игроков. Матч — один сет до 6. Участники разыгрывают все места. Состав подтверждает организатор.",
-   "about_uz": "16 o‘yinchilik to‘r. O‘yin — 6 gacha bitta set. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi. Tarkibni tashkilotchi tasdiqlaydi.",
-   "about_en": "A draw of 16 players. Each match is one set to 6. Players compete for every place. The organizer confirms entries.",
+   "about": "Сетка на 16 игроков. Матч — один сет до 5, тай-брейк при 4:4. Участники разыгрывают все места, у каждого — 4 матча. Состав подтверждает организатор.",
+   "about_uz": "16 o‘yinchilik to‘r. O‘yin — 5 gacha bitta set, 4:4 da tay-breyk. Ishtirokchilar barcha o‘rinlar uchun o‘ynaydi, har biri 4 ta o‘yin o‘tkazadi. Tarkibni tashkilotchi tasdiqlaydi.",
+   "about_en": "A draw of 16 players. Each match is one set to 5, with a tie-break at 4:4. Players compete for every place, and each has 4 matches. The organizer confirms entries.",
    "posts": [
     "post-meridian-singles-jan-2"
    ]
