@@ -211,6 +211,40 @@
    "pay": "app"
   },
   {
+   "id": "samarkand-doubles-2027-01-10",
+   "start": "2027-01-10",
+   "unit": "pairs",
+   "limit": null,
+   "count": 0,
+   "fee": "600 000 сум за пару",
+   "level": "NTRP до 5.0",
+   "place": "Динамо, Самарканд",
+   "city": "Самарканд",
+   "reg": {
+    "until": "2027-01-09T16:00"
+   },
+   "status": "open",
+   "entries": [],
+   "groups": [],
+   "brackets": [],
+   "podium": [],
+   "title": "Мужские пары · Самарканд",
+   "title_uz": "Erkaklar juftligi · Samarqand",
+   "title_en": "Men’s doubles · Samarkand",
+   "organizer": {
+    "n": "Рустам Рафиков"
+   },
+   "court": "samarkand-dinamo",
+   "venue": "ho",
+   "cover": "img/samarkand-doubles-jan-10.webp",
+   "about": "Турнир из серии воскресного дня на хардовых кортах <a href=\"/courts/samarkand-dinamo/\">«Динамо»</a> в Самарканде. Играют мячами Tecnifibre. Заявки принимают до 9 января, 16:00. Организаторы — Рустам Рафиков и Фируза Ганиева.",
+   "about_uz": "Samarqanddagi <a href=\"/courts/samarkand-dinamo/\">«Dinamo»</a> hard kortlarida yakshanba kuni turnirlari seriyasidan bir turnir. Tecnifibre to‘plari bilan o‘ynaladi. Arizalar 9-yanvar soat 16:00 gacha qabul qilinadi. Tashkilotchilar — Rustam Rafikov va Firuza G‘aniyeva.",
+   "about_en": "A tournament of the Sunday series on the hard courts of <a href=\"/courts/samarkand-dinamo/\">Dinamo</a> in Samarkand. Played with Tecnifibre balls. Entries close at 16:00 on 9 January. Organizers: Rustam Rafikov and Firuza Ganieva.",
+   "posts": [
+    "post-samarkand-doubles-jan-10"
+   ]
+  },
+  {
    "id": "meridian-singles-2027-01-10",
    "src": {
     "kind": "playon",
