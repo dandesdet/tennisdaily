@@ -455,6 +455,15 @@ def booking_links(c):
     return out
 
 
+def tel_list(t):
+    """A court's tel is one number or a list of them."""
+    return [t] if isinstance(t, str) else list(t or [])
+
+
+def tel_links(t):
+    return "\u00a0· ".join(f'<a href="tel:{esc(x)}">{fmt_tel(x)}</a>' for x in tel_list(t))
+
+
 def fmt_tel(t):
     """+998 90 013-01-40 — как на главной."""
     m = re.fullmatch(r"\+998(\d\d)(\d{3})(\d\d)(\d\d)", t)
@@ -517,7 +526,7 @@ def court_jsonld(c, url, image):
     if len(ll) == 2:
         d["geo"] = {"@type": "GeoCoordinates", "latitude": ll[0], "longitude": ll[1]}
     if c.get("tel"):
-        d["telephone"] = c["tel"]
+        d["telephone"] = tel_list(c["tel"])[0]
     if image:
         d["image"] = image
     m = re.fullmatch(r"(\d\d:\d\d)–(\d\d:\d\d)", c.get("h") or "")
@@ -637,7 +646,7 @@ def court_cta(c):
     if url:
         return cta(url, ("Забронировать", "Bron qilish", "Book a court"))
     if c.get("tel"):
-        return cta(f'tel:{c["tel"]}', ("Позвонить", "Qo‘ng‘iroq qilish", "Call"))
+        return cta(f'tel:{tel_list(c["tel"])[0]}', ("Позвонить", "Qo‘ng‘iroq qilish", "Call"))
     return cta(by.get("ig"), ("Написать в Instagram", "Instagramda yozish", "Message on Instagram"))
 
 
@@ -694,7 +703,7 @@ def court_page(c):
         rows.append((R["amen"], Lt([upfirst(", ".join(a[i] for a in am)) for i in range(3)])
                      + (f'<br><span class="note">{Lt(c["amSrc"])}</span>' if c.get("amSrc") and not src[0] else "")))
     if c.get("tel"):
-        rows.append((R["tel"], f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>'))
+        rows.append((R["tel"], tel_links(c["tel"])))
     scheme = next((b["u"] for b in c.get("bk", []) if b.get("k") == "scheme"), "")
     if scheme:
         rows.append((("Схема кортов", "Kortlar sxemasi", "Court layout"), f'<a href="/{scheme}">{L("Открыть", "Ochish", "Open")}</a>'))
@@ -868,7 +877,7 @@ def landing_page(all_courts, city=None):
         meta = [m[:1].upper() + m[1:] for m in meta]
         links = booking_links(c)
         bk = "\u00a0· ".join(link_html(u, n) for u, n in links)
-        tel = f'<a href="tel:{esc(c["tel"])}">{fmt_tel(c["tel"])}</a>' if c.get("tel") else ""
+        tel = tel_links(c.get("tel"))
         contact = "\u00a0· ".join(x for x in [tel, bk] if x)
         items.append(f'<li data-id="{c["id"]}"><a class="card" href="/courts/{c["id"]}/">{img}<h3><span>{Lt([c.get("ru"), c.get("uz"), c.get("en")])}</span></h3></a>'
                      + ("" if city else f'<p class="ct">{Lt(city_of(c)["n"])}</p>') +
